@@ -1,0 +1,9 @@
+pages:
+  image: busybox:latest
+  script:
+    - echo "Publication du site statique Maths Twinger"
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

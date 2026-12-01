@@ -1,0 +1,80 @@
+/* Tokens de design — Esthétique éditoriale suisse / papier LaTeX */
+
+:root {
+  /* Surfaces & papier */
+  --bg-paper: #F9F8F6;
+  --bg-paper-glass: rgba(249, 248, 246, 0.9);
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F2F0EC;
+  --bg-hover: #FAF9F7;
+
+  /* Bordures */
+  --border-subtle: #E6E4DF;
+  --border-hairline: #EFECE6;
+  --border-strong: #CFCBC2;
+
+  /* Encres */
+  --ink-primary: #161615;
+  --ink-secondary: #5C5B57;
+  --ink-muted: #87857E;
+
+  /* Accent par défaut (6e — bleu ardoise) */
+  --accent: #2E5A78;
+  --accent-soft: #EDF3F7;
+  --accent-border: #C7DAE6;
+
+  /* Couleurs d'accent par niveau (utilisées aussi sur les pastilles) */
+  --accent-6eme: #2E5A78;
+  --accent-5eme: #2D6352;
+  --accent-4eme: #9E4730;
+  --accent-3eme: #613B5C;
+
+  /* Typographie locale */
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Échelles & géométrie */
+  --container-max: 960px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Élévations minimalistes (pas d'ombres génériques lourdes) */
+  --shadow-hairline: 0 1px 2px rgba(22, 22, 21, 0.04);
+  --shadow-pill: 0 1px 2px rgba(22, 22, 21, 0.06), 0 0 0 1px rgba(22, 22, 21, 0.05);
+  --shadow-drawer: -20px 0 48px -12px rgba(22, 22, 21, 0.14), 0 0 0 1px rgba(22, 22, 21, 0.06);
+
+  /* Courbes d'animation organiques */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 380ms;
+}
+
+/* Thèmes d'accent discrets par niveau */
+[data-level='6eme'] {
+  --accent: #2E5A78;
+  --accent-soft: #EDF3F7;
+  --accent-border: #C7DAE6;
+}
+
+[data-level='5eme'] {
+  --accent: #2D6352;
+  --accent-soft: #ECF4F1;
+  --accent-border: #C3DDD4;
+}
+
+[data-level='4eme'] {
+  --accent: #9E4730;
+  --accent-soft: #F8EFEA;
+  --accent-border: #E6CAC1;
+}
+
+[data-level='3eme'] {
+  --accent: #613B5C;
+  --accent-soft: #F4EEF3;
+  --accent-border: #DBC8D8;
+}

@@ -1,0 +1,198 @@
+{
+  "niveaux": [
+    {
+      "id": "6eme",
+      "label": "6e",
+      "nomComplet": "Sixième",
+      "chapitres": [
+        {
+          "numero": "03",
+          "titre": "Nombres décimaux",
+          "motsCles": ["décimaux", "numération", "comparaison", "énigme", "coffre-fort"],
+          "documents": [
+            {
+              "titre": "Activité — Le coffre-fort",
+              "type": "activite",
+              "fichier": "./pdfs/6eme/ch03-nombres-decimaux/activite-coffre-fort.pdf",
+              "taille": "301 Ko"
+            },
+            {
+              "titre": "Activité — Le coffre-fort (parcours experts)",
+              "type": "activite",
+              "fichier": "./pdfs/6eme/ch03-nombres-decimaux/activite-coffre-fort-experts.pdf",
+              "taille": "176 Ko"
+            }
+          ]
+        },
+        {
+          "numero": "04",
+          "titre": "Droites parallèles et perpendiculaires",
+          "motsCles": ["géométrie", "parallèles", "perpendiculaires", "équerre", "droites", "propriétés"],
+          "documents": [
+            {
+              "titre": "Leçon — Droites parallèles et perpendiculaires",
+              "type": "cours",
+              "fichier": "./pdfs/6eme/ch04-paralleles-perpendiculaires/lecon.pdf",
+              "taille": "211 Ko"
+            },
+            {
+              "titre": "Fiche d'exercices n° 1",
+              "type": "exercice",
+              "fichier": "./pdfs/6eme/ch04-paralleles-perpendiculaires/fiche-exercices-1.pdf",
+              "taille": "179 Ko"
+            },
+            {
+              "titre": "Fiche d'exercices n° 2",
+              "type": "exercice",
+              "fichier": "./pdfs/6eme/ch04-paralleles-perpendiculaires/fiche-exercices-2.pdf",
+              "taille": "217 Ko"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5eme",
+      "label": "5e",
+      "nomComplet": "Cinquième",
+      "chapitres": [
+        {
+          "numero": "03",
+          "titre": "Diviseurs et fractions",
+          "motsCles": ["diviseurs", "multiples", "fractions", "comparaison", "simplification"],
+          "documents": [
+            {
+              "titre": "Leçon — Diviseurs et fractions",
+              "type": "cours",
+              "fichier": "./pdfs/5eme/ch03-diviseurs-fractions/lecon.pdf",
+              "taille": "153 Ko"
+            },
+            {
+              "titre": "Fiche d'exercices — Comparaison de fractions",
+              "type": "exercice",
+              "fichier": "./pdfs/5eme/ch03-diviseurs-fractions/fiche-comparaison-fractions.pdf",
+              "taille": "111 Ko"
+            }
+          ]
+        },
+        {
+          "numero": "04",
+          "titre": "Proportionnalité",
+          "motsCles": ["proportionnalité", "tableau", "coefficient", "pourcentages", "échelle"],
+          "documents": [
+            {
+              "titre": "Leçon — Proportionnalité",
+              "type": "cours",
+              "fichier": "./pdfs/5eme/ch04-proportionnalite/lecon.pdf",
+              "taille": "290 Ko"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4eme",
+      "label": "4e",
+      "nomComplet": "Quatrième",
+      "chapitres": [
+        {
+          "numero": "03",
+          "titre": "Divisibilité et nombres premiers",
+          "motsCles": ["divisibilité", "nombres premiers", "décomposition", "facteurs premiers", "arithmétique"],
+          "documents": [
+            {
+              "titre": "Leçon — Divisibilité et nombres premiers",
+              "type": "cours",
+              "fichier": "./pdfs/4eme/ch03-divisibilite-nombres-premiers/lecon.pdf",
+              "taille": "173 Ko"
+            }
+          ]
+        },
+        {
+          "numero": "04",
+          "titre": "Réciproque du théorème de Pythagore",
+          "motsCles": ["pythagore", "réciproque", "contraposée", "triangle rectangle", "géométrie"],
+          "documents": [
+            {
+              "titre": "Leçon — Réciproque du théorème de Pythagore",
+              "type": "cours",
+              "fichier": "./pdfs/4eme/ch04-reciproque-pythagore/lecon.pdf",
+              "taille": "153 Ko"
+            },
+            {
+              "titre": "Activité d'introduction",
+              "type": "activite",
+              "fichier": "./pdfs/4eme/ch04-reciproque-pythagore/activite-introduction.pdf",
+              "taille": "190 Ko"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3eme",
+      "label": "3e",
+      "nomComplet": "Troisième",
+      "chapitres": [
+        {
+          "numero": "01",
+          "titre": "Théorème de Thalès",
+          "exemple": true,
+          "motsCles": ["thalès", "réciproque", "configurations", "agrandissement", "réduction", "brevet"],
+          "documents": [
+            {
+              "titre": "Leçon — Théorème de Thalès et réciproque",
+              "type": "cours",
+              "fichier": "",
+              "exemple": true
+            },
+            {
+              "titre": "Activité — Mesurer une hauteur inaccessible",
+              "type": "activite",
+              "fichier": "",
+              "exemple": true
+            },
+            {
+              "titre": "Fiche d'exercices — Configurations de Thalès",
+              "type": "exercice",
+              "fichier": "",
+              "exemple": true
+            },
+            {
+              "titre": "Corrigé — Fiche d'exercices",
+              "type": "corrige",
+              "fichier": "",
+              "exemple": true
+            }
+          ]
+        },
+        {
+          "numero": "02",
+          "titre": "Fonctions linéaires et affines",
+          "exemple": true,
+          "motsCles": ["fonctions", "linéaire", "affine", "représentation graphique", "coefficient directeur", "brevet"],
+          "documents": [
+            {
+              "titre": "Leçon — Notion de fonction et fonctions affines",
+              "type": "cours",
+              "fichier": "",
+              "exemple": true
+            },
+            {
+              "titre": "Évaluation bilan — Sujet type DNB",
+              "type": "evaluation",
+              "fichier": "",
+              "exemple": true
+            },
+            {
+              "titre": "Corrigé — Évaluation bilan",
+              "type": "corrige",
+              "fichier": "",
+              "exemple": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
