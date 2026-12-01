@@ -27,7 +27,6 @@
   --accent-6eme: #2E5A78;
   --accent-5eme: #2D6352;
   --accent-4eme: #9E4730;
-  --accent-3eme: #613B5C;
 
   /* Typographie locale */
   --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
@@ -71,10 +70,4 @@
   --accent: #9E4730;
   --accent-soft: #F8EFEA;
   --accent-border: #E6CAC1;
-}
-
-[data-level='3eme'] {
-  --accent: #613B5C;
-  --accent-soft: #F4EEF3;
-  --accent-border: #DBC8D8;
 }

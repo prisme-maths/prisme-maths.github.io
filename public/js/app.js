@@ -344,12 +344,17 @@ async function init() {
   }
 
   const validIds = new Set(state.niveaux.map((n) => n.id));
+  const fallbackLevel = state.niveaux[0]?.id || '6eme';
   const hashLevel = getLevelFromHash(validIds);
   const storedLevel = readStoredLevel();
   const initialLevel =
-    hashLevel || (storedLevel && validIds.has(storedLevel) ? storedLevel : state.niveaux[0]?.id);
+    hashLevel || (storedLevel && validIds.has(storedLevel) ? storedLevel : fallbackLevel);
 
   state.activeLevelId = initialLevel;
+  // Nettoie un ancien niveau mémorisé devenu invalide (ex. 3eme)
+  if (storedLevel !== initialLevel) {
+    writeStoredLevel(initialLevel);
+  }
 
   renderLevelTabs(dom.levelTabs, dom.levelPill, state.niveaux, state.activeLevelId, (levelId) => {
     selectLevel(levelId, { updateHash: true });
@@ -364,10 +369,12 @@ async function init() {
     const next = getLevelFromHash(validIds);
     if (next && next !== state.activeLevelId) {
       selectLevel(next, { updateHash: false });
+    } else if (!next && window.location.hash) {
+      selectLevel(fallbackLevel, { updateHash: true });
     }
   });
 
-  // Synchronise le hash initial si absent pour garder un lien partageable propre
+  // Synchronise le hash initial si absent ou invalide (ex. #3eme)
   if (!hashLevel && initialLevel) {
     history.replaceState(null, '', `#${initialLevel}`);
   }

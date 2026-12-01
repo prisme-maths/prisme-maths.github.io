@@ -134,7 +134,7 @@
 .level-tabs {
   position: relative;
   display: inline-grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   padding: 3px;
   background-color: var(--bg-subtle);
   border: 1px solid var(--border-subtle);
@@ -322,7 +322,7 @@
   flex-shrink: 0;
 }
 
-/* --- Bandeau discret d'exemples (3e) --- */
+/* --- Bandeau discret d'exemples --- */
 .example-notice {
   display: flex;
   align-items: flex-start;
