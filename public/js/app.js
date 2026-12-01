@@ -11,6 +11,7 @@ import {
   updateLevelTabsState,
 } from './render.js';
 import { createPdfPreview, isDesktopPreview } from './preview.js';
+import { createQuizModule } from './quiz.js';
 
 const STORAGE_KEY = 'maths-twinger:level';
 const DATA_URL = './data/ressources.json';
@@ -39,6 +40,7 @@ const dom = {
 };
 
 const preview = createPdfPreview();
+const quiz = createQuizModule();
 
 function normalizeText(value) {
   return String(value || '')
@@ -184,6 +186,9 @@ function renderActiveView({ instantPill = false } = {}) {
     activeType: state.activeType,
     otherLevelMatches,
     onPreview: handleDocumentPreview,
+    onStartQuiz: (payload) => {
+      quiz.open(payload);
+    },
     onResetFilters: () => {
       state.activeType = 'tous';
       state.query = '';
@@ -244,6 +249,12 @@ function setupSearch() {
 function setupKeyboardShortcuts() {
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
+      if (quiz.isOpen()) {
+        event.preventDefault();
+        quiz.close();
+        return;
+      }
+
       if (preview.isOpen()) {
         event.preventDefault();
         preview.close();
@@ -266,7 +277,7 @@ function setupKeyboardShortcuts() {
       if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.isContentEditable) {
         return;
       }
-      if (preview.isOpen()) return;
+      if (preview.isOpen() || quiz.isOpen()) return;
 
       event.preventDefault();
       dom.searchInput.focus();

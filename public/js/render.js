@@ -32,6 +32,12 @@ const ICONS = {
       <path d="M12 8h.01"></path>
     </svg>
   `,
+  quiz: `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 11l3 3L22 4"></path>
+      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+    </svg>
+  `,
 };
 
 export function getTypeBadgeLabel(type) {
@@ -149,7 +155,7 @@ export function renderExampleNotice(slotEl, niveau) {
 
 export function renderChapters(
   container,
-  { niveau, chapitres, query, activeType, otherLevelMatches, onPreview, onResetFilters, onSwitchLevel }
+  { niveau, chapitres, query, activeType, otherLevelMatches, onPreview, onStartQuiz, onResetFilters, onSwitchLevel }
 ) {
   container.innerHTML = '';
 
@@ -199,6 +205,17 @@ export function renderChapters(
     const n = chapitre.documents.length;
     docCount.textContent = `${n} ${n > 1 ? 'documents' : 'document'}`;
     meta.appendChild(docCount);
+
+    if (chapitre.quiz && typeof onStartQuiz === 'function') {
+      const quizBtn = document.createElement('button');
+      quizBtn.type = 'button';
+      quizBtn.className = 'quiz-launch-btn';
+      quizBtn.innerHTML = `${ICONS.quiz}<span>Se tester</span>`;
+      quizBtn.addEventListener('click', () => {
+        onStartQuiz({ niveau, chapitre, triggerEl: quizBtn });
+      });
+      meta.appendChild(quizBtn);
+    }
 
     header.append(titleWrap, meta);
 

@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./css/tokens.css">
   <link rel="stylesheet" href="./css/layout.css">
   <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/quiz.css">
 </head>
 <body>
   <header class="site-header">
@@ -145,6 +146,40 @@
 
     <div class="drawer-body" id="drawer-body"></div>
   </aside>
+
+  <!-- Modale éditoriale « Se tester » -->
+  <div class="quiz-overlay" id="quiz-overlay" aria-hidden="true">
+    <div
+      class="quiz-dialog"
+      id="quiz-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="quiz-title"
+    >
+      <header class="quiz-header">
+        <div class="quiz-heading">
+          <span class="quiz-kicker" id="quiz-kicker"></span>
+          <h3 class="quiz-title" id="quiz-title"></h3>
+        </div>
+
+        <div class="quiz-header-right">
+          <span class="quiz-counter" id="quiz-counter" aria-live="polite"></span>
+          <button type="button" class="drawer-close" id="quiz-close" aria-label="Fermer le test (Échap)" title="Fermer (Échap)">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="quiz-progress-track" aria-hidden="true">
+          <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+        </div>
+      </header>
+
+      <div class="quiz-body" id="quiz-body"></div>
+    </div>
+  </div>
 
   <script type="module" src="./js/app.js"></script>
 </body>
