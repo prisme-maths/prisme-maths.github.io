@@ -64,7 +64,7 @@ const ICONS = {
   `,
 };
 
-function getDocTypeIcon(type) {
+export function getDocTypeIcon(type) {
   switch (type) {
     case 'cours':
       return ICONS.docCours;
@@ -233,6 +233,7 @@ export function renderChapters(
   chapitres.forEach((chapitre, index) => {
     const card = document.createElement('article');
     card.className = 'chapter-card';
+    card.dataset.chapterKey = `${niveau.id}-${chapitre.numero}`;
     card.style.setProperty('--stagger', String(Math.min(index, 8)));
 
     // En-tête design avec filigrane géant du numéro de chapitre

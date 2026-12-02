@@ -2,8 +2,6 @@
 
 import {
   DOC_TYPES,
-  getTypeBadgeLabel,
-  getTypePluralLabel,
   initTypeFilters,
   renderChapters,
   renderLevelTabs,
@@ -12,15 +10,23 @@ import {
 } from './render.js';
 import { createPdfPreview, isDesktopPreview } from './preview.js';
 import { createQuizModule, getStoredQuizProgress } from './quiz.js';
+import { createCommandPalette } from './search.js';
+import { hapticTap } from './haptics.js';
+import { showToast } from './toast.js';
 
 const STORAGE_KEY = 'maths-twinger:level';
 const DATA_URL = './data/ressources.json';
+
+const LEVEL_THEME_COLORS = {
+  '6eme': '#E8F0FA',
+  '5eme': '#E7F3EC',
+  '4eme': '#F9EBEF',
+};
 
 const state = {
   niveaux: [],
   activeLevelId: '6eme',
   activeType: 'tous',
-  query: '',
 };
 
 const dom = {
@@ -32,11 +38,11 @@ const dom = {
   levelTitle: document.getElementById('level-title'),
   levelStats: document.getElementById('level-stats'),
   chaptersContainer: document.getElementById('chapters-container'),
-  searchBox: document.getElementById('search-box'),
-  searchInput: document.getElementById('search-input'),
-  searchClear: document.getElementById('search-clear'),
+  searchTrigger: document.getElementById('search-trigger'),
+  searchKbd: document.getElementById('search-kbd'),
   shareBtn: document.getElementById('share-btn'),
   shareBtnLabel: document.getElementById('share-btn-label'),
+  themeColorMeta: document.getElementById('theme-color-meta'),
 };
 
 const preview = createPdfPreview();
@@ -46,13 +52,57 @@ const quiz = createQuizModule({
   },
 });
 
-function normalizeText(value) {
-  return String(value || '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim();
+let highlightTimer = null;
+
+function highlightChapterCard(levelId, chapterNum) {
+  const key = `${levelId}-${chapterNum}`;
+  window.requestAnimationFrame(() => {
+    const card = dom.chaptersContainer.querySelector(`.chapter-card[data-chapter-key="${key}"]`);
+    if (!card) return;
+
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    card.classList.remove('is-highlighted');
+    void card.offsetWidth;
+    card.classList.add('is-highlighted');
+
+    window.clearTimeout(highlightTimer);
+    highlightTimer = window.setTimeout(() => {
+      card.classList.remove('is-highlighted');
+    }, 1500);
+  });
 }
+
+const commandPalette = createCommandPalette({
+  getNiveaux: () => state.niveaux,
+  getActiveLevelId: () => state.activeLevelId,
+  onSelectChapter: ({ niveau, chapitre }) => {
+    const switching = state.activeLevelId !== niveau.id;
+    const needsResetType =
+      state.activeType !== 'tous' &&
+      !chapitre.documents.some((doc) => doc.type === state.activeType);
+
+    if (needsResetType) {
+      state.activeType = 'tous';
+    }
+
+    if (switching) {
+      selectLevel(niveau.id, { updateHash: true });
+    } else if (needsResetType) {
+      renderActiveView({ instantPill: true });
+    }
+
+    highlightChapterCard(niveau.id, chapitre.numero);
+  },
+  onSelectDoc: ({ niveau, chapitre, doc, triggerEl }) => {
+    preview.open({ niveau, chapitre, doc, triggerEl });
+  },
+  onSelectQuiz: ({ niveau, chapitre, triggerEl }) => {
+    if (state.activeLevelId !== niveau.id) {
+      selectLevel(niveau.id, { updateHash: true });
+    }
+    quiz.open({ niveau, chapitre, triggerEl });
+  },
+});
 
 function readStoredLevel() {
   try {
@@ -79,42 +129,20 @@ function getActiveNiveau() {
   return state.niveaux.find((n) => n.id === state.activeLevelId) || state.niveaux[0];
 }
 
-function filterChapitres(niveau, activeType, rawQuery) {
-  const tokens = normalizeText(rawQuery).split(/\s+/).filter(Boolean);
+function updateThemeColor(levelId) {
+  const meta = dom.themeColorMeta || document.querySelector('meta[name="theme-color"]');
+  if (meta) {
+    meta.setAttribute('content', LEVEL_THEME_COLORS[levelId] || '#F7F8FA');
+  }
+}
 
+function filterChapitres(niveau, activeType) {
   return niveau.chapitres
     .map((chapitre) => {
-      const chapterHaystack = normalizeText(
-        [
-          `ch ${chapitre.numero}`,
-          `ch. ${chapitre.numero}`,
-          `chapitre ${chapitre.numero}`,
-          chapitre.numero,
-          chapitre.titre,
-          ...(chapitre.motsCles || []),
-        ].join(' ')
-      );
-
-      const filteredDocs = chapitre.documents.filter((doc) => {
-        if (activeType !== 'tous' && doc.type !== activeType) {
-          return false;
-        }
-        if (tokens.length === 0) {
-          return true;
-        }
-
-        const docHaystack = normalizeText(
-          [
-            chapterHaystack,
-            doc.titre,
-            doc.type,
-            getTypeBadgeLabel(doc.type),
-            getTypePluralLabel(doc.type),
-          ].join(' ')
-        );
-
-        return tokens.every((token) => docHaystack.includes(token));
-      });
+      const filteredDocs =
+        activeType === 'tous'
+          ? chapitre.documents
+          : chapitre.documents.filter((doc) => doc.type === activeType);
 
       return filteredDocs.length > 0 ? { ...chapitre, documents: filteredDocs } : null;
     })
@@ -140,12 +168,12 @@ function computeTypeCounts(niveau) {
 }
 
 function findMatchesInOtherLevels() {
-  if (!state.query.trim() && state.activeType === 'tous') return [];
+  if (state.activeType === 'tous') return [];
 
   return state.niveaux
     .filter((n) => n.id !== state.activeLevelId)
     .map((niveau) => {
-      const matchingChapters = filterChapitres(niveau, state.activeType, state.query);
+      const matchingChapters = filterChapitres(niveau, state.activeType);
       const count = matchingChapters.reduce((sum, ch) => sum + ch.documents.length, 0);
       return count > 0 ? { niveau, count } : null;
     })
@@ -165,7 +193,7 @@ function refreshQuizProgressUI() {
   if (!niveau) return;
 
   const bands = dom.chaptersContainer.querySelectorAll('.chapter-quiz-band');
-  const quizChapters = filterChapitres(niveau, state.activeType, state.query).filter((ch) => ch.quiz);
+  const quizChapters = filterChapitres(niveau, state.activeType).filter((ch) => ch.quiz);
   bands.forEach((band, i) => {
     const ch = quizChapters[i];
     if (!ch) return;
@@ -198,6 +226,7 @@ function renderActiveView({ instantPill = false, instantFilterPill = false, anim
   if (!niveau) return;
 
   document.documentElement.dataset.level = niveau.id;
+  updateThemeColor(niveau.id);
   updateLevelTabsState(dom.levelTabs, dom.levelPill, niveau.id, instantPill);
 
   dom.levelTitle.textContent = niveau.nomComplet;
@@ -209,7 +238,7 @@ function renderActiveView({ instantPill = false, instantFilterPill = false, anim
   }
 
   const counts = computeTypeCounts(niveau);
-  if (state.activeType !== 'tous' && (counts[state.activeType] ?? 0) === 0 && !state.query.trim()) {
+  if (state.activeType !== 'tous' && (counts[state.activeType] ?? 0) === 0) {
     state.activeType = 'tous';
   }
 
@@ -221,7 +250,7 @@ function renderActiveView({ instantPill = false, instantFilterPill = false, anim
     instantFilterPill
   );
 
-  const filteredChapters = filterChapitres(niveau, state.activeType, state.query);
+  const filteredChapters = filterChapitres(niveau, state.activeType);
   updateStats(filteredChapters);
 
   const otherLevelMatches = filteredChapters.length === 0 ? findMatchesInOtherLevels() : [];
@@ -229,7 +258,7 @@ function renderActiveView({ instantPill = false, instantFilterPill = false, anim
   renderChapters(dom.chaptersContainer, {
     niveau,
     chapitres: filteredChapters,
-    query: state.query.trim(),
+    query: '',
     activeType: state.activeType,
     otherLevelMatches,
     getQuizMeta: getStoredQuizProgress,
@@ -238,13 +267,12 @@ function renderActiveView({ instantPill = false, instantFilterPill = false, anim
       quiz.open(payload);
     },
     onResetFilters: () => {
+      hapticTap();
       state.activeType = 'tous';
-      state.query = '';
-      dom.searchInput.value = '';
-      dom.searchBox.classList.remove('has-value');
       renderActiveView({ instantPill: true });
     },
     onSwitchLevel: (levelId) => {
+      hapticTap();
       selectLevel(levelId, { updateHash: true });
     },
   });
@@ -276,25 +304,21 @@ function selectLevel(levelId, { updateHash = true, instantPill = false } = {}) {
   renderActiveView({ instantPill, instantFilterPill: true, animateHeading: !instantPill });
 }
 
-function setupSearch() {
-  const syncSearch = () => {
-    state.query = dom.searchInput.value;
-    dom.searchBox.classList.toggle('has-value', state.query.length > 0);
-    renderActiveView({ instantPill: true, instantFilterPill: true });
-  };
-
-  dom.searchInput.addEventListener('input', syncSearch);
-
-  dom.searchClear.addEventListener('click', () => {
-    dom.searchInput.value = '';
-    syncSearch();
-    dom.searchInput.focus();
-  });
+function setupSearchShortcutLabel() {
+  if (!dom.searchKbd) return;
+  const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
+  dom.searchKbd.textContent = isMac ? '⌘K' : '/';
 }
 
 function setupKeyboardShortcuts() {
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
+      if (commandPalette.isOpen()) {
+        event.preventDefault();
+        commandPalette.close();
+        return;
+      }
+
       if (quiz.isOpen()) {
         event.preventDefault();
         quiz.close();
@@ -304,29 +328,33 @@ function setupKeyboardShortcuts() {
       if (preview.isOpen()) {
         event.preventDefault();
         preview.close();
-        return;
-      }
-
-      if (document.activeElement === dom.searchInput && dom.searchInput.value) {
-        event.preventDefault();
-        dom.searchInput.value = '';
-        state.query = '';
-        dom.searchBox.classList.remove('has-value');
-        renderActiveView({ instantPill: true, instantFilterPill: true });
       }
       return;
     }
 
+    // Cmd+K ou Ctrl+K pour ouvrir / fermer la fenêtre de recherche globale
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      if (quiz.isOpen()) return;
+      event.preventDefault();
+      if (commandPalette.isOpen()) {
+        commandPalette.close();
+      } else {
+        if (preview.isOpen()) preview.close();
+        commandPalette.open({ triggerEl: dom.searchTrigger });
+      }
+      return;
+    }
+
+    // Touche « / » pour ouvrir la fenêtre de recherche globale
     if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey) {
       const tag = document.activeElement?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.isContentEditable) {
         return;
       }
-      if (preview.isOpen() || quiz.isOpen()) return;
+      if (preview.isOpen() || quiz.isOpen() || commandPalette.isOpen()) return;
 
       event.preventDefault();
-      dom.searchInput.focus();
-      dom.searchInput.select();
+      commandPalette.open({ triggerEl: dom.searchTrigger });
     }
   });
 }
@@ -335,6 +363,9 @@ function setupShareButton() {
   let resetTimer = null;
 
   dom.shareBtn.addEventListener('click', async () => {
+    hapticTap();
+
+    const niveau = getActiveNiveau();
     const shareUrl = `${window.location.href.split('#')[0]}#${state.activeLevelId}`;
 
     try {
@@ -354,6 +385,8 @@ function setupShareButton() {
     dom.shareBtn.classList.add('is-copied');
     dom.shareBtn.title = 'Lien copié';
     dom.shareBtnLabel.textContent = 'Lien copié';
+
+    showToast(`Lien de la classe de ${niveau?.label || state.activeLevelId} copié`);
 
     window.clearTimeout(resetTimer);
     resetTimer = window.setTimeout(() => {
@@ -424,15 +457,22 @@ async function init() {
   }
 
   renderLevelTabs(dom.levelTabs, dom.levelPill, state.niveaux, state.activeLevelId, (levelId) => {
+    if (levelId !== state.activeLevelId) {
+      hapticTap();
+    }
     selectLevel(levelId, { updateHash: true });
   });
 
   initTypeFilters(dom.typeFilters, dom.filterPill, (typeId) => {
+    if (typeId !== state.activeType) {
+      hapticTap();
+    }
     state.activeType = typeId;
     renderActiveView({ instantPill: true });
   });
 
-  setupSearch();
+  commandPalette.refreshIndex();
+  setupSearchShortcutLabel();
   setupKeyboardShortcuts();
   setupShareButton();
   setupResizeSync();

@@ -1,5 +1,8 @@
 /* Moteur générique « Se tester » — 100 % statique, pioche sans remise (localStorage) */
 
+import { hapticError, hapticSuccess } from './haptics.js';
+import { showToast } from './toast.js';
+
 const OPTION_KEYS = ['A', 'B', 'C', 'D'];
 const SEEN_STORAGE_PREFIX = 'maths-twinger:quiz-seen:';
 const TESTED_STORAGE_PREFIX = 'maths-twinger:quiz-tested:';
@@ -207,12 +210,14 @@ function drawWithoutReplacement(quizData) {
   const unseen = quizData.questions.filter((q) => !seenIds.has(q.id));
 
   let selected = [];
+  let cycleReset = false;
 
   if (unseen.length >= targetCount) {
     selected = pickBalancedFromPool(unseen, targetCount);
     selected.forEach((q) => seenIds.add(q.id));
     writeIdSet(seenKey, seenIds);
   } else {
+    cycleReset = seenIds.size > 0;
     selected = [...unseen];
     const selectedIds = new Set(selected.map((q) => q.id));
 
@@ -236,12 +241,14 @@ function drawWithoutReplacement(quizData) {
     writeIdSet(seenKey, nextCycleSeen);
   }
 
-  return shuffle(selected).map((q) => {
+  const questions = shuffle(selected).map((q) => {
     if (q.type === 'qcm') {
       return { ...q, choixMelanges: shuffle(q.choix) };
     }
     return { ...q };
   });
+
+  return { questions, cycleReset };
 }
 
 function recordTestedQuestion(quizData, questionId) {
@@ -327,10 +334,10 @@ export function createQuizModule({ onProgressChange } = {}) {
     return data;
   }
 
-  function startNewSeries() {
+  function startNewSeries({ notify = false } = {}) {
     if (!currentQuiz) return;
 
-    const questions = drawWithoutReplacement(currentQuiz);
+    const { questions, cycleReset } = drawWithoutReplacement(currentQuiz);
     const compMap = new Map(currentQuiz.competences.map((c) => [c.id, c]));
 
     session = {
@@ -343,6 +350,14 @@ export function createQuizModule({ onProgressChange } = {}) {
     };
 
     renderQuestion({ slideForward: false });
+
+    if (notify) {
+      showToast(
+        cycleReset
+          ? `Nouveau cycle · ${questions.length} questions prêtes`
+          : `Nouvelle série de ${questions.length} questions prête`
+      );
+    }
   }
 
   async function open({ niveau, chapitre, triggerEl }) {
@@ -584,6 +599,11 @@ export function createQuizModule({ onProgressChange } = {}) {
     if (!valid) return;
 
     session.validated = true;
+    if (isCorrect) {
+      hapticSuccess();
+    } else {
+      hapticError();
+    }
     session.results.push({
       question: q,
       given: parsed,
@@ -835,7 +855,7 @@ export function createQuizModule({ onProgressChange } = {}) {
       ${ICONS.refresh}
       <span>Refaire une série (${total} nouvelles questions)</span>
     `;
-    retryBtn.addEventListener('click', startNewSeries);
+    retryBtn.addEventListener('click', () => startNewSeries({ notify: true }));
 
     const doneBtn = document.createElement('button');
     doneBtn.type = 'button';

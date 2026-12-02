@@ -2,10 +2,17 @@
 <html lang="fr" data-level="6eme">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Cours, activités, exercices et corrigés de mathématiques au collège (6e, 5e, 4e).">
+  <meta name="theme-color" content="#E8F0FA" id="theme-color-meta">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Maths Twinger">
   <title>Maths Twinger</title>
+  <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png">
   <link rel="stylesheet" href="./css/fonts.css">
   <link rel="stylesheet" href="./css/tokens.css">
   <link rel="stylesheet" href="./css/layout.css">
@@ -65,34 +72,28 @@
           <span class="level-stats" id="level-stats" aria-live="polite"></span>
         </div>
 
-        <!-- Barre horizontale unique : filtres + recherche -->
+        <!-- Barre horizontale unique : filtres + déclencheur de recherche globale -->
         <div class="toolbar">
           <div class="type-filters" id="type-filters" role="group" aria-label="Filtrer par type de document">
             <div class="filter-pill" id="filter-pill" aria-hidden="true"></div>
           </div>
 
-          <div class="search-box" id="search-box" role="search">
-            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <button
+            type="button"
+            class="search-trigger"
+            id="search-trigger"
+            aria-haspopup="dialog"
+            aria-controls="cmd-dialog"
+            aria-expanded="false"
+            aria-label="Rechercher un cours, un chapitre ou un quiz (raccourci / ou Cmd+K)"
+          >
+            <svg class="search-trigger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="7"></circle>
               <path d="m20 20-3.5-3.5"></path>
             </svg>
-            <label class="sr-only" for="search-input">Rechercher un chapitre ou un document</label>
-            <input
-              id="search-input"
-              class="search-input"
-              type="search"
-              placeholder="Rechercher un chapitre…"
-              autocomplete="off"
-              spellcheck="false"
-            >
-            <kbd class="search-kbd" aria-hidden="true">/</kbd>
-            <button type="button" id="search-clear" class="search-clear" aria-label="Effacer la recherche">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M18 6 6 18"></path>
-                <path d="m6 6 12 12"></path>
-              </svg>
-            </button>
-          </div>
+            <span class="search-trigger-text">Rechercher dans 6e, 5e, 4e…</span>
+            <kbd class="search-kbd" id="search-kbd" aria-hidden="true">/</kbd>
+          </button>
         </div>
 
         <!-- Grille régulière 2 colonnes (align-items: start) -->
@@ -105,6 +106,55 @@
         <span>Maths Twinger — Ressources de mathématiques au collège</span>
       </div>
     </footer>
+  </div>
+
+  <!-- Fenêtre de recherche globale (Command Palette) -->
+  <div class="cmd-overlay" id="cmd-overlay" aria-hidden="true">
+    <div
+      class="cmd-dialog"
+      id="cmd-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Recherche globale Maths Twinger"
+    >
+      <div class="cmd-header">
+        <svg class="cmd-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <label class="sr-only" for="cmd-input">Rechercher un chapitre, une fiche PDF ou un quiz</label>
+        <input
+          id="cmd-input"
+          class="cmd-input"
+          type="search"
+          role="combobox"
+          aria-expanded="true"
+          aria-controls="cmd-body"
+          aria-autocomplete="list"
+          placeholder="Chapitre, fiche PDF ou quiz (6e, 5e, 4e)…"
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <button type="button" id="cmd-clear" class="cmd-clear" aria-label="Effacer la recherche" tabindex="-1">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+        <button type="button" id="cmd-esc-btn" class="cmd-esc-btn" aria-label="Fermer la recherche (Échap)">Échap</button>
+      </div>
+
+      <div class="cmd-body" id="cmd-body" role="listbox" aria-label="Résultats de recherche"></div>
+
+      <div class="cmd-footer" aria-hidden="true">
+        <div class="cmd-hints">
+          <span class="cmd-hint"><kbd>↑</kbd><kbd>↓</kbd> Naviguer</span>
+          <span class="cmd-hint"><kbd>↵</kbd> Ouvrir</span>
+          <span class="cmd-hint"><kbd>Échap</kbd> Fermer</span>
+        </div>
+        <span class="cmd-count" id="cmd-count"></span>
+      </div>
+    </div>
   </div>
 
   <!-- Tiroir latéral d'aperçu PDF (ordinateur) -->
@@ -197,6 +247,9 @@
       <div class="quiz-body" id="quiz-body"></div>
     </div>
   </div>
+
+  <!-- Conteneur de notification Toast -->
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script type="module" src="./js/app.js"></script>
 </body>
