@@ -367,6 +367,220 @@
       "enonce": "En rendant la fraction [[frac:180:210]] irréductible, on obtient [[frac:a:7]]. Quelle est la valeur du numérateur a ?",
       "reponse": 6,
       "explication": "180 = 2 × 2 × 3 × 3 × 5 et 210 = 2 × 3 × 5 × 7. En simplifiant par 2, 3 et 5, on obtient [[frac:2 × 3:7]] = [[frac:6:7]], donc a = 6."
+    },
+    {
+      "id": "q31",
+      "competence": "vocabulaire",
+      "type": "qcm",
+      "enonce": "On sait que 234 = 13 × 18. Quelle phrase est vraie ?",
+      "choix": [
+        "234 est un multiple de 13",
+        "18 est un multiple de 234",
+        "234 est un diviseur de 18",
+        "13 est divisible par 234"
+      ],
+      "reponse": "234 est un multiple de 13",
+      "explication": "Comme 234 = 13 × 18, 234 est un multiple de 13 et de 18 (et est divisible par 13 et par 18), tandis que 13 et 18 sont des diviseurs de 234."
+    },
+    {
+      "id": "q32",
+      "competence": "vocabulaire",
+      "type": "vrai-faux",
+      "enonce": "Comme 184 = 8 × 23, on peut affirmer que 23 est un diviseur de 184.",
+      "reponse": true,
+      "explication": "Vrai. Il existe un nombre entier (8) tel que 184 = 23 × 8, donc 23 est bien un diviseur de 184."
+    },
+    {
+      "id": "q33",
+      "competence": "vocabulaire",
+      "type": "qcm",
+      "enonce": "Quelle est la liste complète de tous les diviseurs positifs de 24 ?",
+      "choix": [
+        "1 ; 2 ; 3 ; 4 ; 6 ; 8 ; 12 ; 24",
+        "1 ; 2 ; 3 ; 4 ; 6 ; 8 ; 12",
+        "1 ; 2 ; 3 ; 4 ; 6 ; 12 ; 24",
+        "1 ; 2 ; 3 ; 4 ; 6 ; 8 ; 9 ; 12 ; 24"
+      ],
+      "reponse": "1 ; 2 ; 3 ; 4 ; 6 ; 8 ; 12 ; 24",
+      "explication": "On a 24 = 1 × 24 = 2 × 12 = 3 × 8 = 4 × 6. Ses diviseurs positifs sont donc 1 ; 2 ; 3 ; 4 ; 6 ; 8 ; 12 et 24 (9 ne divise pas 24)."
+    },
+    {
+      "id": "q34",
+      "competence": "vocabulaire",
+      "type": "numerique",
+      "enonce": "On sait que 288 = 16 × q, où q est un nombre entier. Quelle est la valeur de q ?",
+      "reponse": 18,
+      "explication": "288 ÷ 16 = 18, car 16 × 18 = 288. Donc q = 18 (18 est aussi un diviseur de 288)."
+    },
+    {
+      "id": "q35",
+      "competence": "criteres",
+      "type": "vrai-faux",
+      "enonce": "Le nombre 6 318 est divisible par 9.",
+      "reponse": true,
+      "explication": "Vrai. La somme de ses chiffres est 6 + 3 + 1 + 8 = 18, qui est un multiple de 9 (18 = 9 × 2)."
+    },
+    {
+      "id": "q36",
+      "competence": "criteres",
+      "type": "qcm",
+      "enonce": "Parmi les nombres suivants, lequel est divisible à la fois par 2, par 5 et par 9 ?",
+      "choix": [
+        "4 770",
+        "4 775",
+        "4 740",
+        "4 772"
+      ],
+      "reponse": "4 770",
+      "explication": "4 770 se termine par 0 (il est donc divisible par 2 et par 5) et la somme de ses chiffres est 4 + 7 + 7 + 0 = 18, qui est un multiple de 9."
+    },
+    {
+      "id": "q37",
+      "competence": "criteres",
+      "type": "qcm",
+      "enonce": "On étudie la divisibilité du nombre 6 420 parmi les critères du cours (2, 3, 4, 5, 9, 10). Par quels nombres est-il divisible ?",
+      "choix": [
+        "Par 2, 3, 4, 5 et 10 (mais pas par 9)",
+        "Par 2, 3, 4, 5, 9 et 10",
+        "Par 2, 5 et 10 uniquement",
+        "Par 2, 3, 5 et 10 (mais pas par 4)"
+      ],
+      "reponse": "Par 2, 3, 4, 5 et 10 (mais pas par 9)",
+      "explication": "6 420 se termine par 0 (divisible par 2, 5 et 10), ses deux derniers chiffres forment 20 = 4 × 5 (divisible par 4), et la somme de ses chiffres vaut 6 + 4 + 2 + 0 = 12 (multiple de 3, mais pas de 9)."
+    },
+    {
+      "id": "q38",
+      "competence": "criteres",
+      "type": "numerique",
+      "enonce": "On cherche l'unique chiffre (entre 0 et 9) qui remplace le point dans 6●5 pour que ce nombre soit divisible par 9. Quel est ce chiffre ?",
+      "reponse": 7,
+      "explication": "La somme des chiffres vaut 6 + ● + 5 = 11 + ●. Le seul multiple de 9 possible en ajoutant un chiffre de 0 à 9 est 18, donc ● = 7 (le nombre est 675)."
+    },
+    {
+      "id": "q39",
+      "competence": "premiers",
+      "type": "vrai-faux",
+      "enonce": "Le nombre 57 est un nombre premier.",
+      "reponse": false,
+      "explication": "Faux. La somme des chiffres de 57 vaut 5 + 7 = 12 (multiple de 3), donc 57 est divisible par 3 : 57 = 3 × 19."
+    },
+    {
+      "id": "q40",
+      "competence": "premiers",
+      "type": "vrai-faux",
+      "enonce": "Le nombre 91 est un nombre premier.",
+      "reponse": false,
+      "explication": "Faux. Même si 91 n'est divisible ni par 2, ni par 3, ni par 5, on a 91 = 7 × 13 : il possède plus de deux diviseurs."
+    },
+    {
+      "id": "q41",
+      "competence": "premiers",
+      "type": "qcm",
+      "enonce": "Parmi ces quatre nombres inférieurs à 100, lequel est un nombre premier ?",
+      "choix": [
+        "73",
+        "87",
+        "49",
+        "77"
+      ],
+      "reponse": "73",
+      "explication": "73 n'a que deux diviseurs distincts : 1 et 73. En revanche, 87 = 3 × 29, 49 = 7 × 7 et 77 = 7 × 11 ne sont pas premiers."
+    },
+    {
+      "id": "q42",
+      "competence": "premiers",
+      "type": "numerique",
+      "enonce": "Combien y a-t-il de nombres premiers inférieurs à 30 ?",
+      "reponse": 10,
+      "explication": "Il y a 10 nombres premiers inférieurs à 30 : 2 ; 3 ; 5 ; 7 ; 11 ; 13 ; 17 ; 19 ; 23 et 29 (sans compter 1, qui n'est pas premier)."
+    },
+    {
+      "id": "q43",
+      "competence": "decomposition",
+      "type": "qcm",
+      "enonce": "Quelle est la décomposition en produit de facteurs premiers du nombre 72 ?",
+      "choix": [
+        "2 × 2 × 2 × 3 × 3",
+        "8 × 9",
+        "2 × 2 × 2 × 9",
+        "2 × 2 × 3 × 3 × 3"
+      ],
+      "reponse": "2 × 2 × 2 × 3 × 3",
+      "explication": "72 = 2 × 36 = 2 × 2 × 18 = 2 × 2 × 2 × 9 = 2 × 2 × 2 × 3 × 3. Tous les facteurs sont bien des nombres premiers."
+    },
+    {
+      "id": "q44",
+      "competence": "decomposition",
+      "type": "vrai-faux",
+      "enonce": "L'écriture 105 = 3 × 5 × 7 est une décomposition en produit de facteurs premiers.",
+      "reponse": true,
+      "explication": "Vrai. On a bien 3 × 5 × 7 = 105, et les trois facteurs (3, 5 et 7) sont tous des nombres premiers."
+    },
+    {
+      "id": "q45",
+      "competence": "decomposition",
+      "type": "qcm",
+      "enonce": "Quelle est la décomposition en produit de facteurs premiers du nombre 210 ?",
+      "choix": [
+        "2 × 3 × 5 × 7",
+        "3 × 7 × 10",
+        "2 × 5 × 21",
+        "2 × 2 × 5 × 7"
+      ],
+      "reponse": "2 × 3 × 5 × 7",
+      "explication": "En divisant successivement par les nombres premiers : 210 = 2 × 105 = 2 × 3 × 35 = 2 × 3 × 5 × 7."
+    },
+    {
+      "id": "q46",
+      "competence": "decomposition",
+      "type": "numerique",
+      "enonce": "Un nombre entier a pour décomposition en produit de facteurs premiers 2 × 2 × 5 × 11. Quel est ce nombre ?",
+      "reponse": 220,
+      "explication": "On calcule le produit : 2 × 2 × 5 × 11 = 20 × 11 = 220."
+    },
+    {
+      "id": "q47",
+      "competence": "fractions",
+      "type": "vrai-faux",
+      "enonce": "La fraction [[frac:18:25]] est irréductible.",
+      "reponse": true,
+      "explication": "Vrai. 18 = 2 × 3 × 3 et 25 = 5 × 5 : le numérateur et le dénominateur n'ont aucun diviseur commun autre que 1."
+    },
+    {
+      "id": "q48",
+      "competence": "fractions",
+      "type": "qcm",
+      "enonce": "Parmi les fractions suivantes, laquelle n'est pas irréductible ?",
+      "choix": [
+        "[[frac:27:36]]",
+        "[[frac:9:16]]",
+        "[[frac:11:15]]",
+        "[[frac:10:21]]"
+      ],
+      "reponse": "[[frac:27:36]]",
+      "explication": "27 = 3 × 3 × 3 et 36 = 2 × 2 × 3 × 3 ont des facteurs communs (3 et 3) : on peut simplifier [[frac:27:36]] = [[frac:3:4]]. Les trois autres fractions sont irréductibles."
+    },
+    {
+      "id": "q49",
+      "competence": "fractions",
+      "type": "qcm",
+      "enonce": "Quelle est la forme irréductible de la fraction [[frac:75:105]] ?",
+      "choix": [
+        "[[frac:5:7]]",
+        "[[frac:15:21]]",
+        "[[frac:25:35]]",
+        "[[frac:5:9]]"
+      ],
+      "reponse": "[[frac:5:7]]",
+      "explication": "75 = 3 × 5 × 5 et 105 = 3 × 5 × 7. En simplifiant par 3 et par 5, il reste [[frac:5:7]]."
+    },
+    {
+      "id": "q50",
+      "competence": "fractions",
+      "type": "numerique",
+      "enonce": "En rendant la fraction [[frac:72:90]] irréductible, on obtient [[frac:4:b]]. Quelle est la valeur du dénominateur b ?",
+      "reponse": 5,
+      "explication": "72 = 2 × 2 × 2 × 3 × 3 et 90 = 2 × 3 × 3 × 5. En simplifiant par 2, 3 et 3, on obtient [[frac:2 × 2:5]] = [[frac:4:5]], donc b = 5."
     }
   ]
 }

@@ -602,6 +602,14 @@
   color: var(--ink-muted);
 }
 
+.summary-bank-progress {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
 .summary-verdict {
   font-size: 0.9rem;
   color: var(--ink-secondary);

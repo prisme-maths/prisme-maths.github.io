@@ -1,6 +1,8 @@
-/* Moteur générique « Se tester » — 100 % statique, zéro dépendance externe */
+/* Moteur générique « Se tester » — 100 % statique, pioche sans remise (localStorage) */
 
 const OPTION_KEYS = ['A', 'B', 'C', 'D'];
+const SEEN_STORAGE_PREFIX = 'maths-twinger:quiz-seen:';
+const TESTED_STORAGE_PREFIX = 'maths-twinger:quiz-tested:';
 
 const ICONS = {
   check: `
@@ -63,65 +65,167 @@ function shuffle(items) {
   return arr;
 }
 
-/**
- * Tire `targetCount` questions de façon équilibrée par compétence, en privilégiant
- * les questions non encore vues dans la session, puis mélange l'ordre final.
- */
-function drawBalancedQuestions(quizData, recentlySeenIds) {
-  const targetCount = Math.min(
-    quizData.nombreQuestionsSerie || 10,
-    quizData.questions.length
-  );
-  const compIds = quizData.competences.map((c) => c.id);
-  const byComp = new Map(compIds.map((id) => [id, []]));
+function readIdSet(storageKey, validIds) {
+  try {
+    const raw = window.localStorage.getItem(storageKey);
+    if (!raw) return new Set();
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return new Set();
+    return new Set(parsed.filter((id) => typeof id === 'string' && validIds.has(id)));
+  } catch {
+    return new Set();
+  }
+}
 
-  quizData.questions.forEach((q) => {
+function writeIdSet(storageKey, idSet) {
+  try {
+    window.localStorage.setItem(storageKey, JSON.stringify([...idSet]));
+  } catch {
+    // Stockage local indisponible (navigation privée stricte)
+  }
+}
+
+/**
+ * Normalise les questions d'un quiz en garantissant des identifiants uniques et stables.
+ */
+function normalizeQuizQuestions(quizData) {
+  const seenIds = new Set();
+  const questions = (quizData.questions || []).map((q, index) => {
+    let id = typeof q.id === 'string' && q.id.trim() ? q.id.trim() : `${quizData.id}-q${index + 1}`;
+    if (seenIds.has(id)) {
+      let suffix = 2;
+      while (seenIds.has(`${id}-${suffix}`)) suffix += 1;
+      id = `${id}-${suffix}`;
+    }
+    seenIds.add(id);
+    return { ...q, id };
+  });
+  return { ...quizData, questions };
+}
+
+/**
+ * Pioche `count` questions dans `pool` en équilibrant les compétences
+ * (en tenant compte des questions éventuellement déjà sélectionnées dans `existingCounts`).
+ */
+function pickBalancedFromPool(pool, count, existingCounts = new Map()) {
+  if (count <= 0 || pool.length === 0) return [];
+  if (pool.length <= count) return shuffle(pool);
+
+  const byComp = new Map();
+  shuffle(pool).forEach((q) => {
     if (!byComp.has(q.competence)) {
       byComp.set(q.competence, []);
     }
     byComp.get(q.competence).push(q);
   });
 
-  const activeCompIds = [...byComp.keys()].filter((id) => byComp.get(id).length > 0);
-  const baseQuota = Math.floor(targetCount / activeCompIds.length);
-  let remainder = targetCount % activeCompIds.length;
-
-  const selected = [];
-  const selectedIds = new Set();
-
-  const orderedCompIds = shuffle(activeCompIds);
-  orderedCompIds.forEach((compId) => {
-    const pool = byComp.get(compId);
-    const quota = Math.min(pool.length, baseQuota + (remainder > 0 ? 1 : 0));
-    if (remainder > 0) remainder -= 1;
-
-    const unseen = shuffle(pool.filter((q) => !recentlySeenIds.has(q.id)));
-    const seen = shuffle(pool.filter((q) => recentlySeenIds.has(q.id)));
-    const combined = [...unseen, ...seen];
-
-    for (let i = 0; i < quota; i += 1) {
-      selected.push(combined[i]);
-      selectedIds.add(combined[i].id);
-    }
+  const compCounts = new Map(existingCounts);
+  byComp.forEach((_, compId) => {
+    if (!compCounts.has(compId)) compCounts.set(compId, 0);
   });
 
-  // Complète si une compétence contenait moins de questions que son quota
-  if (selected.length < targetCount) {
-    const leftover = shuffle(quizData.questions.filter((q) => !selectedIds.has(q.id)));
-    while (selected.length < targetCount && leftover.length > 0) {
-      const q = leftover.pop();
-      selected.push(q);
-      selectedIds.add(q.id);
-    }
+  const picked = [];
+
+  while (picked.length < count) {
+    const availableComps = [...byComp.entries()]
+      .filter(([, list]) => list.length > 0)
+      .map(([compId]) => compId);
+
+    if (availableComps.length === 0) break;
+
+    // Priorise les compétences les moins représentées dans la série en cours
+    let minCount = Infinity;
+    availableComps.forEach((compId) => {
+      const c = compCounts.get(compId) ?? 0;
+      if (c < minCount) minCount = c;
+    });
+
+    const leastRepresented = shuffle(
+      availableComps.filter((compId) => (compCounts.get(compId) ?? 0) === minCount)
+    );
+
+    const chosenComp = leastRepresented[0];
+    const nextQ = byComp.get(chosenComp).pop();
+    picked.push(nextQ);
+    compCounts.set(chosenComp, (compCounts.get(chosenComp) ?? 0) + 1);
   }
 
-  // Prépare chaque question (mélange des choix QCM)
+  return picked;
+}
+
+/**
+ * Pioche sans remise persistée dans localStorage :
+ * 1. Pioche uniquement parmi les questions non encore vues (équilibré par compétence).
+ * 2. S'il reste moins de K questions non vues, prend toutes les restantes,
+ *    réinitialise l'historique du cycle dans localStorage, puis complète jusqu'à K
+ *    sans doublon dans la série en enregistrant ces nouvelles questions pour le nouveau cycle.
+ */
+function drawWithoutReplacement(quizData) {
+  const validIds = new Set(quizData.questions.map((q) => q.id));
+  const seenKey = `${SEEN_STORAGE_PREFIX}${quizData.id}`;
+  const targetCount = Math.min(
+    quizData.nombreQuestionsSerie || 10,
+    quizData.questions.length
+  );
+
+  let seenIds = readIdSet(seenKey, validIds);
+  const unseen = quizData.questions.filter((q) => !seenIds.has(q.id));
+
+  let selected = [];
+
+  if (unseen.length >= targetCount) {
+    selected = pickBalancedFromPool(unseen, targetCount);
+    selected.forEach((q) => seenIds.add(q.id));
+    writeIdSet(seenKey, seenIds);
+  } else {
+    // Prend toutes les questions restantes du cycle qui se termine
+    selected = [...unseen];
+    const selectedIds = new Set(selected.map((q) => q.id));
+
+    // Réinitialise l'historique du quiz dans localStorage pour un nouveau cycle
+    const nextCycleSeen = new Set();
+    const needed = targetCount - selected.length;
+
+    if (needed > 0) {
+      const existingCounts = new Map();
+      selected.forEach((q) => {
+        existingCounts.set(q.competence, (existingCounts.get(q.competence) ?? 0) + 1);
+      });
+
+      const refillPool = quizData.questions.filter((q) => !selectedIds.has(q.id));
+      const extras = pickBalancedFromPool(refillPool, needed, existingCounts);
+      extras.forEach((q) => {
+        selected.push(q);
+        nextCycleSeen.add(q.id);
+      });
+    }
+
+    writeIdSet(seenKey, nextCycleSeen);
+  }
+
   return shuffle(selected).map((q) => {
     if (q.type === 'qcm') {
       return { ...q, choixMelanges: shuffle(q.choix) };
     }
     return { ...q };
   });
+}
+
+function recordTestedQuestion(quizData, questionId) {
+  const validIds = new Set(quizData.questions.map((q) => q.id));
+  const testedKey = `${TESTED_STORAGE_PREFIX}${quizData.id}`;
+  const testedIds = readIdSet(testedKey, validIds);
+  if (validIds.has(questionId)) {
+    testedIds.add(questionId);
+    writeIdSet(testedKey, testedIds);
+  }
+  return testedIds.size;
+}
+
+function getTestedCount(quizData) {
+  const validIds = new Set(quizData.questions.map((q) => q.id));
+  const testedKey = `${TESTED_STORAGE_PREFIX}${quizData.id}`;
+  return readIdSet(testedKey, validIds).size;
 }
 
 function formatAnswerDisplay(question, value) {
@@ -142,12 +246,10 @@ export function createQuizModule() {
   const bodyEl = document.getElementById('quiz-body');
 
   const cache = new Map();
-  const seenByQuiz = new Map();
 
   let isOpen = false;
   let lastTriggerEl = null;
   let currentQuiz = null;
-  let currentContext = null;
   let session = null;
 
   async function loadQuizData(url) {
@@ -158,22 +260,16 @@ export function createQuizModule() {
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
     }
-    const data = await response.json();
+    const raw = await response.json();
+    const data = normalizeQuizQuestions(raw);
     cache.set(url, data);
     return data;
   }
 
   function startNewSeries() {
     if (!currentQuiz) return;
-    const seenSet = seenByQuiz.get(currentQuiz.id) || new Set();
-    if (seenSet.size >= currentQuiz.questions.length) {
-      seenSet.clear();
-    }
 
-    const questions = drawBalancedQuestions(currentQuiz, seenSet);
-    questions.forEach((q) => seenSet.add(q.id));
-    seenByQuiz.set(currentQuiz.id, seenSet);
-
+    const questions = drawWithoutReplacement(currentQuiz);
     const compMap = new Map(currentQuiz.competences.map((c) => [c.id, c]));
 
     session = {
@@ -190,7 +286,6 @@ export function createQuizModule() {
 
   async function open({ niveau, chapitre, triggerEl }) {
     lastTriggerEl = triggerEl || null;
-    currentContext = { niveau, chapitre };
 
     kickerEl.textContent = `${niveau.label} · CH. ${chapitre.numero} · Se tester`;
     titleEl.textContent = chapitre.titre;
@@ -269,6 +364,7 @@ export function createQuizModule() {
 
     const card = document.createElement('div');
     card.className = 'quiz-card';
+    card.dataset.questionId = q.id;
 
     // Badge compétence
     const compPill = document.createElement('div');
@@ -429,6 +525,7 @@ export function createQuizModule() {
       given: parsed,
       isCorrect,
     });
+    recordTestedQuestion(currentQuiz, q.id);
 
     const total = session.questions.length;
     progressFillEl.style.width = `${((session.index + 1) / total) * 100}%`;
@@ -515,6 +612,8 @@ export function createQuizModule() {
     const total = session.questions.length;
     const score = session.results.filter((r) => r.isCorrect).length;
     const mistakes = session.results.filter((r) => !r.isCorrect);
+    const bankSize = currentQuiz.questions.length;
+    const testedCount = getTestedCount(currentQuiz);
 
     counterEl.textContent = 'Bilan';
     progressFillEl.style.width = '100%';
@@ -540,13 +639,14 @@ export function createQuizModule() {
     const wrap = document.createElement('div');
     wrap.className = 'quiz-summary';
 
-    // 1. Score global
+    // 1. Score global + progression discrète dans la banque
     const scoreCard = document.createElement('div');
     scoreCard.className = 'summary-score-card';
     scoreCard.innerHTML = `
       <div class="summary-score-main">
         <span class="summary-score-label">Résultat de la série</span>
         <div class="summary-score-value">${score}<span class="summary-score-total"> / ${total}</span></div>
+        <span class="summary-bank-progress">${testedCount} / ${bankSize} questions différentes testées</span>
       </div>
       <p class="summary-verdict">${escapeHtml(verdict)}</p>
     `;
