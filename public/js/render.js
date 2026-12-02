@@ -78,6 +78,25 @@ export function renderLevelTabs(container, pillEl, niveaux, activeLevelId, onSel
   }
 }
 
+function positionSlidingPill(pillEl, targetEl, instant = false) {
+  if (!pillEl || !targetEl) return;
+
+  if (instant) {
+    pillEl.classList.add('no-transition');
+  }
+
+  const x = targetEl.offsetLeft;
+  const w = targetEl.offsetWidth;
+  pillEl.style.width = `${w}px`;
+  pillEl.style.transform = `translateX(${x}px)`;
+  pillEl.classList.add('is-ready');
+
+  if (instant) {
+    void pillEl.offsetWidth;
+    pillEl.classList.remove('no-transition');
+  }
+}
+
 export function updateLevelTabsState(container, pillEl, activeLevelId, instant = false) {
   const tabs = container.querySelectorAll('.level-tab');
   let activeTab = null;
@@ -88,50 +107,63 @@ export function updateLevelTabsState(container, pillEl, activeLevelId, instant =
     if (isActive) activeTab = tab;
   });
 
-  if (!activeTab) return;
-
-  if (instant) {
-    pillEl.classList.add('no-transition');
-  }
-
-  const x = activeTab.offsetLeft;
-  const w = activeTab.offsetWidth;
-  pillEl.style.width = `${w}px`;
-  pillEl.style.transform = `translateX(${x}px)`;
-  pillEl.classList.add('is-ready');
-
-  if (instant) {
-    // Force reflow avant de réactiver les transitions
-    void pillEl.offsetWidth;
-    pillEl.classList.remove('no-transition');
-  }
+  positionSlidingPill(pillEl, activeTab, instant);
 }
 
-export function renderTypeFilters(container, counts, activeType, onSelect) {
-  container.innerHTML = '';
+/**
+ * Initialise les chips de filtres une seule fois en gardant .filter-pill dans le DOM
+ * afin que la pilule coulisse avec fluidité entre chaque catégorie.
+ */
+export function initTypeFilters(container, pillEl, onSelect) {
+  container.querySelectorAll('.filter-chip').forEach((el) => el.remove());
 
   DOC_TYPES.forEach((type) => {
-    const count = counts[type.id] ?? 0;
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'filter-chip';
-    if (count === 0 && type.id !== 'tous') {
-      btn.classList.add('is-empty');
-    }
     btn.dataset.typeId = type.id;
-    btn.setAttribute('aria-pressed', String(type.id === activeType));
+    btn.setAttribute('aria-pressed', 'false');
 
     const label = document.createElement('span');
     label.textContent = type.label;
 
     const countEl = document.createElement('span');
     countEl.className = 'filter-count';
-    countEl.textContent = String(count);
+    countEl.textContent = '0';
 
     btn.append(label, countEl);
     btn.addEventListener('click', () => onSelect(type.id));
     container.appendChild(btn);
   });
+
+  if (pillEl && !container.contains(pillEl)) {
+    container.prepend(pillEl);
+  }
+}
+
+export function updateTypeFiltersState(container, pillEl, counts, activeType, instant = false) {
+  const chips = container.querySelectorAll('.filter-chip');
+  let activeChip = null;
+
+  chips.forEach((chip) => {
+    const typeId = chip.dataset.typeId;
+    const count = counts[typeId] ?? 0;
+    const isActive = typeId === activeType;
+
+    chip.setAttribute('aria-pressed', String(isActive));
+    chip.classList.toggle('is-empty', count === 0 && typeId !== 'tous');
+
+    const countEl = chip.querySelector('.filter-count');
+    if (countEl) countEl.textContent = String(count);
+
+    if (isActive) activeChip = chip;
+  });
+
+  positionSlidingPill(pillEl, activeChip, instant);
+
+  if (activeChip && !instant) {
+    activeChip.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+  }
 }
 
 export function renderExampleNotice(slotEl, niveau) {
@@ -155,7 +187,18 @@ export function renderExampleNotice(slotEl, niveau) {
 
 export function renderChapters(
   container,
-  { niveau, chapitres, query, activeType, otherLevelMatches, onPreview, onStartQuiz, onResetFilters, onSwitchLevel }
+  {
+    niveau,
+    chapitres,
+    query,
+    activeType,
+    otherLevelMatches,
+    getQuizMeta,
+    onPreview,
+    onStartQuiz,
+    onResetFilters,
+    onSwitchLevel,
+  }
 ) {
   container.innerHTML = '';
 
@@ -206,17 +249,6 @@ export function renderChapters(
     docCount.textContent = `${n} ${n > 1 ? 'documents' : 'document'}`;
     meta.appendChild(docCount);
 
-    if (chapitre.quiz && typeof onStartQuiz === 'function') {
-      const quizBtn = document.createElement('button');
-      quizBtn.type = 'button';
-      quizBtn.className = 'quiz-launch-btn';
-      quizBtn.innerHTML = `${ICONS.quiz}<span>Se tester</span>`;
-      quizBtn.addEventListener('click', () => {
-        onStartQuiz({ niveau, chapitre, triggerEl: quizBtn });
-      });
-      meta.appendChild(quizBtn);
-    }
-
     header.append(titleWrap, meta);
 
     // Liste des documents
@@ -228,6 +260,53 @@ export function renderChapters(
     });
 
     card.append(header, list);
+
+    // Bandeau interactif « Se tester » en pied de carte (uniquement si le chapitre a un quiz)
+    if (chapitre.quiz && typeof onStartQuiz === 'function') {
+      const quizMeta = typeof getQuizMeta === 'function' ? getQuizMeta(chapitre.quiz) : null;
+      const band = document.createElement('div');
+      band.className = 'chapter-quiz-band';
+
+      const tested = quizMeta?.tested ?? 0;
+      const total = quizMeta?.total ?? 0;
+      const hasProgress = tested > 0;
+      const badgeText = hasProgress
+        ? total > 0
+          ? `${tested} / ${total} testées`
+          : `${tested} testées`
+        : 'Série de 10 questions';
+      const ratio = hasProgress && total > 0 ? Math.min(1, tested / total) : 0;
+
+      const info = document.createElement('div');
+      info.className = 'chapter-quiz-info';
+      info.innerHTML = `
+        <span class="chapter-quiz-icon" aria-hidden="true">${ICONS.quiz}</span>
+        <div class="chapter-quiz-copy">
+          <div class="chapter-quiz-heading">
+            <span class="chapter-quiz-title">Entraînement interactif</span>
+            <span class="chapter-quiz-badge">${badgeText}</span>
+          </div>
+          <span class="chapter-quiz-sub">Tirage équilibré par compétence · Corrigé immédiat</span>
+          ${
+            hasProgress && total > 0
+              ? `<div class="chapter-quiz-progress" aria-hidden="true"><div class="chapter-quiz-progress-fill" style="--quiz-ratio: ${ratio}"></div></div>`
+              : ''
+          }
+        </div>
+      `;
+
+      const quizBtn = document.createElement('button');
+      quizBtn.type = 'button';
+      quizBtn.className = 'quiz-launch-btn';
+      quizBtn.innerHTML = `<span>Se tester</span>${ICONS.arrowRight}`;
+      quizBtn.addEventListener('click', () => {
+        onStartQuiz({ niveau, chapitre, triggerEl: quizBtn });
+      });
+
+      band.append(info, quizBtn);
+      card.appendChild(band);
+    }
+
     fragment.appendChild(card);
   });
 

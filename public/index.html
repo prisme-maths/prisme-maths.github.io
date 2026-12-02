@@ -13,7 +13,16 @@
   <link rel="stylesheet" href="./css/quiz.css">
 </head>
 <body>
-  <header class="site-header">
+  <div class="top-accent-bar" aria-hidden="true"></div>
+
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="ambient-wash ambient-wash--6eme"></div>
+    <div class="ambient-wash ambient-wash--5eme"></div>
+    <div class="ambient-wash ambient-wash--4eme"></div>
+  </div>
+
+  <div class="page-shell" id="page-shell">
+    <header class="site-header">
     <div class="container header-inner">
       <div class="brand">
         <h1 class="brand-title">
@@ -48,22 +57,29 @@
     </div>
   </header>
 
-  <nav class="controls-band" aria-label="Navigation par niveau et filtres">
-    <div class="container controls-inner">
-      <div class="level-tabs" id="level-tabs" role="tablist" aria-label="Niveaux de collège">
-        <div class="level-pill" id="level-pill" aria-hidden="true"></div>
-      </div>
+  <nav class="controls-band" id="controls-band" aria-label="Navigation par niveau et filtres">
+    <div class="container">
+      <div class="controls-dock">
+        <div class="level-tabs" id="level-tabs" role="tablist" aria-label="Niveaux de collège">
+          <div class="level-pill" id="level-pill" aria-hidden="true"></div>
+        </div>
 
-      <div class="type-filters" id="type-filters" role="group" aria-label="Filtrer par type de document"></div>
+        <div class="type-filters" id="type-filters" role="group" aria-label="Filtrer par type de document">
+          <div class="filter-pill" id="filter-pill" aria-hidden="true"></div>
+        </div>
+      </div>
     </div>
   </nav>
 
   <main class="main-content" id="main-content">
     <div class="container">
       <div class="level-header">
-        <div class="level-heading-group">
-          <span class="level-kicker" id="level-kicker">Classe</span>
-          <h2 class="level-title" id="level-title">Sixième</h2>
+        <div class="level-identity" id="level-identity">
+          <span class="level-emblem" id="level-emblem" aria-hidden="true">6e</span>
+          <div class="level-heading-group">
+            <span class="level-kicker" id="level-kicker">Classe</span>
+            <h2 class="level-title" id="level-title">Sixième</h2>
+          </div>
         </div>
 
         <div class="level-meta-actions">
@@ -83,12 +99,13 @@
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>Maths Twinger — Ressources de mathématiques au collège</span>
-      <span class="footer-meta">LaTeX · PDF · La Forge</span>
-    </div>
-  </footer>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Maths Twinger — Ressources de mathématiques au collège</span>
+        <span class="footer-meta">LaTeX · PDF · La Forge</span>
+      </div>
+    </footer>
+  </div>
 
   <!-- Tiroir latéral d'aperçu PDF (ordinateur) -->
   <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>

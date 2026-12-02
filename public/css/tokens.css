@@ -1,29 +1,34 @@
-/* Tokens de design — Esthétique éditoriale suisse / papier LaTeX */
+/* Tokens de design — Esthétique éditoriale suisse / Apple / Linear */
 
 :root {
   /* Surfaces & papier */
-  --bg-paper: #F9F8F6;
-  --bg-paper-glass: rgba(249, 248, 246, 0.9);
+  --bg-paper: #F5F3EE;
+  --bg-paper-top: #F9F8F6;
+  --bg-dock: rgba(255, 255, 255, 0.78);
+  --bg-dock-scrolled: rgba(255, 255, 255, 0.9);
   --bg-surface: #FFFFFF;
-  --bg-subtle: #F2F0EC;
-  --bg-hover: #FAF9F7;
+  --bg-header-tint: #FAF9F6;
+  --bg-subtle: #EAE7DF;
+  --bg-hover: #F7F5F0;
 
   /* Bordures */
-  --border-subtle: #E6E4DF;
-  --border-hairline: #EFECE6;
-  --border-strong: #CFCBC2;
+  --border-subtle: #DFDCD3;
+  --border-hairline: #ECE9E1;
+  --border-strong: #C2BDB2;
 
   /* Encres */
   --ink-primary: #161615;
-  --ink-secondary: #5C5B57;
-  --ink-muted: #87857E;
+  --ink-secondary: #53524D;
+  --ink-muted: #7C7A72;
 
   /* Accent par défaut (6e — bleu ardoise) */
   --accent: #2E5A78;
-  --accent-soft: #EDF3F7;
-  --accent-border: #C7DAE6;
+  --accent-strong: #234760;
+  --accent-soft: #EBF2F7;
+  --accent-border: #B9D1E1;
+  --accent-glow: rgba(46, 90, 120, 0.11);
 
-  /* Couleurs d'accent par niveau (utilisées aussi sur les pastilles) */
+  /* Couleurs d'accent par niveau */
   --accent-6eme: #2E5A78;
   --accent-5eme: #2D6352;
   --accent-4eme: #9E4730;
@@ -34,40 +39,72 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Échelles & géométrie */
-  --container-max: 960px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --container-max: 980px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
   --radius-pill: 999px;
 
-  /* Élévations minimalistes (pas d'ombres génériques lourdes) */
-  --shadow-hairline: 0 1px 2px rgba(22, 22, 21, 0.04);
-  --shadow-pill: 0 1px 2px rgba(22, 22, 21, 0.06), 0 0 0 1px rgba(22, 22, 21, 0.05);
-  --shadow-drawer: -20px 0 48px -12px rgba(22, 22, 21, 0.14), 0 0 0 1px rgba(22, 22, 21, 0.06);
+  /* Système d'élévation multi-couches net + filet lumineux supérieur */
+  --shadow-hairline:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(22, 22, 21, 0.05);
+  --shadow-dock:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 2px 6px rgba(22, 22, 21, 0.04),
+    0 12px 30px -14px rgba(22, 22, 21, 0.12);
+  --shadow-dock-scrolled:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 4px 12px rgba(22, 22, 21, 0.06),
+    0 18px 36px -14px rgba(22, 22, 21, 0.16);
+  --shadow-card:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(22, 22, 21, 0.045),
+    0 10px 26px -12px rgba(22, 22, 21, 0.09);
+  --shadow-card-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 3px 8px rgba(22, 22, 21, 0.06),
+    0 20px 42px -16px rgba(22, 22, 21, 0.14);
+  --shadow-pill:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 1px 3px rgba(22, 22, 21, 0.09),
+    0 3px 8px -2px rgba(22, 22, 21, 0.07),
+    0 0 0 1px rgba(22, 22, 21, 0.05);
+  --shadow-drawer:
+    -24px 0 60px -14px rgba(22, 22, 21, 0.2),
+    0 0 0 1px rgba(22, 22, 21, 0.08);
 
-  /* Courbes d'animation organiques */
+  /* Courbes organiques */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-spring: cubic-bezier(0.32, 1.22, 0.56, 1);
+  --ease-ambient: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 160ms;
-  --duration-base: 260ms;
-  --duration-slow: 380ms;
+  --duration-base: 280ms;
+  --duration-slow: 400ms;
 }
 
-/* Thèmes d'accent discrets par niveau */
+/* Thèmes d'accent minéraux par niveau */
 [data-level='6eme'] {
   --accent: #2E5A78;
-  --accent-soft: #EDF3F7;
-  --accent-border: #C7DAE6;
+  --accent-strong: #234760;
+  --accent-soft: #EBF2F7;
+  --accent-border: #B9D1E1;
+  --accent-glow: rgba(46, 90, 120, 0.11);
 }
 
 [data-level='5eme'] {
   --accent: #2D6352;
-  --accent-soft: #ECF4F1;
-  --accent-border: #C3DDD4;
+  --accent-strong: #214D3F;
+  --accent-soft: #EAF4F0;
+  --accent-border: #B5D5C9;
+  --accent-glow: rgba(45, 99, 82, 0.11);
 }
 
 [data-level='4eme'] {
   --accent: #9E4730;
-  --accent-soft: #F8EFEA;
-  --accent-border: #E6CAC1;
+  --accent-strong: #813724;
+  --accent-soft: #F7ECE7;
+  --accent-border: #DFBDB2;
+  --accent-glow: rgba(158, 71, 48, 0.11);
 }

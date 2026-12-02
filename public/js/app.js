@@ -4,14 +4,15 @@ import {
   DOC_TYPES,
   getTypeBadgeLabel,
   getTypePluralLabel,
+  initTypeFilters,
   renderChapters,
   renderExampleNotice,
   renderLevelTabs,
-  renderTypeFilters,
   updateLevelTabsState,
+  updateTypeFiltersState,
 } from './render.js';
 import { createPdfPreview, isDesktopPreview } from './preview.js';
-import { createQuizModule } from './quiz.js';
+import { createQuizModule, getStoredQuizProgress } from './quiz.js';
 
 const STORAGE_KEY = 'maths-twinger:level';
 const DATA_URL = './data/ressources.json';
@@ -24,9 +25,13 @@ const state = {
 };
 
 const dom = {
+  controlsBand: document.getElementById('controls-band'),
   levelTabs: document.getElementById('level-tabs'),
   levelPill: document.getElementById('level-pill'),
   typeFilters: document.getElementById('type-filters'),
+  filterPill: document.getElementById('filter-pill'),
+  levelIdentity: document.getElementById('level-identity'),
+  levelEmblem: document.getElementById('level-emblem'),
   levelKicker: document.getElementById('level-kicker'),
   levelTitle: document.getElementById('level-title'),
   levelStats: document.getElementById('level-stats'),
@@ -40,7 +45,11 @@ const dom = {
 };
 
 const preview = createPdfPreview();
-const quiz = createQuizModule();
+const quiz = createQuizModule({
+  onProgressChange: () => {
+    refreshQuizBadges();
+  },
+});
 
 function normalizeText(value) {
   return String(value || '')
@@ -156,21 +165,68 @@ function updateStats(chapitres) {
   dom.levelStats.textContent = `${chapterCount} ${chLabel} · ${docCount} ${docLabel}`;
 }
 
-function renderActiveView({ instantPill = false } = {}) {
+function refreshQuizBadges() {
+  const niveau = getActiveNiveau();
+  if (!niveau) return;
+  const bands = dom.chaptersContainer.querySelectorAll('.chapter-quiz-band');
+  const quizChapters = filterChapitres(niveau, state.activeType, state.query).filter((ch) => ch.quiz);
+  bands.forEach((band, i) => {
+    const ch = quizChapters[i];
+    if (!ch) return;
+    const meta = getStoredQuizProgress(ch.quiz);
+    if (!meta || meta.tested <= 0) return;
+
+    const badgeEl = band.querySelector('.chapter-quiz-badge');
+    if (badgeEl) {
+      badgeEl.textContent = meta.total ? `${meta.tested} / ${meta.total} testées` : `${meta.tested} testées`;
+    }
+    if (meta.total > 0) {
+      const ratio = Math.min(1, meta.tested / meta.total);
+      let barFill = band.querySelector('.chapter-quiz-progress-fill');
+      if (!barFill) {
+        const copy = band.querySelector('.chapter-quiz-copy');
+        if (copy) {
+          const track = document.createElement('div');
+          track.className = 'chapter-quiz-progress';
+          track.setAttribute('aria-hidden', 'true');
+          barFill = document.createElement('div');
+          barFill.className = 'chapter-quiz-progress-fill';
+          track.appendChild(barFill);
+          copy.appendChild(track);
+        }
+      }
+      if (barFill) {
+        barFill.style.setProperty('--quiz-ratio', String(ratio));
+      }
+    }
+  });
+}
+
+function renderActiveView({ instantPill = false, instantFilterPill = false, animateHeading = false } = {}) {
   const niveau = getActiveNiveau();
   if (!niveau) return;
 
   document.documentElement.dataset.level = niveau.id;
   updateLevelTabsState(dom.levelTabs, dom.levelPill, niveau.id, instantPill);
 
+  if (dom.levelEmblem) dom.levelEmblem.textContent = niveau.label;
   dom.levelKicker.textContent = `Classe de ${niveau.label}`;
   dom.levelTitle.textContent = niveau.nomComplet;
 
+  if (animateHeading && dom.levelIdentity) {
+    dom.levelIdentity.classList.remove('is-animating');
+    void dom.levelIdentity.offsetWidth;
+    dom.levelIdentity.classList.add('is-animating');
+  }
+
   const counts = computeTypeCounts(niveau);
-  renderTypeFilters(dom.typeFilters, counts, state.activeType, (typeId) => {
-    state.activeType = typeId;
-    renderActiveView();
-  });
+  updateTypeFiltersState(
+    dom.typeFilters,
+    dom.filterPill,
+    counts,
+    state.activeType,
+    instantFilterPill
+  );
 
   renderExampleNotice(dom.exampleNoticeSlot, niveau);
 
@@ -185,6 +241,7 @@ function renderActiveView({ instantPill = false } = {}) {
     query: state.query.trim(),
     activeType: state.activeType,
     otherLevelMatches,
+    getQuizMeta: getStoredQuizProgress,
     onPreview: handleDocumentPreview,
     onStartQuiz: (payload) => {
       quiz.open(payload);
@@ -227,14 +284,14 @@ function selectLevel(levelId, { updateHash = true, instantPill = false } = {}) {
     history.replaceState(null, '', `#${levelId}`);
   }
 
-  renderActiveView({ instantPill });
+  renderActiveView({ instantPill, instantFilterPill: true, animateHeading: !instantPill });
 }
 
 function setupSearch() {
   const syncSearch = () => {
     state.query = dom.searchInput.value;
     dom.searchBox.classList.toggle('has-value', state.query.length > 0);
-    renderActiveView();
+    renderActiveView({ instantPill: true, instantFilterPill: true });
   };
 
   dom.searchInput.addEventListener('input', syncSearch);
@@ -266,7 +323,7 @@ function setupKeyboardShortcuts() {
         dom.searchInput.value = '';
         state.query = '';
         dom.searchBox.classList.remove('has-value');
-        renderActiveView();
+        renderActiveView({ instantPill: true, instantFilterPill: true });
       }
       return;
     }
@@ -295,7 +352,6 @@ function setupShareButton() {
     try {
       await navigator.clipboard.writeText(shareUrl);
     } catch {
-      // Fallback discret si l'API Clipboard n'est pas disponible
       const helper = document.createElement('textarea');
       helper.value = shareUrl;
       helper.setAttribute('readonly', '');
@@ -318,9 +374,59 @@ function setupShareButton() {
   });
 }
 
+function setupStickyGlass() {
+  if (!dom.controlsBand) return;
+  let ticking = false;
+
+  const update = () => {
+    ticking = false;
+    dom.controlsBand.classList.toggle('is-scrolled', window.scrollY > 12);
+  };
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    },
+    { passive: true }
+  );
+
+  update();
+}
+
+function setupCardHoverHalo() {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  dom.chaptersContainer.addEventListener(
+    'pointermove',
+    (event) => {
+      const card = event.target.closest('.chapter-card');
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+    },
+    { passive: true }
+  );
+}
+
 function setupResizeSync() {
   const reposition = () => {
     updateLevelTabsState(dom.levelTabs, dom.levelPill, state.activeLevelId, true);
+    const niveau = getActiveNiveau();
+    if (niveau) {
+      updateTypeFiltersState(
+        dom.typeFilters,
+        dom.filterPill,
+        computeTypeCounts(niveau),
+        state.activeType,
+        true
+      );
+    }
   };
 
   window.addEventListener('resize', reposition);
@@ -328,6 +434,7 @@ function setupResizeSync() {
   if (typeof ResizeObserver === 'function') {
     const ro = new ResizeObserver(reposition);
     ro.observe(dom.levelTabs);
+    ro.observe(dom.typeFilters);
   }
 
   if (document.fonts && document.fonts.ready) {
@@ -362,7 +469,6 @@ async function init() {
     hashLevel || (storedLevel && validIds.has(storedLevel) ? storedLevel : fallbackLevel);
 
   state.activeLevelId = initialLevel;
-  // Nettoie un ancien niveau mémorisé devenu invalide (ex. 3eme)
   if (storedLevel !== initialLevel) {
     writeStoredLevel(initialLevel);
   }
@@ -371,9 +477,16 @@ async function init() {
     selectLevel(levelId, { updateHash: true });
   });
 
+  initTypeFilters(dom.typeFilters, dom.filterPill, (typeId) => {
+    state.activeType = typeId;
+    renderActiveView({ instantPill: true });
+  });
+
   setupSearch();
   setupKeyboardShortcuts();
   setupShareButton();
+  setupStickyGlass();
+  setupCardHoverHalo();
   setupResizeSync();
 
   window.addEventListener('hashchange', () => {
@@ -385,12 +498,11 @@ async function init() {
     }
   });
 
-  // Synchronise le hash initial si absent ou invalide (ex. #3eme)
   if (!hashLevel && initialLevel) {
     history.replaceState(null, '', `#${initialLevel}`);
   }
 
-  renderActiveView({ instantPill: true });
+  renderActiveView({ instantPill: true, instantFilterPill: true });
 }
 
 init();

@@ -3,6 +3,8 @@
 const OPTION_KEYS = ['A', 'B', 'C', 'D'];
 const SEEN_STORAGE_PREFIX = 'maths-twinger:quiz-seen:';
 const TESTED_STORAGE_PREFIX = 'maths-twinger:quiz-tested:';
+const TOTAL_STORAGE_PREFIX = 'maths-twinger:quiz-total:';
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 
 const ICONS = {
   check: `
@@ -17,7 +19,7 @@ const ICONS = {
     </svg>
   `,
   arrowRight: `
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg class="icon-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M5 12h14"></path>
       <path d="m13 6 6 6-6 6"></path>
     </svg>
@@ -71,6 +73,9 @@ function readIdSet(storageKey, validIds) {
     if (!raw) return new Set();
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return new Set();
+    if (!validIds) {
+      return new Set(parsed.filter((id) => typeof id === 'string'));
+    }
     return new Set(parsed.filter((id) => typeof id === 'string' && validIds.has(id)));
   } catch {
     return new Set();
@@ -82,6 +87,38 @@ function writeIdSet(storageKey, idSet) {
     window.localStorage.setItem(storageKey, JSON.stringify([...idSet]));
   } catch {
     // Stockage local indisponible (navigation privée stricte)
+  }
+}
+
+function deriveQuizIdFromUrl(quizUrl) {
+  const file = String(quizUrl || '').split('/').pop() || '';
+  return file.replace(/\.json$/i, '');
+}
+
+/**
+ * Lit de manière synchrone la progression stockée d'un quiz pour l'afficher sur le bouton « Se tester ».
+ */
+export function getStoredQuizProgress(quizUrl) {
+  const quizId = deriveQuizIdFromUrl(quizUrl);
+  if (!quizId) return null;
+  try {
+    const tested = readIdSet(`${TESTED_STORAGE_PREFIX}${quizId}`, null).size;
+    const rawTotal = window.localStorage.getItem(`${TOTAL_STORAGE_PREFIX}${quizId}`);
+    const total = rawTotal ? Number.parseInt(rawTotal, 10) : 0;
+    return { tested, total: Number.isFinite(total) && total > 0 ? total : 0 };
+  } catch {
+    return null;
+  }
+}
+
+function storeQuizTotal(quizData) {
+  try {
+    window.localStorage.setItem(
+      `${TOTAL_STORAGE_PREFIX}${quizData.id}`,
+      String(quizData.questions.length)
+    );
+  } catch {
+    // Ignore
   }
 }
 
@@ -104,8 +141,7 @@ function normalizeQuizQuestions(quizData) {
 }
 
 /**
- * Pioche `count` questions dans `pool` en équilibrant les compétences
- * (en tenant compte des questions éventuellement déjà sélectionnées dans `existingCounts`).
+ * Pioche `count` questions dans `pool` en équilibrant les compétences.
  */
 function pickBalancedFromPool(pool, count, existingCounts = new Map()) {
   if (count <= 0 || pool.length === 0) return [];
@@ -133,7 +169,6 @@ function pickBalancedFromPool(pool, count, existingCounts = new Map()) {
 
     if (availableComps.length === 0) break;
 
-    // Priorise les compétences les moins représentées dans la série en cours
     let minCount = Infinity;
     availableComps.forEach((compId) => {
       const c = compCounts.get(compId) ?? 0;
@@ -178,11 +213,9 @@ function drawWithoutReplacement(quizData) {
     selected.forEach((q) => seenIds.add(q.id));
     writeIdSet(seenKey, seenIds);
   } else {
-    // Prend toutes les questions restantes du cycle qui se termine
     selected = [...unseen];
     const selectedIds = new Set(selected.map((q) => q.id));
 
-    // Réinitialise l'historique du quiz dans localStorage pour un nouveau cycle
     const nextCycleSeen = new Set();
     const needed = targetCount - selected.length;
 
@@ -235,7 +268,29 @@ function formatAnswerDisplay(question, value) {
   return String(value);
 }
 
-export function createQuizModule() {
+function animateScoreNumber(el, targetScore) {
+  if (targetScore <= 0 || window.matchMedia(REDUCED_MOTION_QUERY).matches) {
+    el.textContent = String(targetScore);
+    return;
+  }
+
+  const duration = 420;
+  const start = performance.now();
+
+  const tick = (now) => {
+    const t = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = String(Math.round(eased * targetScore));
+    if (t < 1) {
+      window.requestAnimationFrame(tick);
+    }
+  };
+
+  el.textContent = '0';
+  window.requestAnimationFrame(tick);
+}
+
+export function createQuizModule({ onProgressChange } = {}) {
   const overlay = document.getElementById('quiz-overlay');
   const dialog = document.getElementById('quiz-dialog');
   const kickerEl = document.getElementById('quiz-kicker');
@@ -252,6 +307,11 @@ export function createQuizModule() {
   let currentQuiz = null;
   let session = null;
 
+  function setProgressRatio(ratio) {
+    const clamped = Math.max(0, Math.min(1, ratio));
+    progressFillEl.style.transform = `scaleX(${clamped})`;
+  }
+
   async function loadQuizData(url) {
     if (cache.has(url)) {
       return cache.get(url);
@@ -262,6 +322,7 @@ export function createQuizModule() {
     }
     const raw = await response.json();
     const data = normalizeQuizQuestions(raw);
+    storeQuizTotal(data);
     cache.set(url, data);
     return data;
   }
@@ -281,7 +342,7 @@ export function createQuizModule() {
       results: [],
     };
 
-    renderQuestion();
+    renderQuestion({ slideForward: false });
   }
 
   async function open({ niveau, chapitre, triggerEl }) {
@@ -290,7 +351,7 @@ export function createQuizModule() {
     kickerEl.textContent = `${niveau.label} · CH. ${chapitre.numero} · Se tester`;
     titleEl.textContent = chapitre.titre;
     counterEl.textContent = '';
-    progressFillEl.style.width = '0%';
+    setProgressRatio(0);
     bodyEl.innerHTML = `<div class="quiz-card"><p class="empty-desc" style="margin:0">Chargement de la série…</p></div>`;
 
     isOpen = true;
@@ -324,6 +385,10 @@ export function createQuizModule() {
     overlay.classList.remove('is-open');
     overlay.setAttribute('aria-hidden', 'true');
 
+    if (typeof onProgressChange === 'function') {
+      onProgressChange();
+    }
+
     if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
       lastTriggerEl.focus({ preventScroll: true });
     }
@@ -344,7 +409,7 @@ export function createQuizModule() {
     return { valid: rawValue !== null && rawValue !== undefined, isCorrect: rawValue === question.reponse, parsed: rawValue };
   }
 
-  function renderQuestion() {
+  function renderQuestion({ slideForward = true } = {}) {
     const q = getCurrentQuestion();
     if (!q) {
       renderSummary();
@@ -356,11 +421,10 @@ export function createQuizModule() {
     const comp = session.compMap.get(q.competence);
 
     counterEl.textContent = `Question ${stepNum} / ${total}`;
-    const progressPct = ((session.index + (session.validated ? 1 : 0)) / total) * 100;
-    progressFillEl.style.width = `${progressPct}%`;
+    setProgressRatio((session.index + (session.validated ? 1 : 0)) / total);
 
     const stage = document.createElement('div');
-    stage.className = 'quiz-stage';
+    stage.className = slideForward ? 'quiz-stage quiz-stage--slide' : 'quiz-stage';
 
     const card = document.createElement('div');
     card.className = 'quiz-card';
@@ -526,9 +590,12 @@ export function createQuizModule() {
       isCorrect,
     });
     recordTestedQuestion(currentQuiz, q.id);
+    if (typeof onProgressChange === 'function') {
+      onProgressChange();
+    }
 
     const total = session.questions.length;
-    progressFillEl.style.width = `${((session.index + 1) / total) * 100}%`;
+    setProgressRatio((session.index + 1) / total);
 
     // Verrouillage visuel des options / saisie
     if (q.type === 'qcm') {
@@ -601,7 +668,7 @@ export function createQuizModule() {
       session.index += 1;
       session.selectedValue = null;
       session.validated = false;
-      renderQuestion();
+      renderQuestion({ slideForward: true });
     });
 
     actionsRow.replaceChildren(nextBtn);
@@ -611,23 +678,26 @@ export function createQuizModule() {
   function renderSummary() {
     const total = session.questions.length;
     const score = session.results.filter((r) => r.isCorrect).length;
+    const scoreRatio = total > 0 ? score / total : 0;
     const mistakes = session.results.filter((r) => !r.isCorrect);
     const bankSize = currentQuiz.questions.length;
     const testedCount = getTestedCount(currentQuiz);
 
     counterEl.textContent = 'Bilan';
-    progressFillEl.style.width = '100%';
+    setProgressRatio(1);
 
-    // Calcul par compétence (dans l'ordre du cours)
-    const statsByComp = currentQuiz.competences.map((comp) => {
-      const items = session.results.filter((r) => r.question.competence === comp.id);
-      const ok = items.filter((r) => r.isCorrect).length;
-      return { comp, ok, total: items.length };
-    }).filter((entry) => entry.total > 0);
+    const statsByComp = currentQuiz.competences
+      .map((comp) => {
+        const items = session.results.filter((r) => r.question.competence === comp.id);
+        const ok = items.filter((r) => r.isCorrect).length;
+        return { comp, ok, total: items.length };
+      })
+      .filter((entry) => entry.total > 0);
 
     const toReview = statsByComp.filter((entry) => entry.ok < entry.total);
 
-    let verdict = 'Les notions essentielles demandent encore de l’entraînement : reprends les conseils ci-dessous puis relance une série.';
+    let verdict =
+      'Les notions essentielles demandent encore de l’entraînement : reprends les conseils ci-dessous puis relance une série.';
     if (score === total) {
       verdict = 'Maîtrise complète sur cette série — toutes les compétences du chapitre sont validées.';
     } else if (score >= Math.ceil(total * 0.8)) {
@@ -639,16 +709,21 @@ export function createQuizModule() {
     const wrap = document.createElement('div');
     wrap.className = 'quiz-summary';
 
-    // 1. Score global + progression discrète dans la banque
+    // 1. Score global + jauge GPU + progression dans la banque
     const scoreCard = document.createElement('div');
     scoreCard.className = 'summary-score-card';
     scoreCard.innerHTML = `
-      <div class="summary-score-main">
-        <span class="summary-score-label">Résultat de la série</span>
-        <div class="summary-score-value">${score}<span class="summary-score-total"> / ${total}</span></div>
-        <span class="summary-bank-progress">${testedCount} / ${bankSize} questions différentes testées</span>
+      <div class="summary-score-top">
+        <div class="summary-score-main">
+          <span class="summary-score-label">Résultat de la série</span>
+          <div class="summary-score-value"><span id="summary-score-num">${score}</span><span class="summary-score-total"> / ${total}</span></div>
+          <span class="summary-bank-progress">${testedCount} / ${bankSize} questions différentes testées</span>
+        </div>
+        <p class="summary-verdict">${escapeHtml(verdict)}</p>
       </div>
-      <p class="summary-verdict">${escapeHtml(verdict)}</p>
+      <div class="summary-gauge-track" aria-hidden="true">
+        <div class="summary-gauge-fill ${score === total ? 'is-perfect' : ''}" style="--ratio: ${scoreRatio}"></div>
+      </div>
     `;
     wrap.appendChild(scoreCard);
 
@@ -660,9 +735,9 @@ export function createQuizModule() {
     const compList = document.createElement('div');
     compList.className = 'competence-breakdown';
 
-    statsByComp.forEach(({ comp, ok, total: compTotal }) => {
+    statsByComp.forEach(({ comp, ok, total: compTotal }, idx) => {
       const isPerfect = ok === compTotal;
-      const pct = compTotal > 0 ? Math.round((ok / compTotal) * 100) : 0;
+      const ratio = compTotal > 0 ? ok / compTotal : 0;
 
       const row = document.createElement('div');
       row.className = 'comp-row';
@@ -672,7 +747,7 @@ export function createQuizModule() {
           <span class="comp-score ${isPerfect ? 'is-perfect' : 'is-needs-work'}">${ok} / ${compTotal}</span>
         </div>
         <div class="comp-bar-track" aria-hidden="true">
-          <div class="comp-bar-fill ${isPerfect ? 'is-perfect' : ''}" style="width: ${pct}%"></div>
+          <div class="comp-bar-fill ${isPerfect ? 'is-perfect' : ''}" style="--ratio: ${ratio}; --bar-index: ${idx}"></div>
         </div>
       `;
       compList.appendChild(row);
@@ -681,7 +756,7 @@ export function createQuizModule() {
     compSection.appendChild(compList);
     wrap.appendChild(compSection);
 
-    // 3. Points à retravailler (ou félicitations sobres si 10/10)
+    // 3. Points à retravailler
     const adviceSection = document.createElement('section');
     adviceSection.className = 'summary-section';
     adviceSection.innerHTML = `<h4 class="summary-section-title">${
@@ -773,10 +848,22 @@ export function createQuizModule() {
 
     bodyEl.replaceChildren(wrap);
     bodyEl.scrollTop = 0;
+
+    // Anime le compteur de score et les barres GPU après le montage dans le DOM
+    const scoreNumEl = wrap.querySelector('#summary-score-num');
+    if (scoreNumEl) {
+      animateScoreNumber(scoreNumEl, score);
+    }
+
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        wrap.classList.add('is-animated');
+      });
+    });
+
     retryBtn.focus({ preventScroll: true });
   }
 
-  // Fermeture au clic sur le bouton ou l'arrière-plan
   closeBtn.addEventListener('click', close);
   overlay.addEventListener('click', (event) => {
     if (event.target === overlay) {
@@ -784,7 +871,6 @@ export function createQuizModule() {
     }
   });
 
-  // Raccourcis clavier dans la modale (Échap géré aussi par app.js)
   dialog.addEventListener('keydown', (event) => {
     if (!isOpen || !session) return;
     if (event.key === 'Enter' && session.validated) {
