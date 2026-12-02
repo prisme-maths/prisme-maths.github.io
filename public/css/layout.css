@@ -1,4 +1,4 @@
-/* Reset, matière papier mathématique, ambiance par niveau et dock flottant */
+/* Mise en page chaleureuse, aérée et scalable (10 à 15 chapitres) */
 
 *,
 *::before,
@@ -10,56 +10,44 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
-  background-color: var(--bg-paper);
+  background-color: var(--bg-page);
 }
 
 body {
   margin: 0;
   min-height: 100dvh;
   position: relative;
-  background-color: var(--bg-paper);
+  background-color: var(--bg-page);
   color: var(--ink-primary);
   font-family: var(--font-sans);
   font-size: 15px;
-  line-height: 1.55;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
   font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 }
 
-/* Filet d'accent architectural tout en haut de la fenêtre */
-.top-accent-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  z-index: 40;
-  background-color: var(--accent);
-  transition: background-color 500ms var(--ease-ambient);
-}
-
-/* Motif géométrique dot-grid fin évoquant un cahier de maths haut de gamme */
+/* Micro-trame géométrique discrète façon cahier de maths */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: radial-gradient(circle, rgba(22, 22, 21, 0.115) 1.05px, transparent 1.05px);
-  background-size: 20px 20px;
-  -webkit-mask-image: radial-gradient(ellipse 88% 74% at 50% 18%, #000 38%, transparent 100%);
-  mask-image: radial-gradient(ellipse 88% 74% at 50% 18%, #000 38%, transparent 100%);
+  background-image: radial-gradient(circle, rgba(31, 31, 29, 0.085) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 75% at 50% 15%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 75% at 50% 15%, #000 35%, transparent 100%);
 }
 
-/* Voiles d'ambiance minérale par niveau — fondu fluide sur 520 ms */
+/* Légère ambiance ton sur ton en haut de page selon le niveau */
 .ambient-layer {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: 460px;
+  height: 420px;
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
@@ -69,20 +57,20 @@ body::before {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 520ms var(--ease-ambient);
+  transition: opacity 500ms var(--ease-color);
   will-change: opacity;
 }
 
 .ambient-wash--6eme {
-  background: radial-gradient(ellipse 80% 90% at 50% -22%, rgba(46, 90, 120, 0.16), transparent 72%);
+  background: radial-gradient(ellipse 82% 88% at 50% -24%, rgba(30, 58, 95, 0.13), transparent 72%);
 }
 
 .ambient-wash--5eme {
-  background: radial-gradient(ellipse 80% 90% at 50% -22%, rgba(45, 99, 82, 0.16), transparent 72%);
+  background: radial-gradient(ellipse 82% 88% at 50% -24%, rgba(45, 90, 61, 0.13), transparent 72%);
 }
 
 .ambient-wash--4eme {
-  background: radial-gradient(ellipse 80% 90% at 50% -22%, rgba(158, 71, 48, 0.16), transparent 72%);
+  background: radial-gradient(ellipse 82% 88% at 50% -24%, rgba(124, 58, 45, 0.13), transparent 72%);
 }
 
 [data-level='6eme'] .ambient-wash--6eme,
@@ -91,34 +79,14 @@ body::before {
   opacity: 1;
 }
 
-/* Coque principale — recul subtil façon iOS à l'ouverture d'un tiroir ou du quiz */
-.page-shell {
-  position: relative;
-  z-index: 1;
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  padding-top: 3px;
-  transform-origin: 50% 24vh;
-  transition:
-    transform var(--duration-slow) var(--ease-out-expo),
-    opacity var(--duration-slow) var(--ease-out-expo),
-    filter var(--duration-slow) var(--ease-out-expo);
-}
-
 body.drawer-open {
   overflow: hidden;
-}
-
-body.drawer-open .page-shell {
-  transform: scale(0.984);
-  opacity: 0.9;
-  filter: blur(2px);
 }
 
 h1,
 h2,
 h3,
+h4,
 p,
 ul,
 ol {
@@ -159,12 +127,30 @@ a {
   border: 0;
 }
 
+/* Coque principale — recul très discret à l'ouverture d'une modale */
+.page-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  transform-origin: 50% 24vh;
+  transition:
+    transform var(--duration-slow) var(--ease-out-expo),
+    opacity var(--duration-slow) var(--ease-out-expo);
+}
+
+body.drawer-open .page-shell {
+  transform: scale(0.99);
+  opacity: 0.94;
+}
+
 /* Conteneur centré */
 .container {
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: 16px;
+  padding-inline: 18px;
 }
 
 @media (min-width: 640px) {
@@ -173,120 +159,76 @@ a {
   }
 }
 
-/* En-tête éditorial */
-.site-header {
-  background-color: transparent;
+/* --- Barre supérieure épurée collée en haut --- */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background-color: var(--bg-nav);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid var(--border-nav);
 }
 
-.header-inner {
+.top-nav-inner {
   display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding-block: 24px 16px;
-}
-
-.brand {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 6px 14px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 60px;
+  padding-block: 8px;
 }
 
 .brand-title {
-  font-family: var(--font-serif);
-  font-size: clamp(1.8rem, 4.6vw, 2.3rem);
-  font-weight: 500;
-  letter-spacing: -0.028em;
-  line-height: 1.05;
-  color: var(--ink-primary);
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 9px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+  white-space: nowrap;
 }
 
 .brand-mark {
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
   background-color: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-soft);
+  color: #FFFFFF;
   flex-shrink: 0;
-  transform: translateY(-1px);
-  transition:
-    background-color 480ms var(--ease-ambient),
-    box-shadow 480ms var(--ease-ambient);
+  transition: background-color 360ms var(--ease-color);
 }
 
-.brand-subtitle {
-  font-size: 0.875rem;
-  color: var(--ink-secondary);
-  letter-spacing: -0.005em;
+.brand-mark svg {
+  width: 14px;
+  height: 14px;
 }
 
-@media (min-width: 720px) {
-  .header-inner {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    padding-block: 32px 22px;
-  }
-}
-
-/* Dock de navigation flottant en verre dépoli (sticky) */
-.controls-band {
-  position: sticky;
-  top: 10px;
-  z-index: 20;
-  padding-block: 2px;
-}
-
-.controls-dock {
+.top-nav-actions {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 8px;
-  background-color: var(--bg-dock);
-  backdrop-filter: blur(16px) saturate(170%);
-  -webkit-backdrop-filter: blur(16px) saturate(170%);
-  border: 1px solid rgba(22, 22, 21, 0.085);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-dock);
-  transition:
-    background-color var(--duration-base) var(--ease-out-expo),
-    border-color var(--duration-base) var(--ease-out-expo),
-    box-shadow var(--duration-base) var(--ease-out-expo);
+  align-items: center;
+  gap: 8px;
 }
 
-.controls-band.is-scrolled .controls-dock {
-  background-color: var(--bg-dock-scrolled);
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-dock-scrolled);
-}
-
-@media (min-width: 820px) {
-  .controls-dock {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    padding: 7px 10px 7px 8px;
-  }
-}
-
-/* Zone principale */
+/* --- Zone principale --- */
 .main-content {
   flex: 1;
-  padding-block: 28px 64px;
+  padding-block: 32px 64px;
 }
 
 @media (min-width: 720px) {
   .main-content {
-    padding-block: 38px 84px;
+    padding-block: 42px 80px;
   }
 }
 
-/* En-tête éditorial du niveau actif avec emblème de classe */
-@keyframes headingEnter {
+/* En-tête de niveau sobre */
+@keyframes headingFade {
   from {
     opacity: 0;
     transform: translateY(6px);
@@ -297,140 +239,86 @@ a {
   }
 }
 
-.level-header {
+.level-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px 20px;
-  margin-bottom: 26px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--border-subtle);
+  align-items: baseline;
+  gap: 8px 16px;
+  margin-bottom: 22px;
 }
 
-.level-identity {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-}
-
-.level-identity.is-animating {
-  animation: headingEnter 320ms var(--ease-out-expo) backwards;
-}
-
-.level-emblem {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  background-color: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.8),
-    0 4px 12px -4px var(--accent-glow);
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.45rem;
-  font-weight: 500;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-  flex-shrink: 0;
-  transition:
-    background-color 480ms var(--ease-ambient),
-    border-color 480ms var(--ease-ambient),
-    color 480ms var(--ease-ambient);
-}
-
-.level-heading-group {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.level-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
-  transition: color 480ms var(--ease-ambient);
+.level-head.is-animating {
+  animation: headingFade 280ms var(--ease-out-expo) backwards;
 }
 
 .level-title {
-  font-family: var(--font-serif);
-  font-size: clamp(1.75rem, 3.8vw, 2.3rem);
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  line-height: 1.08;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.8vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
   color: var(--ink-primary);
 }
 
-.level-meta-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px 12px;
-}
-
 .level-stats {
-  display: inline-flex;
-  align-items: center;
-  height: 32px;
-  padding-inline: 11px;
-  border-radius: var(--radius-sm);
-  background-color: rgba(255, 255, 255, 0.72);
-  border: 1px solid var(--border-subtle);
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.92rem;
+  font-weight: 500;
   color: var(--ink-secondary);
   font-variant-numeric: tabular-nums;
 }
 
-/* Liste des chapitres */
-.chapters-list {
+/* Barre unique : filtres par type + recherche */
+.toolbar {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 12px;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-nav);
 }
 
-/* Pied de page sobre */
+@media (min-width: 820px) {
+  .toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+}
+
+/* Grille régulière 2 colonnes égales, align-items: start (zéro trou blanc) */
+.chapters-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (min-width: 820px) {
+  .chapters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+}
+
+/* Pied de page minimal */
 .site-footer {
-  border-top: 1px solid var(--border-subtle);
-  padding-block: 22px;
+  border-top: 1px solid var(--border-nav);
+  padding-block: 20px 26px;
   margin-top: auto;
 }
 
 .footer-inner {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--ink-muted);
-}
-
-.footer-meta {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-}
-
-@media (min-width: 640px) {
-  .footer-inner {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   body.drawer-open .page-shell {
     transform: none;
-    filter: none;
   }
 
-  .level-identity.is-animating {
+  .level-head.is-animating {
     animation: none;
   }
 }

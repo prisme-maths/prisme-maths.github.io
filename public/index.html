@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Cours, activités, exercices et corrigés de mathématiques au collège (6e, 5e, 4e).">
-  <title>Maths Twinger — Mathématiques au collège</title>
+  <title>Maths Twinger</title>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="stylesheet" href="./css/fonts.css">
   <link rel="stylesheet" href="./css/tokens.css">
@@ -13,8 +13,6 @@
   <link rel="stylesheet" href="./css/quiz.css">
 </head>
 <body>
-  <div class="top-accent-bar" aria-hidden="true"></div>
-
   <div class="ambient-layer" aria-hidden="true">
     <div class="ambient-wash ambient-wash--6eme"></div>
     <div class="ambient-wash ambient-wash--5eme"></div>
@@ -22,87 +20,89 @@
   </div>
 
   <div class="page-shell" id="page-shell">
-    <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand">
+    <!-- Barre supérieure épurée (style Notion) -->
+    <header class="top-nav">
+      <div class="container top-nav-inner">
         <h1 class="brand-title">
-          <span class="brand-mark" aria-hidden="true"></span>
-          Maths Twinger
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 18V6l8 8 8-8v12"></path>
+            </svg>
+          </span>
+          <span>Maths Twinger</span>
         </h1>
-        <p class="brand-subtitle">Mathématiques — Collège</p>
-      </div>
 
-      <div class="search-box" id="search-box" role="search">
-        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"></circle>
-          <path d="m20 20-3.5-3.5"></path>
-        </svg>
-        <label class="sr-only" for="search-input">Rechercher un chapitre ou un document</label>
-        <input
-          id="search-input"
-          class="search-input"
-          type="search"
-          placeholder="Rechercher un chapitre, une notion…"
-          autocomplete="off"
-          spellcheck="false"
-        >
-        <kbd class="search-kbd" aria-hidden="true">/</kbd>
-        <button type="button" id="search-clear" class="search-clear" aria-label="Effacer la recherche">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 6 6 18"></path>
-            <path d="m6 6 12 12"></path>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
+        <div class="top-nav-actions">
+          <nav class="level-tabs" id="level-tabs" role="tablist" aria-label="Niveaux de collège">
+            <div class="level-pill" id="level-pill" aria-hidden="true"></div>
+          </nav>
 
-  <nav class="controls-band" id="controls-band" aria-label="Navigation par niveau et filtres">
-    <div class="container">
-      <div class="controls-dock">
-        <div class="level-tabs" id="level-tabs" role="tablist" aria-label="Niveaux de collège">
-          <div class="level-pill" id="level-pill" aria-hidden="true"></div>
-        </div>
-
-        <div class="type-filters" id="type-filters" role="group" aria-label="Filtrer par type de document">
-          <div class="filter-pill" id="filter-pill" aria-hidden="true"></div>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <main class="main-content" id="main-content">
-    <div class="container">
-      <div class="level-header">
-        <div class="level-identity" id="level-identity">
-          <span class="level-emblem" id="level-emblem" aria-hidden="true">6e</span>
-          <div class="level-heading-group">
-            <span class="level-kicker" id="level-kicker">Classe</span>
-            <h2 class="level-title" id="level-title">Sixième</h2>
-          </div>
-        </div>
-
-        <div class="level-meta-actions">
-          <span class="level-stats" id="level-stats" aria-live="polite"></span>
-          <button type="button" class="share-btn" id="share-btn" title="Copier le lien direct vers ce niveau">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <button
+            type="button"
+            class="share-btn"
+            id="share-btn"
+            aria-label="Copier le lien direct vers ce niveau"
+            title="Copier le lien direct vers ce niveau"
+          >
+            <svg class="share-icon-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
               <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
             </svg>
-            <span id="share-btn-label">Copier le lien</span>
+            <svg class="share-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span class="sr-only" id="share-btn-label">Copier le lien</span>
           </button>
         </div>
       </div>
+    </header>
 
-      <div id="example-notice-slot"></div>
-      <section id="chapters-container" class="chapters-list" aria-live="polite"></section>
-    </div>
-  </main>
+    <main class="main-content" id="main-content">
+      <div class="container">
+        <!-- Titre sobre du niveau + compteur texte discret -->
+        <div class="level-head" id="level-head">
+          <h2 class="level-title" id="level-title">Sixième</h2>
+          <span class="level-stats" id="level-stats" aria-live="polite"></span>
+        </div>
+
+        <!-- Barre horizontale unique : filtres + recherche -->
+        <div class="toolbar">
+          <div class="type-filters" id="type-filters" role="group" aria-label="Filtrer par type de document">
+            <div class="filter-pill" id="filter-pill" aria-hidden="true"></div>
+          </div>
+
+          <div class="search-box" id="search-box" role="search">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <label class="sr-only" for="search-input">Rechercher un chapitre ou un document</label>
+            <input
+              id="search-input"
+              class="search-input"
+              type="search"
+              placeholder="Rechercher un chapitre…"
+              autocomplete="off"
+              spellcheck="false"
+            >
+            <kbd class="search-kbd" aria-hidden="true">/</kbd>
+            <button type="button" id="search-clear" class="search-clear" aria-label="Effacer la recherche">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18"></path>
+                <path d="m6 6 12 12"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Grille régulière 2 colonnes (align-items: start) -->
+        <section id="chapters-container" class="chapters-grid" aria-live="polite"></section>
+      </div>
+    </main>
 
     <footer class="site-footer">
       <div class="container footer-inner">
         <span>Maths Twinger — Ressources de mathématiques au collège</span>
-        <span class="footer-meta">LaTeX · PDF · La Forge</span>
       </div>
     </footer>
   </div>
@@ -132,7 +132,7 @@
           rel="noopener"
           title="Ouvrir dans un nouvel onglet"
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M15 3h6v6"></path>
             <path d="M10 14 21 3"></path>
             <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
@@ -145,7 +145,7 @@
           href="#"
           download
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -153,7 +153,7 @@
           <span>Télécharger</span>
         </a>
         <button type="button" class="drawer-close" id="drawer-close" aria-label="Fermer l'aperçu (Échap)" title="Fermer (Échap)">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M18 6 6 18"></path>
             <path d="m6 6 12 12"></path>
           </svg>
@@ -164,7 +164,7 @@
     <div class="drawer-body" id="drawer-body"></div>
   </aside>
 
-  <!-- Modale éditoriale « Se tester » -->
+  <!-- Modale « Se tester » -->
   <div class="quiz-overlay" id="quiz-overlay" aria-hidden="true">
     <div
       class="quiz-dialog"
@@ -182,7 +182,7 @@
         <div class="quiz-header-right">
           <span class="quiz-counter" id="quiz-counter" aria-live="polite"></span>
           <button type="button" class="drawer-close" id="quiz-close" aria-label="Fermer le test (Échap)" title="Fermer (Échap)">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M18 6 6 18"></path>
               <path d="m6 6 12 12"></path>
             </svg>

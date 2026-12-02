@@ -1,110 +1,94 @@
-/* Tokens de design — Esthétique éditoriale suisse / Apple / Linear */
+/* Tokens — Sobriété chaleureuse & palette minérale profonde (6e, 5e, 4e) */
 
 :root {
-  /* Surfaces & papier */
-  --bg-paper: #F5F3EE;
-  --bg-paper-top: #F9F8F6;
-  --bg-dock: rgba(255, 255, 255, 0.78);
-  --bg-dock-scrolled: rgba(255, 255, 255, 0.9);
+  /* Surfaces chaleureuses pour bien détacher les cartes blanches */
+  --bg-page: #F2F0EB;
   --bg-surface: #FFFFFF;
-  --bg-header-tint: #FAF9F6;
-  --bg-subtle: #EAE7DF;
-  --bg-hover: #F7F5F0;
+  --bg-nav: rgba(242, 240, 235, 0.82);
+  --bg-row-hover: #F7F6F2;
+  --bg-subtle: #E7E4DD;
 
-  /* Bordures */
-  --border-subtle: #DFDCD3;
-  --border-hairline: #ECE9E1;
-  --border-strong: #C2BDB2;
+  /* Bordures fines */
+  --border-nav: rgba(31, 31, 29, 0.08);
+  --border-card: rgba(31, 31, 29, 0.09);
+  --border-hairline: #EFECE6;
+  --border-strong: rgba(31, 31, 29, 0.18);
 
-  /* Encres */
-  --ink-primary: #161615;
-  --ink-secondary: #53524D;
-  --ink-muted: #7C7A72;
+  /* Encres charcoal douces (moins agressives que le noir pur) */
+  --ink-primary: #1F1F1D;
+  --ink-secondary: #5C5B56;
+  --ink-muted: #85837C;
 
-  /* Accent par défaut (6e — bleu ardoise) */
-  --accent: #2E5A78;
-  --accent-strong: #234760;
-  --accent-soft: #EBF2F7;
-  --accent-border: #B9D1E1;
-  --accent-glow: rgba(46, 90, 120, 0.11);
+  /* Palette active par défaut (6e — Bleu ardoise / marine profond) */
+  --accent: #1E3A5F;
+  --accent-deep: #152B47;
+  --accent-soft: #EDF2F8;
+  --accent-border: #CDD9E8;
+  --accent-tint-text: #1B3556;
 
-  /* Couleurs d'accent par niveau */
-  --accent-6eme: #2E5A78;
-  --accent-5eme: #2D6352;
-  --accent-4eme: #9E4730;
+  /* Couleurs de référence par niveau */
+  --accent-6eme: #1E3A5F;
+  --accent-5eme: #2D5A3D;
+  --accent-4eme: #7C3A2D;
 
   /* Typographie locale */
-  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Échelles & géométrie */
-  --container-max: 980px;
-  --radius-sm: 8px;
+  /* Géométrie */
+  --container-max: 1080px;
+  --radius-card: 20px;
   --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-sm: 9px;
   --radius-pill: 999px;
 
-  /* Système d'élévation multi-couches net + filet lumineux supérieur */
-  --shadow-hairline:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 1px 2px rgba(22, 22, 21, 0.05);
-  --shadow-dock:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 2px 6px rgba(22, 22, 21, 0.04),
-    0 12px 30px -14px rgba(22, 22, 21, 0.12);
-  --shadow-dock-scrolled:
-    inset 0 1px 0 rgba(255, 255, 255, 0.98),
-    0 4px 12px rgba(22, 22, 21, 0.06),
-    0 18px 36px -14px rgba(22, 22, 21, 0.16);
+  /* Ombres douces détachant nettement les cartes blanches */
   --shadow-card:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 1px 2px rgba(22, 22, 21, 0.045),
-    0 10px 26px -12px rgba(22, 22, 21, 0.09);
+    0 1px 2px rgba(31, 31, 29, 0.04),
+    0 8px 24px -10px rgba(31, 31, 29, 0.08);
   --shadow-card-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 3px 8px rgba(22, 22, 21, 0.06),
-    0 20px 42px -16px rgba(22, 22, 21, 0.14);
+    0 3px 8px rgba(31, 31, 29, 0.06),
+    0 18px 36px -14px rgba(31, 31, 29, 0.13);
   --shadow-pill:
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 1px 3px rgba(22, 22, 21, 0.09),
-    0 3px 8px -2px rgba(22, 22, 21, 0.07),
-    0 0 0 1px rgba(22, 22, 21, 0.05);
+    0 1px 3px rgba(31, 31, 29, 0.1),
+    0 0 0 1px rgba(31, 31, 29, 0.05);
   --shadow-drawer:
-    -24px 0 60px -14px rgba(22, 22, 21, 0.2),
-    0 0 0 1px rgba(22, 22, 21, 0.08);
+    -20px 0 56px -14px rgba(31, 31, 29, 0.18),
+    0 0 0 1px rgba(31, 31, 29, 0.06);
 
-  /* Courbes organiques */
+  /* Courbes d'animation sobres et fluides */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
-  --ease-spring: cubic-bezier(0.32, 1.22, 0.56, 1);
-  --ease-ambient: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 160ms;
-  --duration-base: 280ms;
-  --duration-slow: 400ms;
+  --ease-spring: cubic-bezier(0.32, 1.16, 0.58, 1);
+  --ease-color: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 260ms;
+  --duration-slow: 380ms;
 }
 
-/* Thèmes d'accent minéraux par niveau */
+/* 6e — Bleu ardoise / marine profond */
 [data-level='6eme'] {
-  --accent: #2E5A78;
-  --accent-strong: #234760;
-  --accent-soft: #EBF2F7;
-  --accent-border: #B9D1E1;
-  --accent-glow: rgba(46, 90, 120, 0.11);
+  --accent: #1E3A5F;
+  --accent-deep: #152B47;
+  --accent-soft: #EDF2F8;
+  --accent-border: #CDD9E8;
+  --accent-tint-text: #1B3556;
 }
 
+/* 5e — Vert forêt profond */
 [data-level='5eme'] {
-  --accent: #2D6352;
-  --accent-strong: #214D3F;
-  --accent-soft: #EAF4F0;
-  --accent-border: #B5D5C9;
-  --accent-glow: rgba(45, 99, 82, 0.11);
+  --accent: #2D5A3D;
+  --accent-deep: #1F422C;
+  --accent-soft: #EEF5F0;
+  --accent-border: #CCE0D3;
+  --accent-tint-text: #224730;
 }
 
+/* 4e — Terre cuite / bordeaux minéral profond */
 [data-level='4eme'] {
-  --accent: #9E4730;
-  --accent-strong: #813724;
-  --accent-soft: #F7ECE7;
-  --accent-border: #DFBDB2;
-  --accent-glow: rgba(158, 71, 48, 0.11);
+  --accent: #7C3A2D;
+  --accent-deep: #5E2A20;
+  --accent-soft: #F7EFEC;
+  --accent-border: #E4CFC9;
+  --accent-tint-text: #6B3024;
 }

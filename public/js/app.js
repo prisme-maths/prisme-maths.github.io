@@ -1,4 +1,4 @@
-/* Logique applicative principale — Maths Twinger */
+/* Logique applicative principale — Maths Twinger (Notion × Pitch) */
 
 import {
   DOC_TYPES,
@@ -6,7 +6,6 @@ import {
   getTypePluralLabel,
   initTypeFilters,
   renderChapters,
-  renderExampleNotice,
   renderLevelTabs,
   updateLevelTabsState,
   updateTypeFiltersState,
@@ -25,17 +24,13 @@ const state = {
 };
 
 const dom = {
-  controlsBand: document.getElementById('controls-band'),
   levelTabs: document.getElementById('level-tabs'),
   levelPill: document.getElementById('level-pill'),
   typeFilters: document.getElementById('type-filters'),
   filterPill: document.getElementById('filter-pill'),
-  levelIdentity: document.getElementById('level-identity'),
-  levelEmblem: document.getElementById('level-emblem'),
-  levelKicker: document.getElementById('level-kicker'),
+  levelHead: document.getElementById('level-head'),
   levelTitle: document.getElementById('level-title'),
   levelStats: document.getElementById('level-stats'),
-  exampleNoticeSlot: document.getElementById('example-notice-slot'),
   chaptersContainer: document.getElementById('chapters-container'),
   searchBox: document.getElementById('search-box'),
   searchInput: document.getElementById('search-input'),
@@ -47,7 +42,7 @@ const dom = {
 const preview = createPdfPreview();
 const quiz = createQuizModule({
   onProgressChange: () => {
-    refreshQuizBadges();
+    refreshQuizProgressUI();
   },
 });
 
@@ -71,7 +66,7 @@ function writeStoredLevel(levelId) {
   try {
     window.localStorage.setItem(STORAGE_KEY, levelId);
   } catch {
-    // Stockage local indisponible (navigation privée stricte)
+    // Stockage local indisponible
   }
 }
 
@@ -161,13 +156,14 @@ function updateStats(chapitres) {
   const chapterCount = chapitres.length;
   const docCount = chapitres.reduce((sum, ch) => sum + ch.documents.length, 0);
   const chLabel = chapterCount > 1 ? 'chapitres' : 'chapitre';
-  const docLabel = docCount > 1 ? 'documents' : 'document';
+  const docLabel = docCount > 1 ? 'fiches' : 'fiche';
   dom.levelStats.textContent = `${chapterCount} ${chLabel} · ${docCount} ${docLabel}`;
 }
 
-function refreshQuizBadges() {
+function refreshQuizProgressUI() {
   const niveau = getActiveNiveau();
   if (!niveau) return;
+
   const bands = dom.chaptersContainer.querySelectorAll('.chapter-quiz-band');
   const quizChapters = filterChapitres(niveau, state.activeType, state.query).filter((ch) => ch.quiz);
   bands.forEach((band, i) => {
@@ -178,26 +174,7 @@ function refreshQuizBadges() {
 
     const badgeEl = band.querySelector('.chapter-quiz-badge');
     if (badgeEl) {
-      badgeEl.textContent = meta.total ? `${meta.tested} / ${meta.total} testées` : `${meta.tested} testées`;
-    }
-    if (meta.total > 0) {
-      const ratio = Math.min(1, meta.tested / meta.total);
-      let barFill = band.querySelector('.chapter-quiz-progress-fill');
-      if (!barFill) {
-        const copy = band.querySelector('.chapter-quiz-copy');
-        if (copy) {
-          const track = document.createElement('div');
-          track.className = 'chapter-quiz-progress';
-          track.setAttribute('aria-hidden', 'true');
-          barFill = document.createElement('div');
-          barFill.className = 'chapter-quiz-progress-fill';
-          track.appendChild(barFill);
-          copy.appendChild(track);
-        }
-      }
-      if (barFill) {
-        barFill.style.setProperty('--quiz-ratio', String(ratio));
-      }
+      badgeEl.textContent = meta.total ? `${meta.tested} / ${meta.total}` : `${meta.tested} testées`;
     }
   });
 }
@@ -209,17 +186,19 @@ function renderActiveView({ instantPill = false, instantFilterPill = false, anim
   document.documentElement.dataset.level = niveau.id;
   updateLevelTabsState(dom.levelTabs, dom.levelPill, niveau.id, instantPill);
 
-  if (dom.levelEmblem) dom.levelEmblem.textContent = niveau.label;
-  dom.levelKicker.textContent = `Classe de ${niveau.label}`;
   dom.levelTitle.textContent = niveau.nomComplet;
 
-  if (animateHeading && dom.levelIdentity) {
-    dom.levelIdentity.classList.remove('is-animating');
-    void dom.levelIdentity.offsetWidth;
-    dom.levelIdentity.classList.add('is-animating');
+  if (animateHeading && dom.levelHead) {
+    dom.levelHead.classList.remove('is-animating');
+    void dom.levelHead.offsetWidth;
+    dom.levelHead.classList.add('is-animating');
   }
 
   const counts = computeTypeCounts(niveau);
+  if (state.activeType !== 'tous' && (counts[state.activeType] ?? 0) === 0 && !state.query.trim()) {
+    state.activeType = 'tous';
+  }
+
   updateTypeFiltersState(
     dom.typeFilters,
     dom.filterPill,
@@ -227,8 +206,6 @@ function renderActiveView({ instantPill = false, instantFilterPill = false, anim
     state.activeType,
     instantFilterPill
   );
-
-  renderExampleNotice(dom.exampleNoticeSlot, niveau);
 
   const filteredChapters = filterChapitres(niveau, state.activeType, state.query);
   updateStats(filteredChapters);
@@ -251,7 +228,7 @@ function renderActiveView({ instantPill = false, instantFilterPill = false, anim
       state.query = '';
       dom.searchInput.value = '';
       dom.searchBox.classList.remove('has-value');
-      renderActiveView();
+      renderActiveView({ instantPill: true });
     },
     onSwitchLevel: (levelId) => {
       selectLevel(levelId, { updateHash: true });
@@ -260,12 +237,10 @@ function renderActiveView({ instantPill = false, instantFilterPill = false, anim
 }
 
 function handleDocumentPreview(event, payload) {
-  // Laisser les clics modifiés (Cmd/Ctrl/Shift/bouton du milieu) ouvrir un nouvel onglet
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
     return;
   }
 
-  // Sur mobile ou écran tactile, ouvrir directement dans le lecteur natif
   if (!isDesktopPreview()) {
     return;
   }
@@ -328,7 +303,6 @@ function setupKeyboardShortcuts() {
       return;
     }
 
-    // Raccourci "/" pour activer la recherche instantanée
     if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey) {
       const tag = document.activeElement?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.isContentEditable) {
@@ -364,54 +338,16 @@ function setupShareButton() {
     }
 
     dom.shareBtn.classList.add('is-copied');
+    dom.shareBtn.title = 'Lien copié';
     dom.shareBtnLabel.textContent = 'Lien copié';
 
     window.clearTimeout(resetTimer);
     resetTimer = window.setTimeout(() => {
       dom.shareBtn.classList.remove('is-copied');
+      dom.shareBtn.title = 'Copier le lien direct vers ce niveau';
       dom.shareBtnLabel.textContent = 'Copier le lien';
     }, 1800);
   });
-}
-
-function setupStickyGlass() {
-  if (!dom.controlsBand) return;
-  let ticking = false;
-
-  const update = () => {
-    ticking = false;
-    dom.controlsBand.classList.toggle('is-scrolled', window.scrollY > 12);
-  };
-
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(update);
-      }
-    },
-    { passive: true }
-  );
-
-  update();
-}
-
-function setupCardHoverHalo() {
-  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  dom.chaptersContainer.addEventListener(
-    'pointermove',
-    (event) => {
-      const card = event.target.closest('.chapter-card');
-      if (!card) return;
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
-      card.style.setProperty('--my', `${event.clientY - rect.top}px`);
-    },
-    { passive: true }
-  );
 }
 
 function setupResizeSync() {
@@ -485,8 +421,6 @@ async function init() {
   setupSearch();
   setupKeyboardShortcuts();
   setupShareButton();
-  setupStickyGlass();
-  setupCardHoverHalo();
   setupResizeSync();
 
   window.addEventListener('hashchange', () => {
