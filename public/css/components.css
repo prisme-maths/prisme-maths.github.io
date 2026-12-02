@@ -1,4 +1,4 @@
-/* Composants — Sobriété Notion × couleurs profondes Pitch */
+/* Composants — Direction artistique lumineuse Apple / Notion / Pitch */
 
 /* --- Sélecteur de niveau compact dans la barre supérieure --- */
 .level-tabs {
@@ -18,15 +18,16 @@
   left: 0;
   height: calc(100% - 6px);
   border-radius: var(--radius-pill);
-  background-color: var(--accent);
-  box-shadow: var(--shadow-pill);
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    var(--shadow-level-pill);
   pointer-events: none;
   opacity: 0;
   will-change: transform, width;
   transition:
     transform 340ms var(--ease-spring),
     width 340ms var(--ease-spring),
-    background-color 360ms var(--ease-color),
     opacity var(--duration-fast) ease;
 }
 
@@ -44,9 +45,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 48px;
-  height: 30px;
-  padding-inline: 12px;
+  min-width: 50px;
+  height: 31px;
+  padding-inline: 13px;
   border: none;
   border-radius: var(--radius-pill);
   background: transparent;
@@ -62,8 +63,8 @@
 
 @media (min-width: 520px) {
   .level-tab {
-    min-width: 56px;
-    padding-inline: 14px;
+    min-width: 58px;
+    padding-inline: 15px;
   }
 }
 
@@ -84,8 +85,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 37px;
+  height: 37px;
   padding: 0;
   border: 1px solid var(--border-nav);
   border-radius: var(--radius-pill);
@@ -133,19 +134,18 @@
   display: block;
 }
 
-/* --- Barre de filtres par type (pilule coulissante blanche douce) --- */
+/* --- Barre de filtres aérée (pilule blanche propre sur #EEF0F4) --- */
 .type-filters {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
   overflow-x: auto;
   scroll-behavior: smooth;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  padding: 3px;
+  padding: 4px;
   background-color: var(--bg-subtle);
-  border: 1px solid var(--border-nav);
   border-radius: var(--radius-pill);
   max-width: 100%;
   align-self: flex-start;
@@ -159,7 +159,7 @@
   position: absolute;
   top: 0;
   left: 0;
-  height: 32px;
+  height: 34px;
   border-radius: var(--radius-pill);
   background-color: var(--bg-surface);
   box-shadow: var(--shadow-pill);
@@ -186,13 +186,13 @@
   z-index: 1;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 32px;
-  padding-inline: 13px;
+  gap: 5px;
+  height: 34px;
+  padding-inline: 11px;
   border: none;
   border-radius: var(--radius-pill);
   background: transparent;
-  font-size: 0.83rem;
+  font-size: 0.81rem;
   font-weight: 600;
   color: var(--ink-secondary);
   cursor: pointer;
@@ -201,6 +201,14 @@
   transition:
     color var(--duration-fast) var(--ease-out-expo),
     transform 120ms var(--ease-out-expo);
+}
+
+@media (min-width: 520px) {
+  .filter-chip {
+    gap: 6px;
+    padding-inline: 15px;
+    font-size: 0.84rem;
+  }
 }
 
 .filter-chip[hidden] {
@@ -227,7 +235,7 @@
   opacity: 0.72;
 }
 
-/* --- Barre de recherche sobre --- */
+/* --- Barre de recherche --- */
 .search-box {
   position: relative;
   display: flex;
@@ -237,14 +245,14 @@
 
 @media (min-width: 820px) {
   .search-box {
-    width: 280px;
+    width: 288px;
     flex-shrink: 0;
   }
 }
 
 .search-icon {
   position: absolute;
-  left: 12px;
+  left: 14px;
   width: 15px;
   height: 15px;
   color: var(--ink-muted);
@@ -254,11 +262,12 @@
 
 .search-input {
   width: 100%;
-  height: 38px;
-  padding: 0 38px 0 36px;
+  height: 42px;
+  padding: 0 40px 0 38px;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-card);
   border-radius: var(--radius-pill);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
   font-size: 0.875rem;
   color: var(--ink-primary);
   transition:
@@ -294,7 +303,7 @@
 
 .search-kbd {
   position: absolute;
-  right: 10px;
+  right: 11px;
   display: none;
   align-items: center;
   justify-content: center;
@@ -306,7 +315,6 @@
   font-weight: 500;
   color: var(--ink-muted);
   background-color: var(--bg-subtle);
-  border: 1px solid var(--border-nav);
   border-radius: 6px;
   pointer-events: none;
   transition: opacity var(--duration-fast) ease;
@@ -325,12 +333,12 @@
 
 .search-clear {
   position: absolute;
-  right: 7px;
+  right: 8px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   padding: 0;
   border: none;
   border-radius: 50%;
@@ -358,7 +366,7 @@
   color: var(--ink-primary);
 }
 
-/* --- Cartes de chapitres (Notion × Pitch, hauteur naturelle sans trou blanc) --- */
+/* --- Cartes de chapitres (relief à 2 niveaux + bandeau design filigrane) --- */
 @keyframes cardEnter {
   from {
     opacity: 0;
@@ -392,17 +400,38 @@
   }
 }
 
-/* Bandeau d'en-tête compact à la teinte profonde du niveau (dégradé ton sur ton) */
+/* Bandeau d'en-tête design : dégradé directionnel + reflet haut + filigrane numéro */
 .chapter-header {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 18px 20px;
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
+  padding: 20px 22px 21px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
   color: #FFFFFF;
 }
 
+.chapter-watermark {
+  position: absolute;
+  right: 16px;
+  bottom: -16px;
+  font-family: var(--font-display);
+  font-size: 5.75rem;
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.055em;
+  color: #FFFFFF;
+  opacity: 0.085;
+  pointer-events: none;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
 .chapter-meta-row {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -415,10 +444,10 @@
   height: 24px;
   padding-inline: 9px;
   border-radius: var(--radius-pill);
-  background-color: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.69rem;
   font-weight: 600;
   letter-spacing: 0.05em;
   color: #FFFFFF;
@@ -429,130 +458,264 @@
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.76);
   font-variant-numeric: tabular-nums;
 }
 
 .chapter-title {
+  position: relative;
+  z-index: 1;
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 1.22rem;
   font-weight: 700;
   letter-spacing: -0.022em;
-  line-height: 1.25;
+  line-height: 1.24;
   color: #FFFFFF;
+  padding-right: 40px;
 }
 
-/* Corps de la carte (espacement naturel, jamais flex: 1 ni margin-top: auto) */
+/* Corps de la carte (hauteur naturelle, zéro vide blanc) */
 .chapter-body {
-  padding: 12px 14px 16px;
+  padding: 8px 14px 14px;
 }
 
+/* --- Lignes PDF interactives horizontales (zéro « soupe de boutons ») --- */
 .doc-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
 }
 
 .doc-row {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 11px 12px;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 10px;
   border-radius: var(--radius-md);
-  transition: background-color var(--duration-fast) var(--ease-out-expo);
+  transition:
+    background-color var(--duration-fast) var(--ease-out-expo),
+    transform 120ms var(--ease-out-expo);
+}
+
+.doc-row + .doc-row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10px;
+  right: 10px;
+  height: 1px;
+  background-color: var(--border-hairline);
+  pointer-events: none;
+  transition: opacity var(--duration-fast) ease;
 }
 
 .doc-row:hover {
   background-color: var(--bg-row-hover);
 }
 
-.doc-info {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
+.doc-row:hover::before,
+.doc-row:hover + .doc-row::before {
+  opacity: 0;
 }
 
-.doc-top-line {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.doc-row:active {
+  transform: scale(0.99);
 }
 
-/* Badges de type sobres */
-.doc-badge {
+/* Icône carrée arrondie subtilement teintée selon le type */
+.doc-icon {
   display: inline-flex;
   align-items: center;
-  height: 20px;
-  padding-inline: 7px;
-  border-radius: 5px;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
   background-color: var(--bg-subtle);
   color: var(--ink-secondary);
+  flex-shrink: 0;
+  transition: transform 200ms var(--ease-spring);
 }
 
-.doc-badge[data-type='cours'] {
+.doc-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.doc-icon[data-type='cours'] {
   background-color: var(--accent-soft);
   color: var(--accent-tint-text);
 }
 
-.doc-badge[data-type='activite'] {
-  background-color: #FBF5E8;
-  color: #7C5819;
+.doc-icon[data-type='activite'] {
+  background-color: #FEF5E7;
+  color: #9A5B13;
 }
 
-.doc-badge[data-type='exercice'] {
-  background-color: #F1F2F6;
-  color: #3D4456;
+.doc-icon[data-type='exercice'] {
+  background-color: #EEF2FF;
+  color: #3730A3;
 }
 
-.doc-badge[data-type='corrige'] {
-  background-color: #EDF7F1;
-  color: #215A3A;
+.doc-icon[data-type='corrige'] {
+  background-color: #ECFDF5;
+  color: #166534;
 }
 
-.doc-badge[data-type='evaluation'] {
-  background-color: #FAF0F0;
-  color: #7D2E2E;
+.doc-icon[data-type='evaluation'] {
+  background-color: #FFF1F2;
+  color: #9F1239;
 }
 
-.doc-size {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--ink-muted);
-  font-variant-numeric: tabular-nums;
+/* Lien principal étendu sur toute la ligne (accessible, zéro lien imbriqué) */
+.doc-row-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.doc-row-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 1;
+}
+
+.doc-row-link:focus-visible {
+  outline: none;
+}
+
+.doc-row:has(.doc-row-link:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
 
 .doc-title {
-  font-size: 0.92rem;
+  font-size: 0.925rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--ink-primary);
   line-height: 1.35;
 }
 
-/* Boutons pilules sobres et doux (sans fond noir agressif) */
-.doc-actions {
-  display: flex;
+.doc-type-label {
+  display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ink-muted);
 }
 
+.doc-type-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: currentColor;
+  opacity: 0.7;
+}
+
+.doc-type-label[data-type='cours'] {
+  color: var(--accent-tint-text);
+}
+
+.doc-type-label[data-type='activite'] {
+  color: #9A5B13;
+}
+
+.doc-type-label[data-type='exercice'] {
+  color: #4338CA;
+}
+
+.doc-type-label[data-type='corrige'] {
+  color: #15803D;
+}
+
+.doc-type-label[data-type='evaluation'] {
+  color: #BE123C;
+}
+
+/* Micro-actions alignées à droite sur la même ligne */
+.doc-row-end {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.doc-download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-expo),
+    border-color var(--duration-fast) var(--ease-out-expo),
+    color var(--duration-fast) var(--ease-out-expo),
+    transform 120ms var(--ease-out-expo);
+}
+
+.doc-download-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.doc-download-btn:hover {
+  background-color: var(--bg-surface);
+  border-color: var(--border-card);
+  color: var(--ink-primary);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.doc-download-btn:active {
+  transform: scale(0.92);
+}
+
+.doc-row-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: var(--ink-muted);
+  pointer-events: none;
+  transition:
+    color var(--duration-fast) var(--ease-out-expo),
+    transform 200ms var(--ease-spring);
+}
+
+.doc-row-arrow svg {
+  width: 16px;
+  height: 16px;
+}
+
+.doc-row:hover .doc-row-arrow {
+  color: var(--accent);
+  transform: translateX(3px);
+}
+
+/* --- Boutons d'action du tiroir PDF --- */
 .doc-action {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  height: 32px;
-  padding-inline: 13px;
+  gap: 6px;
+  height: 34px;
+  padding-inline: 14px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-card);
   background-color: var(--bg-surface);
-  font-size: 0.8rem;
+  font-size: 0.81rem;
   font-weight: 600;
   color: var(--ink-secondary);
   cursor: pointer;
@@ -565,60 +728,30 @@
 }
 
 .doc-action svg {
-  width: 13px;
-  height: 13px;
+  width: 14px;
+  height: 14px;
   flex-shrink: 0;
-  transition: transform 180ms var(--ease-spring);
 }
 
 .doc-action--primary {
-  background-color: var(--accent-soft);
-  border-color: var(--accent-border);
-  color: var(--accent-tint-text);
-}
-
-.doc-action--primary:hover {
   background-color: var(--accent);
   border-color: var(--accent);
   color: #FFFFFF;
 }
 
+.doc-action--primary:hover {
+  background-color: var(--accent-light);
+  border-color: var(--accent-light);
+}
+
 .doc-action--secondary:hover {
   border-color: var(--border-strong);
   color: var(--ink-primary);
-  background-color: var(--bg-surface);
+  background-color: var(--bg-row-hover);
 }
 
 .doc-action:active {
   transform: scale(0.96);
-}
-
-.doc-row:hover .doc-action--primary .icon-shift,
-.doc-action--primary:hover .icon-shift {
-  transform: translateX(2.5px);
-}
-
-.doc-action--secondary:hover svg {
-  transform: translateY(1.5px);
-}
-
-/* Libellé adaptatif Aperçu (desktop) vs Ouvrir (mobile/tactile) */
-.label-desktop {
-  display: none;
-}
-
-.label-mobile {
-  display: inline;
-}
-
-@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
-  .label-desktop {
-    display: inline;
-  }
-
-  .label-mobile {
-    display: none;
-  }
 }
 
 /* --- État vide / recherche sans résultat --- */
@@ -629,6 +762,7 @@
   background-color: var(--bg-surface);
   border: 1px solid var(--border-card);
   border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
   animation: cardEnter 280ms var(--ease-out-expo) backwards;
 }
 
@@ -673,7 +807,7 @@
 }
 
 .empty-btn:hover {
-  background-color: var(--accent-deep);
+  background-color: var(--accent-light);
 }
 
 .empty-btn:active {
@@ -685,7 +819,7 @@
   position: fixed;
   inset: 0;
   z-index: 50;
-  background-color: rgba(17, 17, 17, 0.3);
+  background-color: rgba(15, 23, 42, 0.28);
   opacity: 0;
   pointer-events: none;
   transition: opacity 280ms var(--ease-out-expo);
@@ -788,7 +922,7 @@
 }
 
 .drawer-close:hover {
-  background-color: var(--border-nav);
+  background-color: var(--border-card);
   color: var(--ink-primary);
 }
 
@@ -832,15 +966,15 @@
   }
 
   .chapter-card:hover,
+  .doc-row:active,
+  .doc-row:hover .doc-row-arrow,
+  .doc-download-btn:active,
   .doc-action:active,
   .level-tab:active,
   .filter-chip:active,
   .share-btn:active,
   .drawer-close:active,
-  .empty-btn:active,
-  .doc-row:hover .doc-action--primary .icon-shift,
-  .doc-action--primary:hover .icon-shift,
-  .doc-action--secondary:hover svg {
+  .empty-btn:active {
     transform: none;
   }
 }

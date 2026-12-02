@@ -1,4 +1,4 @@
-/* Rendu DOM modulaire — Architecture Notion × Pitch (2 colonnes égales) */
+/* Rendu DOM modulaire — Lignes PDF cliquables + bandeaux filigrane */
 
 export const DOC_TYPES = [
   { id: 'tous', label: 'Tous', badge: 'Tous' },
@@ -13,13 +13,13 @@ const TYPE_MAP = new Map(DOC_TYPES.map((t) => [t.id, t]));
 
 const ICONS = {
   arrowRight: `
-    <svg class="icon-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M5 12h14"></path>
       <path d="m13 6 6 6-6 6"></path>
     </svg>
   `,
   download: `
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
       <polyline points="7 10 12 15 17 10"></polyline>
       <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -31,7 +31,55 @@ const ICONS = {
       <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
     </svg>
   `,
+  docCours: `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+      <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+    </svg>
+  `,
+  docActivite: `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"></circle>
+      <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+    </svg>
+  `,
+  docExercice: `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 20h9"></path>
+      <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+    </svg>
+  `,
+  docCorrige: `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+      <polyline points="22 4 12 14.01 9 11.01"></polyline>
+    </svg>
+  `,
+  docEvaluation: `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+      <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+      <path d="M9 14l2 2 4-4"></path>
+    </svg>
+  `,
 };
+
+function getDocTypeIcon(type) {
+  switch (type) {
+    case 'cours':
+      return ICONS.docCours;
+    case 'activite':
+      return ICONS.docActivite;
+    case 'exercice':
+      return ICONS.docExercice;
+    case 'corrige':
+      return ICONS.docCorrige;
+    case 'evaluation':
+      return ICONS.docEvaluation;
+    default:
+      return ICONS.docCours;
+  }
+}
 
 export function getTypeBadgeLabel(type) {
   return TYPE_MAP.get(type)?.badge ?? type;
@@ -140,7 +188,6 @@ export function updateTypeFiltersState(container, pillEl, counts, activeType, in
     const count = counts[typeId] ?? 0;
     const isActive = typeId === activeType;
 
-    // Masque les catégories à 0 pour garder une barre épurée
     chip.hidden = count === 0 && typeId !== 'tous' && !isActive;
     chip.setAttribute('aria-pressed', String(isActive));
 
@@ -188,9 +235,14 @@ export function renderChapters(
     card.className = 'chapter-card';
     card.style.setProperty('--stagger', String(Math.min(index, 8)));
 
-    // En-tête compact à la couleur profonde du niveau
+    // En-tête design avec filigrane géant du numéro de chapitre
     const header = document.createElement('header');
     header.className = 'chapter-header';
+
+    const watermark = document.createElement('span');
+    watermark.className = 'chapter-watermark';
+    watermark.setAttribute('aria-hidden', 'true');
+    watermark.textContent = chapitre.numero;
 
     const metaRow = document.createElement('div');
     metaRow.className = 'chapter-meta-row';
@@ -210,7 +262,7 @@ export function renderChapters(
     h3.className = 'chapter-title';
     h3.textContent = chapitre.titre;
 
-    header.append(metaRow, h3);
+    header.append(watermark, metaRow, h3);
 
     // Corps de carte (hauteur naturelle, zéro vide blanc)
     const body = document.createElement('div');
@@ -225,7 +277,7 @@ export function renderChapters(
 
     body.appendChild(list);
 
-    // Encart « Se tester » intégré directement sous la dernière fiche (margin-top fixe)
+    // Encart « Entraînement interactif » aligné sur 1 ligne + barre de progression
     if (chapitre.quiz && typeof onStartQuiz === 'function') {
       const quizMeta = typeof getQuizMeta === 'function' ? getQuizMeta(chapitre.quiz) : null;
       const band = document.createElement('div');
@@ -239,6 +291,10 @@ export function renderChapters(
           ? `${tested} / ${total}`
           : `${tested} testées`
         : '10 questions';
+      const ratio = hasProgress && total > 0 ? Math.min(1, tested / total) : 0;
+
+      const row = document.createElement('div');
+      row.className = 'chapter-quiz-row';
 
       const info = document.createElement('div');
       info.className = 'chapter-quiz-info';
@@ -261,7 +317,17 @@ export function renderChapters(
         onStartQuiz({ niveau, chapitre, triggerEl: quizBtn });
       });
 
-      band.append(info, quizBtn);
+      row.append(info, quizBtn);
+      band.appendChild(row);
+
+      if (hasProgress && total > 0) {
+        const progressTrack = document.createElement('div');
+        progressTrack.className = 'chapter-quiz-progress';
+        progressTrack.setAttribute('aria-hidden', 'true');
+        progressTrack.innerHTML = `<div class="chapter-quiz-progress-fill" style="--quiz-ratio: ${ratio}"></div>`;
+        band.appendChild(progressTrack);
+      }
+
       body.appendChild(band);
     }
 
@@ -276,53 +342,53 @@ function buildDocumentRow({ niveau, chapitre, doc, onPreview }) {
   const li = document.createElement('li');
   li.className = 'doc-row';
 
-  const info = document.createElement('div');
-  info.className = 'doc-info';
+  // Icône carrée arrondie à gauche, teintée selon le type
+  const iconWrap = document.createElement('span');
+  iconWrap.className = 'doc-icon';
+  iconWrap.dataset.type = doc.type;
+  iconWrap.setAttribute('aria-hidden', 'true');
+  iconWrap.innerHTML = getDocTypeIcon(doc.type);
 
-  const topLine = document.createElement('div');
-  topLine.className = 'doc-top-line';
-
-  const badge = document.createElement('span');
-  badge.className = 'doc-badge';
-  badge.dataset.type = doc.type;
-  badge.textContent = getTypeBadgeLabel(doc.type);
-  topLine.appendChild(badge);
+  // Lien principal étendu sur toute la ligne
+  const mainLink = document.createElement('a');
+  mainLink.className = 'doc-row-link';
+  mainLink.href = doc.fichier;
+  mainLink.target = '_blank';
+  mainLink.rel = 'noopener';
 
   const title = document.createElement('span');
   title.className = 'doc-title';
   title.textContent = doc.titre;
 
-  info.append(topLine, title);
+  const typeLabel = document.createElement('span');
+  typeLabel.className = 'doc-type-label';
+  typeLabel.dataset.type = doc.type;
+  typeLabel.innerHTML = `<span class="doc-type-dot" aria-hidden="true"></span><span>${getTypeBadgeLabel(doc.type)}</span>`;
 
-  const actions = document.createElement('div');
-  actions.className = 'doc-actions';
-
-  const openLink = document.createElement('a');
-  openLink.className = 'doc-action doc-action--primary';
-  openLink.href = doc.fichier;
-  openLink.target = '_blank';
-  openLink.rel = 'noopener';
-  openLink.innerHTML = `
-    <span class="label-desktop">Aperçu</span>
-    <span class="label-mobile">Ouvrir</span>
-    ${ICONS.arrowRight}
-  `;
-  openLink.addEventListener('click', (event) => {
-    onPreview(event, { niveau, chapitre, doc, triggerEl: openLink });
+  mainLink.append(title, typeLabel);
+  mainLink.addEventListener('click', (event) => {
+    onPreview(event, { niveau, chapitre, doc, triggerEl: mainLink });
   });
 
-  const downloadLink = document.createElement('a');
-  downloadLink.className = 'doc-action doc-action--secondary';
-  downloadLink.href = doc.fichier;
-  downloadLink.setAttribute('download', '');
-  downloadLink.setAttribute('aria-label', `Télécharger ${doc.titre}`);
-  downloadLink.innerHTML = `
-    ${ICONS.download}
-    <span>PDF</span>
-  `;
+  // Micro-actions alignées à droite sur la même ligne
+  const endActions = document.createElement('div');
+  endActions.className = 'doc-row-end';
 
-  actions.append(openLink, downloadLink);
-  li.append(info, actions);
+  const downloadBtn = document.createElement('a');
+  downloadBtn.className = 'doc-download-btn';
+  downloadBtn.href = doc.fichier;
+  downloadBtn.setAttribute('download', '');
+  downloadBtn.title = 'Télécharger le PDF';
+  downloadBtn.setAttribute('aria-label', `Télécharger ${doc.titre}`);
+  downloadBtn.innerHTML = ICONS.download;
+
+  const arrow = document.createElement('span');
+  arrow.className = 'doc-row-arrow';
+  arrow.setAttribute('aria-hidden', 'true');
+  arrow.innerHTML = ICONS.arrowRight;
+
+  endActions.append(downloadBtn, arrow);
+  li.append(iconWrap, mainLink, endActions);
   return li;
 }
 

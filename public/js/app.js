@@ -176,6 +176,20 @@ function refreshQuizProgressUI() {
     if (badgeEl) {
       badgeEl.textContent = meta.total ? `${meta.tested} / ${meta.total}` : `${meta.tested} testées`;
     }
+    if (meta.total > 0) {
+      const ratio = Math.min(1, meta.tested / meta.total);
+      let barFill = band.querySelector('.chapter-quiz-progress-fill');
+      if (!barFill) {
+        const track = document.createElement('div');
+        track.className = 'chapter-quiz-progress';
+        track.setAttribute('aria-hidden', 'true');
+        barFill = document.createElement('div');
+        barFill.className = 'chapter-quiz-progress-fill';
+        track.appendChild(barFill);
+        band.appendChild(track);
+      }
+      barFill.style.setProperty('--quiz-ratio', String(ratio));
+    }
   });
 }
 
