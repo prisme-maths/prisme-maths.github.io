@@ -1,7 +1,7 @@
 /* Moteur générique « Se tester » — 100 % statique, pioche sans remise (localStorage) */
 
-import { hapticError, hapticSuccess } from './haptics.js';
-import { showToast } from './toast.js';
+import { hapticError, hapticSuccess } from './haptics.js?v=20261202-2';
+import { showToast } from './toast.js?v=20261202-2';
 
 const OPTION_KEYS = ['A', 'B', 'C', 'D'];
 const SEEN_STORAGE_PREFIX = 'maths-twinger:quiz-seen:';

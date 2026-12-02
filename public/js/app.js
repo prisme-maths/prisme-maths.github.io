@@ -7,12 +7,12 @@ import {
   renderLevelTabs,
   updateLevelTabsState,
   updateTypeFiltersState,
-} from './render.js';
-import { createPdfPreview, isDesktopPreview } from './preview.js';
-import { createQuizModule, getStoredQuizProgress } from './quiz.js';
-import { createCommandPalette } from './search.js';
-import { hapticTap } from './haptics.js';
-import { showToast } from './toast.js';
+} from './render.js?v=20261202-2';
+import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261202-2';
+import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261202-2';
+import { createCommandPalette } from './search.js?v=20261202-2';
+import { hapticTap } from './haptics.js?v=20261202-2';
+import { showToast } from './toast.js?v=20261202-2';
 
 const STORAGE_KEY = 'maths-twinger:level';
 const DATA_URL = './data/ressources.json';
