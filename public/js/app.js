@@ -1,4 +1,4 @@
-/* Logique applicative principale — Maths Twinger (Notion × Pitch) */
+/* Logique applicative principale — Prisme */
 
 import {
   DOC_TYPES,
@@ -7,14 +7,14 @@ import {
   renderLevelTabs,
   updateLevelTabsState,
   updateTypeFiltersState,
-} from './render.js?v=20261202-2';
-import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261202-2';
-import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261202-2';
-import { createCommandPalette } from './search.js?v=20261202-2';
-import { hapticTap } from './haptics.js?v=20261202-2';
-import { showToast } from './toast.js?v=20261202-2';
+} from './render.js?v=20261202-4';
+import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261202-4';
+import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261202-4';
+import { createCommandPalette } from './search.js?v=20261202-4';
+import { hapticTap } from './haptics.js?v=20261202-4';
+import { showToast } from './toast.js?v=20261202-4';
 
-const STORAGE_KEY = 'maths-twinger:level';
+const STORAGE_KEY = 'prisme_level';
 const DATA_URL = './data/ressources.json';
 
 const LEVEL_THEME_COLORS = {

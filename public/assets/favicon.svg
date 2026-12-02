@@ -1,4 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect x="1" y="1" width="30" height="30" rx="6" fill="#F9F8F6" stroke="#161615" stroke-width="1.5"/>
-  <path d="M8.5 22.5V9.5L16 17.5L23.5 9.5V22.5" stroke="#161615" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <style>
+    .p-stroke { stroke: #0F172A; }
+    @media (prefers-color-scheme: dark) {
+      .p-stroke { stroke: #FFFFFF; }
+    }
+  </style>
+  <polygon class="p-stroke" points="16,3.5 28.4,26.2 3.6,26.2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="p-stroke" d="M16 3.5v16.1m0 0-12.4 6.6m12.4-6.6 12.4 6.6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

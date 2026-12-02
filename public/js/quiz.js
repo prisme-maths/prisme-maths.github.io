@@ -1,12 +1,12 @@
 /* Moteur générique « Se tester » — 100 % statique, pioche sans remise (localStorage) */
 
-import { hapticError, hapticSuccess } from './haptics.js?v=20261202-2';
-import { showToast } from './toast.js?v=20261202-2';
+import { hapticError, hapticSuccess } from './haptics.js?v=20261202-4';
+import { showToast } from './toast.js?v=20261202-4';
 
 const OPTION_KEYS = ['A', 'B', 'C', 'D'];
-const SEEN_STORAGE_PREFIX = 'maths-twinger:quiz-seen:';
-const TESTED_STORAGE_PREFIX = 'maths-twinger:quiz-tested:';
-const TOTAL_STORAGE_PREFIX = 'maths-twinger:quiz-total:';
+const SEEN_STORAGE_PREFIX = 'prisme_quiz_seen_';
+const TESTED_STORAGE_PREFIX = 'prisme_quiz_tested_';
+const TOTAL_STORAGE_PREFIX = 'prisme_quiz_total_';
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 
 const ICONS = {

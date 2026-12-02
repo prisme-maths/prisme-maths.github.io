@@ -26,7 +26,7 @@ function ensureIosHapticSwitch() {
 
     const input = document.createElement('input');
     input.type = 'checkbox';
-    input.id = 'mt-haptic-switch';
+    input.id = 'prisme-haptic-switch';
     input.setAttribute('switch', '');
     input.tabIndex = -1;
     input.setAttribute('aria-hidden', 'true');
@@ -56,7 +56,7 @@ function triggerIosSwitchPulse() {
       prevFocus &&
       prevFocus !== document.body &&
       document.activeElement &&
-      document.activeElement.id === 'mt-haptic-switch' &&
+      document.activeElement.id === 'prisme-haptic-switch' &&
       typeof prevFocus.focus === 'function'
     ) {
       prevFocus.focus({ preventScroll: true });

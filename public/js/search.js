@@ -1,8 +1,8 @@
 /* Fenêtre de recherche globale (Command Palette) — 6e, 5e et 4e en temps réel */
 
-import { getDocTypeIcon, getTypeBadgeLabel, getTypePluralLabel } from './render.js?v=20261202-2';
-import { isDesktopPreview } from './preview.js?v=20261202-2';
-import { hapticTap } from './haptics.js?v=20261202-2';
+import { getDocTypeIcon, getTypeBadgeLabel, getTypePluralLabel } from './render.js?v=20261202-4';
+import { isDesktopPreview } from './preview.js?v=20261202-4';
+import { hapticTap } from './haptics.js?v=20261202-4';
 
 const ICONS = {
   chapter: `

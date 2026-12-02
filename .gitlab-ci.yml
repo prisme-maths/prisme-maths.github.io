@@ -1,7 +1,7 @@
 pages:
   image: busybox:latest
   script:
-    - echo "Publication du site statique Maths Twinger"
+    - echo "Publication du site statique Prisme"
   artifacts:
     paths:
       - public
