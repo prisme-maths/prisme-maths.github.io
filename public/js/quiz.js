@@ -1,7 +1,8 @@
 /* Moteur générique « Se tester » — 100 % statique, pioche sans remise (localStorage) */
 
-import { hapticError, hapticSuccess } from './haptics.js?v=20261203-1';
-import { showToast } from './toast.js?v=20261203-1';
+import { hapticError, hapticSuccess } from './haptics.js?v=20261203-2';
+import { showToast } from './toast.js?v=20261203-2';
+import { renderMathText } from './math.js?v=20261203-2';
 
 const OPTION_KEYS = ['A', 'B', 'C', 'D'];
 const SEEN_STORAGE_PREFIX = 'prisme_quiz_seen_';
@@ -50,11 +51,13 @@ function escapeHtml(text) {
 }
 
 /**
- * Formate de façon sûre les expressions mathématiques (fractions empilées [[frac:a:b]] et exposants [[sup:n]]).
+ * Formate de façon sûre les expressions mathématiques :
+ * - KaTeX local pour $...$ et $$...$$
+ * - Compatibilité avec [[frac:a:b]] et [[sup:n]] des banques existantes.
  */
 export function formatMathHtml(text) {
-  const escaped = escapeHtml(text);
-  return escaped
+  const rendered = renderMathText(text);
+  return rendered
     .replace(/\[\[frac:([^:\]]+):([^\]]+)\]\]/g, (_, num, den) => {
       return `<span class="math-frac" aria-label="${num} sur ${den}"><span class="math-frac-num">${num}</span><span class="math-frac-den">${den}</span></span>`;
     })
@@ -105,10 +108,12 @@ export function getStoredQuizProgress(quizUrl) {
   const quizId = deriveQuizIdFromUrl(quizUrl);
   if (!quizId) return null;
   try {
-    const tested = readIdSet(`${TESTED_STORAGE_PREFIX}${quizId}`, null).size;
+    const rawTested = readIdSet(`${TESTED_STORAGE_PREFIX}${quizId}`, null).size;
     const rawTotal = window.localStorage.getItem(`${TOTAL_STORAGE_PREFIX}${quizId}`);
-    const total = rawTotal ? Number.parseInt(rawTotal, 10) : 0;
-    return { tested, total: Number.isFinite(total) && total > 0 ? total : 0 };
+    const parsedTotal = rawTotal ? Number.parseInt(rawTotal, 10) : 0;
+    const total = Number.isFinite(parsedTotal) && parsedTotal > 0 ? parsedTotal : 0;
+    const tested = total > 0 ? Math.min(rawTested, total) : rawTested;
+    return { tested, total };
   } catch {
     return null;
   }
@@ -330,6 +335,9 @@ export function createQuizModule({ onProgressChange } = {}) {
     const raw = await response.json();
     const data = normalizeQuizQuestions(raw);
     storeQuizTotal(data);
+    // Nettoie d'éventuels anciens identifiants si la banque a été modifiée
+    const validIds = new Set(data.questions.map((q) => q.id));
+    writeIdSet(`${TESTED_STORAGE_PREFIX}${data.id}`, readIdSet(`${TESTED_STORAGE_PREFIX}${data.id}`, validIds));
     cache.set(url, data);
     return data;
   }
@@ -456,6 +464,18 @@ export function createQuizModule({ onProgressChange } = {}) {
     prompt.innerHTML = formatMathHtml(q.enonce);
 
     card.append(compPill, prompt);
+
+    // Figure géométrique SVG optionnelle
+    if (q.svg) {
+      const fig = document.createElement('figure');
+      fig.className = 'geo-figure geo-figure--quiz';
+      const caption =
+        q.svgLegende === '' || q.svgLegende === false
+          ? ''
+          : `<figcaption class="geo-figure-caption">${escapeHtml(q.svgLegende || "Figure non à l'échelle")}</figcaption>`;
+      fig.innerHTML = `<div class="geo-figure-canvas">${q.svg}</div>${caption}`;
+      card.appendChild(fig);
+    }
 
     // Zone de réponse selon le type
     let validateBtn = null;

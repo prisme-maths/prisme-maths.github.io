@@ -114,6 +114,8 @@
           "numero": "04",
           "titre": "Réciproque du théorème de Pythagore",
           "motsCles": ["pythagore", "réciproque", "contraposée", "triangle rectangle", "géométrie"],
+          "flashcards": "./data/flashcards/4eme-pythagore-reciproque.json",
+          "quiz": "./data/quizzes/4eme-pythagore-reciproque.json",
           "documents": [
             {
               "titre": "Leçon — Réciproque du théorème de Pythagore",

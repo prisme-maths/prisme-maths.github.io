@@ -1,8 +1,8 @@
 /* Module générique « Flashcards » — Retournement 3D, répétition active & KaTeX local */
 
-import { renderMathText } from './math.js?v=20261203-1';
-import { hapticError, hapticSuccess, hapticTap } from './haptics.js?v=20261203-1';
-import { showToast } from './toast.js?v=20261203-1';
+import { renderMathText } from './math.js?v=20261203-2';
+import { hapticError, hapticSuccess, hapticTap } from './haptics.js?v=20261203-2';
+import { showToast } from './toast.js?v=20261203-2';
 
 const MASTERED_PREFIX = 'prisme_flashcards_mastered_';
 const TOTAL_PREFIX = 'prisme_flashcards_total_';
@@ -119,13 +119,12 @@ export function getStoredFlashcardsProgress(deckUrl) {
   const deckId = deriveDeckIdFromUrl(deckUrl);
   if (!deckId) return null;
   try {
-    const mastered = readIdSet(`${MASTERED_PREFIX}${deckId}`).size;
+    const rawMastered = readIdSet(`${MASTERED_PREFIX}${deckId}`).size;
     const rawTotal = window.localStorage.getItem(`${TOTAL_PREFIX}${deckId}`);
-    const total = rawTotal ? Number.parseInt(rawTotal, 10) : 0;
-    return {
-      mastered,
-      total: Number.isFinite(total) && total > 0 ? total : 0,
-    };
+    const parsedTotal = rawTotal ? Number.parseInt(rawTotal, 10) : 0;
+    const total = Number.isFinite(parsedTotal) && parsedTotal > 0 ? parsedTotal : 0;
+    const mastered = total > 0 ? Math.min(rawMastered, total) : rawMastered;
+    return { mastered, total };
   } catch {
     return null;
   }
@@ -167,6 +166,10 @@ export function createFlashcardsModule({ onProgressChange, onOpenQuiz } = {}) {
     const cartes = Array.isArray(raw.cartes) ? raw.cartes : [];
     const normalized = { ...raw, id: deckId, cartes };
     storeDeckTotal(deckId, cartes.length);
+    // Nettoie d'éventuels anciens identifiants si le paquet a été mis à jour
+    const validIds = new Set(cartes.map((c) => c.id));
+    const pruned = readIdSet(`${MASTERED_PREFIX}${deckId}`, validIds);
+    writeIdSet(`${MASTERED_PREFIX}${deckId}`, pruned);
     cache.set(url, normalized);
     return normalized;
   }
@@ -360,6 +363,18 @@ export function createFlashcardsModule({ onProgressChange, onOpenQuiz } = {}) {
     const calloutLabel = card.astuce ? 'Astuce' : 'Exemple';
     const calloutContent = card.astuce || card.exemple || '';
 
+    const buildSvgBlock = (svgMarkup, customCaption) => {
+      if (!svgMarkup) return '';
+      const caption =
+        customCaption === '' || customCaption === false
+          ? ''
+          : `<figcaption class="geo-figure-caption">${escapeHtml(customCaption || "Figure non à l'échelle")}</figcaption>`;
+      return `<figure class="geo-figure geo-figure--fc"><div class="geo-figure-canvas">${svgMarkup}</div>${caption}</figure>`;
+    };
+
+    const frontSvgHtml = buildSvgBlock(card.svgRecto || card.svg, card.svgRectoLegende ?? card.svgLegende);
+    const backSvgHtml = buildSvgBlock(card.svgVerso, card.svgVersoLegende ?? card.svgLegende);
+
     cardBtn.innerHTML = `
       <div class="fc-face fc-face--front">
         <div class="fc-face-head">
@@ -368,6 +383,7 @@ export function createFlashcardsModule({ onProgressChange, onOpenQuiz } = {}) {
         </div>
         <div class="fc-face-content">
           <div class="fc-question">${renderMathText(card.recto)}</div>
+          ${frontSvgHtml}
         </div>
         <div class="fc-face-foot">
           ${ICONS.flip}
@@ -383,6 +399,7 @@ export function createFlashcardsModule({ onProgressChange, onOpenQuiz } = {}) {
         </div>
         <div class="fc-face-content">
           <div class="fc-answer">${renderMathText(card.verso)}</div>
+          ${backSvgHtml}
           ${
             hasCallout
               ? `

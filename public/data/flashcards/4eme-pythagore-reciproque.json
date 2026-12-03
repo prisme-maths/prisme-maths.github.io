@@ -1,0 +1,119 @@
+{
+  "id": "4eme-pythagore-reciproque",
+  "niveau": "4eme",
+  "chapitreNumero": "04",
+  "chapitreTitre": "Réciproque du théorème de Pythagore",
+  "cartes": [
+    {
+      "id": "fc-pyth-01",
+      "categorie": "Définition",
+      "recto": "Quelle est la différence d'usage entre le théorème de Pythagore et sa réciproque ?",
+      "verso": "• Le théorème de Pythagore sert à calculer une longueur dans un triangle que l'on sait déjà rectangle.\n• La réciproque du théorème de Pythagore sert à démontrer qu'un triangle est rectangle lorsqu'on connaît les longueurs de ses trois côtés.",
+      "astuce": "Calculer une longueur → théorème. Prouver un angle droit → réciproque."
+    },
+    {
+      "id": "fc-pyth-02",
+      "categorie": "Définition",
+      "recto": "Quel est l'énoncé de la réciproque du théorème de Pythagore ?",
+      "verso": "Dans un triangle, si le carré de la longueur du plus grand côté est égal à la somme des carrés des longueurs des deux autres côtés, alors ce triangle est rectangle.",
+      "exemple": "Dans un triangle $GHT$ dont le plus grand côté est $[GT]$, si $GT^2 = GH^2 + HT^2$, alors $GHT$ est rectangle en $H$."
+    },
+    {
+      "id": "fc-pyth-03",
+      "categorie": "Définition",
+      "recto": "Comment prouve-t-on qu'un triangle n'est pas rectangle ? Quel est le nom exact de cette propriété ?",
+      "verso": "On utilise la contraposée du théorème de Pythagore :\nDans un triangle, si le carré de la longueur du plus grand côté n'est pas égal à la somme des carrés des longueurs des deux autres côtés, alors ce triangle n'est pas rectangle.",
+      "exemple": "Dans un triangle $VKL$ de plus grand côté $[VL]$, si $VL^2 \\neq VK^2 + KL^2$, alors $VKL$ n'est pas rectangle."
+    },
+    {
+      "id": "fc-pyth-04",
+      "categorie": "Méthode",
+      "recto": "Dans ce triangle $FJP$, quel côté faut-il isoler en premier et en quel sommet pourrait se trouver un angle droit ?",
+      "svgRecto": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle FJP de côtés 7 cm, 9 cm et 11 cm\"><polygon points=\"62.0,54.0 174.0,146.0 242.0,42.0\" fill=\"#FFFFFF\" stroke=\"none\"/><line x1=\"62.0\" y1=\"54.0\" x2=\"174.0\" y2=\"146.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"174.0\" y1=\"146.0\" x2=\"242.0\" y2=\"42.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"242.0\" y1=\"42.0\" x2=\"62.0\" y2=\"54.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"45.1\" y=\"54.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">F</text><text x=\"177.8\" y=\"166.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">J</text><text x=\"257.9\" y=\"39.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">P</text><text x=\"103.2\" y=\"122.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">7 cm</text><text x=\"229.2\" y=\"111.9\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">9 cm</text><text x=\"150.8\" y=\"34.4\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">11 cm</text></svg>",
+      "svgVerso": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle FJP avec le plus grand côté FP mis en évidence\"><polygon points=\"62.0,54.0 174.0,146.0 242.0,42.0\" fill=\"#FFFFFF\" stroke=\"none\"/><line x1=\"62.0\" y1=\"54.0\" x2=\"174.0\" y2=\"146.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"174.0\" y1=\"146.0\" x2=\"242.0\" y2=\"42.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"242.0\" y1=\"42.0\" x2=\"62.0\" y2=\"54.0\" stroke=\"#8B182C\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><text x=\"45.1\" y=\"54.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">F</text><text x=\"177.8\" y=\"166.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">J</text><text x=\"257.9\" y=\"39.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">P</text><text x=\"103.2\" y=\"122.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">7 cm</text><text x=\"229.2\" y=\"111.9\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">9 cm</text><text x=\"150.8\" y=\"34.4\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#8B182C\">11 cm</text></svg>",
+      "verso": "On repère le plus grand côté : c'est $[FP]$ (car $11\\text{ cm} > 9\\text{ cm} > 7\\text{ cm}$).\nSi le triangle est rectangle, l'angle droit ne peut donc se trouver qu'au sommet opposé : le point $J$.",
+      "astuce": "Le sommet de l'éventuel angle droit est toujours la lettre absente du plus grand côté."
+    },
+    {
+      "id": "fc-pyth-05",
+      "categorie": "Piège",
+      "recto": "Pourquoi ne doit-on pas utiliser le mot « hypoténuse » au début de la démonstration ?",
+      "verso": "Parce que l'hypoténuse n'existe que dans un triangle rectangle.\nAvant d'avoir prouvé que le triangle est rectangle, on parle donc uniquement du plus grand côté.",
+      "astuce": "Commence toujours par : « Dans le triangle $FJP$, le plus grand côté est $[FP]$. »"
+    },
+    {
+      "id": "fc-pyth-06",
+      "categorie": "Méthode",
+      "recto": "Quelles sont les trois étapes incontournables d'une rédaction rigoureuse ?",
+      "verso": "1. Repérer le plus grand côté du triangle.\n2. Calculer séparément : d'une part le carré du plus grand côté, d'autre part la somme des carrés des deux autres côtés.\n3. Comparer les deux résultats ($=$ ou $\\neq$) et conclure en citant la réciproque (avec le sommet de l'angle droit) ou la contraposée.",
+      "astuce": "Plus grand côté → Calculs séparés → Comparaison et conclusion."
+    },
+    {
+      "id": "fc-pyth-07",
+      "categorie": "Piège",
+      "recto": "Pourquoi est-il interdit d'écrire « $GT^2 = GH^2 + HT^2$ » dès la première ligne de la preuve ?",
+      "verso": "Parce que cette égalité est justement ce que l'on cherche à vérifier ! On ne sait pas encore si elle est vraie ou fausse.\nIl faut obligatoirement présenter deux calculs séparés (« D'une part… » et « D'autre part… »).",
+      "astuce": "Le signe « $=$ » entre les deux membres n'apparaît qu'après avoir comparé les deux résultats."
+    },
+    {
+      "id": "fc-pyth-08",
+      "categorie": "Méthode",
+      "recto": "Dans ce triangle $BXZ$ ($9\\text{ cm}$, $12\\text{ cm}$, $15\\text{ cm}$), on a trouvé séparément $BZ^2 = 225$ et $BX^2 + XZ^2 = 225$. Comment rédiger la phrase de conclusion ?",
+      "svgRecto": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle BXZ de côtés 9 cm, 12 cm et 15 cm\"><polygon points=\"74.0,42.0 74.0,140.0 224.0,140.0\" fill=\"#FFFFFF\" stroke=\"none\"/><line x1=\"74.0\" y1=\"42.0\" x2=\"74.0\" y2=\"140.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"74.0\" y1=\"140.0\" x2=\"224.0\" y2=\"140.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"224.0\" y1=\"140.0\" x2=\"74.0\" y2=\"42.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"63.4\" y=\"33.4\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">B</text><text x=\"59.3\" y=\"153.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">X</text><text x=\"240.6\" y=\"149.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">Z</text><text x=\"47.0\" y=\"95.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">9 cm</text><text x=\"149.0\" y=\"161.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">12 cm</text><text x=\"161.3\" y=\"76.2\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">15 cm</text></svg>",
+      "verso": "On constate que $BZ^2 = BX^2 + XZ^2$.\nD'après la réciproque du théorème de Pythagore, le triangle $BXZ$ est rectangle en $X$.",
+      "astuce": "Trois éléments obligatoires : l'égalité constatée, le nom de la propriété (réciproque) et le sommet exact de l'angle droit ($X$)."
+    },
+    {
+      "id": "fc-pyth-09",
+      "categorie": "Méthode",
+      "recto": "Dans ce triangle $QWD$ ($6\\text{ cm}$, $7\\text{ cm}$, $10\\text{ cm}$), on a trouvé séparément $QD^2 = 100$ et $QW^2 + WD^2 = 85$. Comment rédiger la phrase de conclusion ?",
+      "svgRecto": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle QWD de côtés 6 cm, 7 cm et 10 cm\"><polygon points=\"156.0,38.0 64.0,142.0 236.0,142.0\" fill=\"#FFFFFF\" stroke=\"none\"/><line x1=\"156.0\" y1=\"38.0\" x2=\"64.0\" y2=\"142.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"64.0\" y1=\"142.0\" x2=\"236.0\" y2=\"142.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"236.0\" y1=\"142.0\" x2=\"156.0\" y2=\"38.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"157.0\" y=\"26.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">W</text><text x=\"47.7\" y=\"152.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">Q</text><text x=\"252.2\" y=\"152.8\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">D</text><text x=\"91.7\" y=\"77.8\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">6 cm</text><text x=\"215.8\" y=\"78.8\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">7 cm</text><text x=\"150.0\" y=\"163.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">10 cm</text></svg>",
+      "verso": "On constate que $QD^2 \\neq QW^2 + WD^2$.\nD'après la contraposée du théorème de Pythagore, le triangle $QWD$ n'est pas rectangle.",
+      "astuce": "Quand les deux résultats sont différents, on cite toujours la contraposée (jamais la réciproque)."
+    },
+    {
+      "id": "fc-pyth-10",
+      "categorie": "Piège",
+      "recto": "Quelle précaution indispensable faut-il prendre sur les unités avant de poser les calculs ?",
+      "verso": "Toutes les longueurs doivent impérativement être converties dans la même unité avant d'être comparées ou élevées au carré.",
+      "exemple": "Pour des côtés de $80\\text{ mm}$, $15\\text{ cm}$ et $0{,}17\\text{ m}$, on convertit d'abord tout en centimètres : $8\\text{ cm}$, $15\\text{ cm}$ et $17\\text{ cm}$."
+    },
+    {
+      "id": "fc-pyth-11",
+      "categorie": "Piège",
+      "recto": "Pourquoi ne faut-il jamais tester l'égalité de Pythagore avec une longueur arrondie ?",
+      "verso": "Parce qu'un arrondi modifie légèrement la valeur du carré et peut fausser la comparaison.\nIl faut toujours travailler avec les valeurs exactes des carrés.",
+      "exemple": "Si l'étape précédente donne exactement $HK^2 = 41$ (soit $HK \\approx 6{,}4$), on garde $HK^2 = 41$ au lieu de calculer $6{,}4^2 = 40{,}96$."
+    },
+    {
+      "id": "fc-pyth-12",
+      "categorie": "Méthode",
+      "recto": "Comment traduire la question « Cette tablette fixée sur un mur vertical est-elle bien horizontale ? » en problème de géométrie ?",
+      "svgRecto": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 182\" role=\"img\" aria-label=\"Tablette fixée sur un mur vertical avec barre de maintien\"><rect x=\"232\" y=\"22\" width=\"24\" height=\"142\" fill=\"#F1F5F9\" stroke=\"#1E293B\" stroke-width=\"1.8\" rx=\"2\"/><line x1=\"232\" y1=\"42\" x2=\"256\" y2=\"30\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/><line x1=\"232\" y1=\"74\" x2=\"256\" y2=\"62\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/><line x1=\"232\" y1=\"106\" x2=\"256\" y2=\"94\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/><line x1=\"232\" y1=\"138\" x2=\"256\" y2=\"126\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/><rect x=\"78\" y=\"42\" width=\"154\" height=\"10\" fill=\"#FDF2F4\" stroke=\"#1E293B\" stroke-width=\"1.8\"/><line x1=\"78\" y1=\"52\" x2=\"232\" y2=\"144\" stroke=\"#8B182C\" stroke-width=\"2.3\" stroke-linecap=\"round\"/><line x1=\"78\" y1=\"52\" x2=\"78\" y2=\"144\" stroke=\"#64748B\" stroke-width=\"1.3\" stroke-dasharray=\"4 3\"/><line x1=\"78\" y1=\"144\" x2=\"232\" y2=\"144\" stroke=\"#64748B\" stroke-width=\"1.3\" stroke-dasharray=\"4 3\"/><text x=\"274\" y=\"96\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#64748B\" transform=\"rotate(90 274 96)\">Mur vertical</text><text x=\"155\" y=\"32\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#1E293B\">45 cm</text><text x=\"46\" y=\"102\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">60 cm</text><text x=\"136\" y=\"114\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#8B182C\">75 cm</text></svg>",
+      "verso": "Comme le mur est vertical, la tablette est horizontale si et seulement si elle forme un angle droit avec le mur.\nOn vérifie donc si le triangle formé par le mur ($60\\text{ cm}$), la tablette ($45\\text{ cm}$) et la barre oblique ($75\\text{ cm}$) est rectangle.",
+      "astuce": "Mur droit, tablette horizontale, cadre d'équerre → on teste un angle droit !"
+    },
+    {
+      "id": "fc-pyth-13",
+      "categorie": "Méthode",
+      "recto": "Le cerf-volant $FGHK$ est un losange (4 côtés égaux à $35\\text{ cm}$) dont la diagonale $[FH]$ mesure $49\\text{ cm}$. Quelle démarche permet de savoir si c'est un carré ?",
+      "svgRecto": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 184\" role=\"img\" aria-label=\"Losange à quatre côtés égaux avec une diagonale\"><polygon points=\"150.0,26.0 242.0,92.0 150.0,158.0 58.0,92.0\" fill=\"#FFFFFF\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"150\" y1=\"26\" x2=\"150\" y2=\"158\" stroke=\"#8B182C\" stroke-width=\"2.1\" stroke-linecap=\"round\"/><line x1=\"196.9\" y1=\"53.5\" x2=\"191.1\" y2=\"61.6\" stroke=\"#1E293B\" stroke-width=\"1.5\"/><line x1=\"200.9\" y1=\"56.4\" x2=\"195.1\" y2=\"64.5\" stroke=\"#1E293B\" stroke-width=\"1.5\"/><line x1=\"200.9\" y1=\"127.6\" x2=\"195.1\" y2=\"119.5\" stroke=\"#1E293B\" stroke-width=\"1.5\"/><line x1=\"196.9\" y1=\"130.5\" x2=\"191.1\" y2=\"122.4\" stroke=\"#1E293B\" stroke-width=\"1.5\"/><line x1=\"103.1\" y1=\"130.5\" x2=\"108.9\" y2=\"122.4\" stroke=\"#1E293B\" stroke-width=\"1.5\"/><line x1=\"99.1\" y1=\"127.6\" x2=\"104.9\" y2=\"119.5\" stroke=\"#1E293B\" stroke-width=\"1.5\"/><line x1=\"99.1\" y1=\"56.4\" x2=\"104.9\" y2=\"64.5\" stroke=\"#1E293B\" stroke-width=\"1.5\"/><line x1=\"103.1\" y1=\"53.5\" x2=\"108.9\" y2=\"61.6\" stroke=\"#1E293B\" stroke-width=\"1.5\"/><text x=\"150\" y=\"17\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">F</text><text x=\"258\" y=\"97\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">G</text><text x=\"150\" y=\"174\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">H</text><text x=\"42\" y=\"97\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">K</text><text x=\"218\" y=\"142\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">35 cm</text><text x=\"176\" y=\"96\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#8B182C\">49 cm</text></svg>",
+      "verso": "Un losange est un carré dès qu'il possède un angle droit.\nOn teste donc le triangle $FGH$ (côtés $35\\text{ cm}$, $35\\text{ cm}$ et diagonale $49\\text{ cm}$) en comparant séparément $FH^2$ et $FG^2 + GH^2$.",
+      "astuce": "Losange + 1 angle droit = carré."
+    },
+    {
+      "id": "fc-pyth-14",
+      "categorie": "Piège",
+      "recto": "En logique, la réciproque d'une proposition mathématique vraie est-elle toujours vraie ?",
+      "verso": "Non ! Inverser la condition « Si » et la conclusion « alors » peut donner une proposition fausse.",
+      "exemple": "« Si un quadrilatère est un carré, alors il a $4$ côtés égaux » est vraie, mais sa réciproque « S'il a $4$ côtés égaux, alors c'est un carré » est fausse (cela peut être un losange sans angle droit)."
+    },
+    {
+      "id": "fc-pyth-15",
+      "categorie": "Piège",
+      "recto": "Dans un triangle $MNP$, on a vérifié que $NP^2 = MN^2 + MP^2$. Comment repérer immédiatement le sommet de l'angle droit sans se tromper ?",
+      "verso": "Le triangle $MNP$ est rectangle en $M$.\nC'est le sommet opposé au côté isolé $[NP]$ — et c'est la lettre qui apparaît deux fois dans la somme $MN^2 + MP^2$.",
+      "astuce": "La lettre répétée à droite ($MN^2 + MP^2$) indique toujours le sommet de l'angle droit !"
+    }
+  ]
+}

@@ -435,6 +435,68 @@
   margin-bottom: 22px;
 }
 
+.quiz-card .katex {
+  font-size: 1.03em;
+}
+
+.quiz-card .math-block {
+  display: block;
+  overflow-x: auto;
+  padding-block: 4px;
+}
+
+/* --- Cadre générique pour figures géométriques SVG (Quiz & Flashcards) --- */
+.geo-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 14px 10px;
+  border-radius: 14px;
+  background-color: #FAFBFD;
+  border: 1px solid var(--border-nav);
+}
+
+.geo-figure--quiz {
+  margin-top: -8px;
+  margin-bottom: 20px;
+}
+
+.geo-figure--fc {
+  padding: 10px 12px 8px;
+}
+
+.geo-figure-canvas {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.geo-figure-canvas svg {
+  width: 100%;
+  max-width: 340px;
+  max-height: 205px;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.geo-figure--fc .geo-figure-canvas svg {
+  max-width: 290px;
+  max-height: 162px;
+}
+
+.geo-figure-caption {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
 /* Choix QCM & Vrai / Faux */
 .quiz-options {
   display: flex;

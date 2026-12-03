@@ -7,13 +7,13 @@ import {
   renderLevelTabs,
   updateLevelTabsState,
   updateTypeFiltersState,
-} from './render.js?v=20261203-1';
-import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261203-1';
-import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261203-1';
-import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261203-1';
-import { createCommandPalette } from './search.js?v=20261203-1';
-import { hapticTap } from './haptics.js?v=20261203-1';
-import { showToast } from './toast.js?v=20261203-1';
+} from './render.js?v=20261203-2';
+import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261203-2';
+import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261203-2';
+import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261203-2';
+import { createCommandPalette } from './search.js?v=20261203-2';
+import { hapticTap } from './haptics.js?v=20261203-2';
+import { showToast } from './toast.js?v=20261203-2';
 
 const STORAGE_KEY = 'prisme_level';
 const DATA_URL = './data/ressources.json';
