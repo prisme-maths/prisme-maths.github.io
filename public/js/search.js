@@ -1,13 +1,19 @@
 /* Fenêtre de recherche globale (Command Palette) — 6e, 5e et 4e en temps réel */
 
-import { getDocTypeIcon, getTypeBadgeLabel, getTypePluralLabel } from './render.js?v=20261202-4';
-import { isDesktopPreview } from './preview.js?v=20261202-4';
-import { hapticTap } from './haptics.js?v=20261202-4';
+import { getDocTypeIcon, getTypeBadgeLabel, getTypePluralLabel } from './render.js?v=20261203-1';
+import { isDesktopPreview } from './preview.js?v=20261203-1';
+import { hapticTap } from './haptics.js?v=20261203-1';
 
 const ICONS = {
   chapter: `
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+    </svg>
+  `,
+  flashcards: `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="7" width="14" height="13" rx="2.5"></rect>
+      <path d="M7 7V5.5A2.5 2.5 0 0 1 9.5 3H19a2.5 2.5 0 0 1 2.5 2.5V15a2.5 2.5 0 0 1-2.5 2.5H17"></path>
     </svg>
   `,
   quiz: `
@@ -47,17 +53,36 @@ function buildSearchIndex(niveaux) {
       const docCount = chapitre.documents.length;
 
       // 1. Chapitre
+      const extras = [
+        chapitre.flashcards ? 'Flashcards' : null,
+        chapitre.quiz ? 'Quiz' : null,
+      ].filter(Boolean);
       entries.push({
         kind: 'chapter',
         niveau,
         chapitre,
         title: `CH. ${chapitre.numero} — ${chapitre.titre}`,
-        subtitle: `${docCount} ${docCount > 1 ? 'fiches' : 'fiche'}${chapitre.quiz ? ' · Quiz disponible' : ''}`,
+        subtitle: `${docCount} ${docCount > 1 ? 'fiches' : 'fiche'}${extras.length ? ` · ${extras.join(' & ')}` : ''}`,
         tag: 'Chapitre',
         searchText: normalizeText(`chapitre ${chapterBase}`),
       });
 
-      // 2. Quiz « Se tester » du chapitre
+      // 2. Flashcards du chapitre
+      if (chapitre.flashcards) {
+        entries.push({
+          kind: 'flashcards',
+          niveau,
+          chapitre,
+          title: `Flashcards — ${chapitre.titre}`,
+          subtitle: `CH. ${chapitre.numero} · Cartes mémoire · Notions essentielles du cours`,
+          tag: 'Flashcards',
+          searchText: normalizeText(
+            `flashcards flashcard cartes carte memoire reviser revision definitions cours ${chapterBase}`
+          ),
+        });
+      }
+
+      // 3. Quiz « Se tester » du chapitre
       if (chapitre.quiz) {
         entries.push({
           kind: 'quiz',
@@ -98,6 +123,7 @@ export function createCommandPalette({
   getActiveLevelId,
   onSelectChapter,
   onSelectDoc,
+  onSelectFlashcards,
   onSelectQuiz,
 }) {
   const triggerBtn = document.getElementById('search-trigger');
@@ -174,6 +200,19 @@ export function createCommandPalette({
           window.open(entry.doc.fichier, '_blank', 'noopener');
         }
         close({ restoreFocus: false });
+      }
+      return;
+    }
+
+    if (entry.kind === 'flashcards') {
+      if (event) event.preventDefault();
+      close({ restoreFocus: false });
+      if (typeof onSelectFlashcards === 'function') {
+        onSelectFlashcards({
+          niveau: entry.niveau,
+          chapitre: entry.chapitre,
+          triggerEl: triggerBtn,
+        });
       }
       return;
     }
@@ -287,6 +326,8 @@ export function createCommandPalette({
         if (isDoc) {
           iconWrap.dataset.type = entry.doc.type;
           iconWrap.innerHTML = getDocTypeIcon(entry.doc.type);
+        } else if (entry.kind === 'flashcards') {
+          iconWrap.innerHTML = ICONS.flashcards;
         } else if (entry.kind === 'quiz') {
           iconWrap.innerHTML = ICONS.quiz;
         } else {

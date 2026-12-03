@@ -7,12 +7,13 @@ import {
   renderLevelTabs,
   updateLevelTabsState,
   updateTypeFiltersState,
-} from './render.js?v=20261202-4';
-import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261202-4';
-import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261202-4';
-import { createCommandPalette } from './search.js?v=20261202-4';
-import { hapticTap } from './haptics.js?v=20261202-4';
-import { showToast } from './toast.js?v=20261202-4';
+} from './render.js?v=20261203-1';
+import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261203-1';
+import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261203-1';
+import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261203-1';
+import { createCommandPalette } from './search.js?v=20261203-1';
+import { hapticTap } from './haptics.js?v=20261203-1';
+import { showToast } from './toast.js?v=20261203-1';
 
 const STORAGE_KEY = 'prisme_level';
 const DATA_URL = './data/ressources.json';
@@ -36,7 +37,6 @@ const dom = {
   filterPill: document.getElementById('filter-pill'),
   levelHead: document.getElementById('level-head'),
   levelTitle: document.getElementById('level-title'),
-  levelStats: document.getElementById('level-stats'),
   chaptersContainer: document.getElementById('chapters-container'),
   searchTrigger: document.getElementById('search-trigger'),
   searchKbd: document.getElementById('search-kbd'),
@@ -49,6 +49,14 @@ const preview = createPdfPreview();
 const quiz = createQuizModule({
   onProgressChange: () => {
     refreshQuizProgressUI();
+  },
+});
+const flashcards = createFlashcardsModule({
+  onProgressChange: () => {
+    refreshFlashcardsProgressUI();
+  },
+  onOpenQuiz: (payload) => {
+    quiz.open(payload);
   },
 });
 
@@ -95,6 +103,12 @@ const commandPalette = createCommandPalette({
   },
   onSelectDoc: ({ niveau, chapitre, doc, triggerEl }) => {
     preview.open({ niveau, chapitre, doc, triggerEl });
+  },
+  onSelectFlashcards: ({ niveau, chapitre, triggerEl }) => {
+    if (state.activeLevelId !== niveau.id) {
+      selectLevel(niveau.id, { updateHash: true });
+    }
+    flashcards.open({ niveau, chapitre, triggerEl });
   },
   onSelectQuiz: ({ niveau, chapitre, triggerEl }) => {
     if (state.activeLevelId !== niveau.id) {
@@ -180,12 +194,48 @@ function findMatchesInOtherLevels() {
     .filter(Boolean);
 }
 
-function updateStats(chapitres) {
-  const chapterCount = chapitres.length;
-  const docCount = chapitres.reduce((sum, ch) => sum + ch.documents.length, 0);
-  const chLabel = chapterCount > 1 ? 'chapitres' : 'chapitre';
-  const docLabel = docCount > 1 ? 'fiches' : 'fiche';
-  dom.levelStats.textContent = `${chapterCount} ${chLabel} · ${docCount} ${docLabel}`;
+function refreshFlashcardsProgressUI() {
+  const bands = dom.chaptersContainer.querySelectorAll('.chapter-fc-band');
+  bands.forEach((band) => {
+    const url = band.dataset.flashcardsUrl;
+    if (!url) return;
+    const meta = getStoredFlashcardsProgress(url);
+    if (!meta) return;
+
+    const mastered = meta.mastered ?? 0;
+    const total = meta.total ?? 0;
+    const isDone = total > 0 && mastered >= total;
+
+    const badgeEl = band.querySelector('.chapter-fc-badge');
+    if (badgeEl) {
+      badgeEl.textContent =
+        total > 0
+          ? `${mastered} / ${total} maîtrisées`
+          : mastered > 0
+            ? `${mastered} maîtrisées`
+            : 'Cartes mémoire';
+      badgeEl.classList.toggle('is-done', isDone);
+    }
+
+    const existingTrack = band.querySelector('.chapter-fc-progress');
+    if (mastered > 0 && total > 0) {
+      const ratio = Math.min(1, mastered / total);
+      let barFill = band.querySelector('.chapter-fc-progress-fill');
+      if (!barFill) {
+        const track = document.createElement('div');
+        track.className = 'chapter-fc-progress';
+        track.setAttribute('aria-hidden', 'true');
+        barFill = document.createElement('div');
+        barFill.className = 'chapter-fc-progress-fill';
+        track.appendChild(barFill);
+        band.appendChild(track);
+      }
+      barFill.classList.toggle('is-done', isDone);
+      barFill.style.setProperty('--fc-ratio', String(ratio));
+    } else if (existingTrack) {
+      existingTrack.remove();
+    }
+  });
 }
 
 function refreshQuizProgressUI() {
@@ -251,7 +301,6 @@ function renderActiveView({ instantPill = false, instantFilterPill = false, anim
   );
 
   const filteredChapters = filterChapitres(niveau, state.activeType);
-  updateStats(filteredChapters);
 
   const otherLevelMatches = filteredChapters.length === 0 ? findMatchesInOtherLevels() : [];
 
@@ -261,8 +310,13 @@ function renderActiveView({ instantPill = false, instantFilterPill = false, anim
     query: '',
     activeType: state.activeType,
     otherLevelMatches,
+    getFlashcardsMeta: getStoredFlashcardsProgress,
     getQuizMeta: getStoredQuizProgress,
     onPreview: handleDocumentPreview,
+    onStartFlashcards: (payload) => {
+      hapticTap();
+      flashcards.open(payload);
+    },
     onStartQuiz: (payload) => {
       quiz.open(payload);
     },
@@ -319,6 +373,12 @@ function setupKeyboardShortcuts() {
         return;
       }
 
+      if (flashcards.isOpen()) {
+        event.preventDefault();
+        flashcards.close();
+        return;
+      }
+
       if (quiz.isOpen()) {
         event.preventDefault();
         quiz.close();
@@ -334,7 +394,7 @@ function setupKeyboardShortcuts() {
 
     // Cmd+K ou Ctrl+K pour ouvrir / fermer la fenêtre de recherche globale
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-      if (quiz.isOpen()) return;
+      if (quiz.isOpen() || flashcards.isOpen()) return;
       event.preventDefault();
       if (commandPalette.isOpen()) {
         commandPalette.close();
@@ -351,7 +411,7 @@ function setupKeyboardShortcuts() {
       if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.isContentEditable) {
         return;
       }
-      if (preview.isOpen() || quiz.isOpen() || commandPalette.isOpen()) return;
+      if (preview.isOpen() || quiz.isOpen() || flashcards.isOpen() || commandPalette.isOpen()) return;
 
       event.preventDefault();
       commandPalette.open({ triggerEl: dom.searchTrigger });
@@ -491,6 +551,15 @@ async function init() {
   }
 
   renderActiveView({ instantPill: true, instantFilterPill: true });
+
+  // Précharge discrètement les tailles des paquets de flashcards pour afficher « 0 / 16 maîtrisées » d'emblée
+  state.niveaux.forEach((niveau) => {
+    niveau.chapitres.forEach((ch) => {
+      if (ch.flashcards) {
+        flashcards.prefetchDeck(ch.flashcards);
+      }
+    });
+  });
 }
 
 init();

@@ -255,24 +255,6 @@ body.drawer-open .page-shell {
   transition: color 360ms var(--ease-color);
 }
 
-.level-stats {
-  display: inline-flex;
-  align-items: center;
-  height: 28px;
-  padding-inline: 11px;
-  border-radius: var(--radius-pill);
-  background-color: rgba(255, 255, 255, 0.72);
-  border: 1px solid var(--accent-border);
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  font-weight: 500;
-  color: var(--accent-tint-text);
-  font-variant-numeric: tabular-nums;
-  transition:
-    border-color 360ms var(--ease-color),
-    color 360ms var(--ease-color);
-}
-
 /* Barre unique : filtres + recherche */
 .toolbar {
   display: flex;

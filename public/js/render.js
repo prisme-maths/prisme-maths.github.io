@@ -31,6 +31,12 @@ const ICONS = {
       <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
     </svg>
   `,
+  flashcards: `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="7" width="14" height="13" rx="2.5"></rect>
+      <path d="M7 7V5.5A2.5 2.5 0 0 1 9.5 3H19a2.5 2.5 0 0 1 2.5 2.5V15a2.5 2.5 0 0 1-2.5 2.5H17"></path>
+    </svg>
+  `,
   docCours: `
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
@@ -212,8 +218,10 @@ export function renderChapters(
     query,
     activeType,
     otherLevelMatches,
+    getFlashcardsMeta,
     getQuizMeta,
     onPreview,
+    onStartFlashcards,
     onStartQuiz,
     onResetFilters,
     onSwitchLevel,
@@ -277,6 +285,63 @@ export function renderChapters(
     });
 
     body.appendChild(list);
+
+    // Encart sobre « Flashcards » (au-dessus de « Entraînement interactif »)
+    if (chapitre.flashcards && typeof onStartFlashcards === 'function') {
+      const fcMeta =
+        typeof getFlashcardsMeta === 'function' ? getFlashcardsMeta(chapitre.flashcards) : null;
+      const band = document.createElement('div');
+      band.className = 'chapter-fc-band';
+      band.dataset.flashcardsUrl = chapitre.flashcards;
+
+      const mastered = fcMeta?.mastered ?? 0;
+      const total = fcMeta?.total ?? 0;
+      const isDone = total > 0 && mastered >= total;
+      const badgeText =
+        total > 0
+          ? `${mastered} / ${total} maîtrisées`
+          : mastered > 0
+            ? `${mastered} maîtrisées`
+            : 'Cartes mémoire';
+      const ratio = total > 0 ? Math.min(1, mastered / total) : 0;
+
+      const row = document.createElement('div');
+      row.className = 'chapter-fc-row';
+
+      const info = document.createElement('div');
+      info.className = 'chapter-fc-info';
+      info.innerHTML = `
+        <span class="chapter-fc-icon" aria-hidden="true">${ICONS.flashcards}</span>
+        <div class="chapter-fc-copy">
+          <div class="chapter-fc-heading">
+            <span class="chapter-fc-title">Flashcards</span>
+            <span class="chapter-fc-badge ${isDone ? 'is-done' : ''}">${badgeText}</span>
+          </div>
+          <span class="chapter-fc-sub">Notions essentielles du cours</span>
+        </div>
+      `;
+
+      const fcBtn = document.createElement('button');
+      fcBtn.type = 'button';
+      fcBtn.className = 'fc-launch-btn';
+      fcBtn.innerHTML = `<span>Réviser</span>${ICONS.arrowRight}`;
+      fcBtn.addEventListener('click', () => {
+        onStartFlashcards({ niveau, chapitre, triggerEl: fcBtn });
+      });
+
+      row.append(info, fcBtn);
+      band.appendChild(row);
+
+      if (mastered > 0 && total > 0) {
+        const progressTrack = document.createElement('div');
+        progressTrack.className = 'chapter-fc-progress';
+        progressTrack.setAttribute('aria-hidden', 'true');
+        progressTrack.innerHTML = `<div class="chapter-fc-progress-fill ${isDone ? 'is-done' : ''}" style="--fc-ratio: ${ratio}"></div>`;
+        band.appendChild(progressTrack);
+      }
+
+      body.appendChild(band);
+    }
 
     // Encart « Entraînement interactif » aligné sur 1 ligne + barre de progression
     if (chapitre.quiz && typeof onStartQuiz === 'function') {

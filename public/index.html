@@ -10,14 +10,17 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="PRISME">
   <title>PRISME</title>
-  <link rel="manifest" href="./manifest.webmanifest?v=20261202-5">
-  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261202-5">
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png?v=20261202-5">
-  <link rel="stylesheet" href="./css/fonts.css?v=20261202-4">
-  <link rel="stylesheet" href="./css/tokens.css?v=20261202-4">
-  <link rel="stylesheet" href="./css/layout.css?v=20261202-5">
-  <link rel="stylesheet" href="./css/components.css?v=20261202-4">
-  <link rel="stylesheet" href="./css/quiz.css?v=20261202-4">
+  <link rel="manifest" href="./manifest.webmanifest?v=20261203-1">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261203-1">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png?v=20261203-1">
+  <link rel="stylesheet" href="./css/fonts.css?v=20261203-1">
+  <link rel="stylesheet" href="./assets/vendor/katex/katex.min.css?v=20261203-1">
+  <link rel="stylesheet" href="./css/tokens.css?v=20261203-1">
+  <link rel="stylesheet" href="./css/layout.css?v=20261203-1">
+  <link rel="stylesheet" href="./css/components.css?v=20261203-1">
+  <link rel="stylesheet" href="./css/quiz.css?v=20261203-1">
+  <link rel="stylesheet" href="./css/flashcards.css?v=20261203-1">
+  <script defer src="./assets/vendor/katex/katex.min.js?v=20261203-1"></script>
 </head>
 <body>
   <div class="ambient-layer" aria-hidden="true">
@@ -67,10 +70,9 @@
 
     <main class="main-content" id="main-content">
       <div class="container">
-        <!-- Titre sobre du niveau + compteur texte discret -->
+        <!-- Titre sobre du niveau -->
         <div class="level-head" id="level-head">
           <h2 class="level-title" id="level-title">Sixième</h2>
-          <span class="level-stats" id="level-stats" aria-live="polite"></span>
         </div>
 
         <!-- Barre horizontale unique : filtres + déclencheur de recherche globale -->
@@ -133,7 +135,7 @@
           aria-expanded="true"
           aria-controls="cmd-body"
           aria-autocomplete="list"
-          placeholder="Chapitre, fiche PDF ou quiz (6e, 5e, 4e)…"
+          placeholder="Chapitre, fiche PDF, flashcards ou quiz…"
           autocomplete="off"
           spellcheck="false"
         >
@@ -250,9 +252,44 @@
     </div>
   </div>
 
+  <!-- Modale « Flashcards » -->
+  <div class="fc-overlay" id="fc-overlay" aria-hidden="true">
+    <div
+      class="fc-dialog"
+      id="fc-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="fc-title"
+      tabindex="-1"
+    >
+      <header class="fc-header">
+        <div class="quiz-heading">
+          <span class="quiz-kicker" id="fc-kicker"></span>
+          <h3 class="quiz-title" id="fc-title"></h3>
+        </div>
+
+        <div class="quiz-header-right">
+          <span class="quiz-counter" id="fc-counter" aria-live="polite"></span>
+          <button type="button" class="drawer-close" id="fc-close" aria-label="Fermer les flashcards (Échap)" title="Fermer (Échap)">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="quiz-progress-track" aria-hidden="true">
+          <div class="quiz-progress-fill" id="fc-progress-fill"></div>
+        </div>
+      </header>
+
+      <div class="fc-body" id="fc-body"></div>
+    </div>
+  </div>
+
   <!-- Conteneur de notification Toast -->
   <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./js/app.js?v=20261202-4"></script>
+  <script type="module" src="./js/app.js?v=20261203-1"></script>
 </body>
 </html>

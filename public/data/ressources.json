@@ -99,6 +99,7 @@
           "numero": "03",
           "titre": "Divisibilité et nombres premiers",
           "motsCles": ["divisibilité", "nombres premiers", "décomposition", "facteurs premiers", "arithmétique"],
+          "flashcards": "./data/flashcards/4eme-divisibilite.json",
           "quiz": "./data/quizzes/4eme-divisibilite.json",
           "documents": [
             {

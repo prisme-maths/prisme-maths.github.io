@@ -1,0 +1,113 @@
+{
+  "id": "4eme-divisibilite",
+  "niveau": "4eme",
+  "chapitreNumero": "03",
+  "chapitreTitre": "Divisibilité et nombres premiers",
+  "cartes": [
+    {
+      "id": "fc-div-01",
+      "categorie": "Définition",
+      "recto": "Si $42 = 6 \\times 7$, quelles sont les trois façons de décrire ce lien avec le vocabulaire du cours ?",
+      "verso": "On peut dire que :\n• $42$ est divisible par $6$ (et par $7$) ;\n• $6$ et $7$ sont des diviseurs de $42$ ;\n• $42$ est un multiple de $6$ (et de $7$).",
+      "exemple": "De même, comme $1\\,512 = 36 \\times 42$, $1\\,512$ est un multiple de $36$ et de $42$, et $36$ et $42$ sont des diviseurs de $1\\,512$."
+    },
+    {
+      "id": "fc-div-02",
+      "categorie": "Définition",
+      "recto": "Comment reconnaît-on qu'un entier $a$ est divisible par un entier $b$ non nul grâce à la division euclidienne ?",
+      "verso": "Un entier $a$ est divisible par $b$ lorsque le reste de la division euclidienne de $a$ par $b$ est nul ($r = 0$).",
+      "exemple": "$72 = 8 \\times 9 + 0$, donc le reste vaut $0$ : $72$ est divisible par $8$."
+    },
+    {
+      "id": "fc-div-03",
+      "categorie": "Critère",
+      "recto": "Quels sont les critères de divisibilité par $2$, par $5$ et par $10$ ?",
+      "verso": "On regarde le chiffre des unités :\n• par $2$ : il se termine par $0, 2, 4, 6$ ou $8$ (nombre pair) ;\n• par $5$ : il se termine par $0$ ou $5$ ;\n• par $10$ : il se termine par $0$.",
+      "exemple": "$45\\,324$ se termine par $4$ : il est divisible par $2$, mais ni par $5$ ni par $10$."
+    },
+    {
+      "id": "fc-div-04",
+      "categorie": "Critère",
+      "recto": "Quels sont les critères de divisibilité par $3$ et par $9$ ?",
+      "verso": "• Par $3$ : la somme de ses chiffres est un multiple de $3$.\n• Par $9$ : la somme de ses chiffres est un multiple de $9$.",
+      "exemple": "Pour $45\\,324$ : $4 + 5 + 3 + 2 + 4 = 18$, multiple de $3$ et de $9$, donc $45\\,324$ est divisible par $3$ et par $9$."
+    },
+    {
+      "id": "fc-div-05",
+      "categorie": "Critère",
+      "recto": "Quel est le critère de divisibilité par $4$ ?",
+      "verso": "Un entier est divisible par $4$ si le nombre formé par ses deux derniers chiffres est divisible par $4$.",
+      "exemple": "Dans $1\\,236$, les deux derniers chiffres forment $36 = 4 \\times 9$ : donc $1\\,236$ est divisible par $4$."
+    },
+    {
+      "id": "fc-div-06",
+      "categorie": "Piège",
+      "recto": "Tout nombre divisible par $3$ est-il divisible par $9$ ? Et inversement ?",
+      "verso": "• Tout nombre divisible par $9$ est toujours divisible par $3$ (car $9 = 3 \\times 3$).\n• L'inverse est faux : un nombre peut être divisible par $3$ sans être divisible par $9$.",
+      "exemple": "$15$ est divisible par $3$ ($1 + 5 = 6$), mais pas par $9$."
+    },
+    {
+      "id": "fc-div-07",
+      "categorie": "Définition",
+      "recto": "Quelle est la définition rigoureuse d'un nombre premier ?",
+      "verso": "Un nombre entier naturel est dit premier s'il possède exactement deux diviseurs distincts : $1$ et lui-même.",
+      "exemple": "$13$ est premier (diviseurs : $1$ et $13$), mais $21$ ne l'est pas (diviseurs : $1 ; 3 ; 7 ; 21$)."
+    },
+    {
+      "id": "fc-div-08",
+      "categorie": "Piège",
+      "recto": "Pourquoi les nombres $0$ et $1$ ne sont-ils pas des nombres premiers ?",
+      "verso": "• $1$ n'est pas premier car il n'a qu'un seul diviseur (lui-même).\n• $0$ n'est pas premier car il possède une infinité de diviseurs (tout entier non nul divise $0$).",
+      "astuce": "Retiens le mot-clé : exactement deux diviseurs distincts."
+    },
+    {
+      "id": "fc-div-09",
+      "categorie": "Piège",
+      "recto": "Le nombre $2$ est-il premier ? Existe-t-il d'autres nombres premiers pairs ?",
+      "verso": "Oui, $2$ est le seul nombre premier pair : ses deux seuls diviseurs sont $1$ et $2$.\nTout autre nombre pair est divisible par $2$ et possède donc au moins trois diviseurs.",
+      "exemple": "$4$ a pour diviseurs $1 ; 2 ; 4$, donc il n'est pas premier."
+    },
+    {
+      "id": "fc-div-10",
+      "categorie": "Repère",
+      "recto": "Quels sont les $10$ nombres premiers inférieurs à $30$ à retenir par cœur ?",
+      "verso": "$$2 - 3 - 5 - 7 - 11 - 13 - 17 - 19 - 23 - 29$$",
+      "astuce": "Il existe $25$ nombres premiers inférieurs à $100$ (le plus grand est $97$)."
+    },
+    {
+      "id": "fc-div-11",
+      "categorie": "Piège",
+      "recto": "Pourquoi $51$, $57$ et $87$ ne sont-ils pas des nombres premiers ?",
+      "verso": "Ils sont tous divisibles par $3$ (la somme de leurs chiffres est un multiple de $3$) :\n• $51 = 3 \\times 17$ ($5 + 1 = 6$)\n• $57 = 3 \\times 19$ ($5 + 7 = 12$)\n• $87 = 3 \\times 29$ ($8 + 7 = 15$)",
+      "astuce": "Face à un nombre impair suspect, teste toujours d'abord la divisibilité par $3$."
+    },
+    {
+      "id": "fc-div-12",
+      "categorie": "Propriété",
+      "recto": "Quelle propriété fondamentale concerne la décomposition de tout entier supérieur ou égal à $2$ non premier ?",
+      "verso": "Tout nombre entier supérieur ou égal à $2$ non premier se décompose de façon unique (à l'ordre des facteurs près) en un produit de facteurs premiers.",
+      "exemple": "$60 = 2 \\times 2 \\times 3 \\times 5$."
+    },
+    {
+      "id": "fc-div-13",
+      "categorie": "Méthode",
+      "recto": "Quelle est la méthode pour décomposer un entier en produit de facteurs premiers ?",
+      "verso": "On teste successivement la divisibilité par les nombres premiers dans l'ordre croissant ($2, 3, 5, 7, 11\\ldots$) tant que c'est possible, jusqu'à n'obtenir que des facteurs premiers.",
+      "exemple": "$360 = 2 \\times 180 = 2 \\times 2 \\times 90 = 2 \\times 2 \\times 2 \\times 45 = 2 \\times 2 \\times 2 \\times 3 \\times 3 \\times 5$."
+    },
+    {
+      "id": "fc-div-14",
+      "categorie": "Définition",
+      "recto": "Quand dit-on qu'une fraction est irréductible ?",
+      "verso": "Une fraction est irréductible lorsque son numérateur et son dénominateur n'ont aucun diviseur commun autre que $1$ (on ne peut plus la simplifier).",
+      "exemple": "$\\dfrac{14}{11}$ est irréductible, alors que $\\dfrac{15}{21}$ peut encore être simplifiée par $3$."
+    },
+    {
+      "id": "fc-div-15",
+      "categorie": "Méthode",
+      "recto": "Comment rendre une fraction irréductible grâce aux facteurs premiers ?",
+      "verso": "1. On décompose le numérateur et le dénominateur en produit de facteurs premiers.\n2. On simplifie par tous les facteurs communs aux deux termes.",
+      "exemple": "$\\dfrac{504}{396} = \\dfrac{2 \\times 2 \\times 2 \\times 3 \\times 3 \\times 7}{2 \\times 2 \\times 3 \\times 3 \\times 11} = \\dfrac{2 \\times 7}{11} = \\dfrac{14}{11}$."
+    }
+  ]
+}
