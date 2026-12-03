@@ -78,7 +78,9 @@
         {
           "numero": "04",
           "titre": "Proportionnalité",
-          "motsCles": ["proportionnalité", "tableau", "coefficient", "pourcentages", "échelle"],
+          "motsCles": ["proportionnalité", "tableau", "coefficient", "linéarité", "proportion", "pourcentages", "échelle", "graphique", "vitesse"],
+          "flashcards": "./data/flashcards/5eme-proportionnalite.json",
+          "quiz": "./data/quizzes/5eme-proportionnalite.json",
           "documents": [
             {
               "titre": "Leçon — Proportionnalité",
