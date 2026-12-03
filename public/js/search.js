@@ -1,8 +1,8 @@
 /* Fenêtre de recherche globale (Command Palette) — 6e, 5e et 4e en temps réel */
 
-import { getDocTypeIcon, getTypeBadgeLabel, getTypePluralLabel } from './render.js?v=20261203-2';
-import { isDesktopPreview } from './preview.js?v=20261203-2';
-import { hapticTap } from './haptics.js?v=20261203-2';
+import { getDocTypeIcon, getTypeBadgeLabel, getTypePluralLabel } from './render.js?v=20261203-3';
+import { isDesktopPreview } from './preview.js?v=20261203-3';
+import { hapticTap } from './haptics.js?v=20261203-3';
 
 const ICONS = {
   chapter: `
@@ -127,6 +127,7 @@ export function createCommandPalette({
   onSelectQuiz,
 }) {
   const triggerBtn = document.getElementById('search-trigger');
+  const navTriggerBtn = document.getElementById('nav-search-trigger');
   const overlay = document.getElementById('cmd-overlay');
   const dialog = document.getElementById('cmd-dialog');
   const input = document.getElementById('cmd-input');
@@ -413,6 +414,7 @@ export function createCommandPalette({
     overlay.classList.add('is-open');
     overlay.setAttribute('aria-hidden', 'false');
     if (triggerBtn) triggerBtn.setAttribute('aria-expanded', 'true');
+    if (navTriggerBtn) navTriggerBtn.setAttribute('aria-expanded', 'true');
 
     window.requestAnimationFrame(() => {
       input.focus({ preventScroll: true });
@@ -427,6 +429,7 @@ export function createCommandPalette({
     overlay.classList.remove('is-open');
     overlay.setAttribute('aria-hidden', 'true');
     if (triggerBtn) triggerBtn.setAttribute('aria-expanded', 'false');
+    if (navTriggerBtn) navTriggerBtn.setAttribute('aria-expanded', 'false');
 
     if (restoreFocus && lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
       lastTriggerEl.focus({ preventScroll: true });
@@ -438,6 +441,12 @@ export function createCommandPalette({
   if (triggerBtn) {
     triggerBtn.addEventListener('click', () => {
       open({ triggerEl: triggerBtn });
+    });
+  }
+
+  if (navTriggerBtn) {
+    navTriggerBtn.addEventListener('click', () => {
+      open({ triggerEl: navTriggerBtn });
     });
   }
 

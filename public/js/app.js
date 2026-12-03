@@ -1,24 +1,27 @@
-/* Logique applicative principale — Prisme */
+/* Logique applicative principale — PRISME (Accueil, Classes & Transitions flou fondu) */
 
 import {
   DOC_TYPES,
   initTypeFilters,
   renderChapters,
+  renderHomeCards,
   renderLevelTabs,
   updateLevelTabsState,
   updateTypeFiltersState,
-} from './render.js?v=20261203-2';
-import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261203-2';
-import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261203-2';
-import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261203-2';
-import { createCommandPalette } from './search.js?v=20261203-2';
-import { hapticTap } from './haptics.js?v=20261203-2';
-import { showToast } from './toast.js?v=20261203-2';
+} from './render.js?v=20261203-3';
+import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261203-3';
+import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261203-3';
+import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261203-3';
+import { createCommandPalette } from './search.js?v=20261203-3';
+import { hapticTap } from './haptics.js?v=20261203-3';
+import { showToast } from './toast.js?v=20261203-3';
 
-const STORAGE_KEY = 'prisme_level';
 const DATA_URL = './data/ressources.json';
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+const EXIT_TRANSITION_MS = 120;
 
-const LEVEL_THEME_COLORS = {
+const THEME_COLORS = {
+  home: '#F7F8FA',
   '6eme': '#E8F0FA',
   '5eme': '#E7F3EC',
   '4eme': '#F9EBEF',
@@ -26,17 +29,26 @@ const LEVEL_THEME_COLORS = {
 
 const state = {
   niveaux: [],
-  activeLevelId: '6eme',
+  view: 'home', // 'home' | 'level'
+  activeLevelId: null,
   activeType: 'tous',
 };
 
 const dom = {
+  brandHomeLink: document.getElementById('brand-home-link'),
+  navSearchTrigger: document.getElementById('nav-search-trigger'),
+  navSearchKbd: document.getElementById('nav-search-kbd'),
   levelTabs: document.getElementById('level-tabs'),
   levelPill: document.getElementById('level-pill'),
   typeFilters: document.getElementById('type-filters'),
   filterPill: document.getElementById('filter-pill'),
+  homeView: document.getElementById('home-view'),
+  homeHead: document.getElementById('home-head'),
+  homeLevelsGrid: document.getElementById('home-levels-grid'),
+  levelView: document.getElementById('level-view'),
   levelHead: document.getElementById('level-head'),
   levelTitle: document.getElementById('level-title'),
+  levelToolbar: document.getElementById('level-toolbar'),
   chaptersContainer: document.getElementById('chapters-container'),
   searchTrigger: document.getElementById('search-trigger'),
   searchKbd: document.getElementById('search-kbd'),
@@ -61,6 +73,23 @@ const flashcards = createFlashcardsModule({
 });
 
 let highlightTimer = null;
+let transitionTimer = null;
+let transitionToken = 0;
+
+function prefersReducedMotion() {
+  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
+
+function getActiveSearchTrigger() {
+  return state.view === 'home' ? dom.navSearchTrigger : dom.searchTrigger;
+}
+
+function replayAnimation(el, className) {
+  if (!el) return;
+  el.classList.remove(className);
+  void el.offsetWidth;
+  el.classList.add(className);
+}
 
 function highlightChapterCard(levelId, chapterNum) {
   const key = `${levelId}-${chapterNum}`;
@@ -68,7 +97,7 @@ function highlightChapterCard(levelId, chapterNum) {
     const card = dom.chaptersContainer.querySelector(`.chapter-card[data-chapter-key="${key}"]`);
     if (!card) return;
 
-    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    card.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
     card.classList.remove('is-highlighted');
     void card.offsetWidth;
     card.classList.add('is-highlighted');
@@ -82,9 +111,9 @@ function highlightChapterCard(levelId, chapterNum) {
 
 const commandPalette = createCommandPalette({
   getNiveaux: () => state.niveaux,
-  getActiveLevelId: () => state.activeLevelId,
+  getActiveLevelId: () => (state.view === 'level' ? state.activeLevelId : null),
   onSelectChapter: ({ niveau, chapitre }) => {
-    const switching = state.activeLevelId !== niveau.id;
+    const switching = state.view !== 'level' || state.activeLevelId !== niveau.id;
     const needsResetType =
       state.activeType !== 'tous' &&
       !chapitre.documents.some((doc) => doc.type === state.activeType);
@@ -94,9 +123,9 @@ const commandPalette = createCommandPalette({
     }
 
     if (switching) {
-      selectLevel(niveau.id, { updateHash: true });
+      navigateToLevel(niveau.id, { pushHistory: true, animateExit: false });
     } else if (needsResetType) {
-      renderActiveView({ instantPill: true });
+      renderLevelContent({ instantPill: true, animateEnter: false });
     }
 
     highlightChapterCard(niveau.id, chapitre.numero);
@@ -105,48 +134,33 @@ const commandPalette = createCommandPalette({
     preview.open({ niveau, chapitre, doc, triggerEl });
   },
   onSelectFlashcards: ({ niveau, chapitre, triggerEl }) => {
-    if (state.activeLevelId !== niveau.id) {
-      selectLevel(niveau.id, { updateHash: true });
+    if (state.view !== 'level' || state.activeLevelId !== niveau.id) {
+      navigateToLevel(niveau.id, { pushHistory: true, animateExit: false });
     }
     flashcards.open({ niveau, chapitre, triggerEl });
   },
   onSelectQuiz: ({ niveau, chapitre, triggerEl }) => {
-    if (state.activeLevelId !== niveau.id) {
-      selectLevel(niveau.id, { updateHash: true });
+    if (state.view !== 'level' || state.activeLevelId !== niveau.id) {
+      navigateToLevel(niveau.id, { pushHistory: true, animateExit: false });
     }
     quiz.open({ niveau, chapitre, triggerEl });
   },
 });
 
-function readStoredLevel() {
-  try {
-    return window.localStorage.getItem(STORAGE_KEY);
-  } catch {
-    return null;
-  }
-}
-
-function writeStoredLevel(levelId) {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, levelId);
-  } catch {
-    // Stockage local indisponible
-  }
-}
-
 function getLevelFromHash(validIds) {
   const hash = window.location.hash.replace(/^#/, '').trim().toLowerCase();
+  if (!hash || hash === 'accueil') return null;
   return validIds.has(hash) ? hash : null;
 }
 
 function getActiveNiveau() {
-  return state.niveaux.find((n) => n.id === state.activeLevelId) || state.niveaux[0];
+  return state.niveaux.find((n) => n.id === state.activeLevelId) || null;
 }
 
-function updateThemeColor(levelId) {
+function updateThemeColor(key) {
   const meta = dom.themeColorMeta || document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute('content', LEVEL_THEME_COLORS[levelId] || '#F7F8FA');
+    meta.setAttribute('content', THEME_COLORS[key] || THEME_COLORS.home);
   }
 }
 
@@ -195,6 +209,7 @@ function findMatchesInOtherLevels() {
 }
 
 function refreshFlashcardsProgressUI() {
+  if (state.view !== 'level') return;
   const bands = dom.chaptersContainer.querySelectorAll('.chapter-fc-band');
   bands.forEach((band) => {
     const url = band.dataset.flashcardsUrl;
@@ -239,6 +254,7 @@ function refreshFlashcardsProgressUI() {
 }
 
 function refreshQuizProgressUI() {
+  if (state.view !== 'level') return;
   const niveau = getActiveNiveau();
   if (!niveau) return;
 
@@ -271,20 +287,70 @@ function refreshQuizProgressUI() {
   });
 }
 
-function renderActiveView({ instantPill = false, instantFilterPill = false, animateHeading = false } = {}) {
+/**
+ * Exécute un très bref flou fondu de sortie (~120ms) sur la vue courante avant d'afficher la suivante.
+ * Annule proprement toute transition en cours si l'utilisateur clique rapidement.
+ */
+function runViewTransition(applyNextView, { animateExit = true } = {}) {
+  transitionToken += 1;
+  const currentToken = transitionToken;
+  window.clearTimeout(transitionTimer);
+
+  dom.homeView.classList.remove('is-exiting');
+  dom.levelView.classList.remove('is-exiting');
+
+  const activeStage = !dom.homeView.hidden ? dom.homeView : !dom.levelView.hidden ? dom.levelView : null;
+
+  if (!animateExit || !activeStage || prefersReducedMotion()) {
+    applyNextView();
+    return;
+  }
+
+  activeStage.classList.add('is-exiting');
+  transitionTimer = window.setTimeout(() => {
+    if (currentToken !== transitionToken) return;
+    dom.homeView.classList.remove('is-exiting');
+    dom.levelView.classList.remove('is-exiting');
+    applyNextView();
+  }, EXIT_TRANSITION_MS);
+}
+
+function renderHomeContent({ animateEnter = true } = {}) {
+  document.documentElement.dataset.level = 'home';
+  document.title = 'PRISME — Mathématiques au collège';
+  updateThemeColor('home');
+
+  dom.levelView.hidden = true;
+  dom.homeView.hidden = false;
+
+  renderHomeCards(dom.homeLevelsGrid, state.niveaux, (levelId) => {
+    hapticTap();
+    navigateToLevel(levelId, { pushHistory: true, animateExit: true });
+  });
+
+  if (animateEnter) {
+    replayAnimation(dom.homeHead, 'is-entering');
+  }
+}
+
+function renderLevelContent({ instantPill = false, instantFilterPill = false, animateEnter = false } = {}) {
   const niveau = getActiveNiveau();
   if (!niveau) return;
 
   document.documentElement.dataset.level = niveau.id;
+  document.title = `${niveau.nomComplet} — PRISME`;
   updateThemeColor(niveau.id);
+
+  dom.homeView.hidden = true;
+  dom.levelView.hidden = false;
+
   updateLevelTabsState(dom.levelTabs, dom.levelPill, niveau.id, instantPill);
 
   dom.levelTitle.textContent = niveau.nomComplet;
 
-  if (animateHeading && dom.levelHead) {
-    dom.levelHead.classList.remove('is-animating');
-    void dom.levelHead.offsetWidth;
-    dom.levelHead.classList.add('is-animating');
+  if (animateEnter) {
+    replayAnimation(dom.levelHead, 'is-animating');
+    replayAnimation(dom.levelToolbar, 'is-animating');
   }
 
   const counts = computeTypeCounts(niveau);
@@ -301,7 +367,6 @@ function renderActiveView({ instantPill = false, instantFilterPill = false, anim
   );
 
   const filteredChapters = filterChapitres(niveau, state.activeType);
-
   const otherLevelMatches = filteredChapters.length === 0 ? findMatchesInOtherLevels() : [];
 
   renderChapters(dom.chaptersContainer, {
@@ -323,11 +388,11 @@ function renderActiveView({ instantPill = false, instantFilterPill = false, anim
     onResetFilters: () => {
       hapticTap();
       state.activeType = 'tous';
-      renderActiveView({ instantPill: true });
+      renderLevelContent({ instantPill: true, animateEnter: false });
     },
     onSwitchLevel: (levelId) => {
       hapticTap();
-      selectLevel(levelId, { updateHash: true });
+      navigateToLevel(levelId, { pushHistory: true, animateExit: true });
     },
   });
 }
@@ -345,23 +410,86 @@ function handleDocumentPreview(event, payload) {
   preview.open(payload);
 }
 
-function selectLevel(levelId, { updateHash = true, instantPill = false } = {}) {
-  if (!state.niveaux.some((n) => n.id === levelId)) return;
+function navigateToHome({ pushHistory = true, animateExit = true } = {}) {
+  const alreadyHome = state.view === 'home' && !dom.homeView.hidden;
 
-  state.activeLevelId = levelId;
-  writeStoredLevel(levelId);
+  state.view = 'home';
+  state.activeLevelId = null;
 
-  if (updateHash && window.location.hash !== `#${levelId}`) {
-    history.replaceState(null, '', `#${levelId}`);
+  if (pushHistory && window.location.hash) {
+    history.pushState({ view: 'home' }, '', `${window.location.pathname}${window.location.search}`);
   }
 
-  renderActiveView({ instantPill, instantFilterPill: true, animateHeading: !instantPill });
+  if (alreadyHome) {
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    return;
+  }
+
+  runViewTransition(
+    () => {
+      window.scrollTo(0, 0);
+      renderHomeContent({ animateEnter: true });
+    },
+    { animateExit }
+  );
+}
+
+function navigateToLevel(levelId, { pushHistory = true, animateExit = true } = {}) {
+  if (!state.niveaux.some((n) => n.id === levelId)) return;
+
+  const comingFromHome = state.view !== 'level';
+  const sameLevel = state.view === 'level' && state.activeLevelId === levelId && !dom.levelView.hidden;
+  if (sameLevel) return;
+
+  state.view = 'level';
+  state.activeLevelId = levelId;
+  state.activeType = 'tous';
+
+  if (pushHistory && window.location.hash !== `#${levelId}`) {
+    history.pushState({ view: 'level', levelId }, '', `#${levelId}`);
+  }
+
+  // Fait glisser immédiatement la pilule d'onglet lors d'un changement entre classes
+  if (!comingFromHome) {
+    document.documentElement.dataset.level = levelId;
+    updateThemeColor(levelId);
+    updateLevelTabsState(dom.levelTabs, dom.levelPill, levelId, false);
+  }
+
+  runViewTransition(
+    () => {
+      window.scrollTo(0, 0);
+      renderLevelContent({
+        instantPill: comingFromHome,
+        instantFilterPill: true,
+        animateEnter: true,
+      });
+    },
+    { animateExit }
+  );
+}
+
+function setupBrandHomeLink() {
+  if (!dom.brandHomeLink) return;
+  dom.brandHomeLink.addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+      return;
+    }
+    event.preventDefault();
+    hapticTap();
+    if (commandPalette.isOpen()) commandPalette.close({ restoreFocus: false });
+    if (flashcards.isOpen()) flashcards.close({ restoreFocus: false });
+    if (quiz.isOpen()) quiz.close();
+    if (preview.isOpen()) preview.close();
+    navigateToHome({ pushHistory: true, animateExit: true });
+  });
 }
 
 function setupSearchShortcutLabel() {
-  if (!dom.searchKbd) return;
   const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
-  dom.searchKbd.textContent = isMac ? '⌘K' : '/';
+  const label = isMac ? '⌘K' : '/';
+  if (dom.searchKbd) dom.searchKbd.textContent = label;
+  if (dom.navSearchKbd) dom.navSearchKbd.textContent = label;
 }
 
 function setupKeyboardShortcuts() {
@@ -400,7 +528,7 @@ function setupKeyboardShortcuts() {
         commandPalette.close();
       } else {
         if (preview.isOpen()) preview.close();
-        commandPalette.open({ triggerEl: dom.searchTrigger });
+        commandPalette.open({ triggerEl: getActiveSearchTrigger() });
       }
       return;
     }
@@ -414,7 +542,7 @@ function setupKeyboardShortcuts() {
       if (preview.isOpen() || quiz.isOpen() || flashcards.isOpen() || commandPalette.isOpen()) return;
 
       event.preventDefault();
-      commandPalette.open({ triggerEl: dom.searchTrigger });
+      commandPalette.open({ triggerEl: getActiveSearchTrigger() });
     }
   });
 }
@@ -423,6 +551,7 @@ function setupShareButton() {
   let resetTimer = null;
 
   dom.shareBtn.addEventListener('click', async () => {
+    if (state.view !== 'level' || !state.activeLevelId) return;
     hapticTap();
 
     const niveau = getActiveNiveau();
@@ -459,6 +588,7 @@ function setupShareButton() {
 
 function setupResizeSync() {
   const reposition = () => {
+    if (state.view !== 'level' || !state.activeLevelId) return;
     updateLevelTabsState(dom.levelTabs, dom.levelPill, state.activeLevelId, true);
     const niveau = getActiveNiveau();
     if (niveau) {
@@ -494,6 +624,8 @@ async function init() {
     const data = await response.json();
     state.niveaux = Array.isArray(data.niveaux) ? data.niveaux : [];
   } catch (error) {
+    dom.homeView.hidden = true;
+    dom.levelView.hidden = false;
     dom.chaptersContainer.innerHTML = `
       <div class="empty-state">
         <p class="empty-title">Impossible de charger les ressources</p>
@@ -505,54 +637,62 @@ async function init() {
   }
 
   const validIds = new Set(state.niveaux.map((n) => n.id));
-  const fallbackLevel = state.niveaux[0]?.id || '6eme';
-  const hashLevel = getLevelFromHash(validIds);
-  const storedLevel = readStoredLevel();
-  const initialLevel =
-    hashLevel || (storedLevel && validIds.has(storedLevel) ? storedLevel : fallbackLevel);
+  const initialHashLevel = getLevelFromHash(validIds);
 
-  state.activeLevelId = initialLevel;
-  if (storedLevel !== initialLevel) {
-    writeStoredLevel(initialLevel);
-  }
-
-  renderLevelTabs(dom.levelTabs, dom.levelPill, state.niveaux, state.activeLevelId, (levelId) => {
-    if (levelId !== state.activeLevelId) {
-      hapticTap();
+  renderLevelTabs(
+    dom.levelTabs,
+    dom.levelPill,
+    state.niveaux,
+    initialHashLevel || state.niveaux[0]?.id || '6eme',
+    (levelId) => {
+      if (state.view !== 'level' || levelId !== state.activeLevelId) {
+        hapticTap();
+      }
+      navigateToLevel(levelId, { pushHistory: true, animateExit: true });
     }
-    selectLevel(levelId, { updateHash: true });
-  });
+  );
 
   initTypeFilters(dom.typeFilters, dom.filterPill, (typeId) => {
     if (typeId !== state.activeType) {
       hapticTap();
     }
     state.activeType = typeId;
-    renderActiveView({ instantPill: true });
+    renderLevelContent({ instantPill: true, animateEnter: false });
   });
 
   commandPalette.refreshIndex();
+  setupBrandHomeLink();
   setupSearchShortcutLabel();
   setupKeyboardShortcuts();
   setupShareButton();
   setupResizeSync();
 
-  window.addEventListener('hashchange', () => {
-    const next = getLevelFromHash(validIds);
-    if (next && next !== state.activeLevelId) {
-      selectLevel(next, { updateHash: false });
-    } else if (!next && window.location.hash) {
-      selectLevel(fallbackLevel, { updateHash: true });
+  const syncFromLocation = () => {
+    const nextLevel = getLevelFromHash(validIds);
+    if (nextLevel) {
+      if (state.view !== 'level' || state.activeLevelId !== nextLevel) {
+        navigateToLevel(nextLevel, { pushHistory: false, animateExit: true });
+      }
+    } else if (state.view !== 'home') {
+      navigateToHome({ pushHistory: false, animateExit: true });
     }
-  });
+  };
 
-  if (!hashLevel && initialLevel) {
-    history.replaceState(null, '', `#${initialLevel}`);
+  window.addEventListener('hashchange', syncFromLocation);
+  window.addEventListener('popstate', syncFromLocation);
+
+  // Routage initial : racine (sans hash ou #accueil) → toujours Accueil ; hash valide → accès direct classe
+  if (initialHashLevel) {
+    state.view = 'level';
+    state.activeLevelId = initialHashLevel;
+    renderLevelContent({ instantPill: true, instantFilterPill: true, animateEnter: true });
+  } else {
+    state.view = 'home';
+    state.activeLevelId = null;
+    renderHomeContent({ animateEnter: true });
   }
 
-  renderActiveView({ instantPill: true, instantFilterPill: true });
-
-  // Précharge discrètement les tailles des paquets de flashcards pour afficher « 0 / 16 maîtrisées » d'emblée
+  // Précharge discrètement les tailles des paquets de flashcards
   state.niveaux.forEach((niveau) => {
     niveau.chapitres.forEach((ch) => {
       if (ch.flashcards) {

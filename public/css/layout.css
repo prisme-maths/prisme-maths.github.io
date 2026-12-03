@@ -47,6 +47,12 @@ body {
   will-change: opacity;
 }
 
+.ambient-wash--home {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -12%, rgba(30, 41, 59, 0.045), transparent 72%),
+    linear-gradient(180deg, #F5F7FA 0%, #F7F8FA 55%, #FAFBFC 100%);
+}
+
 .ambient-wash--6eme {
   background:
     radial-gradient(ellipse 85% 60% at 50% -10%, rgba(30, 64, 109, 0.14), transparent 70%),
@@ -65,6 +71,7 @@ body {
     linear-gradient(180deg, #F9EBEF 0%, #FCF4F6 48%, #FEFAFB 100%);
 }
 
+[data-level='home'] .ambient-wash--home,
 [data-level='6eme'] .ambient-wash--6eme,
 [data-level='5eme'] .ambient-wash--5eme,
 [data-level='4eme'] .ambient-wash--4eme {
@@ -178,7 +185,6 @@ body.drawer-open .page-shell {
 .brand-title {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
   font-family: var(--font-display);
   font-size: 1.08rem;
   font-weight: 700;
@@ -187,13 +193,38 @@ body.drawer-open .page-shell {
   white-space: nowrap;
 }
 
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 6px 4px 2px;
+  margin-left: -2px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    opacity var(--duration-fast) var(--ease-out-expo),
+    transform 130ms var(--ease-out-expo);
+}
+
+.brand-link:hover {
+  opacity: 0.78;
+}
+
+.brand-link:active {
+  transform: scale(0.97);
+}
+
+.brand-link:focus:not(:focus-visible) {
+  outline: none;
+}
+
 .brand-mark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 28px;
   height: 28px;
-  color: var(--ink-primary);
+  color: #1E293B;
   flex-shrink: 0;
 }
 
@@ -209,30 +240,107 @@ body.drawer-open .page-shell {
   gap: 8px;
 }
 
-/* --- Zone principale --- */
+/* Visibilité contextuelle de la barre supérieure (Accueil vs Classe) */
+html[data-level='home'] .level-tabs,
+html[data-level='home'] .share-btn {
+  display: none;
+}
+
+html:not([data-level='home']) .nav-search-btn {
+  display: none;
+}
+
+/* --- Zone principale & transitions « flou fondu » --- */
+@keyframes blurFadeIn {
+  0% {
+    opacity: 0;
+    filter: blur(9px);
+    transform: translateY(14px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
 .main-content {
   flex: 1;
-  padding-block: 32px 64px;
+  padding-block: 22px 44px;
 }
 
 @media (min-width: 720px) {
   .main-content {
-    padding-block: 42px 84px;
+    padding-block: 44px 84px;
   }
 }
 
-/* En-tête de niveau affiné (graisse 700, crénage -0.025em) */
-@keyframes headingFade {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+.view-stage {
+  transition:
+    opacity 120ms var(--ease-blur),
+    filter 120ms var(--ease-blur),
+    transform 120ms var(--ease-blur);
+}
+
+.view-stage[hidden] {
+  display: none;
+}
+
+.view-stage.is-exiting {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(-4px);
+  pointer-events: none;
+}
+
+/* --- Page d'accueil : en-tête éditorial + grille 3 classes --- */
+.home-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+@media (min-width: 720px) {
+  .home-head {
+    gap: 10px;
+    margin-bottom: 34px;
   }
 }
 
+.home-head.is-entering {
+  animation: blurFadeIn 420ms var(--ease-blur) backwards;
+}
+
+.home-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5vw, 3.15rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+  color: #1E293B;
+}
+
+.home-subtitle {
+  font-size: clamp(0.88rem, 2vw, 1rem);
+  color: var(--ink-secondary);
+  line-height: 1.42;
+}
+
+.home-levels-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 11px;
+}
+
+@media (min-width: 820px) {
+  .home-levels-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+}
+
+/* En-tête de niveau & barre d'outils avec entrée flou fondu */
 .level-head {
   display: flex;
   flex-wrap: wrap;
@@ -242,7 +350,11 @@ body.drawer-open .page-shell {
 }
 
 .level-head.is-animating {
-  animation: headingFade 280ms var(--ease-out-expo) backwards;
+  animation: blurFadeIn 420ms var(--ease-blur) backwards;
+}
+
+.toolbar.is-animating {
+  animation: blurFadeIn 420ms var(--ease-blur) 45ms backwards;
 }
 
 .level-title {
@@ -309,7 +421,14 @@ body.drawer-open .page-shell {
     transform: none;
   }
 
-  .level-head.is-animating {
+  .view-stage.is-exiting {
+    filter: none;
+    transform: none;
+  }
+
+  .home-head.is-entering,
+  .level-head.is-animating,
+  .toolbar.is-animating {
     animation: none;
   }
 }

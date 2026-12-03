@@ -95,6 +95,70 @@ export function getTypePluralLabel(type) {
   return TYPE_MAP.get(type)?.label ?? type;
 }
 
+/**
+ * Rendu dynamique des 3 cartes de niveaux sur la page d'accueil depuis ressources.json.
+ */
+export function renderHomeCards(container, niveaux, onSelectLevel) {
+  container.innerHTML = '';
+  const fragment = document.createDocumentFragment();
+
+  niveaux.forEach((niveau, index) => {
+    const chapCount = niveau.chapitres.length;
+    const docCount = niveau.chapitres.reduce((sum, ch) => sum + ch.documents.length, 0);
+    const hasQuiz = niveau.chapitres.some((ch) => Boolean(ch.quiz));
+    const hasFlashcards = niveau.chapitres.some((ch) => Boolean(ch.flashcards));
+
+    const chLabel = chapCount > 1 ? 'chapitres' : 'chapitre';
+    const docLabel = docCount > 1 ? 'fiches' : 'fiche';
+
+    const link = document.createElement('a');
+    link.href = `#${niveau.id}`;
+    link.className = 'level-card';
+    link.dataset.cardLevel = niveau.id;
+    link.style.setProperty('--stagger', String(index));
+    link.setAttribute('aria-label', `Accéder à la classe de ${niveau.nomComplet}`);
+
+    const tags = [];
+    if (hasFlashcards) tags.push('<span class="level-card-tag">Flashcards</span>');
+    if (hasQuiz) tags.push('<span class="level-card-tag">Quiz</span>');
+    if (!hasFlashcards && !hasQuiz) {
+      tags.push('<span class="level-card-tag level-card-tag--muted">Cours &amp; fiches PDF</span>');
+    }
+
+    link.innerHTML = `
+      <div class="level-card-header">
+        <span class="level-card-watermark" aria-hidden="true">${niveau.label}</span>
+        <span class="level-card-kicker">Classe de ${niveau.label}</span>
+        <h3 class="level-card-name">${niveau.nomComplet}</h3>
+      </div>
+      <div class="level-card-body">
+        <div class="level-card-meta-wrap">
+          <p class="level-card-counts">${chapCount} ${chLabel} · ${docCount} ${docLabel}</p>
+          <div class="level-card-tags">${tags.join('')}</div>
+        </div>
+        <div class="level-card-cta">
+          <span>Accéder</span>
+          ${ICONS.arrowRight}
+        </div>
+      </div>
+    `;
+
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+        return;
+      }
+      event.preventDefault();
+      if (typeof onSelectLevel === 'function') {
+        onSelectLevel(niveau.id);
+      }
+    });
+
+    fragment.appendChild(link);
+  });
+
+  container.appendChild(fragment);
+}
+
 export function renderLevelTabs(container, pillEl, niveaux, activeLevelId, onSelect) {
   container.querySelectorAll('.level-tab').forEach((el) => el.remove());
 

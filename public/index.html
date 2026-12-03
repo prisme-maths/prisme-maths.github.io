@@ -1,49 +1,69 @@
 <!DOCTYPE html>
-<html lang="fr" data-level="6eme">
+<html lang="fr" data-level="home">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Cours, activités, exercices et corrigés de mathématiques au collège (6e, 5e, 4e).">
-  <meta name="theme-color" content="#E8F0FA" id="theme-color-meta">
+  <meta name="description" content="Cours, activités, exercices, flashcards et quiz de mathématiques au collège (6e, 5e, 4e).">
+  <meta name="theme-color" content="#F7F8FA" id="theme-color-meta">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="PRISME">
-  <title>PRISME</title>
-  <link rel="manifest" href="./manifest.webmanifest?v=20261203-2">
-  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261203-2">
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png?v=20261203-2">
-  <link rel="stylesheet" href="./css/fonts.css?v=20261203-2">
-  <link rel="stylesheet" href="./assets/vendor/katex/katex.min.css?v=20261203-2">
-  <link rel="stylesheet" href="./css/tokens.css?v=20261203-2">
-  <link rel="stylesheet" href="./css/layout.css?v=20261203-2">
-  <link rel="stylesheet" href="./css/components.css?v=20261203-2">
-  <link rel="stylesheet" href="./css/quiz.css?v=20261203-2">
-  <link rel="stylesheet" href="./css/flashcards.css?v=20261203-2">
-  <script defer src="./assets/vendor/katex/katex.min.js?v=20261203-2"></script>
+  <title>PRISME — Mathématiques au collège</title>
+  <link rel="manifest" href="./manifest.webmanifest?v=20261203-3">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261203-3">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png?v=20261203-3">
+  <link rel="stylesheet" href="./css/fonts.css?v=20261203-3">
+  <link rel="stylesheet" href="./assets/vendor/katex/katex.min.css?v=20261203-3">
+  <link rel="stylesheet" href="./css/tokens.css?v=20261203-3">
+  <link rel="stylesheet" href="./css/layout.css?v=20261203-3">
+  <link rel="stylesheet" href="./css/components.css?v=20261203-3">
+  <link rel="stylesheet" href="./css/quiz.css?v=20261203-3">
+  <link rel="stylesheet" href="./css/flashcards.css?v=20261203-3">
+  <script defer src="./assets/vendor/katex/katex.min.js?v=20261203-3"></script>
 </head>
 <body>
   <div class="ambient-layer" aria-hidden="true">
+    <div class="ambient-wash ambient-wash--home"></div>
     <div class="ambient-wash ambient-wash--6eme"></div>
     <div class="ambient-wash ambient-wash--5eme"></div>
     <div class="ambient-wash ambient-wash--4eme"></div>
   </div>
 
   <div class="page-shell" id="page-shell">
-    <!-- Barre supérieure épurée (style Notion) -->
+    <!-- Barre supérieure épurée -->
     <header class="top-nav">
       <div class="container top-nav-inner">
         <h1 class="brand-title">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="12,2.6 21.2,19.4 2.8,19.4" stroke-width="1.8"></polygon>
-              <path d="M12 2.6v11.9m0 0-9.2 4.9m9.2-4.9 9.2 4.9" stroke-width="1.5"></path>
-            </svg>
-          </span>
-          <span>PRISME</span>
+          <a href="./" class="brand-link" id="brand-home-link" aria-label="PRISME — Retour à l'accueil">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12,2.6 21.2,19.4 2.8,19.4" stroke-width="1.8"></polygon>
+                <path d="M12 2.6v11.9m0 0-9.2 4.9m9.2-4.9 9.2 4.9" stroke-width="1.5"></path>
+              </svg>
+            </span>
+            <span>PRISME</span>
+          </a>
         </h1>
 
         <div class="top-nav-actions">
+          <button
+            type="button"
+            class="nav-search-btn"
+            id="nav-search-trigger"
+            aria-haspopup="dialog"
+            aria-controls="cmd-dialog"
+            aria-expanded="false"
+            aria-label="Rechercher un chapitre, une notion ou un quiz (raccourci / ou Cmd+K)"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <span class="nav-search-text">Rechercher…</span>
+            <kbd class="search-kbd" id="nav-search-kbd" aria-hidden="true">/</kbd>
+          </button>
+
           <nav class="level-tabs" id="level-tabs" role="tablist" aria-label="Niveaux de collège">
             <div class="level-pill" id="level-pill" aria-hidden="true"></div>
           </nav>
@@ -69,14 +89,25 @@
     </header>
 
     <main class="main-content" id="main-content">
-      <div class="container">
+      <!-- Vue Accueil (affichée par défaut à la racine sans hash) -->
+      <div class="container view-stage" id="home-view">
+        <header class="home-head" id="home-head">
+          <h2 class="home-title">Choisis ta classe</h2>
+          <p class="home-subtitle">Cours, fiches d'exercices, flashcards et quiz interactifs</p>
+        </header>
+
+        <section class="home-levels-grid" id="home-levels-grid" aria-label="Choisir une classe"></section>
+      </div>
+
+      <!-- Vue Classe (6e / 5e / 4e) -->
+      <div class="container view-stage" id="level-view" hidden>
         <!-- Titre sobre du niveau -->
         <div class="level-head" id="level-head">
           <h2 class="level-title" id="level-title">Sixième</h2>
         </div>
 
         <!-- Barre horizontale unique : filtres + déclencheur de recherche globale -->
-        <div class="toolbar">
+        <div class="toolbar" id="level-toolbar">
           <div class="type-filters" id="type-filters" role="group" aria-label="Filtrer par type de document">
             <div class="filter-pill" id="filter-pill" aria-hidden="true"></div>
           </div>
@@ -290,6 +321,6 @@
   <!-- Conteneur de notification Toast -->
   <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./js/app.js?v=20261203-2"></script>
+  <script type="module" src="./js/app.js?v=20261203-3"></script>
 </body>
 </html>

@@ -345,18 +345,320 @@
   }
 }
 
-/* --- Cartes de chapitres (relief à 2 niveaux + bandeau design filigrane) --- */
-@keyframes cardEnter {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.985);
+/* --- Bouton de recherche dans la barre supérieure (Accueil uniquement) --- */
+.nav-search-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 37px;
+  padding: 0 11px 0 13px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease-out-expo),
+    box-shadow var(--duration-fast) var(--ease-out-expo),
+    color var(--duration-fast) var(--ease-out-expo),
+    transform 130ms var(--ease-out-expo);
+}
+
+.nav-search-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.07);
+}
+
+.nav-search-btn:active {
+  transform: scale(0.97);
+}
+
+.nav-search-btn:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.nav-search-btn svg {
+  width: 15px;
+  height: 15px;
+  color: var(--ink-secondary);
+  flex-shrink: 0;
+}
+
+.nav-search-text {
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .nav-search-text {
+    display: none;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+
+  .nav-search-btn {
+    width: 37px;
+    padding: 0;
+    justify-content: center;
   }
 }
 
+/* --- Cartes de niveaux sur la page d'accueil (signature PRISME + flou fondu) --- */
+.level-card {
+  --card-accent: #162F50;
+  --card-accent-light: #1E406D;
+  --card-soft: #EEF4FA;
+  --card-border: #D2DFEE;
+  --card-hover-shadow:
+    0 6px 14px rgba(22, 47, 80, 0.09),
+    0 20px 38px -14px rgba(22, 47, 80, 0.22);
+
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  cursor: pointer;
+  animation: blurFadeIn 460ms var(--ease-blur) backwards;
+  animation-delay: calc(var(--stagger, 0) * 70ms + 50ms);
+  transition:
+    border-color var(--duration-base) var(--ease-out-expo),
+    box-shadow var(--duration-base) var(--ease-out-expo),
+    transform 240ms var(--ease-out-expo);
+}
+
+.level-card[data-card-level='6eme'] {
+  --card-accent: #162F50;
+  --card-accent-light: #1E406D;
+  --card-soft: #EEF4FA;
+  --card-border: #D2DFEE;
+  --card-hover-shadow:
+    0 6px 14px rgba(22, 47, 80, 0.09),
+    0 20px 38px -14px rgba(22, 47, 80, 0.22);
+}
+
+.level-card[data-card-level='5eme'] {
+  --card-accent: #1B4332;
+  --card-accent-light: #245942;
+  --card-soft: #EEF6F2;
+  --card-border: #CDE3D8;
+  --card-hover-shadow:
+    0 6px 14px rgba(27, 67, 50, 0.09),
+    0 20px 38px -14px rgba(27, 67, 50, 0.22);
+}
+
+.level-card[data-card-level='4eme'] {
+  --card-accent: #7A1426;
+  --card-accent-light: #9E1B32;
+  --card-soft: #FDF2F4;
+  --card-border: #F2CFD6;
+  --card-hover-shadow:
+    0 6px 14px rgba(122, 20, 38, 0.09),
+    0 20px 38px -14px rgba(122, 20, 38, 0.22);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .level-card:hover {
+    border-color: var(--card-border);
+    box-shadow: var(--card-hover-shadow);
+    transform: translateY(-4px);
+  }
+}
+
+.level-card:active {
+  transform: scale(0.98);
+}
+
+.level-card:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.level-card:focus-visible {
+  outline: 2px solid var(--card-accent);
+  outline-offset: 3px;
+}
+
+.level-card-header {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 7px;
+  padding: 13px 18px 14px;
+  background: linear-gradient(135deg, var(--card-accent) 0%, var(--card-accent-light) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+}
+
+@media (min-width: 820px) {
+  .level-card-header {
+    min-height: 138px;
+    padding: 22px 24px 24px;
+    gap: 16px;
+  }
+}
+
+.level-card-watermark {
+  position: absolute;
+  right: 12px;
+  bottom: -14px;
+  font-family: var(--font-display);
+  font-size: 4.8rem;
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.055em;
+  color: #FFFFFF;
+  opacity: 0.10;
+  pointer-events: none;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 820px) {
+  .level-card-watermark {
+    font-size: 6.4rem;
+    right: 14px;
+    bottom: -18px;
+  }
+}
+
+.level-card-kicker {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  height: 22px;
+  padding-inline: 8px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+
+.level-card-name {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.06;
+  color: #FFFFFF;
+}
+
+@media (min-width: 820px) {
+  .level-card-name {
+    font-size: 2.05rem;
+  }
+}
+
+.level-card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 18px 13px;
+  flex: 1;
+}
+
+@media (min-width: 820px) {
+  .level-card-body {
+    gap: 20px;
+    padding: 20px 24px 20px;
+  }
+}
+
+.level-card-meta-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+@media (min-width: 820px) {
+  .level-card-meta-wrap {
+    gap: 8px;
+  }
+}
+
+.level-card-counts {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 820px) {
+  .level-card-counts {
+    font-size: 0.88rem;
+  }
+}
+
+.level-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.level-card-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding-inline: 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--card-soft);
+  border: 1px solid var(--card-border);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--card-accent);
+}
+
+.level-card-tag--muted {
+  background-color: var(--bg-subtle);
+  border-color: transparent;
+  color: var(--ink-secondary);
+}
+
+.level-card-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 9px;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--card-accent);
+}
+
+@media (min-width: 820px) {
+  .level-card-cta {
+    padding-top: 12px;
+    font-size: 0.86rem;
+  }
+}
+
+.level-card-cta svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 220ms var(--ease-spring);
+}
+
+.level-card:hover .level-card-cta svg {
+  transform: translateX(4px);
+}
+
+/* --- Cartes de chapitres (relief à 2 niveaux + bandeau design filigrane) --- */
 @keyframes chapterHighlight {
   0% {
     box-shadow: 0 0 0 0 var(--accent), var(--shadow-card-hover);
@@ -376,8 +678,8 @@
   box-shadow: var(--shadow-card);
   overflow: hidden;
   scroll-margin-top: 84px;
-  animation: cardEnter 360ms var(--ease-pop) backwards;
-  animation-delay: calc(var(--stagger, 0) * 40ms);
+  animation: blurFadeIn 440ms var(--ease-blur) backwards;
+  animation-delay: calc(var(--stagger, 0) * 60ms + 70ms);
   transition:
     border-color var(--duration-base) var(--ease-out-expo),
     box-shadow var(--duration-base) var(--ease-out-expo),
@@ -764,7 +1066,7 @@
   border: 1px solid var(--border-card);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
-  animation: cardEnter 280ms var(--ease-out-expo) backwards;
+  animation: blurFadeIn 380ms var(--ease-blur) backwards;
 }
 
 .empty-title {
@@ -1564,9 +1866,13 @@
     scroll-behavior: auto !important;
   }
 
+  .empty-state {
+    animation: none;
+  }
+
+  .level-card,
   .chapter-card,
   .chapter-card.is-highlighted,
-  .empty-state,
   .toast-pill.is-visible .toast-check-path {
     animation: none;
   }
@@ -1575,6 +1881,11 @@
     stroke-dashoffset: 0;
   }
 
+  .level-card:hover,
+  .level-card:active,
+  .level-card:hover .level-card-cta svg,
+  .brand-link:active,
+  .nav-search-btn:active,
   .chapter-card:hover,
   .doc-row:active,
   .doc-row:hover .doc-row-arrow,
