@@ -11,7 +11,18 @@ export const DOC_TYPES = [
 
 const TYPE_MAP = new Map(DOC_TYPES.map((t) => [t.id, t]));
 
+const MOBILE_WALLET_MQ = '(max-width: 767px)';
+
+export function isMobileWalletViewport() {
+  return window.matchMedia(MOBILE_WALLET_MQ).matches;
+}
+
 const ICONS = {
+  chevronDown: `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="6 9 12 15 18 9"></polyline>
+    </svg>
+  `,
   arrowRight: `
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M5 12h14"></path>
@@ -116,20 +127,36 @@ export function renderHomeCards(container, niveaux, onSelectLevel) {
     link.className = 'level-card';
     link.dataset.cardLevel = niveau.id;
     link.style.setProperty('--stagger', String(index));
+    link.style.setProperty('--wallet-z', String(index + 1));
     link.setAttribute('aria-label', `Accéder à la classe de ${niveau.nomComplet}`);
 
     const tags = [];
-    if (hasFlashcards) tags.push('<span class="level-card-tag">Flashcards</span>');
-    if (hasQuiz) tags.push('<span class="level-card-tag">Quiz</span>');
+    const headTags = [];
+    if (hasFlashcards) {
+      tags.push('<span class="level-card-tag">Flashcards</span>');
+      headTags.push('<span class="level-card-head-tag">Flashcards</span>');
+    }
+    if (hasQuiz) {
+      tags.push('<span class="level-card-tag">Quiz</span>');
+      headTags.push('<span class="level-card-head-tag">Quiz</span>');
+    }
     if (!hasFlashcards && !hasQuiz) {
       tags.push('<span class="level-card-tag level-card-tag--muted">Cours &amp; fiches PDF</span>');
+      headTags.push('<span class="level-card-head-tag level-card-head-tag--muted">Cours &amp; fiches PDF</span>');
     }
 
     link.innerHTML = `
       <div class="level-card-header">
         <span class="level-card-watermark" aria-hidden="true">${niveau.label}</span>
-        <span class="level-card-kicker">Classe de ${niveau.label}</span>
-        <h3 class="level-card-name">${niveau.nomComplet}</h3>
+        <div class="level-card-head-row">
+          <span class="level-card-kicker">Classe de ${niveau.label}</span>
+          <span class="level-card-head-count">${chapCount} ${chLabel} · ${docCount} ${docLabel}</span>
+        </div>
+        <div class="level-card-title-row">
+          <h3 class="level-card-name">${niveau.nomComplet}</h3>
+          <span class="level-card-head-arrow" aria-hidden="true">${ICONS.arrowRight}</span>
+        </div>
+        <div class="level-card-head-tags" aria-hidden="true">${headTags.join('')}</div>
       </div>
       <div class="level-card-body">
         <div class="level-card-meta-wrap">
@@ -274,6 +301,37 @@ export function updateTypeFiltersState(container, pillEl, counts, activeType, in
   }
 }
 
+export function syncMobileChapterA11y(container) {
+  if (!container) return;
+  const isMobile = isMobileWalletViewport();
+  const cards = container.querySelectorAll('.chapter-card');
+
+  cards.forEach((card) => {
+    const header = card.querySelector('.chapter-header');
+    if (!header) return;
+
+    if (isMobile) {
+      header.setAttribute('role', 'button');
+      header.setAttribute('tabindex', '0');
+      header.setAttribute('aria-expanded', String(card.classList.contains('is-expanded')));
+      if (header.dataset.controlsId) {
+        header.setAttribute('aria-controls', header.dataset.controlsId);
+      }
+    } else {
+      header.removeAttribute('role');
+      header.removeAttribute('tabindex');
+      header.removeAttribute('aria-expanded');
+      header.removeAttribute('aria-controls');
+      const collapse = card.querySelector('.chapter-body-collapse');
+      if (collapse) {
+        collapse.style.height = '';
+        collapse.style.transition = '';
+        collapse.style.willChange = '';
+      }
+    }
+  });
+}
+
 export function renderChapters(
   container,
   {
@@ -281,12 +339,14 @@ export function renderChapters(
     chapitres,
     query,
     activeType,
+    expandedChapterKeys = null,
     otherLevelMatches,
     getFlashcardsMeta,
     getQuizMeta,
     onPreview,
     onStartFlashcards,
     onStartQuiz,
+    onToggleChapter,
     onResetFilters,
     onSwitchLevel,
   }
@@ -303,14 +363,25 @@ export function renderChapters(
   const fragment = document.createDocumentFragment();
 
   chapitres.forEach((chapitre, index) => {
+    const chapterKey = `${niveau.id}-${chapitre.numero}`;
+    const bodyId = `chapter-body-${chapterKey}`;
+    const isExpanded =
+      expandedChapterKeys === 'all' ||
+      (expandedChapterKeys instanceof Set && expandedChapterKeys.has(chapterKey));
+
     const card = document.createElement('article');
     card.className = 'chapter-card';
-    card.dataset.chapterKey = `${niveau.id}-${chapitre.numero}`;
+    if (isExpanded) {
+      card.classList.add('is-expanded');
+    }
+    card.dataset.chapterKey = chapterKey;
     card.style.setProperty('--stagger', String(Math.min(index, 8)));
+    card.style.setProperty('--card-z', String(index + 1));
 
     // En-tête design avec filigrane géant du numéro de chapitre
     const header = document.createElement('header');
     header.className = 'chapter-header';
+    header.dataset.controlsId = bodyId;
 
     const watermark = document.createElement('span');
     watermark.className = 'chapter-watermark';
@@ -324,12 +395,45 @@ export function renderChapters(
     num.className = 'chapter-num';
     num.textContent = `CH. ${chapitre.numero}`;
 
+    const metaRight = document.createElement('div');
+    metaRight.className = 'chapter-meta-right';
+
+    if (chapitre.flashcards || chapitre.quiz) {
+      const miniBadges = document.createElement('span');
+      miniBadges.className = 'chapter-mini-badges';
+      miniBadges.setAttribute('aria-hidden', 'true');
+
+      if (chapitre.flashcards) {
+        const fcBadge = document.createElement('span');
+        fcBadge.className = 'chapter-mini-badge';
+        fcBadge.title = 'Flashcards disponibles';
+        fcBadge.innerHTML = ICONS.flashcards;
+        miniBadges.appendChild(fcBadge);
+      }
+
+      if (chapitre.quiz) {
+        const qBadge = document.createElement('span');
+        qBadge.className = 'chapter-mini-badge';
+        qBadge.title = 'Quiz disponible';
+        qBadge.innerHTML = ICONS.quiz;
+        miniBadges.appendChild(qBadge);
+      }
+
+      metaRight.appendChild(miniBadges);
+    }
+
     const meta = document.createElement('span');
     meta.className = 'chapter-meta';
     const n = chapitre.documents.length;
     meta.textContent = `${n} ${n > 1 ? 'fiches' : 'fiche'}`;
 
-    metaRow.append(num, meta);
+    const chevron = document.createElement('span');
+    chevron.className = 'chapter-chevron';
+    chevron.setAttribute('aria-hidden', 'true');
+    chevron.innerHTML = ICONS.chevronDown;
+
+    metaRight.append(meta, chevron);
+    metaRow.append(num, metaRight);
 
     const h3 = document.createElement('h3');
     h3.className = 'chapter-title';
@@ -337,7 +441,30 @@ export function renderChapters(
 
     header.append(watermark, metaRow, h3);
 
-    // Corps de carte (hauteur naturelle, zéro vide blanc)
+    const triggerToggle = () => {
+      if (!isMobileWalletViewport()) return;
+      if (typeof onToggleChapter === 'function') {
+        onToggleChapter(chapterKey, card);
+      }
+    };
+
+    header.addEventListener('click', triggerToggle);
+    header.addEventListener('keydown', (event) => {
+      if (!isMobileWalletViewport()) return;
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        triggerToggle();
+      }
+    });
+
+    // Corps de carte (hauteur naturelle, zéro vide blanc ; dépliable via CSS Grid sur mobile)
+    const bodyCollapse = document.createElement('div');
+    bodyCollapse.className = 'chapter-body-collapse';
+    bodyCollapse.id = bodyId;
+
+    const bodyInner = document.createElement('div');
+    bodyInner.className = 'chapter-body-inner';
+
     const body = document.createElement('div');
     body.className = 'chapter-body';
 
@@ -461,11 +588,14 @@ export function renderChapters(
       body.appendChild(band);
     }
 
-    card.append(header, body);
+    bodyInner.appendChild(body);
+    bodyCollapse.appendChild(bodyInner);
+    card.append(header, bodyCollapse);
     fragment.appendChild(card);
   });
 
   container.appendChild(fragment);
+  syncMobileChapterA11y(container);
 }
 
 function buildDocumentRow({ niveau, chapitre, doc, onPreview }) {

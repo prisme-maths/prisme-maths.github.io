@@ -708,9 +708,11 @@
   color: #8A1C2D;
 }
 
-.fc-grade-btn--again:hover {
-  background-color: #FDF2F4;
-  border-color: #C97D88;
+@media (hover: hover) and (pointer: fine) {
+  .fc-grade-btn--again:hover {
+    background-color: #FDF2F4;
+    border-color: #C97D88;
+  }
 }
 
 .fc-grade-btn--mastered {
@@ -722,8 +724,10 @@
     0 2px 8px -2px rgba(27, 67, 50, 0.32);
 }
 
-.fc-grade-btn--mastered:hover {
-  filter: brightness(1.08);
+@media (hover: hover) and (pointer: fine) {
+  .fc-grade-btn--mastered:hover {
+    filter: brightness(1.08);
+  }
 }
 
 .fc-kbd {

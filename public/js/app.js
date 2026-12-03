@@ -3,18 +3,20 @@
 import {
   DOC_TYPES,
   initTypeFilters,
+  isMobileWalletViewport,
   renderChapters,
   renderHomeCards,
   renderLevelTabs,
+  syncMobileChapterA11y,
   updateLevelTabsState,
   updateTypeFiltersState,
-} from './render.js?v=20261203-3';
-import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261203-3';
-import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261203-3';
-import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261203-3';
-import { createCommandPalette } from './search.js?v=20261203-3';
-import { hapticTap } from './haptics.js?v=20261203-3';
-import { showToast } from './toast.js?v=20261203-3';
+} from './render.js?v=20261203-5';
+import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261203-5';
+import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261203-5';
+import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261203-5';
+import { createCommandPalette } from './search.js?v=20261203-5';
+import { hapticTap } from './haptics.js?v=20261203-5';
+import { showToast } from './toast.js?v=20261203-5';
 
 const DATA_URL = './data/ressources.json';
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
@@ -32,6 +34,7 @@ const state = {
   view: 'home', // 'home' | 'level'
   activeLevelId: null,
   activeType: 'tous',
+  expandedChapterKey: null,
 };
 
 const dom = {
@@ -76,6 +79,198 @@ let highlightTimer = null;
 let transitionTimer = null;
 let transitionToken = 0;
 
+const chapterAnimCleanups = new WeakMap();
+
+function getDefaultExpandedChapterKey(niveau) {
+  if (!niveau || !Array.isArray(niveau.chapitres) || niveau.chapitres.length === 0) {
+    return null;
+  }
+  const lastChapter = niveau.chapitres[niveau.chapitres.length - 1];
+  return `${niveau.id}-${lastChapter.numero}`;
+}
+
+function scrollExpandedCardIntoComfortZone(cardEl) {
+  if (!cardEl || !cardEl.isConnected || !cardEl.classList.contains('is-expanded')) return;
+  if (!isMobileWalletViewport()) return;
+
+  const rect = cardEl.getBoundingClientRect();
+  const stickyOffset = 74;
+  const lowerHeaderLimit = window.innerHeight - 260;
+  const behavior = prefersReducedMotion() ? 'auto' : 'smooth';
+
+  // Ne recadre que si l'en-tête du chapitre passe sous la barre collante ou trop bas sur l'écran
+  if (rect.top < stickyOffset) {
+    window.scrollTo({
+      top: Math.max(0, window.scrollY + rect.top - stickyOffset),
+      behavior,
+    });
+  } else if (rect.top > lowerHeaderLimit) {
+    window.scrollTo({
+      top: Math.max(0, window.scrollY + rect.top - stickyOffset - 24),
+      behavior,
+    });
+  }
+}
+
+function clearChapterAnimation(collapse) {
+  const prevCleanup = chapterAnimCleanups.get(collapse);
+  if (typeof prevCleanup === 'function') {
+    prevCleanup();
+    chapterAnimCleanups.delete(collapse);
+  }
+}
+
+/**
+ * Anime de façon synchronisée et sans saccade (lecture groupée puis écriture groupée)
+ * l'ouverture et/ou la fermeture d'une ou plusieurs cartes de chapitres sur mobile.
+ */
+function animateChapterTransitions(changes, onSettled) {
+  const valid = changes
+    .map(({ card, expand }) => {
+      if (!card) return null;
+      const collapse = card.querySelector('.chapter-body-collapse');
+      const inner = card.querySelector('.chapter-body-inner');
+      if (!collapse || !inner) return null;
+      return { card, collapse, inner, expand };
+    })
+    .filter(Boolean);
+
+  if (valid.length === 0) return;
+
+  if (prefersReducedMotion() || !isMobileWalletViewport()) {
+    valid.forEach(({ card, collapse, expand }) => {
+      clearChapterAnimation(collapse);
+      collapse.style.transition = '';
+      collapse.style.height = '';
+      collapse.style.willChange = '';
+      card.classList.toggle('is-expanded', expand);
+    });
+    syncMobileChapterA11y(dom.chaptersContainer);
+    if (typeof onSettled === 'function') onSettled();
+    return;
+  }
+
+  // 1. Annule toute animation en cours et lit les hauteurs réelles en une seule passe (zéro thrashing)
+  const measured = valid.map((item) => {
+    clearChapterAnimation(item.collapse);
+    const startHeight = item.collapse.getBoundingClientRect().height;
+    const targetHeight = item.expand ? item.inner.scrollHeight : 0;
+    return { ...item, startHeight, targetHeight };
+  });
+
+  // 2. Verrouille les hauteurs de départ sans transition
+  measured.forEach(({ collapse, startHeight }) => {
+    collapse.style.transition = 'none';
+    collapse.style.height = `${startHeight}px`;
+    collapse.style.willChange = 'height';
+  });
+
+  // Un unique reflow synchronisé pour toutes les cartes concernées
+  void dom.chaptersContainer.offsetHeight;
+
+  // 3. Déclenche la transition synchronisée vers les hauteurs cibles
+  let pendingCount = measured.length;
+  const markDone = () => {
+    pendingCount -= 1;
+    if (pendingCount === 0 && typeof onSettled === 'function') {
+      onSettled();
+    }
+  };
+
+  measured.forEach(({ card, collapse, expand, startHeight, targetHeight }) => {
+    collapse.style.transition = '';
+    card.classList.toggle('is-expanded', expand);
+
+    if (Math.abs(targetHeight - startHeight) < 1) {
+      collapse.style.height = '';
+      collapse.style.willChange = '';
+      markDone();
+      return;
+    }
+
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      collapse.removeEventListener('transitionend', onEnd);
+      window.clearTimeout(fallbackTimer);
+      chapterAnimCleanups.delete(collapse);
+      collapse.style.willChange = '';
+      collapse.style.height = '';
+      markDone();
+    };
+
+    const onEnd = (event) => {
+      if (event.target === collapse && event.propertyName === 'height') {
+        finish();
+      }
+    };
+
+    const fallbackTimer = window.setTimeout(finish, 380);
+    collapse.addEventListener('transitionend', onEnd);
+    chapterAnimCleanups.set(collapse, () => {
+      if (finished) return;
+      finished = true;
+      collapse.removeEventListener('transitionend', onEnd);
+      window.clearTimeout(fallbackTimer);
+    });
+
+    collapse.style.height = `${targetHeight}px`;
+  });
+
+  syncMobileChapterA11y(dom.chaptersContainer);
+}
+
+function handleToggleChapter(chapterKey, cardEl) {
+  if (!cardEl) return;
+  hapticTap();
+
+  const wasExpanded = cardEl.classList.contains('is-expanded');
+  const changes = [];
+
+  if (state.activeType === 'tous') {
+    dom.chaptersContainer.querySelectorAll('.chapter-card.is-expanded').forEach((openCard) => {
+      if (openCard !== cardEl) {
+        changes.push({ card: openCard, expand: false });
+      }
+    });
+
+    changes.push({ card: cardEl, expand: !wasExpanded });
+    state.expandedChapterKey = wasExpanded ? null : chapterKey;
+  } else {
+    changes.push({ card: cardEl, expand: !wasExpanded });
+  }
+
+  animateChapterTransitions(changes, () => {
+    if (!wasExpanded) {
+      scrollExpandedCardIntoComfortZone(cardEl);
+    }
+  });
+}
+
+function expandChapterCardInPlace(chapterKey) {
+  const card = dom.chaptersContainer.querySelector(`.chapter-card[data-chapter-key="${chapterKey}"]`);
+  if (!card) return;
+
+  const changes = [];
+  if (state.activeType === 'tous') {
+    dom.chaptersContainer.querySelectorAll('.chapter-card.is-expanded').forEach((openCard) => {
+      if (openCard !== card) {
+        changes.push({ card: openCard, expand: false });
+      }
+    });
+  }
+  if (!card.classList.contains('is-expanded')) {
+    changes.push({ card, expand: true });
+  }
+
+  if (changes.length > 0) {
+    animateChapterTransitions(changes);
+  } else {
+    syncMobileChapterA11y(dom.chaptersContainer);
+  }
+}
+
 function prefersReducedMotion() {
   return window.matchMedia(REDUCED_MOTION_QUERY).matches;
 }
@@ -113,6 +308,7 @@ const commandPalette = createCommandPalette({
   getNiveaux: () => state.niveaux,
   getActiveLevelId: () => (state.view === 'level' ? state.activeLevelId : null),
   onSelectChapter: ({ niveau, chapitre }) => {
+    const targetKey = `${niveau.id}-${chapitre.numero}`;
     const switching = state.view !== 'level' || state.activeLevelId !== niveau.id;
     const needsResetType =
       state.activeType !== 'tous' &&
@@ -122,10 +318,18 @@ const commandPalette = createCommandPalette({
       state.activeType = 'tous';
     }
 
+    state.expandedChapterKey = targetKey;
+
     if (switching) {
-      navigateToLevel(niveau.id, { pushHistory: true, animateExit: false });
+      navigateToLevel(niveau.id, {
+        pushHistory: true,
+        animateExit: false,
+        expandChapterKey: targetKey,
+      });
     } else if (needsResetType) {
       renderLevelContent({ instantPill: true, animateEnter: false });
+    } else {
+      expandChapterCardInPlace(targetKey);
     }
 
     highlightChapterCard(niveau.id, chapitre.numero);
@@ -368,12 +572,17 @@ function renderLevelContent({ instantPill = false, instantFilterPill = false, an
 
   const filteredChapters = filterChapitres(niveau, state.activeType);
   const otherLevelMatches = filteredChapters.length === 0 ? findMatchesInOtherLevels() : [];
+  const expandedChapterKeys =
+    state.activeType === 'tous'
+      ? new Set(state.expandedChapterKey ? [state.expandedChapterKey] : [])
+      : 'all';
 
   renderChapters(dom.chaptersContainer, {
     niveau,
     chapitres: filteredChapters,
     query: '',
     activeType: state.activeType,
+    expandedChapterKeys,
     otherLevelMatches,
     getFlashcardsMeta: getStoredFlashcardsProgress,
     getQuizMeta: getStoredQuizProgress,
@@ -385,9 +594,11 @@ function renderLevelContent({ instantPill = false, instantFilterPill = false, an
     onStartQuiz: (payload) => {
       quiz.open(payload);
     },
+    onToggleChapter: handleToggleChapter,
     onResetFilters: () => {
       hapticTap();
       state.activeType = 'tous';
+      state.expandedChapterKey = getDefaultExpandedChapterKey(niveau);
       renderLevelContent({ instantPill: true, animateEnter: false });
     },
     onSwitchLevel: (levelId) => {
@@ -434,8 +645,9 @@ function navigateToHome({ pushHistory = true, animateExit = true } = {}) {
   );
 }
 
-function navigateToLevel(levelId, { pushHistory = true, animateExit = true } = {}) {
-  if (!state.niveaux.some((n) => n.id === levelId)) return;
+function navigateToLevel(levelId, { pushHistory = true, animateExit = true, expandChapterKey = null } = {}) {
+  const targetNiveau = state.niveaux.find((n) => n.id === levelId);
+  if (!targetNiveau) return;
 
   const comingFromHome = state.view !== 'level';
   const sameLevel = state.view === 'level' && state.activeLevelId === levelId && !dom.levelView.hidden;
@@ -444,6 +656,7 @@ function navigateToLevel(levelId, { pushHistory = true, animateExit = true } = {
   state.view = 'level';
   state.activeLevelId = levelId;
   state.activeType = 'tous';
+  state.expandedChapterKey = expandChapterKey || getDefaultExpandedChapterKey(targetNiveau);
 
   if (pushHistory && window.location.hash !== `#${levelId}`) {
     history.pushState({ view: 'level', levelId }, '', `#${levelId}`);
@@ -600,6 +813,7 @@ function setupResizeSync() {
         true
       );
     }
+    syncMobileChapterA11y(dom.chaptersContainer);
   };
 
   window.addEventListener('resize', reposition);
@@ -657,6 +871,9 @@ async function init() {
       hapticTap();
     }
     state.activeType = typeId;
+    if (typeId === 'tous') {
+      state.expandedChapterKey = getDefaultExpandedChapterKey(getActiveNiveau());
+    }
     renderLevelContent({ instantPill: true, animateEnter: false });
   });
 
@@ -685,6 +902,7 @@ async function init() {
   if (initialHashLevel) {
     state.view = 'level';
     state.activeLevelId = initialHashLevel;
+    state.expandedChapterKey = getDefaultExpandedChapterKey(getActiveNiveau());
     renderLevelContent({ instantPill: true, instantFilterPill: true, animateEnter: true });
   } else {
     state.view = 'home';

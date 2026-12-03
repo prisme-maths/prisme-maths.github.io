@@ -10,17 +10,33 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="PRISME">
   <title>PRISME — Mathématiques au collège</title>
-  <link rel="manifest" href="./manifest.webmanifest?v=20261203-3">
-  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261203-3">
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png?v=20261203-3">
-  <link rel="stylesheet" href="./css/fonts.css?v=20261203-3">
-  <link rel="stylesheet" href="./assets/vendor/katex/katex.min.css?v=20261203-3">
-  <link rel="stylesheet" href="./css/tokens.css?v=20261203-3">
-  <link rel="stylesheet" href="./css/layout.css?v=20261203-3">
-  <link rel="stylesheet" href="./css/components.css?v=20261203-3">
-  <link rel="stylesheet" href="./css/quiz.css?v=20261203-3">
-  <link rel="stylesheet" href="./css/flashcards.css?v=20261203-3">
-  <script defer src="./assets/vendor/katex/katex.min.js?v=20261203-3"></script>
+  <script>
+    (function () {
+      var hash = location.hash.replace(/^#/, '').trim().toLowerCase();
+      var levels = {
+        '6eme': { title: 'Sixième — PRISME', theme: '#E8F0FA' },
+        '5eme': { title: 'Cinquième — PRISME', theme: '#E7F3EC' },
+        '4eme': { title: 'Quatrième — PRISME', theme: '#F9EBEF' }
+      };
+      if (levels[hash]) {
+        document.documentElement.dataset.level = hash;
+        document.title = levels[hash].title;
+        var meta = document.getElementById('theme-color-meta');
+        if (meta) meta.setAttribute('content', levels[hash].theme);
+      }
+    })();
+  </script>
+  <link rel="manifest" href="./manifest.webmanifest?v=20261203-5">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261203-5">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png?v=20261203-5">
+  <link rel="stylesheet" href="./css/fonts.css?v=20261203-5">
+  <link rel="stylesheet" href="./assets/vendor/katex/katex.min.css?v=20261203-5">
+  <link rel="stylesheet" href="./css/tokens.css?v=20261203-5">
+  <link rel="stylesheet" href="./css/layout.css?v=20261203-6">
+  <link rel="stylesheet" href="./css/components.css?v=20261203-5">
+  <link rel="stylesheet" href="./css/quiz.css?v=20261203-6">
+  <link rel="stylesheet" href="./css/flashcards.css?v=20261203-6">
+  <script defer src="./assets/vendor/katex/katex.min.js?v=20261203-5"></script>
 </head>
 <body>
   <div class="ambient-layer" aria-hidden="true">
@@ -321,6 +337,6 @@
   <!-- Conteneur de notification Toast -->
   <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./js/app.js?v=20261203-3"></script>
+  <script type="module" src="./js/app.js?v=20261203-5"></script>
 </body>
 </html>

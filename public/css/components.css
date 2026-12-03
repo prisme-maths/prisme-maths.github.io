@@ -526,9 +526,16 @@
   }
 }
 
-.level-card-kicker {
+.level-card-head-row {
   position: relative;
   z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.level-card-kicker {
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
@@ -543,6 +550,72 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #FFFFFF;
+}
+
+.level-card-head-count {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.84);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.level-card-title-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.level-card-head-arrow {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.level-card-head-arrow svg {
+  width: 15px;
+  height: 15px;
+}
+
+.level-card-head-tags {
+  position: relative;
+  z-index: 1;
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.level-card-head-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 21px;
+  padding-inline: 8px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.level-card-head-tag--muted {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.84);
 }
 
 .level-card-name {
@@ -658,6 +731,72 @@
   transform: translateX(4px);
 }
 
+/* --- Accueil mobile (< 768px) : porte-cartes équilibré façon Apple Wallet (6e → 5e → 4e) --- */
+@media (max-width: 767px) {
+  .level-card {
+    position: relative;
+    z-index: var(--wallet-z, 1);
+    width: 100%;
+    border-radius: 22px;
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.14);
+    transition: transform 150ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .level-card:active {
+    transform: scale(0.985);
+  }
+
+  .level-card + .level-card {
+    margin-top: -16px;
+    box-shadow:
+      0 -8px 22px rgba(15, 23, 42, 0.18),
+      0 6px 18px -6px rgba(15, 23, 42, 0.16);
+  }
+
+  /* Les 3 passes ont strictement la même largeur, la même hauteur visible et la même hiérarchie */
+  .level-card-header {
+    padding: 18px 20px 20px;
+    gap: 11px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  }
+
+  .level-card:not(:last-child) .level-card-header {
+    padding-bottom: 36px;
+  }
+
+  .level-card-body {
+    display: none;
+  }
+
+  .level-card-head-count {
+    display: inline-block;
+  }
+
+  .level-card-head-arrow {
+    display: inline-flex;
+  }
+
+  .level-card-head-tags {
+    display: flex;
+  }
+
+  .level-card-name {
+    font-size: 1.78rem;
+  }
+
+  .level-card-watermark {
+    font-size: 5.2rem;
+    right: 16px;
+    bottom: -12px;
+    opacity: 0.095;
+  }
+
+  .level-card:not(:last-child) .level-card-watermark {
+    bottom: 2px;
+  }
+}
+
 /* --- Cartes de chapitres (relief à 2 niveaux + bandeau design filigrane) --- */
 @keyframes chapterHighlight {
   0% {
@@ -737,6 +876,53 @@
   gap: 10px;
 }
 
+.chapter-meta-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.chapter-mini-badges {
+  display: none;
+  align-items: center;
+  gap: 4px;
+}
+
+.chapter-mini-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
+.chapter-mini-badge svg {
+  width: 11px;
+  height: 11px;
+}
+
+.chapter-chevron {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  transition: transform 280ms var(--ease-blur);
+}
+
+.chapter-chevron svg {
+  width: 14px;
+  height: 14px;
+}
+
 .chapter-num {
   display: inline-flex;
   align-items: center;
@@ -773,9 +959,125 @@
   padding-right: 40px;
 }
 
+/* Enveloppe dépliable (transparente sur ordinateur >= 768px, animée en grid sur mobile) */
+.chapter-body-collapse {
+  display: block;
+}
+
+.chapter-body-inner {
+  min-height: 0;
+}
+
 /* Corps de la carte (hauteur naturelle, zéro vide blanc) */
 .chapter-body {
   padding: 8px 14px 14px;
+}
+
+/* --- Classes mobile (< 768px) : pile de chapitres dépliables façon Apple Wallet (60/120fps iOS) --- */
+@media (max-width: 767px) {
+  .chapter-card {
+    --ease-wallet: cubic-bezier(0.32, 0.72, 0, 1);
+    position: relative;
+    z-index: var(--card-z, 1);
+    scroll-margin-top: 76px;
+    border-radius: 20px;
+    box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.08);
+    transition: margin 320ms var(--ease-wallet);
+  }
+
+  .chapter-card + .chapter-card {
+    margin-top: -12px;
+    box-shadow:
+      0 -6px 18px rgba(15, 23, 42, 0.14),
+      0 2px 8px rgba(15, 23, 42, 0.06);
+  }
+
+  .chapter-card.is-expanded {
+    box-shadow:
+      0 8px 24px -8px rgba(15, 23, 42, 0.15),
+      0 2px 6px rgba(15, 23, 42, 0.06);
+  }
+
+  .chapter-card + .chapter-card.is-expanded {
+    margin-top: 10px;
+  }
+
+  .chapter-card.is-expanded:not(:last-child) {
+    margin-bottom: 12px;
+  }
+
+  .chapter-card.is-expanded + .chapter-card {
+    margin-top: 0;
+  }
+
+  /* Padding constant sur mobile : zéro recalcul de padding ni invalidation :has() pendant l'animation */
+  .chapter-header {
+    cursor: pointer;
+    user-select: none;
+    padding: 17px 18px 22px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .chapter-header:active .chapter-chevron {
+    transform: scale(0.9);
+  }
+
+  .chapter-card.is-expanded .chapter-header:active .chapter-chevron {
+    transform: rotate(180deg) scale(0.9);
+  }
+
+  .chapter-header:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  .chapter-header:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: -3px;
+  }
+
+  .chapter-mini-badges {
+    display: inline-flex;
+  }
+
+  .chapter-chevron {
+    display: inline-flex;
+    transition: transform 320ms var(--ease-wallet);
+  }
+
+  .chapter-card.is-expanded .chapter-chevron {
+    transform: rotate(180deg);
+  }
+
+  .chapter-title {
+    font-size: 1.14rem;
+    padding-right: 28px;
+  }
+
+  /* Animation hauteur exacte synchronisée + fondu GPU sur le contenu interne */
+  .chapter-body-collapse {
+    height: 0;
+    overflow: hidden;
+    contain: layout style;
+    transition: height 320ms var(--ease-wallet);
+  }
+
+  .chapter-card.is-expanded .chapter-body-collapse {
+    height: auto;
+  }
+
+  .chapter-body {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+    transition:
+      opacity 220ms var(--ease-wallet),
+      transform 320ms var(--ease-wallet);
+  }
+
+  .chapter-card.is-expanded .chapter-body {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 /* --- Lignes PDF interactives horizontales (zéro « soupe de boutons ») --- */
