@@ -1,8 +1,9 @@
 /* Moteur générique « Se tester » — 100 % statique, pioche sans remise (localStorage) */
 
-import { hapticError, hapticSuccess } from './haptics.js?v=20261203-5';
-import { showToast } from './toast.js?v=20261203-5';
-import { renderMathText } from './math.js?v=20261203-5';
+import { hapticError, hapticSuccess, hapticTap } from './haptics.js?v=20261204-2';
+import { showToast } from './toast.js?v=20261204-2';
+import { renderMathText } from './math.js?v=20261204-2';
+import { createQuizCalculator } from './calculator.js?v=20261204-2';
 
 const OPTION_KEYS = ['A', 'B', 'C', 'D'];
 const SEEN_STORAGE_PREFIX = 'prisme_quiz_seen_';
@@ -37,6 +38,20 @@ const ICONS = {
   chevronDown: `
     <svg class="mistakes-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <polyline points="6 9 12 15 18 9"></polyline>
+    </svg>
+  `,
+  calculator: `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="4" y="2" width="16" height="20" rx="2.5"></rect>
+      <line x1="8" y1="6.5" x2="16" y2="6.5"></line>
+      <line x1="8" y1="11" x2="8.01" y2="11"></line>
+      <line x1="12" y1="11" x2="12.01" y2="11"></line>
+      <line x1="16" y1="11" x2="16.01" y2="11"></line>
+      <line x1="8" y1="15" x2="8.01" y2="15"></line>
+      <line x1="12" y1="15" x2="12.01" y2="15"></line>
+      <line x1="16" y1="15" x2="16.01" y2="15"></line>
+      <line x1="8" y1="19" x2="12" y2="19"></line>
+      <line x1="16" y1="19" x2="16.01" y2="19"></line>
     </svg>
   `,
 };
@@ -318,6 +333,39 @@ export function createQuizModule({ onProgressChange } = {}) {
   let lastTriggerEl = null;
   let currentQuiz = null;
   let session = null;
+  let activeCalcTrigger = null;
+
+  function isCalculatorAllowed(question) {
+    if (typeof question?.calculatrice === 'boolean') return question.calculatrice;
+    if (typeof currentQuiz?.calculatrice === 'boolean') return currentQuiz.calculatrice;
+    return true;
+  }
+
+  function syncCalculatorUI() {
+    const calcOpen = calculator.isOpen();
+    if (activeCalcTrigger) {
+      activeCalcTrigger.classList.toggle('is-active', calcOpen);
+      activeCalcTrigger.setAttribute('aria-expanded', String(calcOpen));
+    }
+    bodyEl.classList.toggle('has-calc-open', calcOpen);
+    if (calcOpen) {
+      window.requestAnimationFrame(() => {
+        const h = Math.round(calculator.getOccupiedBottomHeight());
+        if (h > 0) {
+          bodyEl.style.setProperty('--calc-sheet-h', `${h}px`);
+        }
+      });
+    } else {
+      bodyEl.style.removeProperty('--calc-sheet-h');
+    }
+  }
+
+  const calculator = createQuizCalculator({
+    mountEl: overlay,
+    onToggle: () => {
+      syncCalculatorUI();
+    },
+  });
 
   function setProgressRatio(ratio) {
     const clamped = Math.max(0, Math.min(1, ratio));
@@ -404,6 +452,9 @@ export function createQuizModule({ onProgressChange } = {}) {
   function close() {
     if (!isOpen) return;
     isOpen = false;
+    calculator.close();
+    calculator.reset();
+    activeCalcTrigger = null;
     document.body.classList.remove('drawer-open');
     overlay.classList.remove('is-open');
     overlay.setAttribute('aria-hidden', 'true');
@@ -437,6 +488,13 @@ export function createQuizModule({ onProgressChange } = {}) {
     if (!q) {
       renderSummary();
       return;
+    }
+
+    // Réinitialise l'écran à chaque nouvelle question et referme si désactivée
+    calculator.reset();
+    const allowCalc = isCalculatorAllowed(q);
+    if (!allowCalc) {
+      calculator.close();
     }
 
     const total = session.questions.length;
@@ -592,9 +650,28 @@ export function createQuizModule({ onProgressChange } = {}) {
     const actionsRow = document.createElement('div');
     actionsRow.className = 'quiz-footer-actions';
 
+    if (allowCalc) {
+      const calcBtn = document.createElement('button');
+      calcBtn.type = 'button';
+      calcBtn.className = 'quiz-calc-trigger';
+      calcBtn.setAttribute('aria-controls', 'quiz-calc-panel');
+      calcBtn.setAttribute('aria-expanded', String(calculator.isOpen()));
+      calcBtn.setAttribute('aria-label', 'Calculatrice');
+      calcBtn.innerHTML = `${ICONS.calculator}<span class="quiz-calc-trigger-label">Calculatrice</span>`;
+      calcBtn.addEventListener('click', () => {
+        hapticTap();
+        calculator.toggle();
+      });
+      activeCalcTrigger = calcBtn;
+      actionsRow.appendChild(calcBtn);
+    } else {
+      activeCalcTrigger = null;
+    }
+
     validateBtn = document.createElement('button');
     validateBtn.type = 'button';
     validateBtn.className = 'quiz-btn quiz-btn--primary';
+    validateBtn.id = 'quiz-validate-btn';
     validateBtn.textContent = 'Valider';
     validateBtn.disabled = true;
     validateBtn.addEventListener('click', () => {
@@ -606,8 +683,9 @@ export function createQuizModule({ onProgressChange } = {}) {
     stage.appendChild(card);
     bodyEl.replaceChildren(stage);
     bodyEl.scrollTop = 0;
+    syncCalculatorUI();
 
-    if (numericInput) {
+    if (numericInput && !calculator.isOpen()) {
       window.requestAnimationFrame(() => numericInput.focus());
     }
   }
@@ -711,11 +789,21 @@ export function createQuizModule({ onProgressChange } = {}) {
       renderQuestion({ slideForward: true });
     });
 
-    actionsRow.replaceChildren(nextBtn);
-    nextBtn.focus({ preventScroll: true });
+    const oldValidateBtn = actionsRow.querySelector('#quiz-validate-btn');
+    if (oldValidateBtn) {
+      oldValidateBtn.replaceWith(nextBtn);
+    } else {
+      actionsRow.appendChild(nextBtn);
+    }
+    if (!calculator.isOpen()) {
+      nextBtn.focus({ preventScroll: true });
+    }
   }
 
   function renderSummary() {
+    calculator.close();
+    calculator.reset();
+    activeCalcTrigger = null;
     const total = session.questions.length;
     const score = session.results.filter((r) => r.isCorrect).length;
     const scoreRatio = total > 0 ? score / total : 0;
@@ -912,7 +1000,7 @@ export function createQuizModule({ onProgressChange } = {}) {
   });
 
   dialog.addEventListener('keydown', (event) => {
-    if (!isOpen || !session) return;
+    if (!isOpen || !session || calculator.isOpen()) return;
     if (event.key === 'Enter' && session.validated) {
       const nextBtn = bodyEl.querySelector('#quiz-next-btn');
       if (nextBtn && document.activeElement !== closeBtn) {

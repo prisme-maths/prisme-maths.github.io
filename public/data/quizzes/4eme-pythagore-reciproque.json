@@ -41,7 +41,8 @@
         "La propriété d'un triangle isocèle"
       ],
       "reponse": "Le théorème de Pythagore",
-      "explication": "On sait déjà que $KNR$ est rectangle en $N$ (avec $KN = 9\\text{ cm}$ et $NR = 14\\text{ cm}$) et on veut calculer une longueur manquante : c'est le théorème de Pythagore (direct)."
+      "explication": "On sait déjà que $KNR$ est rectangle en $N$ (avec $KN = 9\\text{ cm}$ et $NR = 14\\text{ cm}$) et on veut calculer une longueur manquante : c'est le théorème de Pythagore (direct).",
+      "calculatrice": false
     },
     {
       "id": "pyth-02",
@@ -55,7 +56,8 @@
         "L'inégalité triangulaire"
       ],
       "reponse": "La réciproque du théorème de Pythagore",
-      "explication": "Lorsque les trois côtés sont connus et que l'égalité des carrés est vérifiée, c'est la réciproque du théorème de Pythagore qui permet de prouver que le triangle est rectangle."
+      "explication": "Lorsque les trois côtés sont connus et que l'égalité des carrés est vérifiée, c'est la réciproque du théorème de Pythagore qui permet de prouver que le triangle est rectangle.",
+      "calculatrice": false
     },
     {
       "id": "pyth-03",
@@ -69,7 +71,8 @@
         "La définition d'une médiatrice"
       ],
       "reponse": "La contraposée du théorème de Pythagore",
-      "explication": "Quand le carré du plus grand côté n'est pas égal à la somme des carrés des deux autres côtés, on conclut que le triangle n'est pas rectangle d'après la contraposée du théorème de Pythagore."
+      "explication": "Quand le carré du plus grand côté n'est pas égal à la somme des carrés des deux autres côtés, on conclut que le triangle n'est pas rectangle d'après la contraposée du théorème de Pythagore.",
+      "calculatrice": false
     },
     {
       "id": "pyth-04",
@@ -84,7 +87,8 @@
         "« Le triangle $CVH$ est-il équilatéral ? »"
       ],
       "reponse": "« Le triangle $CVH$ est-il rectangle ? »",
-      "explication": "Comme les trois longueurs ($11\\text{ cm}$, $14\\text{ cm}$ et $19\\text{ cm}$) sont déjà connues, la réciproque ou la contraposée servent à déterminer si $CVH$ est rectangle ou non."
+      "explication": "Comme les trois longueurs ($11\\text{ cm}$, $14\\text{ cm}$ et $19\\text{ cm}$) sont déjà connues, la réciproque ou la contraposée servent à déterminer si $CVH$ est rectangle ou non.",
+      "calculatrice": false
     },
     {
       "id": "pyth-05",
@@ -92,7 +96,8 @@
       "type": "vrai-faux",
       "enonce": "Vrai ou Faux : La réciproque d'une proposition mathématique vraie est toujours vraie.",
       "reponse": false,
-      "explication": "Faux ! Par exemple, « Si un quadrilatère est un carré, alors il a $4$ côtés égaux » est vraie, mais sa réciproque « S'il a $4$ côtés égaux, alors c'est un carré » est fausse (un losange a aussi $4$ côtés égaux)."
+      "explication": "Faux ! Par exemple, « Si un quadrilatère est un carré, alors il a $4$ côtés égaux » est vraie, mais sa réciproque « S'il a $4$ côtés égaux, alors c'est un carré » est fausse (un losange a aussi $4$ côtés égaux).",
+      "calculatrice": false
     },
     {
       "id": "pyth-06",
@@ -106,7 +111,8 @@
         "« Un nombre pair est toujours divisible par $2$ »"
       ],
       "reponse": "« Si un nombre est pair, alors c'est un multiple de $4$ »",
-      "explication": "Pour former la réciproque, on inverse la condition (« Si ») et la conclusion (« alors »). Remarque : ici la réciproque est fausse (par exemple $6$ est pair mais pas multiple de $4$)."
+      "explication": "Pour former la réciproque, on inverse la condition (« Si ») et la conclusion (« alors »). Remarque : ici la réciproque est fausse (par exemple $6$ est pair mais pas multiple de $4$).",
+      "calculatrice": false
     },
     {
       "id": "pyth-07",
@@ -122,7 +128,8 @@
         "Impossible sans connaître $DG$"
       ],
       "reponse": "Le théorème de Pythagore",
-      "explication": "L'angle droit en $G$ est déjà connu (avec $GL = 11\\text{ cm}$ et $DL = 16\\text{ cm}$) et on cherche une longueur manquante : c'est donc le théorème de Pythagore."
+      "explication": "L'angle droit en $G$ est déjà connu (avec $GL = 11\\text{ cm}$ et $DL = 16\\text{ cm}$) et on cherche une longueur manquante : c'est donc le théorème de Pythagore.",
+      "calculatrice": false
     },
     {
       "id": "pyth-08",
@@ -130,7 +137,8 @@
       "type": "vrai-faux",
       "enonce": "Vrai ou Faux : La réciproque du théorème de Pythagore permet de calculer la longueur d'un côté manquant dans un triangle.",
       "reponse": false,
-      "explication": "Faux ! Pour calculer une longueur, on utilise le théorème de Pythagore. La réciproque nécessite de connaître déjà les trois longueurs pour prouver un angle droit."
+      "explication": "Faux ! Pour calculer une longueur, on utilise le théorème de Pythagore. La réciproque nécessite de connaître déjà les trois longueurs pour prouver un angle droit.",
+      "calculatrice": false
     },
     {
       "id": "pyth-09",
@@ -144,7 +152,8 @@
         "Dans tous les cas, on cite uniquement le théorème de Pythagore"
       ],
       "reponse": "Prouver un angle droit → réciproque ; prouver l'absence d'angle droit → contraposée",
-      "explication": "C'est la distinction essentielle du chapitre : théorème = calculer une longueur ; réciproque = prouver que le triangle est rectangle ; contraposée = prouver qu'il ne l'est pas."
+      "explication": "C'est la distinction essentielle du chapitre : théorème = calculer une longueur ; réciproque = prouver que le triangle est rectangle ; contraposée = prouver qu'il ne l'est pas.",
+      "calculatrice": false
     },
     {
       "id": "pyth-10",
@@ -159,7 +168,8 @@
         "N'importe lequel des trois"
       ],
       "reponse": "$[HM]$",
-      "explication": "Le plus grand côté est $[HM]$ car $18\\text{ cm} > 13\\text{ cm} > 11\\text{ cm}$. C'est le seul côté qui peut éventuellement être l'hypoténuse."
+      "explication": "Le plus grand côté est $[HM]$ car $18\\text{ cm} > 13\\text{ cm} > 11\\text{ cm}$. C'est le seul côté qui peut éventuellement être l'hypoténuse.",
+      "calculatrice": false
     },
     {
       "id": "pyth-11",
@@ -174,7 +184,8 @@
         "On ne peut pas le savoir avant de calculer"
       ],
       "reponse": "En $T$",
-      "explication": "Le plus grand côté est $[YR]$ ($23\\text{ cm} > 17\\text{ cm} > 14\\text{ cm}$). L'éventuel angle droit est forcément au sommet opposé à $[YR]$, donc en $T$."
+      "explication": "Le plus grand côté est $[YR]$ ($23\\text{ cm} > 17\\text{ cm} > 14\\text{ cm}$). L'éventuel angle droit est forcément au sommet opposé à $[YR]$, donc en $T$.",
+      "calculatrice": false
     },
     {
       "id": "pyth-12",
@@ -188,7 +199,8 @@
         "$WJ + WL$ d'une part, et $JL$ d'autre part"
       ],
       "reponse": "$JL^2$ d'une part, et $WJ^2 + WL^2$ d'autre part",
-      "explication": "Le plus grand côté est $[JL]$ ($14{,}5\\text{ cm}$). On calcule donc séparément $JL^2$ d'une part, et la somme des carrés des deux autres côtés $WJ^2 + WL^2$ d'autre part."
+      "explication": "Le plus grand côté est $[JL]$ ($14{,}5\\text{ cm}$). On calcule donc séparément $JL^2$ d'une part, et la somme des carrés des deux autres côtés $WJ^2 + WL^2$ d'autre part.",
+      "calculatrice": false
     },
     {
       "id": "pyth-13",
@@ -196,7 +208,8 @@
       "type": "vrai-faux",
       "enonce": "Vrai ou Faux : Avant d'avoir démontré qu'un triangle est rectangle, il est correct d'écrire « Dans le triangle $NRS$, l'hypoténuse est $[NS]$ ».",
       "reponse": false,
-      "explication": "Faux ! Le mot « hypoténuse » n'existe que dans un triangle rectangle. Avant de conclure, on écrit : « Dans le triangle $NRS$, le plus grand côté est $[NS]$. »"
+      "explication": "Faux ! Le mot « hypoténuse » n'existe que dans un triangle rectangle. Avant de conclure, on écrit : « Dans le triangle $NRS$, le plus grand côté est $[NS]$. »",
+      "calculatrice": false
     },
     {
       "id": "pyth-14",
@@ -211,7 +224,8 @@
         "Plus grand côté $[ZA]$, sommet opposé $Z$"
       ],
       "reponse": "Plus grand côté $[ZA]$, sommet opposé $B$",
-      "explication": "Comme $21\\text{ cm} > 16\\text{ cm} > 13\\text{ cm}$, le plus grand côté est $[ZA]$. La troisième lettre du triangle est $B$ : c'est le sommet opposé."
+      "explication": "Comme $21\\text{ cm} > 16\\text{ cm} > 13\\text{ cm}$, le plus grand côté est $[ZA]$. La troisième lettre du triangle est $B$ : c'est le sommet opposé.",
+      "calculatrice": false
     },
     {
       "id": "pyth-15",
@@ -225,7 +239,8 @@
         "Arrondir $0{,}2\\text{ m}$ à $0$"
       ],
       "reponse": "Convertir toutes les longueurs dans la même unité (par exemple en cm : $12\\text{ cm}$, $16\\text{ cm}$ et $20\\text{ cm}$)",
-      "explication": "Sans conversion, on risquerait de croire que $120\\text{ mm}$ est le plus grand côté ! En centimètres : $CK = 12\\text{ cm}$, $KV = 16\\text{ cm}$ et $CV = 20\\text{ cm}$, donc le plus grand côté est $[CV]$."
+      "explication": "Sans conversion, on risquerait de croire que $120\\text{ mm}$ est le plus grand côté ! En centimètres : $CK = 12\\text{ cm}$, $KV = 16\\text{ cm}$ et $CV = 20\\text{ cm}$, donc le plus grand côté est $[CV]$.",
+      "calculatrice": false
     },
     {
       "id": "pyth-16",
@@ -240,7 +255,8 @@
         "$[UP]$ et $[LU]$"
       ],
       "reponse": "$[LU]$",
-      "explication": "En convertissant tout en centimètres : $UP = 9{,}5\\text{ cm}$, $LP = 14\\text{ cm}$ et $LU = 18\\text{ cm}$. Le plus grand côté est bien $[LU]$ (et non $[UP]$ !)."
+      "explication": "En convertissant tout en centimètres : $UP = 9{,}5\\text{ cm}$, $LP = 14\\text{ cm}$ et $LU = 18\\text{ cm}$. Le plus grand côté est bien $[LU]$ (et non $[UP]$ !).",
+      "calculatrice": false
     },
     {
       "id": "pyth-17",
@@ -254,7 +270,8 @@
         "Additionner les trois côtés → Comparer au plus grand → Conclure"
       ],
       "reponse": "Repérer le plus grand côté → Calculer séparément → Comparer → Conclure",
-      "explication": "On identifie d'abord le plus grand côté, puis on mène deux calculs séparés (« D'une part… d'autre part… »), on compare les résultats et enfin on conclut."
+      "explication": "On identifie d'abord le plus grand côté, puis on mène deux calculs séparés (« D'une part… d'autre part… »), on compare les résultats et enfin on conclut.",
+      "calculatrice": false
     },
     {
       "id": "pyth-18",
@@ -262,7 +279,8 @@
       "type": "vrai-faux",
       "enonce": "Vrai ou Faux : Dans un triangle $NRS$ dont le plus grand côté est $[NR]$, on peut isoler n'importe quel côté pour tester l'égalité de Pythagore.",
       "reponse": false,
-      "explication": "Faux ! Si on isole un petit côté au lieu du plus grand côté $[NR]$, l'égalité sera forcément fausse même si le triangle est rectangle."
+      "explication": "Faux ! Si on isole un petit côté au lieu du plus grand côté $[NR]$, l'égalité sera forcément fausse même si le triangle est rectangle.",
+      "calculatrice": false
     },
     {
       "id": "pyth-19",
@@ -277,7 +295,8 @@
         "D'après la contraposée du théorème de Pythagore, le triangle $EFK$ est rectangle en $K$"
       ],
       "reponse": "D'après la réciproque du théorème de Pythagore, le triangle $EFK$ est rectangle en $F$",
-      "explication": "Les deux carrés sont égaux ($625 = 625$) : on cite la réciproque du théorème de Pythagore, et comme $[EK]$ est le plus grand côté, l'angle droit est au sommet opposé $F$."
+      "explication": "Les deux carrés sont égaux ($625 = 625$) : on cite la réciproque du théorème de Pythagore, et comme $[EK]$ est le plus grand côté, l'angle droit est au sommet opposé $F$.",
+      "calculatrice": false
     },
     {
       "id": "pyth-20",
@@ -291,7 +310,8 @@
         "D'après le théorème de Pythagore, $GHT$ est rectangle en $T$"
       ],
       "reponse": "Comme $GT^2 \\neq GH^2 + HT^2$, d'après la contraposée du théorème de Pythagore, $GHT$ n'est pas rectangle",
-      "explication": "Dès que les deux résultats sont différents ($324 \\neq 313$), le triangle n'est pas rectangle : on le justifie par la contraposée du théorème de Pythagore."
+      "explication": "Dès que les deux résultats sont différents ($324 \\neq 313$), le triangle n'est pas rectangle : on le justifie par la contraposée du théorème de Pythagore.",
+      "calculatrice": false
     },
     {
       "id": "pyth-21",
@@ -305,7 +325,8 @@
         "Il n'y a aucune erreur dans ce début de copie"
       ],
       "reponse": "Il écrit l'égalité avant de l'avoir vérifiée par deux calculs séparés",
-      "explication": "On ne connaît pas encore la réponse ! Il est interdit d'écrire « $=$ » avant d'avoir calculé séparément « D'une part $VL^2 = \\dots$ » et « D'autre part $VK^2 + KL^2 = \\dots$ »."
+      "explication": "On ne connaît pas encore la réponse ! Il est interdit d'écrire « $=$ » avant d'avoir calculé séparément « D'une part $VL^2 = \\dots$ » et « D'autre part $VK^2 + KL^2 = \\dots$ ».",
+      "calculatrice": false
     },
     {
       "id": "pyth-22",
@@ -319,7 +340,8 @@
         "Remplacer « réciproque » par « définition »"
       ],
       "reponse": "Remplacer « réciproque » par « contraposée »",
-      "explication": "Lorsque les deux résultats sont différents ($196 \\neq 185$), c'est la contraposée du théorème de Pythagore que l'on cite."
+      "explication": "Lorsque les deux résultats sont différents ($196 \\neq 185$), c'est la contraposée du théorème de Pythagore que l'on cite.",
+      "calculatrice": false
     },
     {
       "id": "pyth-23",
@@ -334,7 +356,8 @@
         "Le triangle $ORS$ n'est pas rectangle"
       ],
       "reponse": "Le sommet de l'angle droit est $R$ (opposé au plus grand côté $[OS]$), pas $O$",
-      "explication": "Le plus grand côté est $[OS]$ ($17\\text{ cm}$). L'angle droit est donc au sommet qui n'appartient pas à $[OS]$ : le point $R$."
+      "explication": "Le plus grand côté est $[OS]$ ($17\\text{ cm}$). L'angle droit est donc au sommet qui n'appartient pas à $[OS]$ : le point $R$.",
+      "calculatrice": false
     },
     {
       "id": "pyth-24",
@@ -348,7 +371,8 @@
         "Il a oublié les unités dans son calcul"
       ],
       "reponse": "Il a isolé $[BX]$ ($15$) au lieu d'isoler le plus grand côté $[BZ]$ ($17$)",
-      "explication": "Le plus grand côté est $[BZ]$ ($17$), pas $[BX]$ ($15$). En isolant $[BZ]$, on obtient $BZ^2 = 289$ et $BX^2 + XZ^2 = 289$ : le triangle est bien rectangle en $X$ !"
+      "explication": "Le plus grand côté est $[BZ]$ ($17$), pas $[BX]$ ($15$). En isolant $[BZ]$, on obtient $BZ^2 = 289$ et $BX^2 + XZ^2 = 289$ : le triangle est bien rectangle en $X$ !",
+      "calculatrice": false
     },
     {
       "id": "pyth-25",
@@ -362,7 +386,8 @@
         "Repérer le plus grand côté du triangle $JKL$"
       ],
       "reponse": "Utiliser l'arrondi $6{,}4^2 = 40{,}96$ au lieu de garder la valeur exacte $JK^2 = 41$",
-      "explication": "Une valeur approchée fausse le carré ($6{,}4^2 = 40{,}96 \\neq 41$) et peut inverser la conclusion. On travaille toujours avec les valeurs exactes !"
+      "explication": "Une valeur approchée fausse le carré ($6{,}4^2 = 40{,}96 \\neq 41$) et peut inverser la conclusion. On travaille toujours avec les valeurs exactes !",
+      "calculatrice": false
     },
     {
       "id": "pyth-26",
@@ -376,7 +401,8 @@
         "Rien, la phrase est déjà complète"
       ],
       "reponse": "Préciser le sommet de l'angle droit : « rectangle en $M$ »",
-      "explication": "Quand on prouve qu'un triangle est rectangle, on précise toujours en quel sommet se trouve l'angle droit : ici, le plus grand côté est $[NP]$, donc rectangle en $M$."
+      "explication": "Quand on prouve qu'un triangle est rectangle, on précise toujours en quel sommet se trouve l'angle droit : ici, le plus grand côté est $[NP]$, donc rectangle en $M$.",
+      "calculatrice": false
     },
     {
       "id": "pyth-27",
@@ -384,7 +410,8 @@
       "type": "vrai-faux",
       "enonce": "Vrai ou Faux : Si un triangle a l'air d'avoir un angle droit sur le schéma de l'énoncé, cela suffit pour affirmer qu'il est rectangle.",
       "reponse": false,
-      "explication": "Faux ! Un schéma est souvent à main levée ou non à l'échelle : on ne prouve jamais un angle droit à l'œil nu, il faut le démontrer par le calcul."
+      "explication": "Faux ! Un schéma est souvent à main levée ou non à l'échelle : on ne prouve jamais un angle droit à l'œil nu, il faut le démontrer par le calcul.",
+      "calculatrice": false
     },
     {
       "id": "pyth-28",
@@ -399,7 +426,8 @@
         "On ne peut pas conclure sans mesurer avec un rapporteur"
       ],
       "reponse": "D'après la réciproque, le triangle est rectangle : la tablette est perpendiculaire au mur, donc parfaitement horizontale",
-      "explication": "Les deux résultats sont égaux ($5\\,625 = 5\\,625$) : d'après la réciproque du théorème de Pythagore, l'angle entre le mur vertical et la tablette est droit, donc la tablette est bien horizontale."
+      "explication": "Les deux résultats sont égaux ($5\\,625 = 5\\,625$) : d'après la réciproque du théorème de Pythagore, l'angle entre le mur vertical et la tablette est droit, donc la tablette est bien horizontale.",
+      "calculatrice": false
     },
     {
       "id": "pyth-29",
@@ -414,7 +442,8 @@
         "La tablette est parfaitement horizontale car le mur est vertical"
       ],
       "reponse": "D'après la contraposée, l'angle avec le mur n'est pas droit : la tablette n'est pas horizontale",
-      "explication": "Comme $3\\,844 \\neq 3\\,600$, d'après la contraposée du théorème de Pythagore, le triangle n'est pas rectangle : la tablette n'est donc pas perpendiculaire au mur."
+      "explication": "Comme $3\\,844 \\neq 3\\,600$, d'après la contraposée du théorème de Pythagore, le triangle n'est pas rectangle : la tablette n'est donc pas perpendiculaire au mur.",
+      "calculatrice": false
     },
     {
       "id": "pyth-30",
@@ -429,7 +458,8 @@
         "Non : on ne peut pas utiliser Pythagore dans un quadrilatère"
       ],
       "reponse": "Non : d'après la contraposée, $FGH$ n'est pas rectangle, donc le losange n'a pas d'angle droit",
-      "explication": "Pour être un carré, le losange $FGHK$ doit avoir un angle droit. Or dans $FGH$, $2\\,401 \\neq 2\\,450$ : d'après la contraposée, $FGH$ n'est pas rectangle, donc $FGHK$ n'est pas un carré."
+      "explication": "Pour être un carré, le losange $FGHK$ doit avoir un angle droit. Or dans $FGH$, $2\\,401 \\neq 2\\,450$ : d'après la contraposée, $FGH$ n'est pas rectangle, donc $FGHK$ n'est pas un carré.",
+      "calculatrice": false
     },
     {
       "id": "pyth-31",
@@ -444,7 +474,8 @@
         "Au milieu de $[PR]$"
       ],
       "reponse": "Au coin $S$",
-      "explication": "Dans le triangle $PSR$, le plus grand côté est la diagonale $[PR]$. L'égalité $PR^2 = PS^2 + SR^2$ prouve d'après la réciproque que le coin opposé $S$ est bien d'équerre !"
+      "explication": "Dans le triangle $PSR$, le plus grand côté est la diagonale $[PR]$. L'égalité $PR^2 = PS^2 + SR^2$ prouve d'après la réciproque que le coin opposé $S$ est bien d'équerre !",
+      "calculatrice": false
     },
     {
       "id": "pyth-32",
@@ -460,7 +491,8 @@
         "On applique directement la réciproque dans $JKL$ sans s'occuper de $HJK$"
       ],
       "reponse": "1) Théorème de Pythagore dans $HJK$ pour trouver $JK^2$ ; 2) Réciproque ou contraposée dans $JKL$",
-      "explication": "Pour tester $JKL$, il manque la longueur du côté commun $[JK]$. On la trouve d'abord avec le théorème de Pythagore dans $HJK$ (qui est déjà rectangle en $H$), puis on teste $JKL$ !"
+      "explication": "Pour tester $JKL$, il manque la longueur du côté commun $[JK]$. On la trouve d'abord avec le théorème de Pythagore dans $HJK$ (qui est déjà rectangle en $H$), puis on teste $JKL$ !",
+      "calculatrice": false
     },
     {
       "id": "pyth-33",
@@ -475,7 +507,8 @@
         "Non : car le câble devrait être plus court que le mât"
       ],
       "reponse": "Non : d'après la contraposée, $SBA$ n'est pas rectangle, donc le mât penche",
-      "explication": "Le sol étant horizontal, le mât est vertical s'il forme un angle droit en $B$. Comme $27{,}04 \\neq 25$, d'après la contraposée du théorème de Pythagore, $SBA$ n'est pas rectangle : le mât penche."
+      "explication": "Le sol étant horizontal, le mât est vertical s'il forme un angle droit en $B$. Comme $27{,}04 \\neq 25$, d'après la contraposée du théorème de Pythagore, $SBA$ n'est pas rectangle : le mât penche.",
+      "calculatrice": false
     },
     {
       "id": "pyth-34",
@@ -489,7 +522,8 @@
         "Si $CA^2$ est égal à $AB^2 + CB^2$"
       ],
       "reponse": "Si $AB^2$ est égal à $CA^2 + CB^2$ (en ayant tout dans la même unité)",
-      "explication": "Pour prouver un angle droit au coin $C$, le côté opposé au coin $C$ est $[AB]$. Il faut donc comparer séparément $AB^2$ et $CA^2 + CB^2$."
+      "explication": "Pour prouver un angle droit au coin $C$, le côté opposé au coin $C$ est $[AB]$. Il faut donc comparer séparément $AB^2$ et $CA^2 + CB^2$.",
+      "calculatrice": false
     },
     {
       "id": "pyth-35",
@@ -497,7 +531,8 @@
       "type": "vrai-faux",
       "enonce": "Vrai ou Faux : Si un cadre photo quadrilatère a ses côtés opposés égaux et qu'on prouve grâce à la réciproque qu'un seul de ses coins est un angle droit, alors ce cadre est un rectangle.",
       "reponse": true,
-      "explication": "Vrai ! Un quadrilatère dont les côtés opposés sont égaux est un parallélogramme ; dès qu'il possède un angle droit, ses quatre angles sont droits et c'est un rectangle."
+      "explication": "Vrai ! Un quadrilatère dont les côtés opposés sont égaux est un parallélogramme ; dès qu'il possède un angle droit, ses quatre angles sont droits et c'est un rectangle.",
+      "calculatrice": false
     },
     {
       "id": "pyth-36",
@@ -511,7 +546,8 @@
         "Citer la réciproque si les deux résultats sont égaux"
       ],
       "reponse": "Mélanger les mètres et les centimètres dans les calculs des carrés",
-      "explication": "Avant toute comparaison ou tout calcul de carré, toutes les longueurs doivent être exprimées dans la même unité (tout en $\\text{cm}$ ou tout en $\\text{m}$)."
+      "explication": "Avant toute comparaison ou tout calcul de carré, toutes les longueurs doivent être exprimées dans la même unité (tout en $\\text{cm}$ ou tout en $\\text{m}$).",
+      "calculatrice": false
     }
   ]
 }
