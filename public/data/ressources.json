@@ -116,6 +116,102 @@
               "taille": "217 Ko"
             }
           ]
+        },
+        {
+          "numero": "05",
+          "titre": "Fractions",
+          "motsCles": ["fractions", "partage", "numérateur", "dénominateur", "demi-droite graduée"],
+          "documents": []
+        },
+        {
+          "numero": "06",
+          "titre": "Triangles",
+          "motsCles": ["triangles", "géométrie", "isocèle", "équilatéral", "rectangle", "construction", "compas"],
+          "documents": []
+        },
+        {
+          "numero": "07",
+          "titre": "Opérations sur les nombres décimaux",
+          "motsCles": ["décimaux", "opérations", "addition", "soustraction", "multiplication", "calcul"],
+          "documents": []
+        },
+        {
+          "numero": "08",
+          "titre": "Angles",
+          "motsCles": ["angles", "rapporteur", "degrés", "aigu", "obtus", "droit", "plat", "géométrie"],
+          "documents": []
+        },
+        {
+          "numero": "09",
+          "titre": "Division euclidienne",
+          "motsCles": ["division euclidienne", "quotient", "reste", "diviseur", "multiple", "divisibilité"],
+          "documents": []
+        },
+        {
+          "numero": "10",
+          "titre": "Symétrie axiale",
+          "motsCles": ["symétrie axiale", "axe de symétrie", "médiatrice", "pliage", "géométrie"],
+          "documents": []
+        },
+        {
+          "numero": "11",
+          "titre": "Division décimale",
+          "motsCles": ["division décimale", "quotient", "décimaux", "valeur approchée", "calcul"],
+          "documents": []
+        },
+        {
+          "numero": "12",
+          "titre": "Périmètre",
+          "motsCles": ["périmètre", "longueur", "cercle", "polygone", "conversions", "grandeurs"],
+          "documents": []
+        },
+        {
+          "numero": "13",
+          "titre": "Fractions et quotients",
+          "motsCles": ["fractions", "quotients", "égalité de fractions", "comparaison", "nombres"],
+          "documents": []
+        },
+        {
+          "numero": "14",
+          "titre": "Proportionnalité",
+          "motsCles": ["proportionnalité", "tableau", "coefficient", "pourcentages", "linéarité"],
+          "documents": []
+        },
+        {
+          "numero": "15",
+          "titre": "Aires",
+          "motsCles": ["aires", "surface", "rectangle", "carré", "triangle", "disque", "conversions"],
+          "documents": []
+        },
+        {
+          "numero": "16",
+          "titre": "Opérations sur les fractions",
+          "motsCles": ["fractions", "opérations", "addition", "soustraction", "fraction d'une quantité"],
+          "documents": []
+        },
+        {
+          "numero": "17",
+          "titre": "Angles particuliers",
+          "motsCles": ["angles particuliers", "bissectrice", "angles adjacents", "géométrie"],
+          "documents": []
+        },
+        {
+          "numero": "18",
+          "titre": "Probabilités",
+          "motsCles": ["probabilités", "probabilité", "hasard", "issue", "événement", "expérience aléatoire"],
+          "documents": []
+        },
+        {
+          "numero": "19",
+          "titre": "Gestion de données",
+          "motsCles": ["gestion de données", "tableaux", "graphiques", "diagramme", "statistiques"],
+          "documents": []
+        },
+        {
+          "numero": "20",
+          "titre": "Espace et volumes",
+          "motsCles": ["espace", "volumes", "pavé droit", "cube", "patron", "solides", "conversions"],
+          "documents": []
         }
       ]
     },
@@ -231,6 +327,66 @@
               "taille": "290 Ko"
             }
           ]
+        },
+        {
+          "numero": "05",
+          "titre": "Nombres relatifs",
+          "motsCles": ["nombres relatifs", "positifs", "négatifs", "droite graduée", "abscisse", "comparaison", "opposés"],
+          "documents": []
+        },
+        {
+          "numero": "06",
+          "titre": "Statistiques",
+          "motsCles": ["statistiques", "effectifs", "fréquences", "moyenne", "diagramme", "série"],
+          "documents": []
+        },
+        {
+          "numero": "07",
+          "titre": "Opérations sur les nombres relatifs",
+          "motsCles": ["nombres relatifs", "opérations", "addition", "soustraction", "somme algébrique"],
+          "documents": []
+        },
+        {
+          "numero": "08",
+          "titre": "Parallélogramme",
+          "motsCles": ["parallélogramme", "géométrie", "diagonales", "quadrilatère", "rectangle", "losange", "carré"],
+          "documents": []
+        },
+        {
+          "numero": "09",
+          "titre": "Calcul littéral",
+          "motsCles": ["calcul littéral", "expression", "substituer", "tester une égalité", "programme de calcul"],
+          "documents": []
+        },
+        {
+          "numero": "10",
+          "titre": "Volumes",
+          "motsCles": ["volume", "volumes", "prisme droit", "cylindre", "solides", "grandeurs", "conversions"],
+          "documents": []
+        },
+        {
+          "numero": "11",
+          "titre": "Probabilités",
+          "motsCles": ["probabilité", "probabilités", "hasard", "issue", "événement", "expérience aléatoire"],
+          "documents": []
+        },
+        {
+          "numero": "12",
+          "titre": "Développements et factorisation",
+          "motsCles": ["développement", "développements", "factorisation", "distributivité", "calcul littéral"],
+          "documents": []
+        },
+        {
+          "numero": "13",
+          "titre": "Fonctions",
+          "motsCles": ["fonctions", "graphique", "tableau de valeurs", "image", "grandeurs"],
+          "documents": []
+        },
+        {
+          "numero": "14",
+          "titre": "Symétrie centrale",
+          "motsCles": ["symétrie centrale", "centre de symétrie", "demi-tour", "géométrie", "construction"],
+          "documents": []
         }
       ]
     },
