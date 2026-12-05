@@ -17,20 +17,10 @@ export function isMobileWalletViewport() {
   return window.matchMedia(MOBILE_WALLET_MQ).matches;
 }
 
-export function isWalletAccordionActive() {
-  return isMobileWalletViewport() || document.body.dataset.desktopLayout === 'wallet';
-}
-
 const ICONS = {
   chevronDown: `
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <polyline points="6 9 12 15 18 9"></polyline>
-    </svg>
-  `,
-  arrowLeft: `
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M19 12H5"></path>
-      <path d="m11 18-6-6 6-6"></path>
     </svg>
   `,
   arrowRight: `
@@ -318,14 +308,14 @@ export function updateTypeFiltersState(container, pillEl, counts, activeType, in
 
 export function syncMobileChapterA11y(container) {
   if (!container) return;
-  const isAccordion = isWalletAccordionActive();
+  const isMobile = isMobileWalletViewport();
   const cards = container.querySelectorAll('.chapter-card');
 
   cards.forEach((card) => {
     const header = card.querySelector('.chapter-header');
     if (!header) return;
 
-    if (isAccordion) {
+    if (isMobile) {
       header.setAttribute('role', 'button');
       header.setAttribute('tabindex', '0');
       header.setAttribute('aria-expanded', String(card.classList.contains('is-expanded')));
@@ -413,13 +403,13 @@ function buildChapterHeader({ chapitre, bodyId = null, interactiveAccordion = fa
 
   if (interactiveAccordion && typeof onToggle === 'function') {
     const triggerToggle = () => {
-      if (!isWalletAccordionActive()) return;
+      if (!isMobileWalletViewport()) return;
       onToggle();
     };
 
     header.addEventListener('click', triggerToggle);
     header.addEventListener('keydown', (event) => {
-      if (!isWalletAccordionActive()) return;
+      if (!isMobileWalletViewport()) return;
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
         triggerToggle();
@@ -615,9 +605,7 @@ function buildChapterCard({
   return card;
 }
 
-/* ==========================================================================
-   PROTOTYPE DESKTOP — MODE 1 (split) : VUE SCINDÉE MAÎTRE / DÉTAIL
-   ========================================================================== */
+/* Vue scindée ordinateur (>= 768px) : Maître / Détail */
 function renderSplitDesktopChapters(
   container,
   {
@@ -758,196 +746,6 @@ export function updateSplitDesktopDetail(
   return true;
 }
 
-/* ==========================================================================
-   PROTOTYPE DESKTOP — MODE 2 (grid) : GRILLE UNIFORME + VUE CHAPITRE DÉDIÉE
-   ========================================================================== */
-function renderGridDesktopChapters(
-  container,
-  {
-    niveau,
-    chapitres,
-    gridDetailChapterKey,
-    getFlashcardsMeta,
-    getQuizMeta,
-    onPreview,
-    onStartFlashcards,
-    onStartQuiz,
-    onOpenGridChapter,
-    onCloseGridChapter,
-  }
-) {
-  const detailChapter = gridDetailChapterKey
-    ? chapitres.find((ch) => `${niveau.id}-${ch.numero}` === gridDetailChapterKey)
-    : null;
-
-  // Vue chapitre dédiée
-  if (detailChapter) {
-    const hasInteractive = Boolean(detailChapter.flashcards || detailChapter.quiz);
-    const stage = document.createElement('div');
-    stage.className = hasInteractive ? 'grid-detail-stage' : 'grid-detail-stage is-centered';
-
-    const topbar = document.createElement('div');
-    topbar.className = 'grid-detail-topbar';
-
-    const backBtn = document.createElement('button');
-    backBtn.type = 'button';
-    backBtn.className = 'grid-back-btn';
-    backBtn.innerHTML = `${ICONS.arrowLeft}<span>Tous les chapitres de ${niveau.label}</span><kbd class="grid-back-kbd" aria-hidden="true">Échap</kbd>`;
-    backBtn.addEventListener('click', () => {
-      if (typeof onCloseGridChapter === 'function') {
-        onCloseGridChapter();
-      }
-    });
-
-    topbar.appendChild(backBtn);
-    stage.appendChild(topbar);
-
-    if (hasInteractive) {
-      const hero = document.createElement('div');
-      hero.className = 'grid-detail-hero';
-      hero.dataset.chapterKey = `${niveau.id}-${detailChapter.numero}`;
-      hero.appendChild(buildChapterHeader({ chapitre: detailChapter, interactiveAccordion: false }));
-
-      const cols = document.createElement('div');
-      cols.className = 'grid-detail-columns';
-
-      const docsPanel = document.createElement('div');
-      docsPanel.className = 'grid-detail-docs-panel';
-      const docsLabel = document.createElement('span');
-      docsLabel.className = 'grid-detail-panel-label';
-      docsLabel.textContent = 'Fiches & documents';
-      const list = document.createElement('ul');
-      list.className = 'doc-list';
-      detailChapter.documents.forEach((doc) => {
-        list.appendChild(buildDocumentRow({ niveau, chapitre: detailChapter, doc, onPreview }));
-      });
-      docsPanel.append(docsLabel, list);
-
-      const sidePanel = document.createElement('aside');
-      sidePanel.className = 'grid-detail-side-panel';
-      sidePanel.setAttribute('aria-label', 'Révision et entraînement interactif');
-      const sideLabel = document.createElement('span');
-      sideLabel.className = 'grid-detail-panel-label';
-      sideLabel.textContent = 'Révision & entraînement';
-      sidePanel.appendChild(sideLabel);
-
-      const fcBand = buildFlashcardsBand({
-        niveau,
-        chapitre: detailChapter,
-        getFlashcardsMeta,
-        onStartFlashcards,
-      });
-      if (fcBand) sidePanel.appendChild(fcBand);
-
-      const quizBand = buildQuizBand({
-        niveau,
-        chapitre: detailChapter,
-        getQuizMeta,
-        onStartQuiz,
-      });
-      if (quizBand) sidePanel.appendChild(quizBand);
-
-      cols.append(docsPanel, sidePanel);
-      stage.append(hero, cols);
-    } else {
-      const single = document.createElement('div');
-      single.className = 'grid-detail-single';
-      single.appendChild(
-        buildChapterCard({
-          niveau,
-          chapitre: detailChapter,
-          index: 0,
-          isExpanded: true,
-          interactiveAccordion: false,
-          getFlashcardsMeta,
-          getQuizMeta,
-          onPreview,
-          onStartFlashcards,
-          onStartQuiz,
-        })
-      );
-      stage.appendChild(single);
-    }
-
-    container.appendChild(stage);
-    return;
-  }
-
-  // Vue grille de tuiles uniformes
-  const tilesGrid = document.createElement('div');
-  tilesGrid.className = 'grid-tiles';
-
-  chapitres.forEach((chapitre, index) => {
-    const key = `${niveau.id}-${chapitre.numero}`;
-    const n = chapitre.documents.length;
-
-    const tile = document.createElement('button');
-    tile.type = 'button';
-    tile.className = 'grid-tile';
-    tile.dataset.chapterKey = key;
-    tile.style.setProperty('--stagger', String(Math.min(index, 10)));
-    tile.setAttribute('aria-label', `Ouvrir le chapitre ${chapitre.numero} : ${chapitre.titre}`);
-
-    const badgesHtml = [];
-    if (chapitre.flashcards) {
-      const fcMeta = typeof getFlashcardsMeta === 'function' ? getFlashcardsMeta(chapitre.flashcards) : null;
-      const mastered = fcMeta?.mastered ?? 0;
-      const total = fcMeta?.total ?? 0;
-      const label = mastered > 0 && total > 0 ? `Flashcards · ${mastered}/${total}` : 'Flashcards';
-      badgesHtml.push(
-        `<span class="grid-tile-badge" data-tile-fc-url="${chapitre.flashcards}">${ICONS.flashcards}<span>${label}</span></span>`
-      );
-    }
-    if (chapitre.quiz) {
-      const quizMeta = typeof getQuizMeta === 'function' ? getQuizMeta(chapitre.quiz) : null;
-      const tested = quizMeta?.tested ?? 0;
-      const total = quizMeta?.total ?? 0;
-      const label = tested > 0 && total > 0 ? `Quiz · ${tested}/${total}` : 'Quiz';
-      badgesHtml.push(
-        `<span class="grid-tile-badge" data-tile-quiz-url="${chapitre.quiz}">${ICONS.quiz}<span>${label}</span></span>`
-      );
-    }
-    if (badgesHtml.length === 0) {
-      badgesHtml.push(
-        n > 0
-          ? '<span class="grid-tile-badge grid-tile-badge--muted">Cours &amp; fiches PDF</span>'
-          : '<span class="grid-tile-badge grid-tile-badge--muted">Bientôt disponible</span>'
-      );
-    }
-
-    tile.innerHTML = `
-      <div class="grid-tile-header">
-        <span class="grid-tile-watermark" aria-hidden="true">${chapitre.numero}</span>
-        <div class="chapter-meta-row">
-          <span class="chapter-num">CH. ${chapitre.numero}</span>
-        </div>
-        <h3 class="grid-tile-title"></h3>
-      </div>
-      <div class="grid-tile-footer">
-        <div class="grid-tile-meta">
-          <span class="grid-tile-count">${formatDocCount(n)}</span>
-          <div class="grid-tile-badges">${badgesHtml.join('')}</div>
-        </div>
-        <div class="grid-tile-cta">
-          <span>Ouvrir</span>
-          ${ICONS.arrowRight}
-        </div>
-      </div>
-    `;
-    tile.querySelector('.grid-tile-title').textContent = chapitre.titre;
-
-    tile.addEventListener('click', () => {
-      if (typeof onOpenGridChapter === 'function') {
-        onOpenGridChapter(key, chapitre);
-      }
-    });
-
-    tilesGrid.appendChild(tile);
-  });
-
-  container.appendChild(tilesGrid);
-}
-
 export function renderChapters(
   container,
   {
@@ -955,9 +753,7 @@ export function renderChapters(
     chapitres,
     query,
     activeType,
-    desktopLayout = 'split',
     activeChapterKey = null,
-    gridDetailChapterKey = null,
     expandedChapterKeys = null,
     otherLevelMatches,
     getFlashcardsMeta,
@@ -967,8 +763,6 @@ export function renderChapters(
     onStartQuiz,
     onToggleChapter,
     onSelectSplitChapter,
-    onOpenGridChapter,
-    onCloseGridChapter,
     onResetFilters,
     onSwitchLevel,
   }
@@ -982,41 +776,23 @@ export function renderChapters(
     return;
   }
 
-  // Sur ordinateur (>= 768px), aiguille vers le mode comparatif actif (mobile strictement intact)
+  // Ordinateur (>= 768px) : vue scindée Maître / Détail
   if (!isMobileWalletViewport()) {
-    if (desktopLayout === 'split') {
-      renderSplitDesktopChapters(container, {
-        niveau,
-        chapitres,
-        activeChapterKey,
-        getFlashcardsMeta,
-        getQuizMeta,
-        onPreview,
-        onStartFlashcards,
-        onStartQuiz,
-        onSelectSplitChapter,
-      });
-      return;
-    }
-
-    if (desktopLayout === 'grid') {
-      renderGridDesktopChapters(container, {
-        niveau,
-        chapitres,
-        gridDetailChapterKey,
-        getFlashcardsMeta,
-        getQuizMeta,
-        onPreview,
-        onStartFlashcards,
-        onStartQuiz,
-        onOpenGridChapter,
-        onCloseGridChapter,
-      });
-      return;
-    }
+    renderSplitDesktopChapters(container, {
+      niveau,
+      chapitres,
+      activeChapterKey,
+      getFlashcardsMeta,
+      getQuizMeta,
+      onPreview,
+      onStartFlashcards,
+      onStartQuiz,
+      onSelectSplitChapter,
+    });
+    return;
   }
 
-  // Mobile (< 768px) & Mode 3 desktop (« wallet ») : cartes chapitres en pile Apple Wallet
+  // Mobile (< 768px) : pile de chapitres dépliables façon Apple Wallet
   const fragment = document.createDocumentFragment();
 
   chapitres.forEach((chapitre, index) => {

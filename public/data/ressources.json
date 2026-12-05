@@ -8,7 +8,17 @@
         {
           "numero": "01",
           "titre": "Nombres entiers",
-          "motsCles": ["entiers", "numération", "comparaison", "ordre", "demi-droite graduée", "addition", "soustraction", "multiplication", "division euclidienne"],
+          "motsCles": [
+            "entiers",
+            "numération",
+            "comparaison",
+            "ordre",
+            "demi-droite graduée",
+            "addition",
+            "soustraction",
+            "multiplication",
+            "division euclidienne"
+          ],
           "documents": [
             {
               "titre": "Leçon — Nombres entiers",
@@ -63,7 +73,17 @@
         {
           "numero": "02",
           "titre": "Distances et cercles",
-          "motsCles": ["géométrie", "distance", "segment", "milieu", "cercle", "rayon", "diamètre", "corde", "disque"],
+          "motsCles": [
+            "géométrie",
+            "distance",
+            "segment",
+            "milieu",
+            "cercle",
+            "rayon",
+            "diamètre",
+            "corde",
+            "disque"
+          ],
           "documents": [
             {
               "titre": "Leçon — Distances et cercles",
@@ -76,8 +96,23 @@
         {
           "numero": "03",
           "titre": "Nombres décimaux",
-          "motsCles": ["décimaux", "numération", "comparaison", "énigme", "coffre-fort"],
+          "motsCles": [
+            "décimaux",
+            "fractions décimales",
+            "numération",
+            "demi-droite graduée",
+            "abscisse",
+            "comparaison",
+            "énigme",
+            "coffre-fort"
+          ],
           "documents": [
+            {
+              "titre": "Leçon — Nombres décimaux",
+              "type": "cours",
+              "fichier": "./pdfs/6eme/ch03-nombres-decimaux/lecon.pdf",
+              "taille": "136 Ko"
+            },
             {
               "titre": "Activité — Le coffre-fort",
               "type": "activite",
@@ -95,7 +130,14 @@
         {
           "numero": "04",
           "titre": "Droites parallèles et perpendiculaires",
-          "motsCles": ["géométrie", "parallèles", "perpendiculaires", "équerre", "droites", "propriétés"],
+          "motsCles": [
+            "géométrie",
+            "parallèles",
+            "perpendiculaires",
+            "équerre",
+            "droites",
+            "propriétés"
+          ],
           "documents": [
             {
               "titre": "Leçon — Droites parallèles et perpendiculaires",
@@ -116,102 +158,6 @@
               "taille": "217 Ko"
             }
           ]
-        },
-        {
-          "numero": "05",
-          "titre": "Fractions",
-          "motsCles": ["fractions", "partage", "numérateur", "dénominateur", "demi-droite graduée"],
-          "documents": []
-        },
-        {
-          "numero": "06",
-          "titre": "Triangles",
-          "motsCles": ["triangles", "géométrie", "isocèle", "équilatéral", "rectangle", "construction", "compas"],
-          "documents": []
-        },
-        {
-          "numero": "07",
-          "titre": "Opérations sur les nombres décimaux",
-          "motsCles": ["décimaux", "opérations", "addition", "soustraction", "multiplication", "calcul"],
-          "documents": []
-        },
-        {
-          "numero": "08",
-          "titre": "Angles",
-          "motsCles": ["angles", "rapporteur", "degrés", "aigu", "obtus", "droit", "plat", "géométrie"],
-          "documents": []
-        },
-        {
-          "numero": "09",
-          "titre": "Division euclidienne",
-          "motsCles": ["division euclidienne", "quotient", "reste", "diviseur", "multiple", "divisibilité"],
-          "documents": []
-        },
-        {
-          "numero": "10",
-          "titre": "Symétrie axiale",
-          "motsCles": ["symétrie axiale", "axe de symétrie", "médiatrice", "pliage", "géométrie"],
-          "documents": []
-        },
-        {
-          "numero": "11",
-          "titre": "Division décimale",
-          "motsCles": ["division décimale", "quotient", "décimaux", "valeur approchée", "calcul"],
-          "documents": []
-        },
-        {
-          "numero": "12",
-          "titre": "Périmètre",
-          "motsCles": ["périmètre", "longueur", "cercle", "polygone", "conversions", "grandeurs"],
-          "documents": []
-        },
-        {
-          "numero": "13",
-          "titre": "Fractions et quotients",
-          "motsCles": ["fractions", "quotients", "égalité de fractions", "comparaison", "nombres"],
-          "documents": []
-        },
-        {
-          "numero": "14",
-          "titre": "Proportionnalité",
-          "motsCles": ["proportionnalité", "tableau", "coefficient", "pourcentages", "linéarité"],
-          "documents": []
-        },
-        {
-          "numero": "15",
-          "titre": "Aires",
-          "motsCles": ["aires", "surface", "rectangle", "carré", "triangle", "disque", "conversions"],
-          "documents": []
-        },
-        {
-          "numero": "16",
-          "titre": "Opérations sur les fractions",
-          "motsCles": ["fractions", "opérations", "addition", "soustraction", "fraction d'une quantité"],
-          "documents": []
-        },
-        {
-          "numero": "17",
-          "titre": "Angles particuliers",
-          "motsCles": ["angles particuliers", "bissectrice", "angles adjacents", "géométrie"],
-          "documents": []
-        },
-        {
-          "numero": "18",
-          "titre": "Probabilités",
-          "motsCles": ["probabilités", "probabilité", "hasard", "issue", "événement", "expérience aléatoire"],
-          "documents": []
-        },
-        {
-          "numero": "19",
-          "titre": "Gestion de données",
-          "motsCles": ["gestion de données", "tableaux", "graphiques", "diagramme", "statistiques"],
-          "documents": []
-        },
-        {
-          "numero": "20",
-          "titre": "Espace et volumes",
-          "motsCles": ["espace", "volumes", "pavé droit", "cube", "patron", "solides", "conversions"],
-          "documents": []
         }
       ]
     },
@@ -223,7 +169,17 @@
         {
           "numero": "01",
           "titre": "Enchaînement d'opérations",
-          "motsCles": ["opérations", "priorités", "parenthèses", "calcul", "expression", "somme", "différence", "produit", "quotient"],
+          "motsCles": [
+            "opérations",
+            "priorités",
+            "parenthèses",
+            "calcul",
+            "expression",
+            "somme",
+            "différence",
+            "produit",
+            "quotient"
+          ],
           "documents": [
             {
               "titre": "Leçon — Enchaînement d'opérations",
@@ -254,7 +210,17 @@
         {
           "numero": "02",
           "titre": "Angles et triangles",
-          "motsCles": ["géométrie", "angles", "opposés par le sommet", "alternes-internes", "correspondants", "parallèles", "triangle", "somme des angles", "inégalité triangulaire"],
+          "motsCles": [
+            "géométrie",
+            "angles",
+            "opposés par le sommet",
+            "alternes-internes",
+            "correspondants",
+            "parallèles",
+            "triangle",
+            "somme des angles",
+            "inégalité triangulaire"
+          ],
           "documents": [
             {
               "titre": "Leçon — Angles et triangles",
@@ -297,7 +263,13 @@
         {
           "numero": "03",
           "titre": "Diviseurs et fractions",
-          "motsCles": ["diviseurs", "multiples", "fractions", "comparaison", "simplification"],
+          "motsCles": [
+            "diviseurs",
+            "multiples",
+            "fractions",
+            "comparaison",
+            "simplification"
+          ],
           "documents": [
             {
               "titre": "Leçon — Diviseurs et fractions",
@@ -316,7 +288,17 @@
         {
           "numero": "04",
           "titre": "Proportionnalité",
-          "motsCles": ["proportionnalité", "tableau", "coefficient", "linéarité", "proportion", "pourcentages", "échelle", "graphique", "vitesse"],
+          "motsCles": [
+            "proportionnalité",
+            "tableau",
+            "coefficient",
+            "linéarité",
+            "proportion",
+            "pourcentages",
+            "échelle",
+            "graphique",
+            "vitesse"
+          ],
           "flashcards": "./data/flashcards/5eme-proportionnalite.json",
           "quiz": "./data/quizzes/5eme-proportionnalite.json",
           "documents": [
@@ -327,66 +309,6 @@
               "taille": "290 Ko"
             }
           ]
-        },
-        {
-          "numero": "05",
-          "titre": "Nombres relatifs",
-          "motsCles": ["nombres relatifs", "positifs", "négatifs", "droite graduée", "abscisse", "comparaison", "opposés"],
-          "documents": []
-        },
-        {
-          "numero": "06",
-          "titre": "Statistiques",
-          "motsCles": ["statistiques", "effectifs", "fréquences", "moyenne", "diagramme", "série"],
-          "documents": []
-        },
-        {
-          "numero": "07",
-          "titre": "Opérations sur les nombres relatifs",
-          "motsCles": ["nombres relatifs", "opérations", "addition", "soustraction", "somme algébrique"],
-          "documents": []
-        },
-        {
-          "numero": "08",
-          "titre": "Parallélogramme",
-          "motsCles": ["parallélogramme", "géométrie", "diagonales", "quadrilatère", "rectangle", "losange", "carré"],
-          "documents": []
-        },
-        {
-          "numero": "09",
-          "titre": "Calcul littéral",
-          "motsCles": ["calcul littéral", "expression", "substituer", "tester une égalité", "programme de calcul"],
-          "documents": []
-        },
-        {
-          "numero": "10",
-          "titre": "Volumes",
-          "motsCles": ["volume", "volumes", "prisme droit", "cylindre", "solides", "grandeurs", "conversions"],
-          "documents": []
-        },
-        {
-          "numero": "11",
-          "titre": "Probabilités",
-          "motsCles": ["probabilité", "probabilités", "hasard", "issue", "événement", "expérience aléatoire"],
-          "documents": []
-        },
-        {
-          "numero": "12",
-          "titre": "Développements et factorisation",
-          "motsCles": ["développement", "développements", "factorisation", "distributivité", "calcul littéral"],
-          "documents": []
-        },
-        {
-          "numero": "13",
-          "titre": "Fonctions",
-          "motsCles": ["fonctions", "graphique", "tableau de valeurs", "image", "grandeurs"],
-          "documents": []
-        },
-        {
-          "numero": "14",
-          "titre": "Symétrie centrale",
-          "motsCles": ["symétrie centrale", "centre de symétrie", "demi-tour", "géométrie", "construction"],
-          "documents": []
         }
       ]
     },
@@ -398,7 +320,15 @@
         {
           "numero": "01",
           "titre": "Théorème de Pythagore",
-          "motsCles": ["pythagore", "théorème", "racine carrée", "hypoténuse", "triangle rectangle", "longueur", "géométrie"],
+          "motsCles": [
+            "pythagore",
+            "théorème",
+            "racine carrée",
+            "hypoténuse",
+            "triangle rectangle",
+            "longueur",
+            "géométrie"
+          ],
           "documents": [
             {
               "titre": "Leçon — Théorème de Pythagore",
@@ -411,7 +341,17 @@
         {
           "numero": "02",
           "titre": "Opérations sur les nombres relatifs",
-          "motsCles": ["relatifs", "opérations", "opposés", "abscisse", "comparaison", "somme algébrique", "multiplication", "division", "règle des signes"],
+          "motsCles": [
+            "relatifs",
+            "opérations",
+            "opposés",
+            "abscisse",
+            "comparaison",
+            "somme algébrique",
+            "multiplication",
+            "division",
+            "règle des signes"
+          ],
           "documents": [
             {
               "titre": "Leçon — Opérations sur les nombres relatifs",
@@ -430,7 +370,13 @@
         {
           "numero": "03",
           "titre": "Divisibilité et nombres premiers",
-          "motsCles": ["divisibilité", "nombres premiers", "décomposition", "facteurs premiers", "arithmétique"],
+          "motsCles": [
+            "divisibilité",
+            "nombres premiers",
+            "décomposition",
+            "facteurs premiers",
+            "arithmétique"
+          ],
           "flashcards": "./data/flashcards/4eme-divisibilite.json",
           "quiz": "./data/quizzes/4eme-divisibilite.json",
           "documents": [
@@ -445,7 +391,13 @@
         {
           "numero": "04",
           "titre": "Réciproque du théorème de Pythagore",
-          "motsCles": ["pythagore", "réciproque", "contraposée", "triangle rectangle", "géométrie"],
+          "motsCles": [
+            "pythagore",
+            "réciproque",
+            "contraposée",
+            "triangle rectangle",
+            "géométrie"
+          ],
           "flashcards": "./data/flashcards/4eme-pythagore-reciproque.json",
           "quiz": "./data/quizzes/4eme-pythagore-reciproque.json",
           "documents": [
@@ -462,72 +414,6 @@
               "taille": "190 Ko"
             }
           ]
-        },
-        {
-          "numero": "05",
-          "titre": "Calcul littéral",
-          "motsCles": ["calcul littéral", "expression", "développer", "réduire", "factoriser", "distributivité"],
-          "documents": []
-        },
-        {
-          "numero": "06",
-          "titre": "Proportionnalité",
-          "motsCles": ["proportionnalité", "tableau", "pourcentages", "vitesse", "graphique", "quatrième proportionnelle"],
-          "documents": []
-        },
-        {
-          "numero": "07",
-          "titre": "Translation",
-          "motsCles": ["translation", "transformation", "géométrie", "glissement", "image", "parallélogramme"],
-          "documents": []
-        },
-        {
-          "numero": "08",
-          "titre": "Théorème de Thalès",
-          "motsCles": ["thalès", "théorème", "triangles semblables", "parallèles", "agrandissement", "réduction", "géométrie"],
-          "documents": []
-        },
-        {
-          "numero": "09",
-          "titre": "Opérations sur les fractions",
-          "motsCles": ["fractions", "addition", "soustraction", "multiplication", "division", "inverse", "quotient"],
-          "documents": []
-        },
-        {
-          "numero": "10",
-          "titre": "Statistiques",
-          "motsCles": ["statistiques", "moyenne", "médiane", "étendue", "effectifs", "fréquences", "série"],
-          "documents": []
-        },
-        {
-          "numero": "11",
-          "titre": "Équations",
-          "motsCles": ["équations", "inconnue", "résoudre", "solution", "problème", "égalité"],
-          "documents": []
-        },
-        {
-          "numero": "12",
-          "titre": "Puissances",
-          "motsCles": ["puissances", "exposant", "puissances de 10", "écriture scientifique", "préfixes"],
-          "documents": []
-        },
-        {
-          "numero": "13",
-          "titre": "Volumes",
-          "motsCles": ["volumes", "pyramide", "cône", "solides", "grandeurs", "mesures", "conversions"],
-          "documents": []
-        },
-        {
-          "numero": "14",
-          "titre": "Espace",
-          "motsCles": ["espace", "repérage", "pavé droit", "coordonnées", "abscisse", "ordonnée", "altitude", "géométrie"],
-          "documents": []
-        },
-        {
-          "numero": "15",
-          "titre": "Probabilités",
-          "motsCles": ["probabilité", "probabilités", "hasard", "expérience aléatoire", "événement", "issue", "équiprobabilité"],
-          "documents": []
         }
       ]
     }
