@@ -6,6 +6,74 @@
       "nomComplet": "Sixième",
       "chapitres": [
         {
+          "numero": "01",
+          "titre": "Nombres entiers",
+          "motsCles": ["entiers", "numération", "comparaison", "ordre", "demi-droite graduée", "addition", "soustraction", "multiplication", "division euclidienne"],
+          "documents": [
+            {
+              "titre": "Leçon — Nombres entiers",
+              "type": "cours",
+              "fichier": "./pdfs/6eme/ch01-nombres-entiers/lecon.pdf",
+              "taille": "941 Ko"
+            },
+            {
+              "titre": "Fiche d'exercices n° 1 — Lire et écrire des nombres entiers",
+              "type": "exercice",
+              "fichier": "./pdfs/6eme/ch01-nombres-entiers/fiche-exercices-1.pdf",
+              "taille": "385 Ko"
+            },
+            {
+              "titre": "Fiche d'exercices n° 2 — Décomposer des nombres entiers",
+              "type": "exercice",
+              "fichier": "./pdfs/6eme/ch01-nombres-entiers/fiche-exercices-2.pdf",
+              "taille": "360 Ko"
+            },
+            {
+              "titre": "Fiche d'exercices n° 3 — Connaître les unités de la numération",
+              "type": "exercice",
+              "fichier": "./pdfs/6eme/ch01-nombres-entiers/fiche-exercices-3.pdf",
+              "taille": "478 Ko"
+            },
+            {
+              "titre": "Fiche d'exercices n° 4 — Comparer et ordonner des nombres entiers",
+              "type": "exercice",
+              "fichier": "./pdfs/6eme/ch01-nombres-entiers/fiche-exercices-4.pdf",
+              "taille": "434 Ko"
+            },
+            {
+              "titre": "Fiche d'exercices n° 5 — Placer des nombres et repérer des points sur une demi-droite graduée",
+              "type": "exercice",
+              "fichier": "./pdfs/6eme/ch01-nombres-entiers/fiche-exercices-5.pdf",
+              "taille": "389 Ko"
+            },
+            {
+              "titre": "Fiche d'exercices n° 6 — Additionner et soustraire des nombres entiers",
+              "type": "exercice",
+              "fichier": "./pdfs/6eme/ch01-nombres-entiers/fiche-exercices-6.pdf",
+              "taille": "468 Ko"
+            },
+            {
+              "titre": "Fiche d'exercices n° 7 — Multiplier des nombres entiers",
+              "type": "exercice",
+              "fichier": "./pdfs/6eme/ch01-nombres-entiers/fiche-exercices-7.pdf",
+              "taille": "446 Ko"
+            }
+          ]
+        },
+        {
+          "numero": "02",
+          "titre": "Distances et cercles",
+          "motsCles": ["géométrie", "distance", "segment", "milieu", "cercle", "rayon", "diamètre", "corde", "disque"],
+          "documents": [
+            {
+              "titre": "Leçon — Distances et cercles",
+              "type": "cours",
+              "fichier": "./pdfs/6eme/ch02-distances-cercles/lecon.pdf",
+              "taille": "1,0 Mo"
+            }
+          ]
+        },
+        {
           "numero": "03",
           "titre": "Nombres décimaux",
           "motsCles": ["décimaux", "numération", "comparaison", "énigme", "coffre-fort"],
@@ -57,6 +125,80 @@
       "nomComplet": "Cinquième",
       "chapitres": [
         {
+          "numero": "01",
+          "titre": "Enchaînement d'opérations",
+          "motsCles": ["opérations", "priorités", "parenthèses", "calcul", "expression", "somme", "différence", "produit", "quotient"],
+          "documents": [
+            {
+              "titre": "Leçon — Enchaînement d'opérations",
+              "type": "cours",
+              "fichier": "./pdfs/5eme/ch01-enchainement-operations/lecon.pdf",
+              "taille": "122 Ko"
+            },
+            {
+              "titre": "Fiche d'exercices n° 1",
+              "type": "exercice",
+              "fichier": "./pdfs/5eme/ch01-enchainement-operations/fiche-exercices-1.pdf",
+              "taille": "35 Ko"
+            },
+            {
+              "titre": "Fiche d'exercices n° 2",
+              "type": "exercice",
+              "fichier": "./pdfs/5eme/ch01-enchainement-operations/fiche-exercices-2.pdf",
+              "taille": "36 Ko"
+            },
+            {
+              "titre": "Fiche d'exercices n° 3",
+              "type": "exercice",
+              "fichier": "./pdfs/5eme/ch01-enchainement-operations/fiche-exercices-3.pdf",
+              "taille": "57 Ko"
+            }
+          ]
+        },
+        {
+          "numero": "02",
+          "titre": "Angles et triangles",
+          "motsCles": ["géométrie", "angles", "opposés par le sommet", "alternes-internes", "correspondants", "parallèles", "triangle", "somme des angles", "inégalité triangulaire"],
+          "documents": [
+            {
+              "titre": "Leçon — Angles et triangles",
+              "type": "cours",
+              "fichier": "./pdfs/5eme/ch02-angles-triangles/lecon.pdf",
+              "taille": "275 Ko"
+            },
+            {
+              "titre": "Fiche d'exercices n° 1",
+              "type": "exercice",
+              "fichier": "./pdfs/5eme/ch02-angles-triangles/fiche-exercices-1.pdf",
+              "taille": "104 Ko"
+            },
+            {
+              "titre": "Fiche d'exercices n° 2",
+              "type": "exercice",
+              "fichier": "./pdfs/5eme/ch02-angles-triangles/fiche-exercices-2.pdf",
+              "taille": "148 Ko"
+            },
+            {
+              "titre": "Fiche d'exercices n° 3",
+              "type": "exercice",
+              "fichier": "./pdfs/5eme/ch02-angles-triangles/fiche-exercices-3.pdf",
+              "taille": "245 Ko"
+            },
+            {
+              "titre": "Fiche d'exercices n° 4",
+              "type": "exercice",
+              "fichier": "./pdfs/5eme/ch02-angles-triangles/fiche-exercices-4.pdf",
+              "taille": "387 Ko"
+            },
+            {
+              "titre": "Fiche d'exercices n° 5",
+              "type": "exercice",
+              "fichier": "./pdfs/5eme/ch02-angles-triangles/fiche-exercices-5.pdf",
+              "taille": "116 Ko"
+            }
+          ]
+        },
+        {
           "numero": "03",
           "titre": "Diviseurs et fractions",
           "motsCles": ["diviseurs", "multiples", "fractions", "comparaison", "simplification"],
@@ -97,6 +239,38 @@
       "label": "4e",
       "nomComplet": "Quatrième",
       "chapitres": [
+        {
+          "numero": "01",
+          "titre": "Théorème de Pythagore",
+          "motsCles": ["pythagore", "théorème", "racine carrée", "hypoténuse", "triangle rectangle", "longueur", "géométrie"],
+          "documents": [
+            {
+              "titre": "Leçon — Théorème de Pythagore",
+              "type": "cours",
+              "fichier": "./pdfs/4eme/ch01-theoreme-pythagore/lecon.pdf",
+              "taille": "118 Ko"
+            }
+          ]
+        },
+        {
+          "numero": "02",
+          "titre": "Opérations sur les nombres relatifs",
+          "motsCles": ["relatifs", "opérations", "opposés", "abscisse", "comparaison", "somme algébrique", "multiplication", "division", "règle des signes"],
+          "documents": [
+            {
+              "titre": "Leçon — Opérations sur les nombres relatifs",
+              "type": "cours",
+              "fichier": "./pdfs/4eme/ch02-nombres-relatifs/lecon.pdf",
+              "taille": "896 Ko"
+            },
+            {
+              "titre": "Fiche d'exercices n° 1 — Comparaison et abscisses de nombres relatifs",
+              "type": "exercice",
+              "fichier": "./pdfs/4eme/ch02-nombres-relatifs/fiche-exercices-1.pdf",
+              "taille": "116 Ko"
+            }
+          ]
+        },
         {
           "numero": "03",
           "titre": "Divisibilité et nombres premiers",
