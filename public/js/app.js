@@ -11,13 +11,13 @@ import {
   updateLevelTabsState,
   updateSplitDesktopDetail,
   updateTypeFiltersState,
-} from './render.js?v=20261205-4';
-import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261205-4';
-import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261205-4';
-import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261205-4';
-import { createCommandPalette } from './search.js?v=20261205-4';
-import { hapticTap } from './haptics.js?v=20261205-4';
-import { showToast } from './toast.js?v=20261205-4';
+} from './render.js?v=20261205-5';
+import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261205-5';
+import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261205-5';
+import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261205-5';
+import { createCommandPalette } from './search.js?v=20261205-5';
+import { hapticTap } from './haptics.js?v=20261205-5';
+import { showToast } from './toast.js?v=20261205-5';
 
 const DATA_URL = './data/ressources.json';
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';

@@ -341,13 +341,19 @@ html:not([data-level='home']) #home-view {
   }
 }
 
-/* En-tête de niveau & barre d'outils avec entrée flou fondu */
+/* En-tête de niveau, recherche & barre de thèmes avec entrée flou fondu */
+.level-top {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 24px;
+}
+
 .level-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 16px;
-  margin-bottom: 22px;
+  margin-bottom: 18px;
 }
 
 .level-head.is-animating {
@@ -368,20 +374,38 @@ html:not([data-level='home']) #home-view {
   transition: color 360ms var(--ease-color);
 }
 
-/* Barre unique : filtres + recherche */
+/* Barre de filtres (thèmes) */
 .toolbar {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-bottom: 28px;
+  align-items: center;
+  min-width: 0;
+  margin-bottom: 12px;
 }
 
 @media (min-width: 820px) {
-  .toolbar {
-    flex-direction: row;
+  .level-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'head search'
+      'toolbar toolbar';
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+    gap: 20px 20px;
+    margin-bottom: 26px;
+  }
+
+  .level-head {
+    grid-area: head;
+    margin-bottom: 0;
+  }
+
+  .level-top .search-trigger {
+    grid-area: search;
+  }
+
+  .toolbar {
+    grid-area: toolbar;
+    margin-bottom: 0;
   }
 }
 

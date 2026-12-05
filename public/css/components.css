@@ -287,33 +287,15 @@
     flex-shrink: 0;
   }
 
-  /* Barre de thèmes (ex. 4e : 5 pilules + recherche sur une seule ligne propre) */
-  .toolbar.has-theme-filters {
-    gap: 12px;
-  }
-
+  /* Barre de thèmes pleine largeur (jusqu'à 6 pilules confortables sur une seule ligne) */
   .type-filters.is-theme-filters {
-    gap: 2px;
+    gap: 3px;
   }
 
   .type-filters.is-theme-filters .filter-chip {
-    padding-inline: 11px;
-    gap: 5px;
-    font-size: 0.8rem;
-  }
-
-  .toolbar.has-theme-filters .search-trigger {
-    width: 244px;
-  }
-}
-
-@media (min-width: 820px) and (max-width: 1020px) {
-  .toolbar.has-theme-filters {
-    flex-wrap: wrap;
-  }
-
-  .toolbar.has-theme-filters .search-trigger {
-    width: 260px;
+    padding-inline: 13px;
+    gap: 6px;
+    font-size: 0.82rem;
   }
 }
 

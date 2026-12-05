@@ -26,17 +26,17 @@
       }
     })();
   </script>
-  <link rel="manifest" href="./manifest.webmanifest?v=20261205-4">
-  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261205-4">
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png?v=20261205-4">
-  <link rel="stylesheet" href="./css/fonts.css?v=20261205-4">
-  <link rel="stylesheet" href="./assets/vendor/katex/katex.min.css?v=20261205-4">
-  <link rel="stylesheet" href="./css/tokens.css?v=20261205-4">
-  <link rel="stylesheet" href="./css/layout.css?v=20261205-4">
-  <link rel="stylesheet" href="./css/components.css?v=20261205-4">
-  <link rel="stylesheet" href="./css/quiz.css?v=20261205-4">
-  <link rel="stylesheet" href="./css/flashcards.css?v=20261205-4">
-  <script defer src="./assets/vendor/katex/katex.min.js?v=20261205-4"></script>
+  <link rel="manifest" href="./manifest.webmanifest?v=20261205-5">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261205-5">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png?v=20261205-5">
+  <link rel="stylesheet" href="./css/fonts.css?v=20261205-5">
+  <link rel="stylesheet" href="./assets/vendor/katex/katex.min.css?v=20261205-5">
+  <link rel="stylesheet" href="./css/tokens.css?v=20261205-5">
+  <link rel="stylesheet" href="./css/layout.css?v=20261205-5">
+  <link rel="stylesheet" href="./css/components.css?v=20261205-5">
+  <link rel="stylesheet" href="./css/quiz.css?v=20261205-5">
+  <link rel="stylesheet" href="./css/flashcards.css?v=20261205-5">
+  <script defer src="./assets/vendor/katex/katex.min.js?v=20261205-5"></script>
 </head>
 <body>
   <div class="ambient-layer" aria-hidden="true">
@@ -117,17 +117,20 @@
 
       <!-- Vue Classe (6e / 5e / 4e) -->
       <div class="container view-stage" id="level-view" hidden>
-        <!-- Titre sobre du niveau -->
-        <div class="level-head" id="level-head">
-          <h2 class="level-title" id="level-title">Sixième</h2>
-        </div>
-
-        <!-- Barre horizontale unique : filtres + déclencheur de recherche globale -->
-        <div class="toolbar" id="level-toolbar">
-          <div class="type-filters" id="type-filters" role="group" aria-label="Filtrer par type de document">
-            <div class="filter-pill" id="filter-pill" aria-hidden="true"></div>
+        <div class="level-top">
+          <!-- Titre sobre du niveau -->
+          <div class="level-head" id="level-head">
+            <h2 class="level-title" id="level-title">Sixième</h2>
           </div>
 
+          <!-- Barre de filtres (thèmes) -->
+          <div class="toolbar" id="level-toolbar">
+            <div class="type-filters" id="type-filters" role="group" aria-label="Filtrer par thème">
+              <div class="filter-pill" id="filter-pill" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Déclencheur de recherche globale -->
           <button
             type="button"
             class="search-trigger"
@@ -337,6 +340,6 @@
   <!-- Conteneur de notification Toast -->
   <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./js/app.js?v=20261205-4"></script>
+  <script type="module" src="./js/app.js?v=20261205-5"></script>
 </body>
 </html>

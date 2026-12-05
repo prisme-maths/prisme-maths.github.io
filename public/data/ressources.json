@@ -4,10 +4,18 @@
       "id": "6eme",
       "label": "6e",
       "nomComplet": "Sixième",
+      "themes": [
+        { "id": "nombres-calculs", "label": "Nombres et calculs" },
+        { "id": "espace-geometrie", "label": "Espace et géométrie" },
+        { "id": "grandeurs-mesures", "label": "Grandeurs et mesures" },
+        { "id": "donnees-probabilites", "label": "Données et probabilités" },
+        { "id": "proportionnalite", "label": "Proportionnalité" }
+      ],
       "chapitres": [
         {
           "numero": "01",
           "titre": "Nombres entiers",
+          "theme": "nombres-calculs",
           "motsCles": [
             "entiers",
             "numération",
@@ -73,6 +81,7 @@
         {
           "numero": "02",
           "titre": "Distances et cercles",
+          "theme": "espace-geometrie",
           "motsCles": [
             "géométrie",
             "distance",
@@ -96,6 +105,7 @@
         {
           "numero": "03",
           "titre": "Nombres décimaux",
+          "theme": "nombres-calculs",
           "motsCles": [
             "décimaux",
             "fractions décimales",
@@ -130,6 +140,7 @@
         {
           "numero": "04",
           "titre": "Droites parallèles et perpendiculaires",
+          "theme": "espace-geometrie",
           "motsCles": [
             "géométrie",
             "parallèles",
@@ -158,6 +169,226 @@
               "taille": "217 Ko"
             }
           ]
+        },
+        {
+          "numero": "05",
+          "titre": "Fractions",
+          "theme": "nombres-calculs",
+          "motsCles": [
+            "fractions",
+            "partage",
+            "numérateur",
+            "dénominateur",
+            "demi-droite graduée"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "06",
+          "titre": "Triangles",
+          "theme": "espace-geometrie",
+          "motsCles": [
+            "triangles",
+            "géométrie",
+            "isocèle",
+            "équilatéral",
+            "rectangle",
+            "construction",
+            "compas"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "07",
+          "titre": "Opérations sur les nombres décimaux",
+          "theme": "nombres-calculs",
+          "motsCles": [
+            "décimaux",
+            "opérations",
+            "addition",
+            "soustraction",
+            "multiplication",
+            "calcul"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "08",
+          "titre": "Angles",
+          "theme": "grandeurs-mesures",
+          "motsCles": [
+            "angles",
+            "rapporteur",
+            "degrés",
+            "aigu",
+            "obtus",
+            "droit",
+            "plat",
+            "géométrie"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "09",
+          "titre": "Division euclidienne",
+          "theme": "nombres-calculs",
+          "motsCles": [
+            "division euclidienne",
+            "quotient",
+            "reste",
+            "diviseur",
+            "multiple",
+            "divisibilité"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "10",
+          "titre": "Symétrie axiale",
+          "theme": "espace-geometrie",
+          "motsCles": [
+            "symétrie axiale",
+            "axe de symétrie",
+            "médiatrice",
+            "pliage",
+            "géométrie"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "11",
+          "titre": "Division décimale",
+          "theme": "nombres-calculs",
+          "motsCles": [
+            "division décimale",
+            "quotient",
+            "décimaux",
+            "valeur approchée",
+            "calcul"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "12",
+          "titre": "Périmètre",
+          "theme": "grandeurs-mesures",
+          "motsCles": [
+            "périmètre",
+            "longueur",
+            "cercle",
+            "polygone",
+            "conversions",
+            "grandeurs"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "13",
+          "titre": "Fractions et quotients",
+          "theme": "nombres-calculs",
+          "motsCles": [
+            "fractions",
+            "quotients",
+            "égalité de fractions",
+            "comparaison",
+            "nombres"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "14",
+          "titre": "Proportionnalité",
+          "theme": "proportionnalite",
+          "motsCles": [
+            "proportionnalité",
+            "tableau",
+            "coefficient",
+            "pourcentages",
+            "linéarité"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "15",
+          "titre": "Aires",
+          "theme": "grandeurs-mesures",
+          "motsCles": [
+            "aires",
+            "surface",
+            "rectangle",
+            "carré",
+            "triangle",
+            "disque",
+            "conversions"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "16",
+          "titre": "Opérations sur les fractions",
+          "theme": "nombres-calculs",
+          "motsCles": [
+            "fractions",
+            "opérations",
+            "addition",
+            "soustraction",
+            "fraction d'une quantité"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "17",
+          "titre": "Angles particuliers",
+          "theme": "grandeurs-mesures",
+          "motsCles": [
+            "angles particuliers",
+            "bissectrice",
+            "angles adjacents",
+            "géométrie"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "18",
+          "titre": "Probabilités",
+          "theme": "donnees-probabilites",
+          "motsCles": [
+            "probabilités",
+            "probabilité",
+            "hasard",
+            "issue",
+            "événement",
+            "expérience aléatoire"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "19",
+          "titre": "Gestion de données",
+          "theme": "donnees-probabilites",
+          "motsCles": [
+            "gestion de données",
+            "tableaux",
+            "graphiques",
+            "diagramme",
+            "statistiques"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "20",
+          "titre": "Espace et volumes",
+          "theme": "espace-geometrie",
+          "motsCles": [
+            "espace",
+            "volumes",
+            "pavé droit",
+            "cube",
+            "patron",
+            "solides",
+            "conversions"
+          ],
+          "documents": []
         }
       ]
     },
@@ -165,10 +396,17 @@
       "id": "5eme",
       "label": "5e",
       "nomComplet": "Cinquième",
+      "themes": [
+        { "id": "nombres-calculs", "label": "Nombres et calculs" },
+        { "id": "espace-geometrie", "label": "Espace et géométrie" },
+        { "id": "proportionnalite-fonctions", "label": "Proportionnalité et fonctions" },
+        { "id": "statistiques-probabilites", "label": "Statistiques et probabilités" }
+      ],
       "chapitres": [
         {
           "numero": "01",
           "titre": "Enchaînement d'opérations",
+          "theme": "nombres-calculs",
           "motsCles": [
             "opérations",
             "priorités",
@@ -210,6 +448,7 @@
         {
           "numero": "02",
           "titre": "Angles et triangles",
+          "theme": "espace-geometrie",
           "motsCles": [
             "géométrie",
             "angles",
@@ -263,6 +502,7 @@
         {
           "numero": "03",
           "titre": "Diviseurs et fractions",
+          "theme": "nombres-calculs",
           "motsCles": [
             "diviseurs",
             "multiples",
@@ -288,6 +528,7 @@
         {
           "numero": "04",
           "titre": "Proportionnalité",
+          "theme": "proportionnalite-fonctions",
           "motsCles": [
             "proportionnalité",
             "tableau",
@@ -309,6 +550,144 @@
               "taille": "290 Ko"
             }
           ]
+        },
+        {
+          "numero": "05",
+          "titre": "Nombres relatifs",
+          "theme": "nombres-calculs",
+          "motsCles": [
+            "nombres relatifs",
+            "positifs",
+            "négatifs",
+            "droite graduée",
+            "abscisse",
+            "comparaison",
+            "opposés"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "06",
+          "titre": "Statistiques",
+          "theme": "statistiques-probabilites",
+          "motsCles": [
+            "statistiques",
+            "effectifs",
+            "fréquences",
+            "moyenne",
+            "diagramme",
+            "série"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "07",
+          "titre": "Opérations sur les nombres relatifs",
+          "theme": "nombres-calculs",
+          "motsCles": [
+            "nombres relatifs",
+            "opérations",
+            "addition",
+            "soustraction",
+            "somme algébrique"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "08",
+          "titre": "Parallélogramme",
+          "theme": "espace-geometrie",
+          "motsCles": [
+            "parallélogramme",
+            "géométrie",
+            "diagonales",
+            "quadrilatère",
+            "rectangle",
+            "losange",
+            "carré"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "09",
+          "titre": "Calcul littéral",
+          "theme": "nombres-calculs",
+          "motsCles": [
+            "calcul littéral",
+            "expression",
+            "substituer",
+            "tester une égalité",
+            "programme de calcul"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "10",
+          "titre": "Volumes",
+          "theme": "espace-geometrie",
+          "motsCles": [
+            "volume",
+            "volumes",
+            "prisme droit",
+            "cylindre",
+            "solides",
+            "grandeurs",
+            "conversions"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "11",
+          "titre": "Probabilités",
+          "theme": "statistiques-probabilites",
+          "motsCles": [
+            "probabilité",
+            "probabilités",
+            "hasard",
+            "issue",
+            "événement",
+            "expérience aléatoire"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "12",
+          "titre": "Développements et factorisation",
+          "theme": "nombres-calculs",
+          "motsCles": [
+            "développement",
+            "développements",
+            "factorisation",
+            "distributivité",
+            "calcul littéral"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "13",
+          "titre": "Fonctions",
+          "theme": "proportionnalite-fonctions",
+          "motsCles": [
+            "fonctions",
+            "graphique",
+            "tableau de valeurs",
+            "image",
+            "grandeurs"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "14",
+          "titre": "Symétrie centrale",
+          "theme": "espace-geometrie",
+          "motsCles": [
+            "symétrie centrale",
+            "centre de symétrie",
+            "demi-tour",
+            "géométrie",
+            "construction"
+          ],
+          "documents": []
         }
       ]
     },

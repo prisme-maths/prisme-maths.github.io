@@ -1,6 +1,6 @@
 /* Tiroir latéral d'aperçu PDF (ordinateur uniquement) */
 
-import { getTypeBadgeLabel } from './render.js?v=20261205-4';
+import { getTypeBadgeLabel } from './render.js?v=20261205-5';
 
 const DESKTOP_PREVIEW_QUERY = '(min-width: 768px) and (hover: hover) and (pointer: fine)';
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
