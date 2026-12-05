@@ -4,23 +4,41 @@ import {
   DOC_TYPES,
   initTypeFilters,
   isMobileWalletViewport,
+  isWalletAccordionActive,
   renderChapters,
   renderHomeCards,
   renderLevelTabs,
   syncMobileChapterA11y,
   updateLevelTabsState,
+  updateSplitDesktopDetail,
   updateTypeFiltersState,
-} from './render.js?v=20261204-2';
-import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261204-2';
-import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261204-2';
-import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261204-2';
-import { createCommandPalette } from './search.js?v=20261204-2';
-import { hapticTap } from './haptics.js?v=20261204-2';
-import { showToast } from './toast.js?v=20261204-2';
+} from './render.js?v=20261205-1';
+import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261205-1';
+import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261205-1';
+import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261205-1';
+import { createCommandPalette } from './search.js?v=20261205-1';
+import { hapticTap } from './haptics.js?v=20261205-1';
+import { showToast } from './toast.js?v=20261205-1';
 
 const DATA_URL = './data/ressources.json';
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 const EXIT_TRANSITION_MS = 120;
+
+/* === PROTOTYPE COMPARATIF DESKTOP (sessionStorage + data-desktop-layout) === */
+const DESKTOP_LAYOUT_STORAGE_KEY = 'prisme_desktop_layout_proto';
+const VALID_DESKTOP_LAYOUTS = new Set(['split', 'grid', 'wallet']);
+
+function loadSavedDesktopLayout() {
+  try {
+    const saved = window.sessionStorage.getItem(DESKTOP_LAYOUT_STORAGE_KEY);
+    if (saved && VALID_DESKTOP_LAYOUTS.has(saved)) {
+      return saved;
+    }
+  } catch {
+    // sessionStorage indisponible
+  }
+  return 'split';
+}
 
 const THEME_COLORS = {
   home: '#F7F8FA',
@@ -35,6 +53,10 @@ const state = {
   activeLevelId: null,
   activeType: 'tous',
   expandedChapterKey: null,
+  /* État prototype comparatif desktop */
+  desktopLayout: loadSavedDesktopLayout(), // 'split' | 'grid' | 'wallet'
+  activeChapterKey: null, // Mode 1 (split)
+  gridDetailChapterKey: null, // Mode 2 (grid) : null = vue grille, string = vue chapitre dédiée
 };
 
 const dom = {
@@ -53,6 +75,7 @@ const dom = {
   levelTitle: document.getElementById('level-title'),
   levelToolbar: document.getElementById('level-toolbar'),
   chaptersContainer: document.getElementById('chapters-container'),
+  desktopLayoutSwitcher: document.getElementById('desktop-layout-switcher'),
   searchTrigger: document.getElementById('search-trigger'),
   searchKbd: document.getElementById('search-kbd'),
   shareBtn: document.getElementById('share-btn'),
@@ -91,7 +114,7 @@ function getDefaultExpandedChapterKey(niveau) {
 
 function scrollExpandedCardIntoComfortZone(cardEl) {
   if (!cardEl || !cardEl.isConnected || !cardEl.classList.contains('is-expanded')) return;
-  if (!isMobileWalletViewport()) return;
+  if (!isWalletAccordionActive()) return;
 
   const rect = cardEl.getBoundingClientRect();
   const stickyOffset = 74;
@@ -122,7 +145,7 @@ function clearChapterAnimation(collapse) {
 
 /**
  * Anime de façon synchronisée et sans saccade (lecture groupée puis écriture groupée)
- * l'ouverture et/ou la fermeture d'une ou plusieurs cartes de chapitres sur mobile.
+ * l'ouverture et/ou la fermeture d'une ou plusieurs cartes de chapitres (mobile & Mode 3 wallet).
  */
 function animateChapterTransitions(changes, onSettled) {
   const valid = changes
@@ -137,7 +160,7 @@ function animateChapterTransitions(changes, onSettled) {
 
   if (valid.length === 0) return;
 
-  if (prefersReducedMotion() || !isMobileWalletViewport()) {
+  if (prefersReducedMotion() || !isWalletAccordionActive()) {
     valid.forEach(({ card, collapse, expand }) => {
       clearChapterAnimation(collapse);
       collapse.style.transition = '';
@@ -319,20 +342,49 @@ const commandPalette = createCommandPalette({
     }
 
     state.expandedChapterKey = targetKey;
+    state.activeChapterKey = targetKey;
+
+    const isDesktop = !isMobileWalletViewport();
+    const openGridDetail = isDesktop && state.desktopLayout === 'grid';
+    state.gridDetailChapterKey = openGridDetail ? targetKey : null;
 
     if (switching) {
       navigateToLevel(niveau.id, {
         pushHistory: true,
         animateExit: false,
         expandChapterKey: targetKey,
+        openGridDetailKey: openGridDetail ? targetKey : null,
       });
-    } else if (needsResetType) {
-      renderLevelContent({ instantPill: true, animateEnter: false });
+    } else if (needsResetType || openGridDetail) {
+      renderLevelContent({ instantPill: true, instantFilterPill: true, animateEnter: false });
+      if (openGridDetail && window.scrollY > 120) {
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+      }
+    } else if (isDesktop && state.desktopLayout === 'split') {
+      const filtered = filterChapitres(niveau, state.activeType);
+      const matched = filtered.find((ch) => `${niveau.id}-${ch.numero}` === targetKey) || chapitre;
+      updateSplitDesktopDetail(dom.chaptersContainer, {
+        niveau,
+        chapitre: matched,
+        getFlashcardsMeta: getStoredFlashcardsProgress,
+        getQuizMeta: getStoredQuizProgress,
+        onPreview: handleDocumentPreview,
+        onStartFlashcards: (payload) => {
+          hapticTap();
+          flashcards.open(payload);
+        },
+        onStartQuiz: (payload) => {
+          quiz.open(payload);
+        },
+        scrollMasterItem: true,
+      });
     } else {
       expandChapterCardInPlace(targetKey);
     }
 
-    highlightChapterCard(niveau.id, chapitre.numero);
+    if (!openGridDetail) {
+      highlightChapterCard(niveau.id, chapitre.numero);
+    }
   },
   onSelectDoc: ({ niveau, chapitre, doc, triggerEl }) => {
     preview.open({ niveau, chapitre, doc, triggerEl });
@@ -455,19 +507,26 @@ function refreshFlashcardsProgressUI() {
       existingTrack.remove();
     }
   });
+
+  // Synchronise également les badges compacts des tuiles Mode 2 (grid)
+  dom.chaptersContainer.querySelectorAll('[data-tile-fc-url]').forEach((badge) => {
+    const url = badge.dataset.tileFcUrl;
+    const meta = getStoredFlashcardsProgress(url);
+    const span = badge.querySelector('span');
+    if (!meta || !span) return;
+    span.textContent =
+      meta.mastered > 0 && meta.total > 0 ? `Flashcards · ${meta.mastered}/${meta.total}` : 'Flashcards';
+  });
 }
 
 function refreshQuizProgressUI() {
   if (state.view !== 'level') return;
-  const niveau = getActiveNiveau();
-  if (!niveau) return;
 
   const bands = dom.chaptersContainer.querySelectorAll('.chapter-quiz-band');
-  const quizChapters = filterChapitres(niveau, state.activeType).filter((ch) => ch.quiz);
-  bands.forEach((band, i) => {
-    const ch = quizChapters[i];
-    if (!ch) return;
-    const meta = getStoredQuizProgress(ch.quiz);
+  bands.forEach((band) => {
+    const url = band.dataset.quizUrl;
+    if (!url) return;
+    const meta = getStoredQuizProgress(url);
     if (!meta || meta.tested <= 0) return;
 
     const badgeEl = band.querySelector('.chapter-quiz-badge');
@@ -488,6 +547,16 @@ function refreshQuizProgressUI() {
       }
       barFill.style.setProperty('--quiz-ratio', String(ratio));
     }
+  });
+
+  // Synchronise également les badges compacts des tuiles Mode 2 (grid)
+  dom.chaptersContainer.querySelectorAll('[data-tile-quiz-url]').forEach((badge) => {
+    const url = badge.dataset.tileQuizUrl;
+    const meta = getStoredQuizProgress(url);
+    const span = badge.querySelector('span');
+    if (!meta || !span) return;
+    span.textContent =
+      meta.tested > 0 && meta.total > 0 ? `Quiz · ${meta.tested}/${meta.total}` : 'Quiz';
   });
 }
 
@@ -537,6 +606,105 @@ function renderHomeContent({ animateEnter = true } = {}) {
   }
 }
 
+/* === PROTOTYPE COMPARATIF DESKTOP : PILOTE DES 3 MODES === */
+function applyDesktopLayout(layout, { rerender = true } = {}) {
+  const nextLayout = VALID_DESKTOP_LAYOUTS.has(layout) ? layout : 'split';
+  state.desktopLayout = nextLayout;
+  document.body.dataset.desktopLayout = nextLayout;
+
+  try {
+    window.sessionStorage.setItem(DESKTOP_LAYOUT_STORAGE_KEY, nextLayout);
+  } catch {
+    // sessionStorage indisponible
+  }
+
+  if (dom.desktopLayoutSwitcher) {
+    dom.desktopLayoutSwitcher.querySelectorAll('.layout-switcher-btn').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.layout === nextLayout));
+    });
+  }
+
+  if (rerender && state.view === 'level') {
+    const niveau = getActiveNiveau();
+    if (nextLayout === 'grid') {
+      state.gridDetailChapterKey = null;
+    } else if (nextLayout === 'split' && niveau) {
+      const filtered = filterChapitres(niveau, state.activeType);
+      const valid = filtered.some((ch) => `${niveau.id}-${ch.numero}` === state.activeChapterKey);
+      if (!valid) {
+        state.activeChapterKey =
+          state.activeType === 'tous'
+            ? getDefaultExpandedChapterKey(niveau)
+            : filtered[0]
+              ? `${niveau.id}-${filtered[0].numero}`
+              : null;
+      }
+    } else if (nextLayout === 'wallet' && niveau && !state.expandedChapterKey) {
+      state.expandedChapterKey = getDefaultExpandedChapterKey(niveau);
+    }
+
+    renderLevelContent({ instantPill: true, instantFilterPill: true, animateEnter: false });
+  }
+}
+
+function setupDesktopLayoutSwitcher() {
+  applyDesktopLayout(state.desktopLayout, { rerender: false });
+  if (!dom.desktopLayoutSwitcher) return;
+
+  dom.desktopLayoutSwitcher.querySelectorAll('.layout-switcher-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextLayout = btn.dataset.layout;
+      if (!nextLayout || nextLayout === state.desktopLayout) return;
+      hapticTap();
+      applyDesktopLayout(nextLayout, { rerender: true });
+    });
+  });
+}
+
+function handleSelectSplitChapter(chapterKey, chapitre) {
+  if (state.activeChapterKey === chapterKey) return;
+  hapticTap();
+  state.activeChapterKey = chapterKey;
+  const niveau = getActiveNiveau();
+  if (!niveau) return;
+
+  const updated = updateSplitDesktopDetail(dom.chaptersContainer, {
+    niveau,
+    chapitre,
+    getFlashcardsMeta: getStoredFlashcardsProgress,
+    getQuizMeta: getStoredQuizProgress,
+    onPreview: handleDocumentPreview,
+    onStartFlashcards: (payload) => {
+      hapticTap();
+      flashcards.open(payload);
+    },
+    onStartQuiz: (payload) => {
+      quiz.open(payload);
+    },
+  });
+
+  if (!updated) {
+    renderLevelContent({ instantPill: true, instantFilterPill: true, animateEnter: false });
+  }
+}
+
+function handleOpenGridChapter(chapterKey) {
+  hapticTap();
+  state.gridDetailChapterKey = chapterKey;
+  renderLevelContent({ instantPill: true, instantFilterPill: true, animateEnter: false });
+  if (window.scrollY > 120) {
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  }
+}
+
+function handleCloseGridChapter() {
+  if (!state.gridDetailChapterKey) return;
+  hapticTap();
+  state.gridDetailChapterKey = null;
+  renderLevelContent({ instantPill: true, instantFilterPill: true, animateEnter: false });
+}
+/* === /PROTOTYPE COMPARATIF DESKTOP === */
+
 function renderLevelContent({ instantPill = false, instantFilterPill = false, animateEnter = false } = {}) {
   const niveau = getActiveNiveau();
   if (!niveau) return;
@@ -577,11 +745,38 @@ function renderLevelContent({ instantPill = false, instantFilterPill = false, an
       ? new Set(state.expandedChapterKey ? [state.expandedChapterKey] : [])
       : 'all';
 
+  // Garde la sélection Mode 1 (split) et Mode 2 (grid) cohérente avec la liste filtrée
+  if (filteredChapters.length > 0) {
+    const splitValid = filteredChapters.some(
+      (ch) => `${niveau.id}-${ch.numero}` === state.activeChapterKey
+    );
+    if (!splitValid) {
+      const fallback =
+        state.activeType === 'tous'
+          ? filteredChapters[filteredChapters.length - 1]
+          : filteredChapters[0];
+      state.activeChapterKey = `${niveau.id}-${fallback.numero}`;
+    }
+
+    if (
+      state.gridDetailChapterKey &&
+      !filteredChapters.some((ch) => `${niveau.id}-${ch.numero}` === state.gridDetailChapterKey)
+    ) {
+      state.gridDetailChapterKey = null;
+    }
+  } else {
+    state.activeChapterKey = null;
+    state.gridDetailChapterKey = null;
+  }
+
   renderChapters(dom.chaptersContainer, {
     niveau,
     chapitres: filteredChapters,
     query: '',
     activeType: state.activeType,
+    desktopLayout: state.desktopLayout,
+    activeChapterKey: state.activeChapterKey,
+    gridDetailChapterKey: state.gridDetailChapterKey,
     expandedChapterKeys,
     otherLevelMatches,
     getFlashcardsMeta: getStoredFlashcardsProgress,
@@ -595,10 +790,15 @@ function renderLevelContent({ instantPill = false, instantFilterPill = false, an
       quiz.open(payload);
     },
     onToggleChapter: handleToggleChapter,
+    onSelectSplitChapter: handleSelectSplitChapter,
+    onOpenGridChapter: handleOpenGridChapter,
+    onCloseGridChapter: handleCloseGridChapter,
     onResetFilters: () => {
       hapticTap();
       state.activeType = 'tous';
       state.expandedChapterKey = getDefaultExpandedChapterKey(niveau);
+      state.activeChapterKey = getDefaultExpandedChapterKey(niveau);
+      state.gridDetailChapterKey = null;
       renderLevelContent({ instantPill: true, animateEnter: false });
     },
     onSwitchLevel: (levelId) => {
@@ -645,7 +845,10 @@ function navigateToHome({ pushHistory = true, animateExit = true } = {}) {
   );
 }
 
-function navigateToLevel(levelId, { pushHistory = true, animateExit = true, expandChapterKey = null } = {}) {
+function navigateToLevel(
+  levelId,
+  { pushHistory = true, animateExit = true, expandChapterKey = null, openGridDetailKey = null } = {}
+) {
   const targetNiveau = state.niveaux.find((n) => n.id === levelId);
   if (!targetNiveau) return;
 
@@ -656,7 +859,10 @@ function navigateToLevel(levelId, { pushHistory = true, animateExit = true, expa
   state.view = 'level';
   state.activeLevelId = levelId;
   state.activeType = 'tous';
-  state.expandedChapterKey = expandChapterKey || getDefaultExpandedChapterKey(targetNiveau);
+  const defaultKey = getDefaultExpandedChapterKey(targetNiveau);
+  state.expandedChapterKey = expandChapterKey || defaultKey;
+  state.activeChapterKey = expandChapterKey || defaultKey;
+  state.gridDetailChapterKey = openGridDetailKey || null;
 
   if (pushHistory && window.location.hash !== `#${levelId}`) {
     history.pushState({ view: 'level', levelId }, '', `#${levelId}`);
@@ -729,6 +935,17 @@ function setupKeyboardShortcuts() {
       if (preview.isOpen()) {
         event.preventDefault();
         preview.close();
+        return;
+      }
+
+      if (
+        !isMobileWalletViewport() &&
+        state.view === 'level' &&
+        state.desktopLayout === 'grid' &&
+        state.gridDetailChapterKey
+      ) {
+        event.preventDefault();
+        handleCloseGridChapter();
       }
       return;
     }
@@ -800,8 +1017,17 @@ function setupShareButton() {
 }
 
 function setupResizeSync() {
+  let lastIsMobile = isMobileWalletViewport();
+
   const reposition = () => {
     if (state.view !== 'level' || !state.activeLevelId) return;
+    const nowIsMobile = isMobileWalletViewport();
+    if (nowIsMobile !== lastIsMobile) {
+      lastIsMobile = nowIsMobile;
+      renderLevelContent({ instantPill: true, instantFilterPill: true, animateEnter: false });
+      return;
+    }
+
     updateLevelTabsState(dom.levelTabs, dom.levelPill, state.activeLevelId, true);
     const niveau = getActiveNiveau();
     if (niveau) {
@@ -871,13 +1097,19 @@ async function init() {
       hapticTap();
     }
     state.activeType = typeId;
+    const niveau = getActiveNiveau();
     if (typeId === 'tous') {
-      state.expandedChapterKey = getDefaultExpandedChapterKey(getActiveNiveau());
+      state.expandedChapterKey = getDefaultExpandedChapterKey(niveau);
+    } else if (niveau && state.desktopLayout === 'split' && !isMobileWalletViewport()) {
+      // Mode 1 (split) : bascule automatiquement sur le premier chapitre correspondant au filtre
+      const matching = filterChapitres(niveau, typeId);
+      state.activeChapterKey = matching[0] ? `${niveau.id}-${matching[0].numero}` : null;
     }
     renderLevelContent({ instantPill: true, animateEnter: false });
   });
 
   commandPalette.refreshIndex();
+  setupDesktopLayoutSwitcher();
   setupBrandHomeLink();
   setupSearchShortcutLabel();
   setupKeyboardShortcuts();
@@ -902,7 +1134,10 @@ async function init() {
   if (initialHashLevel) {
     state.view = 'level';
     state.activeLevelId = initialHashLevel;
-    state.expandedChapterKey = getDefaultExpandedChapterKey(getActiveNiveau());
+    const defaultKey = getDefaultExpandedChapterKey(getActiveNiveau());
+    state.expandedChapterKey = defaultKey;
+    state.activeChapterKey = defaultKey;
+    state.gridDetailChapterKey = null;
     renderLevelContent({ instantPill: true, instantFilterPill: true, animateEnter: true });
   } else {
     state.view = 'home';

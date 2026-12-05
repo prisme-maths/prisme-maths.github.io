@@ -17,10 +17,20 @@ export function isMobileWalletViewport() {
   return window.matchMedia(MOBILE_WALLET_MQ).matches;
 }
 
+export function isWalletAccordionActive() {
+  return isMobileWalletViewport() || document.body.dataset.desktopLayout === 'wallet';
+}
+
 const ICONS = {
   chevronDown: `
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <polyline points="6 9 12 15 18 9"></polyline>
+    </svg>
+  `,
+  arrowLeft: `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M19 12H5"></path>
+      <path d="m11 18-6-6 6-6"></path>
     </svg>
   `,
   arrowRight: `
@@ -303,14 +313,14 @@ export function updateTypeFiltersState(container, pillEl, counts, activeType, in
 
 export function syncMobileChapterA11y(container) {
   if (!container) return;
-  const isMobile = isMobileWalletViewport();
+  const isAccordion = isWalletAccordionActive();
   const cards = container.querySelectorAll('.chapter-card');
 
   cards.forEach((card) => {
     const header = card.querySelector('.chapter-header');
     if (!header) return;
 
-    if (isMobile) {
+    if (isAccordion) {
       header.setAttribute('role', 'button');
       header.setAttribute('tabindex', '0');
       header.setAttribute('aria-expanded', String(card.classList.contains('is-expanded')));
@@ -332,6 +342,597 @@ export function syncMobileChapterA11y(container) {
   });
 }
 
+function buildChapterHeader({ chapitre, bodyId = null, interactiveAccordion = false, onToggle = null }) {
+  const header = document.createElement('header');
+  header.className = 'chapter-header';
+  if (bodyId) {
+    header.dataset.controlsId = bodyId;
+  }
+
+  const watermark = document.createElement('span');
+  watermark.className = 'chapter-watermark';
+  watermark.setAttribute('aria-hidden', 'true');
+  watermark.textContent = chapitre.numero;
+
+  const metaRow = document.createElement('div');
+  metaRow.className = 'chapter-meta-row';
+
+  const num = document.createElement('span');
+  num.className = 'chapter-num';
+  num.textContent = `CH. ${chapitre.numero}`;
+
+  const metaRight = document.createElement('div');
+  metaRight.className = 'chapter-meta-right';
+
+  if (chapitre.flashcards || chapitre.quiz) {
+    const miniBadges = document.createElement('span');
+    miniBadges.className = 'chapter-mini-badges';
+    miniBadges.setAttribute('aria-hidden', 'true');
+
+    if (chapitre.flashcards) {
+      const fcBadge = document.createElement('span');
+      fcBadge.className = 'chapter-mini-badge';
+      fcBadge.title = 'Flashcards disponibles';
+      fcBadge.innerHTML = ICONS.flashcards;
+      miniBadges.appendChild(fcBadge);
+    }
+
+    if (chapitre.quiz) {
+      const qBadge = document.createElement('span');
+      qBadge.className = 'chapter-mini-badge';
+      qBadge.title = 'Quiz disponible';
+      qBadge.innerHTML = ICONS.quiz;
+      miniBadges.appendChild(qBadge);
+    }
+
+    metaRight.appendChild(miniBadges);
+  }
+
+  const meta = document.createElement('span');
+  meta.className = 'chapter-meta';
+  const n = chapitre.documents.length;
+  meta.textContent = `${n} ${n > 1 ? 'fiches' : 'fiche'}`;
+
+  const chevron = document.createElement('span');
+  chevron.className = 'chapter-chevron';
+  chevron.setAttribute('aria-hidden', 'true');
+  chevron.innerHTML = ICONS.chevronDown;
+
+  metaRight.append(meta, chevron);
+  metaRow.append(num, metaRight);
+
+  const h3 = document.createElement('h3');
+  h3.className = 'chapter-title';
+  h3.textContent = chapitre.titre;
+
+  header.append(watermark, metaRow, h3);
+
+  if (interactiveAccordion && typeof onToggle === 'function') {
+    const triggerToggle = () => {
+      if (!isWalletAccordionActive()) return;
+      onToggle();
+    };
+
+    header.addEventListener('click', triggerToggle);
+    header.addEventListener('keydown', (event) => {
+      if (!isWalletAccordionActive()) return;
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        triggerToggle();
+      }
+    });
+  }
+
+  return header;
+}
+
+function buildFlashcardsBand({ niveau, chapitre, getFlashcardsMeta, onStartFlashcards }) {
+  if (!chapitre.flashcards || typeof onStartFlashcards !== 'function') return null;
+
+  const fcMeta = typeof getFlashcardsMeta === 'function' ? getFlashcardsMeta(chapitre.flashcards) : null;
+  const band = document.createElement('div');
+  band.className = 'chapter-fc-band';
+  band.dataset.flashcardsUrl = chapitre.flashcards;
+
+  const mastered = fcMeta?.mastered ?? 0;
+  const total = fcMeta?.total ?? 0;
+  const isDone = total > 0 && mastered >= total;
+  const badgeText =
+    total > 0
+      ? `${mastered} / ${total} maîtrisées`
+      : mastered > 0
+        ? `${mastered} maîtrisées`
+        : 'Cartes mémoire';
+  const ratio = total > 0 ? Math.min(1, mastered / total) : 0;
+
+  const row = document.createElement('div');
+  row.className = 'chapter-fc-row';
+
+  const info = document.createElement('div');
+  info.className = 'chapter-fc-info';
+  info.innerHTML = `
+    <span class="chapter-fc-icon" aria-hidden="true">${ICONS.flashcards}</span>
+    <div class="chapter-fc-copy">
+      <div class="chapter-fc-heading">
+        <span class="chapter-fc-title">Flashcards</span>
+        <span class="chapter-fc-badge ${isDone ? 'is-done' : ''}">${badgeText}</span>
+      </div>
+      <span class="chapter-fc-sub">Notions essentielles du cours</span>
+    </div>
+  `;
+
+  const fcBtn = document.createElement('button');
+  fcBtn.type = 'button';
+  fcBtn.className = 'fc-launch-btn';
+  fcBtn.innerHTML = `<span>Réviser</span>${ICONS.arrowRight}`;
+  fcBtn.addEventListener('click', () => {
+    onStartFlashcards({ niveau, chapitre, triggerEl: fcBtn });
+  });
+
+  row.append(info, fcBtn);
+  band.appendChild(row);
+
+  if (mastered > 0 && total > 0) {
+    const progressTrack = document.createElement('div');
+    progressTrack.className = 'chapter-fc-progress';
+    progressTrack.setAttribute('aria-hidden', 'true');
+    progressTrack.innerHTML = `<div class="chapter-fc-progress-fill ${isDone ? 'is-done' : ''}" style="--fc-ratio: ${ratio}"></div>`;
+    band.appendChild(progressTrack);
+  }
+
+  return band;
+}
+
+function buildQuizBand({ niveau, chapitre, getQuizMeta, onStartQuiz }) {
+  if (!chapitre.quiz || typeof onStartQuiz !== 'function') return null;
+
+  const quizMeta = typeof getQuizMeta === 'function' ? getQuizMeta(chapitre.quiz) : null;
+  const band = document.createElement('div');
+  band.className = 'chapter-quiz-band';
+  band.dataset.quizUrl = chapitre.quiz;
+
+  const tested = quizMeta?.tested ?? 0;
+  const total = quizMeta?.total ?? 0;
+  const hasProgress = tested > 0;
+  const badgeText = hasProgress
+    ? total > 0
+      ? `${tested} / ${total}`
+      : `${tested} testées`
+    : '10 questions';
+  const ratio = hasProgress && total > 0 ? Math.min(1, tested / total) : 0;
+
+  const row = document.createElement('div');
+  row.className = 'chapter-quiz-row';
+
+  const info = document.createElement('div');
+  info.className = 'chapter-quiz-info';
+  info.innerHTML = `
+    <span class="chapter-quiz-icon" aria-hidden="true">${ICONS.quiz}</span>
+    <div class="chapter-quiz-copy">
+      <div class="chapter-quiz-heading">
+        <span class="chapter-quiz-title">Entraînement interactif</span>
+        <span class="chapter-quiz-badge">${badgeText}</span>
+      </div>
+      <span class="chapter-quiz-sub">Série de 10 questions · Corrigé immédiat</span>
+    </div>
+  `;
+
+  const quizBtn = document.createElement('button');
+  quizBtn.type = 'button';
+  quizBtn.className = 'quiz-launch-btn';
+  quizBtn.innerHTML = `<span>Se tester</span>${ICONS.arrowRight}`;
+  quizBtn.addEventListener('click', () => {
+    onStartQuiz({ niveau, chapitre, triggerEl: quizBtn });
+  });
+
+  row.append(info, quizBtn);
+  band.appendChild(row);
+
+  if (hasProgress && total > 0) {
+    const progressTrack = document.createElement('div');
+    progressTrack.className = 'chapter-quiz-progress';
+    progressTrack.setAttribute('aria-hidden', 'true');
+    progressTrack.innerHTML = `<div class="chapter-quiz-progress-fill" style="--quiz-ratio: ${ratio}"></div>`;
+    band.appendChild(progressTrack);
+  }
+
+  return band;
+}
+
+function buildChapterCard({
+  niveau,
+  chapitre,
+  index = 0,
+  isExpanded = true,
+  interactiveAccordion = true,
+  getFlashcardsMeta,
+  getQuizMeta,
+  onPreview,
+  onStartFlashcards,
+  onStartQuiz,
+  onToggleChapter,
+}) {
+  const chapterKey = `${niveau.id}-${chapitre.numero}`;
+  const bodyId = `chapter-body-${chapterKey}`;
+
+  const card = document.createElement('article');
+  card.className = 'chapter-card';
+  if (isExpanded) {
+    card.classList.add('is-expanded');
+  }
+  card.dataset.chapterKey = chapterKey;
+  card.style.setProperty('--stagger', String(Math.min(index, 8)));
+  card.style.setProperty('--card-z', String(index + 1));
+
+  const header = buildChapterHeader({
+    chapitre,
+    bodyId,
+    interactiveAccordion,
+    onToggle: () => {
+      if (typeof onToggleChapter === 'function') {
+        onToggleChapter(chapterKey, card);
+      }
+    },
+  });
+
+  const bodyCollapse = document.createElement('div');
+  bodyCollapse.className = 'chapter-body-collapse';
+  bodyCollapse.id = bodyId;
+
+  const bodyInner = document.createElement('div');
+  bodyInner.className = 'chapter-body-inner';
+
+  const body = document.createElement('div');
+  body.className = 'chapter-body';
+
+  const list = document.createElement('ul');
+  list.className = 'doc-list';
+  chapitre.documents.forEach((doc) => {
+    list.appendChild(buildDocumentRow({ niveau, chapitre, doc, onPreview }));
+  });
+  body.appendChild(list);
+
+  const fcBand = buildFlashcardsBand({ niveau, chapitre, getFlashcardsMeta, onStartFlashcards });
+  if (fcBand) body.appendChild(fcBand);
+
+  const quizBand = buildQuizBand({ niveau, chapitre, getQuizMeta, onStartQuiz });
+  if (quizBand) body.appendChild(quizBand);
+
+  bodyInner.appendChild(body);
+  bodyCollapse.appendChild(bodyInner);
+  card.append(header, bodyCollapse);
+  return card;
+}
+
+/* ==========================================================================
+   PROTOTYPE DESKTOP — MODE 1 (split) : VUE SCINDÉE MAÎTRE / DÉTAIL
+   ========================================================================== */
+function renderSplitDesktopChapters(
+  container,
+  {
+    niveau,
+    chapitres,
+    activeChapterKey,
+    getFlashcardsMeta,
+    getQuizMeta,
+    onPreview,
+    onStartFlashcards,
+    onStartQuiz,
+    onSelectSplitChapter,
+  }
+) {
+  const activeChapter =
+    chapitres.find((ch) => `${niveau.id}-${ch.numero}` === activeChapterKey) ||
+    chapitres[chapitres.length - 1];
+  const resolvedKey = `${niveau.id}-${activeChapter.numero}`;
+
+  const layout = document.createElement('div');
+  layout.className = 'split-layout';
+
+  const master = document.createElement('nav');
+  master.className = 'split-master';
+  master.setAttribute('aria-label', `Chapitres de ${niveau.nomComplet}`);
+
+  chapitres.forEach((chapitre, index) => {
+    const key = `${niveau.id}-${chapitre.numero}`;
+    const isActive = key === resolvedKey;
+    const n = chapitre.documents.length;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'split-item';
+    if (isActive) btn.classList.add('is-active');
+    btn.dataset.chapterKey = key;
+    btn.style.setProperty('--stagger', String(Math.min(index, 10)));
+    btn.setAttribute('aria-current', isActive ? 'true' : 'false');
+
+    const badges = [];
+    if (chapitre.flashcards) {
+      badges.push(`<span class="split-item-badge" title="Flashcards disponibles">${ICONS.flashcards}</span>`);
+    }
+    if (chapitre.quiz) {
+      badges.push(`<span class="split-item-badge" title="Quiz disponible">${ICONS.quiz}</span>`);
+    }
+
+    btn.innerHTML = `
+      <span class="split-item-top">
+        <span class="split-item-num">CH. ${chapitre.numero}</span>
+        <span class="split-item-meta">
+          ${badges.length ? `<span class="split-item-badges" aria-hidden="true">${badges.join('')}</span>` : ''}
+          <span class="split-item-count">${n} ${n > 1 ? 'fiches' : 'fiche'}</span>
+        </span>
+      </span>
+      <span class="split-item-title-row">
+        <span class="split-item-title"></span>
+        <span class="split-item-arrow" aria-hidden="true">${ICONS.arrowRight}</span>
+      </span>
+    `;
+    btn.querySelector('.split-item-title').textContent = chapitre.titre;
+
+    btn.addEventListener('click', () => {
+      if (typeof onSelectSplitChapter === 'function') {
+        onSelectSplitChapter(key, chapitre);
+      }
+    });
+
+    master.appendChild(btn);
+  });
+
+  const detail = document.createElement('div');
+  detail.className = 'split-detail';
+  detail.appendChild(
+    buildChapterCard({
+      niveau,
+      chapitre: activeChapter,
+      index: 0,
+      isExpanded: true,
+      interactiveAccordion: false,
+      getFlashcardsMeta,
+      getQuizMeta,
+      onPreview,
+      onStartFlashcards,
+      onStartQuiz,
+    })
+  );
+
+  layout.append(master, detail);
+  container.appendChild(layout);
+}
+
+export function updateSplitDesktopDetail(
+  container,
+  {
+    niveau,
+    chapitre,
+    getFlashcardsMeta,
+    getQuizMeta,
+    onPreview,
+    onStartFlashcards,
+    onStartQuiz,
+    scrollMasterItem = false,
+  }
+) {
+  if (!container || !niveau || !chapitre) return false;
+  const detail = container.querySelector('.split-detail');
+  if (!detail) return false;
+
+  const targetKey = `${niveau.id}-${chapitre.numero}`;
+
+  container.querySelectorAll('.split-item').forEach((item) => {
+    const isActive = item.dataset.chapterKey === targetKey;
+    item.classList.toggle('is-active', isActive);
+    item.setAttribute('aria-current', isActive ? 'true' : 'false');
+    if (isActive && scrollMasterItem) {
+      item.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+  });
+
+  detail.classList.remove('is-switching');
+  detail.replaceChildren(
+    buildChapterCard({
+      niveau,
+      chapitre,
+      index: 0,
+      isExpanded: true,
+      interactiveAccordion: false,
+      getFlashcardsMeta,
+      getQuizMeta,
+      onPreview,
+      onStartFlashcards,
+      onStartQuiz,
+    })
+  );
+  void detail.offsetWidth;
+  detail.classList.add('is-switching');
+  return true;
+}
+
+/* ==========================================================================
+   PROTOTYPE DESKTOP — MODE 2 (grid) : GRILLE UNIFORME + VUE CHAPITRE DÉDIÉE
+   ========================================================================== */
+function renderGridDesktopChapters(
+  container,
+  {
+    niveau,
+    chapitres,
+    gridDetailChapterKey,
+    getFlashcardsMeta,
+    getQuizMeta,
+    onPreview,
+    onStartFlashcards,
+    onStartQuiz,
+    onOpenGridChapter,
+    onCloseGridChapter,
+  }
+) {
+  const detailChapter = gridDetailChapterKey
+    ? chapitres.find((ch) => `${niveau.id}-${ch.numero}` === gridDetailChapterKey)
+    : null;
+
+  // Vue chapitre dédiée
+  if (detailChapter) {
+    const hasInteractive = Boolean(detailChapter.flashcards || detailChapter.quiz);
+    const stage = document.createElement('div');
+    stage.className = hasInteractive ? 'grid-detail-stage' : 'grid-detail-stage is-centered';
+
+    const topbar = document.createElement('div');
+    topbar.className = 'grid-detail-topbar';
+
+    const backBtn = document.createElement('button');
+    backBtn.type = 'button';
+    backBtn.className = 'grid-back-btn';
+    backBtn.innerHTML = `${ICONS.arrowLeft}<span>Tous les chapitres de ${niveau.label}</span><kbd class="grid-back-kbd" aria-hidden="true">Échap</kbd>`;
+    backBtn.addEventListener('click', () => {
+      if (typeof onCloseGridChapter === 'function') {
+        onCloseGridChapter();
+      }
+    });
+
+    topbar.appendChild(backBtn);
+    stage.appendChild(topbar);
+
+    if (hasInteractive) {
+      const hero = document.createElement('div');
+      hero.className = 'grid-detail-hero';
+      hero.dataset.chapterKey = `${niveau.id}-${detailChapter.numero}`;
+      hero.appendChild(buildChapterHeader({ chapitre: detailChapter, interactiveAccordion: false }));
+
+      const cols = document.createElement('div');
+      cols.className = 'grid-detail-columns';
+
+      const docsPanel = document.createElement('div');
+      docsPanel.className = 'grid-detail-docs-panel';
+      const docsLabel = document.createElement('span');
+      docsLabel.className = 'grid-detail-panel-label';
+      docsLabel.textContent = 'Fiches & documents';
+      const list = document.createElement('ul');
+      list.className = 'doc-list';
+      detailChapter.documents.forEach((doc) => {
+        list.appendChild(buildDocumentRow({ niveau, chapitre: detailChapter, doc, onPreview }));
+      });
+      docsPanel.append(docsLabel, list);
+
+      const sidePanel = document.createElement('aside');
+      sidePanel.className = 'grid-detail-side-panel';
+      sidePanel.setAttribute('aria-label', 'Révision et entraînement interactif');
+      const sideLabel = document.createElement('span');
+      sideLabel.className = 'grid-detail-panel-label';
+      sideLabel.textContent = 'Révision & entraînement';
+      sidePanel.appendChild(sideLabel);
+
+      const fcBand = buildFlashcardsBand({
+        niveau,
+        chapitre: detailChapter,
+        getFlashcardsMeta,
+        onStartFlashcards,
+      });
+      if (fcBand) sidePanel.appendChild(fcBand);
+
+      const quizBand = buildQuizBand({
+        niveau,
+        chapitre: detailChapter,
+        getQuizMeta,
+        onStartQuiz,
+      });
+      if (quizBand) sidePanel.appendChild(quizBand);
+
+      cols.append(docsPanel, sidePanel);
+      stage.append(hero, cols);
+    } else {
+      const single = document.createElement('div');
+      single.className = 'grid-detail-single';
+      single.appendChild(
+        buildChapterCard({
+          niveau,
+          chapitre: detailChapter,
+          index: 0,
+          isExpanded: true,
+          interactiveAccordion: false,
+          getFlashcardsMeta,
+          getQuizMeta,
+          onPreview,
+          onStartFlashcards,
+          onStartQuiz,
+        })
+      );
+      stage.appendChild(single);
+    }
+
+    container.appendChild(stage);
+    return;
+  }
+
+  // Vue grille de tuiles uniformes
+  const tilesGrid = document.createElement('div');
+  tilesGrid.className = 'grid-tiles';
+
+  chapitres.forEach((chapitre, index) => {
+    const key = `${niveau.id}-${chapitre.numero}`;
+    const n = chapitre.documents.length;
+
+    const tile = document.createElement('button');
+    tile.type = 'button';
+    tile.className = 'grid-tile';
+    tile.dataset.chapterKey = key;
+    tile.style.setProperty('--stagger', String(Math.min(index, 10)));
+    tile.setAttribute('aria-label', `Ouvrir le chapitre ${chapitre.numero} : ${chapitre.titre}`);
+
+    const badgesHtml = [];
+    if (chapitre.flashcards) {
+      const fcMeta = typeof getFlashcardsMeta === 'function' ? getFlashcardsMeta(chapitre.flashcards) : null;
+      const mastered = fcMeta?.mastered ?? 0;
+      const total = fcMeta?.total ?? 0;
+      const label = mastered > 0 && total > 0 ? `Flashcards · ${mastered}/${total}` : 'Flashcards';
+      badgesHtml.push(
+        `<span class="grid-tile-badge" data-tile-fc-url="${chapitre.flashcards}">${ICONS.flashcards}<span>${label}</span></span>`
+      );
+    }
+    if (chapitre.quiz) {
+      const quizMeta = typeof getQuizMeta === 'function' ? getQuizMeta(chapitre.quiz) : null;
+      const tested = quizMeta?.tested ?? 0;
+      const total = quizMeta?.total ?? 0;
+      const label = tested > 0 && total > 0 ? `Quiz · ${tested}/${total}` : 'Quiz';
+      badgesHtml.push(
+        `<span class="grid-tile-badge" data-tile-quiz-url="${chapitre.quiz}">${ICONS.quiz}<span>${label}</span></span>`
+      );
+    }
+    if (badgesHtml.length === 0) {
+      badgesHtml.push('<span class="grid-tile-badge grid-tile-badge--muted">Cours &amp; fiches PDF</span>');
+    }
+
+    tile.innerHTML = `
+      <div class="grid-tile-header">
+        <span class="grid-tile-watermark" aria-hidden="true">${chapitre.numero}</span>
+        <div class="chapter-meta-row">
+          <span class="chapter-num">CH. ${chapitre.numero}</span>
+        </div>
+        <h3 class="grid-tile-title"></h3>
+      </div>
+      <div class="grid-tile-footer">
+        <div class="grid-tile-meta">
+          <span class="grid-tile-count">${n} ${n > 1 ? 'fiches' : 'fiche'}</span>
+          <div class="grid-tile-badges">${badgesHtml.join('')}</div>
+        </div>
+        <div class="grid-tile-cta">
+          <span>Ouvrir</span>
+          ${ICONS.arrowRight}
+        </div>
+      </div>
+    `;
+    tile.querySelector('.grid-tile-title').textContent = chapitre.titre;
+
+    tile.addEventListener('click', () => {
+      if (typeof onOpenGridChapter === 'function') {
+        onOpenGridChapter(key, chapitre);
+      }
+    });
+
+    tilesGrid.appendChild(tile);
+  });
+
+  container.appendChild(tilesGrid);
+}
+
 export function renderChapters(
   container,
   {
@@ -339,6 +940,9 @@ export function renderChapters(
     chapitres,
     query,
     activeType,
+    desktopLayout = 'split',
+    activeChapterKey = null,
+    gridDetailChapterKey = null,
     expandedChapterKeys = null,
     otherLevelMatches,
     getFlashcardsMeta,
@@ -347,6 +951,9 @@ export function renderChapters(
     onStartFlashcards,
     onStartQuiz,
     onToggleChapter,
+    onSelectSplitChapter,
+    onOpenGridChapter,
+    onCloseGridChapter,
     onResetFilters,
     onSwitchLevel,
   }
@@ -360,238 +967,64 @@ export function renderChapters(
     return;
   }
 
+  // Sur ordinateur (>= 768px), aiguille vers le mode comparatif actif (mobile strictement intact)
+  if (!isMobileWalletViewport()) {
+    if (desktopLayout === 'split') {
+      renderSplitDesktopChapters(container, {
+        niveau,
+        chapitres,
+        activeChapterKey,
+        getFlashcardsMeta,
+        getQuizMeta,
+        onPreview,
+        onStartFlashcards,
+        onStartQuiz,
+        onSelectSplitChapter,
+      });
+      return;
+    }
+
+    if (desktopLayout === 'grid') {
+      renderGridDesktopChapters(container, {
+        niveau,
+        chapitres,
+        gridDetailChapterKey,
+        getFlashcardsMeta,
+        getQuizMeta,
+        onPreview,
+        onStartFlashcards,
+        onStartQuiz,
+        onOpenGridChapter,
+        onCloseGridChapter,
+      });
+      return;
+    }
+  }
+
+  // Mobile (< 768px) & Mode 3 desktop (« wallet ») : cartes chapitres en pile Apple Wallet
   const fragment = document.createDocumentFragment();
 
   chapitres.forEach((chapitre, index) => {
     const chapterKey = `${niveau.id}-${chapitre.numero}`;
-    const bodyId = `chapter-body-${chapterKey}`;
     const isExpanded =
       expandedChapterKeys === 'all' ||
       (expandedChapterKeys instanceof Set && expandedChapterKeys.has(chapterKey));
 
-    const card = document.createElement('article');
-    card.className = 'chapter-card';
-    if (isExpanded) {
-      card.classList.add('is-expanded');
-    }
-    card.dataset.chapterKey = chapterKey;
-    card.style.setProperty('--stagger', String(Math.min(index, 8)));
-    card.style.setProperty('--card-z', String(index + 1));
-
-    // En-tête design avec filigrane géant du numéro de chapitre
-    const header = document.createElement('header');
-    header.className = 'chapter-header';
-    header.dataset.controlsId = bodyId;
-
-    const watermark = document.createElement('span');
-    watermark.className = 'chapter-watermark';
-    watermark.setAttribute('aria-hidden', 'true');
-    watermark.textContent = chapitre.numero;
-
-    const metaRow = document.createElement('div');
-    metaRow.className = 'chapter-meta-row';
-
-    const num = document.createElement('span');
-    num.className = 'chapter-num';
-    num.textContent = `CH. ${chapitre.numero}`;
-
-    const metaRight = document.createElement('div');
-    metaRight.className = 'chapter-meta-right';
-
-    if (chapitre.flashcards || chapitre.quiz) {
-      const miniBadges = document.createElement('span');
-      miniBadges.className = 'chapter-mini-badges';
-      miniBadges.setAttribute('aria-hidden', 'true');
-
-      if (chapitre.flashcards) {
-        const fcBadge = document.createElement('span');
-        fcBadge.className = 'chapter-mini-badge';
-        fcBadge.title = 'Flashcards disponibles';
-        fcBadge.innerHTML = ICONS.flashcards;
-        miniBadges.appendChild(fcBadge);
-      }
-
-      if (chapitre.quiz) {
-        const qBadge = document.createElement('span');
-        qBadge.className = 'chapter-mini-badge';
-        qBadge.title = 'Quiz disponible';
-        qBadge.innerHTML = ICONS.quiz;
-        miniBadges.appendChild(qBadge);
-      }
-
-      metaRight.appendChild(miniBadges);
-    }
-
-    const meta = document.createElement('span');
-    meta.className = 'chapter-meta';
-    const n = chapitre.documents.length;
-    meta.textContent = `${n} ${n > 1 ? 'fiches' : 'fiche'}`;
-
-    const chevron = document.createElement('span');
-    chevron.className = 'chapter-chevron';
-    chevron.setAttribute('aria-hidden', 'true');
-    chevron.innerHTML = ICONS.chevronDown;
-
-    metaRight.append(meta, chevron);
-    metaRow.append(num, metaRight);
-
-    const h3 = document.createElement('h3');
-    h3.className = 'chapter-title';
-    h3.textContent = chapitre.titre;
-
-    header.append(watermark, metaRow, h3);
-
-    const triggerToggle = () => {
-      if (!isMobileWalletViewport()) return;
-      if (typeof onToggleChapter === 'function') {
-        onToggleChapter(chapterKey, card);
-      }
-    };
-
-    header.addEventListener('click', triggerToggle);
-    header.addEventListener('keydown', (event) => {
-      if (!isMobileWalletViewport()) return;
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        triggerToggle();
-      }
-    });
-
-    // Corps de carte (hauteur naturelle, zéro vide blanc ; dépliable via CSS Grid sur mobile)
-    const bodyCollapse = document.createElement('div');
-    bodyCollapse.className = 'chapter-body-collapse';
-    bodyCollapse.id = bodyId;
-
-    const bodyInner = document.createElement('div');
-    bodyInner.className = 'chapter-body-inner';
-
-    const body = document.createElement('div');
-    body.className = 'chapter-body';
-
-    const list = document.createElement('ul');
-    list.className = 'doc-list';
-
-    chapitre.documents.forEach((doc) => {
-      list.appendChild(buildDocumentRow({ niveau, chapitre, doc, onPreview }));
-    });
-
-    body.appendChild(list);
-
-    // Encart sobre « Flashcards » (au-dessus de « Entraînement interactif »)
-    if (chapitre.flashcards && typeof onStartFlashcards === 'function') {
-      const fcMeta =
-        typeof getFlashcardsMeta === 'function' ? getFlashcardsMeta(chapitre.flashcards) : null;
-      const band = document.createElement('div');
-      band.className = 'chapter-fc-band';
-      band.dataset.flashcardsUrl = chapitre.flashcards;
-
-      const mastered = fcMeta?.mastered ?? 0;
-      const total = fcMeta?.total ?? 0;
-      const isDone = total > 0 && mastered >= total;
-      const badgeText =
-        total > 0
-          ? `${mastered} / ${total} maîtrisées`
-          : mastered > 0
-            ? `${mastered} maîtrisées`
-            : 'Cartes mémoire';
-      const ratio = total > 0 ? Math.min(1, mastered / total) : 0;
-
-      const row = document.createElement('div');
-      row.className = 'chapter-fc-row';
-
-      const info = document.createElement('div');
-      info.className = 'chapter-fc-info';
-      info.innerHTML = `
-        <span class="chapter-fc-icon" aria-hidden="true">${ICONS.flashcards}</span>
-        <div class="chapter-fc-copy">
-          <div class="chapter-fc-heading">
-            <span class="chapter-fc-title">Flashcards</span>
-            <span class="chapter-fc-badge ${isDone ? 'is-done' : ''}">${badgeText}</span>
-          </div>
-          <span class="chapter-fc-sub">Notions essentielles du cours</span>
-        </div>
-      `;
-
-      const fcBtn = document.createElement('button');
-      fcBtn.type = 'button';
-      fcBtn.className = 'fc-launch-btn';
-      fcBtn.innerHTML = `<span>Réviser</span>${ICONS.arrowRight}`;
-      fcBtn.addEventListener('click', () => {
-        onStartFlashcards({ niveau, chapitre, triggerEl: fcBtn });
-      });
-
-      row.append(info, fcBtn);
-      band.appendChild(row);
-
-      if (mastered > 0 && total > 0) {
-        const progressTrack = document.createElement('div');
-        progressTrack.className = 'chapter-fc-progress';
-        progressTrack.setAttribute('aria-hidden', 'true');
-        progressTrack.innerHTML = `<div class="chapter-fc-progress-fill ${isDone ? 'is-done' : ''}" style="--fc-ratio: ${ratio}"></div>`;
-        band.appendChild(progressTrack);
-      }
-
-      body.appendChild(band);
-    }
-
-    // Encart « Entraînement interactif » aligné sur 1 ligne + barre de progression
-    if (chapitre.quiz && typeof onStartQuiz === 'function') {
-      const quizMeta = typeof getQuizMeta === 'function' ? getQuizMeta(chapitre.quiz) : null;
-      const band = document.createElement('div');
-      band.className = 'chapter-quiz-band';
-
-      const tested = quizMeta?.tested ?? 0;
-      const total = quizMeta?.total ?? 0;
-      const hasProgress = tested > 0;
-      const badgeText = hasProgress
-        ? total > 0
-          ? `${tested} / ${total}`
-          : `${tested} testées`
-        : '10 questions';
-      const ratio = hasProgress && total > 0 ? Math.min(1, tested / total) : 0;
-
-      const row = document.createElement('div');
-      row.className = 'chapter-quiz-row';
-
-      const info = document.createElement('div');
-      info.className = 'chapter-quiz-info';
-      info.innerHTML = `
-        <span class="chapter-quiz-icon" aria-hidden="true">${ICONS.quiz}</span>
-        <div class="chapter-quiz-copy">
-          <div class="chapter-quiz-heading">
-            <span class="chapter-quiz-title">Entraînement interactif</span>
-            <span class="chapter-quiz-badge">${badgeText}</span>
-          </div>
-          <span class="chapter-quiz-sub">Série de 10 questions · Corrigé immédiat</span>
-        </div>
-      `;
-
-      const quizBtn = document.createElement('button');
-      quizBtn.type = 'button';
-      quizBtn.className = 'quiz-launch-btn';
-      quizBtn.innerHTML = `<span>Se tester</span>${ICONS.arrowRight}`;
-      quizBtn.addEventListener('click', () => {
-        onStartQuiz({ niveau, chapitre, triggerEl: quizBtn });
-      });
-
-      row.append(info, quizBtn);
-      band.appendChild(row);
-
-      if (hasProgress && total > 0) {
-        const progressTrack = document.createElement('div');
-        progressTrack.className = 'chapter-quiz-progress';
-        progressTrack.setAttribute('aria-hidden', 'true');
-        progressTrack.innerHTML = `<div class="chapter-quiz-progress-fill" style="--quiz-ratio: ${ratio}"></div>`;
-        band.appendChild(progressTrack);
-      }
-
-      body.appendChild(band);
-    }
-
-    bodyInner.appendChild(body);
-    bodyCollapse.appendChild(bodyInner);
-    card.append(header, bodyCollapse);
-    fragment.appendChild(card);
+    fragment.appendChild(
+      buildChapterCard({
+        niveau,
+        chapitre,
+        index,
+        isExpanded,
+        interactiveAccordion: true,
+        getFlashcardsMeta,
+        getQuizMeta,
+        onPreview,
+        onStartFlashcards,
+        onStartQuiz,
+        onToggleChapter,
+      })
+    );
   });
 
   container.appendChild(fragment);

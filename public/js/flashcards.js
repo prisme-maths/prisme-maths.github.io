@@ -1,8 +1,8 @@
 /* Module générique « Flashcards » — Retournement 3D, répétition active & KaTeX local */
 
-import { renderMathText } from './math.js?v=20261204-2';
-import { hapticError, hapticSuccess, hapticTap } from './haptics.js?v=20261204-2';
-import { showToast } from './toast.js?v=20261204-2';
+import { renderMathText } from './math.js?v=20261205-1';
+import { hapticError, hapticSuccess, hapticTap } from './haptics.js?v=20261205-1';
+import { showToast } from './toast.js?v=20261205-1';
 
 const MASTERED_PREFIX = 'prisme_flashcards_mastered_';
 const TOTAL_PREFIX = 'prisme_flashcards_total_';

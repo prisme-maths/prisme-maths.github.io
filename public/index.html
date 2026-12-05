@@ -26,17 +26,18 @@
       }
     })();
   </script>
-  <link rel="manifest" href="./manifest.webmanifest?v=20261204-2">
-  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261204-2">
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png?v=20261204-2">
-  <link rel="stylesheet" href="./css/fonts.css?v=20261204-2">
-  <link rel="stylesheet" href="./assets/vendor/katex/katex.min.css?v=20261204-2">
-  <link rel="stylesheet" href="./css/tokens.css?v=20261204-2">
-  <link rel="stylesheet" href="./css/layout.css?v=20261204-2">
-  <link rel="stylesheet" href="./css/components.css?v=20261204-2">
-  <link rel="stylesheet" href="./css/quiz.css?v=20261204-3">
-  <link rel="stylesheet" href="./css/flashcards.css?v=20261204-2">
-  <script defer src="./assets/vendor/katex/katex.min.js?v=20261204-2"></script>
+  <link rel="manifest" href="./manifest.webmanifest?v=20261205-1">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261205-1">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png?v=20261205-1">
+  <link rel="stylesheet" href="./css/fonts.css?v=20261205-1">
+  <link rel="stylesheet" href="./assets/vendor/katex/katex.min.css?v=20261205-1">
+  <link rel="stylesheet" href="./css/tokens.css?v=20261205-1">
+  <link rel="stylesheet" href="./css/layout.css?v=20261205-1">
+  <link rel="stylesheet" href="./css/components.css?v=20261205-1">
+  <link rel="stylesheet" href="./css/desktop-layouts.css?v=20261205-1">
+  <link rel="stylesheet" href="./css/quiz.css?v=20261205-1">
+  <link rel="stylesheet" href="./css/flashcards.css?v=20261205-1">
+  <script defer src="./assets/vendor/katex/katex.min.js?v=20261205-1"></script>
 </head>
 <body>
   <div class="ambient-layer" aria-hidden="true">
@@ -334,9 +335,25 @@
     </div>
   </div>
 
+  <!-- Barre flottante temporaire de comparaison desktop (>= 768px, pages de classes uniquement) -->
+  <div
+    class="desktop-layout-switcher"
+    id="desktop-layout-switcher"
+    role="toolbar"
+    aria-label="Comparer les mises en page ordinateur"
+  >
+    <span class="layout-switcher-label">Aperçu desktop :</span>
+    <div class="layout-switcher-group">
+      <button type="button" class="layout-switcher-btn" data-layout="split" aria-pressed="true">1. Vue scindée</button>
+      <button type="button" class="layout-switcher-btn" data-layout="grid" aria-pressed="false">2. Grille + fiche</button>
+      <button type="button" class="layout-switcher-btn" data-layout="wallet" aria-pressed="false">3. Pile Wallet</button>
+    </div>
+  </div>
+  <!-- /Barre flottante temporaire -->
+
   <!-- Conteneur de notification Toast -->
   <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./js/app.js?v=20261204-2"></script>
+  <script type="module" src="./js/app.js?v=20261205-1"></script>
 </body>
 </html>
