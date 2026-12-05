@@ -1,9 +1,9 @@
 /* Moteur générique « Se tester » — 100 % statique, pioche sans remise (localStorage) */
 
-import { hapticError, hapticSuccess, hapticTap } from './haptics.js?v=20261205-1';
-import { showToast } from './toast.js?v=20261205-1';
-import { renderMathText } from './math.js?v=20261205-1';
-import { createQuizCalculator } from './calculator.js?v=20261205-1';
+import { hapticError, hapticSuccess, hapticTap } from './haptics.js?v=20261205-2';
+import { showToast } from './toast.js?v=20261205-2';
+import { renderMathText } from './math.js?v=20261205-2';
+import { createQuizCalculator } from './calculator.js?v=20261205-2';
 
 const OPTION_KEYS = ['A', 'B', 'C', 'D'];
 const SEEN_STORAGE_PREFIX = 'prisme_quiz_seen_';

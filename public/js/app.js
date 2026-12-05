@@ -12,13 +12,13 @@ import {
   updateLevelTabsState,
   updateSplitDesktopDetail,
   updateTypeFiltersState,
-} from './render.js?v=20261205-1';
-import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261205-1';
-import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261205-1';
-import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261205-1';
-import { createCommandPalette } from './search.js?v=20261205-1';
-import { hapticTap } from './haptics.js?v=20261205-1';
-import { showToast } from './toast.js?v=20261205-1';
+} from './render.js?v=20261205-2';
+import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261205-2';
+import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261205-2';
+import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261205-2';
+import { createCommandPalette } from './search.js?v=20261205-2';
+import { hapticTap } from './haptics.js?v=20261205-2';
+import { showToast } from './toast.js?v=20261205-2';
 
 const DATA_URL = './data/ressources.json';
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
@@ -108,8 +108,14 @@ function getDefaultExpandedChapterKey(niveau) {
   if (!niveau || !Array.isArray(niveau.chapitres) || niveau.chapitres.length === 0) {
     return null;
   }
-  const lastChapter = niveau.chapitres[niveau.chapitres.length - 1];
-  return `${niveau.id}-${lastChapter.numero}`;
+  const populated = niveau.chapitres.filter(
+    (ch) => (ch.documents && ch.documents.length > 0) || ch.flashcards || ch.quiz
+  );
+  const targetChapter =
+    populated.length > 0
+      ? populated[populated.length - 1]
+      : niveau.chapitres[niveau.chapitres.length - 1];
+  return `${niveau.id}-${targetChapter.numero}`;
 }
 
 function scrollExpandedCardIntoComfortZone(cardEl) {
@@ -423,11 +429,11 @@ function updateThemeColor(key) {
 function filterChapitres(niveau, activeType) {
   return niveau.chapitres
     .map((chapitre) => {
-      const filteredDocs =
-        activeType === 'tous'
-          ? chapitre.documents
-          : chapitre.documents.filter((doc) => doc.type === activeType);
-
+      const docs = Array.isArray(chapitre.documents) ? chapitre.documents : [];
+      if (activeType === 'tous') {
+        return { ...chapitre, documents: docs };
+      }
+      const filteredDocs = docs.filter((doc) => doc.type === activeType);
       return filteredDocs.length > 0 ? { ...chapitre, documents: filteredDocs } : null;
     })
     .filter(Boolean);

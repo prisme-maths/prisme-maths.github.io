@@ -116,6 +116,11 @@ export function getTypePluralLabel(type) {
   return TYPE_MAP.get(type)?.label ?? type;
 }
 
+function formatDocCount(count) {
+  if (count <= 0) return 'À venir';
+  return `${count} ${count > 1 ? 'fiches' : 'fiche'}`;
+}
+
 /**
  * Rendu dynamique des 3 cartes de niveaux sur la page d'accueil depuis ressources.json.
  */
@@ -390,8 +395,7 @@ function buildChapterHeader({ chapitre, bodyId = null, interactiveAccordion = fa
 
   const meta = document.createElement('span');
   meta.className = 'chapter-meta';
-  const n = chapitre.documents.length;
-  meta.textContent = `${n} ${n > 1 ? 'fiches' : 'fiche'}`;
+  meta.textContent = formatDocCount(chapitre.documents.length);
 
   const chevron = document.createElement('span');
   chevron.className = 'chapter-chevron';
@@ -585,12 +589,19 @@ function buildChapterCard({
   const body = document.createElement('div');
   body.className = 'chapter-body';
 
-  const list = document.createElement('ul');
-  list.className = 'doc-list';
-  chapitre.documents.forEach((doc) => {
-    list.appendChild(buildDocumentRow({ niveau, chapitre, doc, onPreview }));
-  });
-  body.appendChild(list);
+  if (chapitre.documents.length > 0) {
+    const list = document.createElement('ul');
+    list.className = 'doc-list';
+    chapitre.documents.forEach((doc) => {
+      list.appendChild(buildDocumentRow({ niveau, chapitre, doc, onPreview }));
+    });
+    body.appendChild(list);
+  } else {
+    const emptyNote = document.createElement('p');
+    emptyNote.className = 'chapter-empty-note';
+    emptyNote.textContent = 'Les fiches de ce chapitre seront bientôt disponibles.';
+    body.appendChild(emptyNote);
+  }
 
   const fcBand = buildFlashcardsBand({ niveau, chapitre, getFlashcardsMeta, onStartFlashcards });
   if (fcBand) body.appendChild(fcBand);
@@ -659,7 +670,7 @@ function renderSplitDesktopChapters(
         <span class="split-item-num">CH. ${chapitre.numero}</span>
         <span class="split-item-meta">
           ${badges.length ? `<span class="split-item-badges" aria-hidden="true">${badges.join('')}</span>` : ''}
-          <span class="split-item-count">${n} ${n > 1 ? 'fiches' : 'fiche'}</span>
+          <span class="split-item-count">${formatDocCount(n)}</span>
         </span>
       </span>
       <span class="split-item-title-row">
@@ -897,7 +908,11 @@ function renderGridDesktopChapters(
       );
     }
     if (badgesHtml.length === 0) {
-      badgesHtml.push('<span class="grid-tile-badge grid-tile-badge--muted">Cours &amp; fiches PDF</span>');
+      badgesHtml.push(
+        n > 0
+          ? '<span class="grid-tile-badge grid-tile-badge--muted">Cours &amp; fiches PDF</span>'
+          : '<span class="grid-tile-badge grid-tile-badge--muted">Bientôt disponible</span>'
+      );
     }
 
     tile.innerHTML = `
@@ -910,7 +925,7 @@ function renderGridDesktopChapters(
       </div>
       <div class="grid-tile-footer">
         <div class="grid-tile-meta">
-          <span class="grid-tile-count">${n} ${n > 1 ? 'fiches' : 'fiche'}</span>
+          <span class="grid-tile-count">${formatDocCount(n)}</span>
           <div class="grid-tile-badges">${badgesHtml.join('')}</div>
         </div>
         <div class="grid-tile-cta">

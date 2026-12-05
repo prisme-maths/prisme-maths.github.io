@@ -1,8 +1,8 @@
 /* Fenêtre de recherche globale (Command Palette) — 6e, 5e et 4e en temps réel */
 
-import { getDocTypeIcon, getTypeBadgeLabel, getTypePluralLabel } from './render.js?v=20261205-1';
-import { isDesktopPreview } from './preview.js?v=20261205-1';
-import { hapticTap } from './haptics.js?v=20261205-1';
+import { getDocTypeIcon, getTypeBadgeLabel, getTypePluralLabel } from './render.js?v=20261205-2';
+import { isDesktopPreview } from './preview.js?v=20261205-2';
+import { hapticTap } from './haptics.js?v=20261205-2';
 
 const ICONS = {
   chapter: `
@@ -57,12 +57,13 @@ function buildSearchIndex(niveaux) {
         chapitre.flashcards ? 'Flashcards' : null,
         chapitre.quiz ? 'Quiz' : null,
       ].filter(Boolean);
+      const countLabel = docCount > 0 ? `${docCount} ${docCount > 1 ? 'fiches' : 'fiche'}` : 'À venir';
       entries.push({
         kind: 'chapter',
         niveau,
         chapitre,
         title: `CH. ${chapitre.numero} — ${chapitre.titre}`,
-        subtitle: `${docCount} ${docCount > 1 ? 'fiches' : 'fiche'}${extras.length ? ` · ${extras.join(' & ')}` : ''}`,
+        subtitle: `${countLabel}${extras.length ? ` · ${extras.join(' & ')}` : ''}`,
         tag: 'Chapitre',
         searchText: normalizeText(`chapitre ${chapterBase}`),
       });

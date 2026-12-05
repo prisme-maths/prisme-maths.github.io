@@ -306,6 +306,72 @@
               "taille": "190 Ko"
             }
           ]
+        },
+        {
+          "numero": "05",
+          "titre": "Calcul littéral",
+          "motsCles": ["calcul littéral", "expression", "développer", "réduire", "factoriser", "distributivité"],
+          "documents": []
+        },
+        {
+          "numero": "06",
+          "titre": "Proportionnalité",
+          "motsCles": ["proportionnalité", "tableau", "pourcentages", "vitesse", "graphique", "quatrième proportionnelle"],
+          "documents": []
+        },
+        {
+          "numero": "07",
+          "titre": "Translation",
+          "motsCles": ["translation", "transformation", "géométrie", "glissement", "image", "parallélogramme"],
+          "documents": []
+        },
+        {
+          "numero": "08",
+          "titre": "Théorème de Thalès",
+          "motsCles": ["thalès", "théorème", "triangles semblables", "parallèles", "agrandissement", "réduction", "géométrie"],
+          "documents": []
+        },
+        {
+          "numero": "09",
+          "titre": "Opérations sur les fractions",
+          "motsCles": ["fractions", "addition", "soustraction", "multiplication", "division", "inverse", "quotient"],
+          "documents": []
+        },
+        {
+          "numero": "10",
+          "titre": "Statistiques",
+          "motsCles": ["statistiques", "moyenne", "médiane", "étendue", "effectifs", "fréquences", "série"],
+          "documents": []
+        },
+        {
+          "numero": "11",
+          "titre": "Équations",
+          "motsCles": ["équations", "inconnue", "résoudre", "solution", "problème", "égalité"],
+          "documents": []
+        },
+        {
+          "numero": "12",
+          "titre": "Puissances",
+          "motsCles": ["puissances", "exposant", "puissances de 10", "écriture scientifique", "préfixes"],
+          "documents": []
+        },
+        {
+          "numero": "13",
+          "titre": "Volumes",
+          "motsCles": ["volumes", "pyramide", "cône", "solides", "grandeurs", "mesures", "conversions"],
+          "documents": []
+        },
+        {
+          "numero": "14",
+          "titre": "Espace",
+          "motsCles": ["espace", "repérage", "pavé droit", "coordonnées", "abscisse", "ordonnée", "altitude", "géométrie"],
+          "documents": []
+        },
+        {
+          "numero": "15",
+          "titre": "Probabilités",
+          "motsCles": ["probabilité", "probabilités", "hasard", "expérience aléatoire", "événement", "issue", "équiprobabilité"],
+          "documents": []
         }
       ]
     }

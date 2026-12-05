@@ -1081,6 +1081,13 @@
 }
 
 /* --- Lignes PDF interactives horizontales (zéro « soupe de boutons ») --- */
+.chapter-empty-note {
+  padding: 16px 12px;
+  font-size: 0.87rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
 .doc-list {
   display: flex;
   flex-direction: column;
