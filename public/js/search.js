@@ -1,8 +1,8 @@
 /* Fenêtre de recherche globale (Command Palette) — 6e, 5e et 4e en temps réel */
 
-import { getDocTypeIcon, getTypeBadgeLabel, getTypePluralLabel } from './render.js?v=20261205-3';
-import { isDesktopPreview } from './preview.js?v=20261205-3';
-import { hapticTap } from './haptics.js?v=20261205-3';
+import { getDocTypeIcon, getTypeBadgeLabel, getTypePluralLabel } from './render.js?v=20261205-4';
+import { isDesktopPreview } from './preview.js?v=20261205-4';
+import { hapticTap } from './haptics.js?v=20261205-4';
 
 const ICONS = {
   chapter: `
@@ -46,10 +46,12 @@ function buildSearchIndex(niveaux) {
 
   niveaux.forEach((niveau) => {
     const levelTokens = `${niveau.id} ${niveau.label} ${niveau.nomComplet}`;
+    const themeMap = new Map((niveau.themes || []).map((t) => [t.id, t.label]));
 
     niveau.chapitres.forEach((chapitre) => {
       const chapterKeywords = (chapitre.motsCles || []).join(' ');
-      const chapterBase = `ch ${chapitre.numero} ch. ${chapitre.numero} chapitre ${chapitre.numero} ${chapitre.numero} ${chapitre.titre} ${chapterKeywords} ${levelTokens}`;
+      const themeLabel = chapitre.theme ? themeMap.get(chapitre.theme) || '' : '';
+      const chapterBase = `ch ${chapitre.numero} ch. ${chapitre.numero} chapitre ${chapitre.numero} ${chapitre.numero} ${chapitre.titre} ${themeLabel} ${chapterKeywords} ${levelTokens}`;
       const docCount = chapitre.documents.length;
 
       // 1. Chapitre

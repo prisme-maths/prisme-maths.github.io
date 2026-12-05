@@ -11,13 +11,13 @@ import {
   updateLevelTabsState,
   updateSplitDesktopDetail,
   updateTypeFiltersState,
-} from './render.js?v=20261205-3';
-import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261205-3';
-import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261205-3';
-import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261205-3';
-import { createCommandPalette } from './search.js?v=20261205-3';
-import { hapticTap } from './haptics.js?v=20261205-3';
-import { showToast } from './toast.js?v=20261205-3';
+} from './render.js?v=20261205-4';
+import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261205-4';
+import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261205-4';
+import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261205-4';
+import { createCommandPalette } from './search.js?v=20261205-4';
+import { hapticTap } from './haptics.js?v=20261205-4';
+import { showToast } from './toast.js?v=20261205-4';
 
 const DATA_URL = './data/ressources.json';
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
@@ -235,8 +235,9 @@ function handleToggleChapter(chapterKey, cardEl) {
 
   const wasExpanded = cardEl.classList.contains('is-expanded');
   const changes = [];
+  const singleAccordion = state.activeType === 'tous' || hasThemeFilters(getActiveNiveau());
 
-  if (state.activeType === 'tous') {
+  if (singleAccordion) {
     dom.chaptersContainer.querySelectorAll('.chapter-card.is-expanded').forEach((openCard) => {
       if (openCard !== cardEl) {
         changes.push({ card: openCard, expand: false });
@@ -261,7 +262,7 @@ function expandChapterCardInPlace(chapterKey) {
   if (!card) return;
 
   const changes = [];
-  if (state.activeType === 'tous') {
+  if (state.activeType === 'tous' || hasThemeFilters(getActiveNiveau())) {
     dom.chaptersContainer.querySelectorAll('.chapter-card.is-expanded').forEach((openCard) => {
       if (openCard !== card) {
         changes.push({ card: openCard, expand: false });
@@ -320,7 +321,9 @@ const commandPalette = createCommandPalette({
     const switching = state.view !== 'level' || state.activeLevelId !== niveau.id;
     const needsResetType =
       state.activeType !== 'tous' &&
-      !chapitre.documents.some((doc) => doc.type === state.activeType);
+      (hasThemeFilters(niveau)
+        ? chapitre.theme !== state.activeType
+        : !chapitre.documents.some((doc) => doc.type === state.activeType));
 
     if (needsResetType) {
       state.activeType = 'tous';
@@ -395,20 +398,53 @@ function updateThemeColor(key) {
   }
 }
 
-function filterChapitres(niveau, activeType) {
+function hasThemeFilters(niveau) {
+  return Boolean(niveau && Array.isArray(niveau.themes) && niveau.themes.length > 0);
+}
+
+function getFilterItems(niveau) {
+  if (hasThemeFilters(niveau)) {
+    return [{ id: 'tous', label: 'Tous' }, ...niveau.themes];
+  }
+  return DOC_TYPES;
+}
+
+function filterChapitres(niveau, activeFilter) {
+  if (hasThemeFilters(niveau)) {
+    return niveau.chapitres
+      .filter((chapitre) => activeFilter === 'tous' || chapitre.theme === activeFilter)
+      .map((chapitre) => ({
+        ...chapitre,
+        documents: Array.isArray(chapitre.documents) ? chapitre.documents : [],
+      }));
+  }
+
   return niveau.chapitres
     .map((chapitre) => {
       const docs = Array.isArray(chapitre.documents) ? chapitre.documents : [];
-      if (activeType === 'tous') {
+      if (activeFilter === 'tous') {
         return { ...chapitre, documents: docs };
       }
-      const filteredDocs = docs.filter((doc) => doc.type === activeType);
+      const filteredDocs = docs.filter((doc) => doc.type === activeFilter);
       return filteredDocs.length > 0 ? { ...chapitre, documents: filteredDocs } : null;
     })
     .filter(Boolean);
 }
 
 function computeTypeCounts(niveau) {
+  if (hasThemeFilters(niveau)) {
+    const counts = { tous: niveau.chapitres.length };
+    niveau.themes.forEach((t) => {
+      counts[t.id] = 0;
+    });
+    niveau.chapitres.forEach((ch) => {
+      if (ch.theme && Object.prototype.hasOwnProperty.call(counts, ch.theme)) {
+        counts[ch.theme] += 1;
+      }
+    });
+    return counts;
+  }
+
   const counts = { tous: 0 };
   DOC_TYPES.forEach((t) => {
     counts[t.id] = 0;
@@ -427,10 +463,11 @@ function computeTypeCounts(niveau) {
 }
 
 function findMatchesInOtherLevels() {
-  if (state.activeType === 'tous') return [];
+  const activeNiveau = getActiveNiveau();
+  if (state.activeType === 'tous' || hasThemeFilters(activeNiveau)) return [];
 
   return state.niveaux
-    .filter((n) => n.id !== state.activeLevelId)
+    .filter((n) => n.id !== state.activeLevelId && !hasThemeFilters(n))
     .map((niveau) => {
       const matchingChapters = filterChapitres(niveau, state.activeType);
       const count = matchingChapters.reduce((sum, ch) => sum + ch.documents.length, 0);
@@ -588,6 +625,49 @@ function handleSelectSplitChapter(chapterKey, chapitre) {
   }
 }
 
+let renderedFilterModeKey = null;
+
+function handleSelectFilter(filterId) {
+  if (filterId !== state.activeType) {
+    hapticTap();
+  }
+  state.activeType = filterId;
+  const niveau = getActiveNiveau();
+  if (filterId === 'tous') {
+    state.expandedChapterKey = getDefaultExpandedChapterKey(niveau);
+  } else if (niveau) {
+    const matching = filterChapitres(niveau, filterId);
+    const firstKey = matching[0] ? `${niveau.id}-${matching[0].numero}` : null;
+    if (!isMobileWalletViewport()) {
+      // Vue scindée desktop : bascule automatiquement sur le premier chapitre correspondant au filtre
+      state.activeChapterKey = firstKey;
+    }
+    if (hasThemeFilters(niveau)) {
+      state.expandedChapterKey = firstKey;
+    }
+  }
+  renderLevelContent({ instantPill: true, animateEnter: false });
+}
+
+function syncLevelFilterChips(niveau) {
+  const isThemeMode = hasThemeFilters(niveau);
+  const modeKey = isThemeMode ? `themes:${niveau.id}` : 'types';
+  if (dom.levelToolbar) {
+    dom.levelToolbar.classList.toggle('has-theme-filters', isThemeMode);
+  }
+  if (modeKey === renderedFilterModeKey) {
+    return false;
+  }
+
+  renderedFilterModeKey = modeKey;
+  initTypeFilters(dom.typeFilters, dom.filterPill, handleSelectFilter, getFilterItems(niveau), {
+    ariaLabel: isThemeMode ? 'Filtrer par thème' : 'Filtrer par type de document',
+    isThemeMode,
+  });
+  dom.typeFilters.scrollLeft = 0;
+  return true;
+}
+
 function renderLevelContent({ instantPill = false, instantFilterPill = false, animateEnter = false } = {}) {
   const niveau = getActiveNiveau();
   if (!niveau) return;
@@ -608,6 +688,8 @@ function renderLevelContent({ instantPill = false, instantFilterPill = false, an
     replayAnimation(dom.levelToolbar, 'is-animating');
   }
 
+  const rebuiltFilters = syncLevelFilterChips(niveau);
+
   const counts = computeTypeCounts(niveau);
   if (state.activeType !== 'tous' && (counts[state.activeType] ?? 0) === 0) {
     state.activeType = 'tous';
@@ -618,13 +700,13 @@ function renderLevelContent({ instantPill = false, instantFilterPill = false, an
     dom.filterPill,
     counts,
     state.activeType,
-    instantFilterPill
+    instantFilterPill || rebuiltFilters
   );
 
   const filteredChapters = filterChapitres(niveau, state.activeType);
   const otherLevelMatches = filteredChapters.length === 0 ? findMatchesInOtherLevels() : [];
   const expandedChapterKeys =
-    state.activeType === 'tous'
+    state.activeType === 'tous' || hasThemeFilters(niveau)
       ? new Set(state.expandedChapterKey ? [state.expandedChapterKey] : [])
       : 'all';
 
@@ -944,22 +1026,6 @@ async function init() {
       navigateToLevel(levelId, { pushHistory: true, animateExit: true });
     }
   );
-
-  initTypeFilters(dom.typeFilters, dom.filterPill, (typeId) => {
-    if (typeId !== state.activeType) {
-      hapticTap();
-    }
-    state.activeType = typeId;
-    const niveau = getActiveNiveau();
-    if (typeId === 'tous') {
-      state.expandedChapterKey = getDefaultExpandedChapterKey(niveau);
-    } else if (niveau && !isMobileWalletViewport()) {
-      // Vue scindée desktop : bascule automatiquement sur le premier chapitre correspondant au filtre
-      const matching = filterChapitres(niveau, typeId);
-      state.activeChapterKey = matching[0] ? `${niveau.id}-${matching[0].numero}` : null;
-    }
-    renderLevelContent({ instantPill: true, animateEnter: false });
-  });
 
   commandPalette.refreshIndex();
   setupBrandHomeLink();

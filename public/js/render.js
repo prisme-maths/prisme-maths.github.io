@@ -254,25 +254,33 @@ export function updateLevelTabsState(container, pillEl, activeLevelId, instant =
   positionSlidingPill(pillEl, activeTab, instant, false);
 }
 
-export function initTypeFilters(container, pillEl, onSelect) {
+export function initTypeFilters(
+  container,
+  pillEl,
+  onSelect,
+  items = DOC_TYPES,
+  { ariaLabel = 'Filtrer par type de document', isThemeMode = false } = {}
+) {
   container.querySelectorAll('.filter-chip').forEach((el) => el.remove());
+  container.setAttribute('aria-label', ariaLabel);
+  container.classList.toggle('is-theme-filters', Boolean(isThemeMode));
 
-  DOC_TYPES.forEach((type) => {
+  items.forEach((item) => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'filter-chip';
-    btn.dataset.typeId = type.id;
+    btn.dataset.typeId = item.id;
     btn.setAttribute('aria-pressed', 'false');
 
     const label = document.createElement('span');
-    label.textContent = type.label;
+    label.textContent = item.label;
 
     const countEl = document.createElement('span');
     countEl.className = 'filter-count';
     countEl.textContent = '0';
 
     btn.append(label, countEl);
-    btn.addEventListener('click', () => onSelect(type.id));
+    btn.addEventListener('click', () => onSelect(item.id));
     container.appendChild(btn);
   });
 

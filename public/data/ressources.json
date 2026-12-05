@@ -316,10 +316,17 @@
       "id": "4eme",
       "label": "4e",
       "nomComplet": "Quatrième",
+      "themes": [
+        { "id": "nombres-calculs", "label": "Nombres et calculs" },
+        { "id": "donnees-fonctions", "label": "Données et fonctions" },
+        { "id": "grandeurs-mesures", "label": "Grandeurs et mesures" },
+        { "id": "espace-geometrie", "label": "Espace et géométrie" }
+      ],
       "chapitres": [
         {
           "numero": "01",
           "titre": "Théorème de Pythagore",
+          "theme": "espace-geometrie",
           "motsCles": [
             "pythagore",
             "théorème",
@@ -341,6 +348,7 @@
         {
           "numero": "02",
           "titre": "Opérations sur les nombres relatifs",
+          "theme": "nombres-calculs",
           "motsCles": [
             "relatifs",
             "opérations",
@@ -370,6 +378,7 @@
         {
           "numero": "03",
           "titre": "Divisibilité et nombres premiers",
+          "theme": "nombres-calculs",
           "motsCles": [
             "divisibilité",
             "nombres premiers",
@@ -391,6 +400,7 @@
         {
           "numero": "04",
           "titre": "Réciproque du théorème de Pythagore",
+          "theme": "espace-geometrie",
           "motsCles": [
             "pythagore",
             "réciproque",
@@ -414,6 +424,181 @@
               "taille": "190 Ko"
             }
           ]
+        },
+        {
+          "numero": "05",
+          "titre": "Calcul littéral",
+          "theme": "nombres-calculs",
+          "motsCles": [
+            "calcul littéral",
+            "expression",
+            "développer",
+            "réduire",
+            "factoriser",
+            "distributivité"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "06",
+          "titre": "Proportionnalité",
+          "theme": "donnees-fonctions",
+          "motsCles": [
+            "proportionnalité",
+            "tableau",
+            "pourcentages",
+            "vitesse",
+            "graphique",
+            "quatrième proportionnelle"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "07",
+          "titre": "Translation",
+          "theme": "espace-geometrie",
+          "motsCles": [
+            "translation",
+            "transformation",
+            "géométrie",
+            "glissement",
+            "image",
+            "parallélogramme"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "08",
+          "titre": "Théorème de Thalès",
+          "theme": "espace-geometrie",
+          "motsCles": [
+            "thalès",
+            "théorème",
+            "triangles semblables",
+            "parallèles",
+            "agrandissement",
+            "réduction",
+            "géométrie"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "09",
+          "titre": "Opérations sur les fractions",
+          "theme": "nombres-calculs",
+          "motsCles": [
+            "fractions",
+            "addition",
+            "soustraction",
+            "multiplication",
+            "division",
+            "inverse",
+            "quotient"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "10",
+          "titre": "Statistiques",
+          "theme": "donnees-fonctions",
+          "motsCles": [
+            "statistiques",
+            "moyenne",
+            "médiane",
+            "étendue",
+            "effectifs",
+            "fréquences",
+            "série"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "11",
+          "titre": "Équations",
+          "theme": "nombres-calculs",
+          "motsCles": [
+            "équations",
+            "inconnue",
+            "résoudre",
+            "solution",
+            "problème",
+            "égalité"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "12",
+          "titre": "Puissances",
+          "theme": "nombres-calculs",
+          "motsCles": [
+            "puissances",
+            "exposant",
+            "puissances de 10",
+            "écriture scientifique",
+            "préfixes"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "13",
+          "titre": "Volumes",
+          "theme": "grandeurs-mesures",
+          "motsCles": [
+            "volumes",
+            "pyramide",
+            "cône",
+            "solides",
+            "grandeurs",
+            "mesures",
+            "conversions"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "14",
+          "titre": "Espace",
+          "theme": "espace-geometrie",
+          "motsCles": [
+            "espace",
+            "repérage",
+            "pavé droit",
+            "coordonnées",
+            "abscisse",
+            "ordonnée",
+            "altitude",
+            "géométrie"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "15",
+          "titre": "Probabilités",
+          "theme": "donnees-fonctions",
+          "motsCles": [
+            "probabilité",
+            "probabilités",
+            "hasard",
+            "expérience aléatoire",
+            "événement",
+            "issue",
+            "équiprobabilité"
+          ],
+          "documents": []
+        },
+        {
+          "numero": "16",
+          "titre": "Fonctions",
+          "theme": "donnees-fonctions",
+          "motsCles": [
+            "fonctions",
+            "fonction",
+            "image",
+            "antécédent",
+            "graphique",
+            "courbe",
+            "tableau de valeurs"
+          ],
+          "documents": []
         }
       ]
     }
