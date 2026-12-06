@@ -26,17 +26,17 @@
       }
     })();
   </script>
-  <link rel="manifest" href="./manifest.webmanifest?v=20261205-5">
-  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261205-5">
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png?v=20261205-5">
-  <link rel="stylesheet" href="./css/fonts.css?v=20261205-5">
-  <link rel="stylesheet" href="./assets/vendor/katex/katex.min.css?v=20261205-5">
-  <link rel="stylesheet" href="./css/tokens.css?v=20261205-5">
-  <link rel="stylesheet" href="./css/layout.css?v=20261205-5">
-  <link rel="stylesheet" href="./css/components.css?v=20261205-5">
-  <link rel="stylesheet" href="./css/quiz.css?v=20261205-5">
-  <link rel="stylesheet" href="./css/flashcards.css?v=20261205-5">
-  <script defer src="./assets/vendor/katex/katex.min.js?v=20261205-5"></script>
+  <link rel="manifest" href="./manifest.webmanifest?v=20261206-1">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261206-1">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png?v=20261206-1">
+  <link rel="stylesheet" href="./css/fonts.css?v=20261206-1">
+  <link rel="stylesheet" href="./assets/vendor/katex/katex.min.css?v=20261206-1">
+  <link rel="stylesheet" href="./css/tokens.css?v=20261206-1">
+  <link rel="stylesheet" href="./css/layout.css?v=20261206-1">
+  <link rel="stylesheet" href="./css/components.css?v=20261206-1">
+  <link rel="stylesheet" href="./css/quiz.css?v=20261206-1">
+  <link rel="stylesheet" href="./css/flashcards.css?v=20261206-1">
+  <script defer src="./assets/vendor/katex/katex.min.js?v=20261206-1"></script>
 </head>
 <body>
   <div class="ambient-layer" aria-hidden="true">
@@ -156,8 +156,17 @@
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span>PRISME — Ressources de mathématiques au collège</span>
-        <span>Arno Maillot</span>
+        <span>PRISME · Ressources libres de mathématiques au collège</span>
+        <button
+          type="button"
+          class="footer-legal-btn"
+          id="legal-trigger"
+          aria-haspopup="dialog"
+          aria-controls="legal-dialog"
+          aria-expanded="false"
+        >
+          Mentions légales &amp; Confidentialité
+        </button>
       </div>
     </footer>
   </div>
@@ -337,9 +346,76 @@
     </div>
   </div>
 
+  <!-- Modale « Mentions légales & Confidentialité » -->
+  <div class="legal-overlay" id="legal-overlay" aria-hidden="true">
+    <div
+      class="legal-dialog"
+      id="legal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="legal-title"
+    >
+      <header class="legal-header">
+        <div class="legal-heading">
+          <span class="legal-kicker">Prisme · Informations</span>
+          <h3 class="legal-title" id="legal-title">Mentions légales &amp; Confidentialité</h3>
+        </div>
+        <button
+          type="button"
+          class="drawer-close"
+          id="legal-close"
+          aria-label="Fermer les mentions légales (Échap)"
+          title="Fermer (Échap)"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </header>
+
+      <div class="legal-body">
+        <section class="legal-section">
+          <h4 class="legal-section-title">1. Nature du site et usage facultatif</h4>
+          <p>
+            Prisme est un site personnel indépendant à but strictement pédagogique et non lucratif, proposant des ressources de mathématiques de collège (cours, exercices, flashcards et quiz) en accès libre et facultatif pour s'entraîner et réviser. Il n'est rattaché à aucun établissement scolaire.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h4 class="legal-section-title">2. Zéro collecte de données &amp; RGPD</h4>
+          <p>
+            Ce site est 100 % statique. Il ne nécessite aucune inscription, ne collecte aucune donnée personnelle, ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience, traceur publicitaire ou ressource externe (polices et moteur mathématique KaTeX hébergés en local).
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h4 class="legal-section-title">3. Stockage local uniquement</h4>
+          <p>
+            La progression des flashcards et des quiz est enregistrée exclusivement sur l'appareil de l'utilisateur via le stockage local du navigateur (<code>localStorage</code>) et n'est jamais transmise à un serveur. Elle peut être effacée à tout moment depuis les paramètres du navigateur ou les boutons de réinitialisation du site.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h4 class="legal-section-title">4. Hébergement</h4>
+          <p id="legal-hosting-text">
+            GitHub Pages — GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis (représentant UE : GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Pays-Bas). Comme pour tout site web, l'hébergeur traite techniquement l'adresse IP lors de la connexion afin d'assurer la diffusion et la sécurité du service.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h4 class="legal-section-title">5. Éditeur</h4>
+          <p>
+            Ce site est un site personnel édité à titre non professionnel, conformément à l'article 6 III-2 de la loi pour la confiance dans l'économie numérique (LCEN).
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+
   <!-- Conteneur de notification Toast -->
   <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./js/app.js?v=20261205-5"></script>
+  <script type="module" src="./js/app.js?v=20261206-1"></script>
 </body>
 </html>

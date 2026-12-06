@@ -1,6 +1,6 @@
 /* Calculatrice collège discrète et autonome (6e–4e) — sans eval() ni dépendance externe */
 
-import { hapticTap } from './haptics.js?v=20261205-5';
+import { hapticTap } from './haptics.js?v=20261206-1';
 
 const MAX_EXPR_LENGTH = 64;
 const EPSILON_ZERO = 1e-12;

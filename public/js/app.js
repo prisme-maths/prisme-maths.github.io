@@ -11,13 +11,13 @@ import {
   updateLevelTabsState,
   updateSplitDesktopDetail,
   updateTypeFiltersState,
-} from './render.js?v=20261205-5';
-import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261205-5';
-import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261205-5';
-import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261205-5';
-import { createCommandPalette } from './search.js?v=20261205-5';
-import { hapticTap } from './haptics.js?v=20261205-5';
-import { showToast } from './toast.js?v=20261205-5';
+} from './render.js?v=20261206-1';
+import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261206-1';
+import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261206-1';
+import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261206-1';
+import { createCommandPalette } from './search.js?v=20261206-1';
+import { hapticTap } from './haptics.js?v=20261206-1';
+import { showToast } from './toast.js?v=20261206-1';
 
 const DATA_URL = './data/ressources.json';
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
@@ -60,6 +60,10 @@ const dom = {
   shareBtn: document.getElementById('share-btn'),
   shareBtnLabel: document.getElementById('share-btn-label'),
   themeColorMeta: document.getElementById('theme-color-meta'),
+  legalTrigger: document.getElementById('legal-trigger'),
+  legalOverlay: document.getElementById('legal-overlay'),
+  legalClose: document.getElementById('legal-close'),
+  legalHostingText: document.getElementById('legal-hosting-text'),
 };
 
 const preview = createPdfPreview();
@@ -834,6 +838,88 @@ function navigateToLevel(levelId, { pushHistory = true, animateExit = true, expa
   );
 }
 
+const HOSTING_TEXT_FORGE =
+  "La Forge des communs numériques éducatifs — Ministère de l'Éducation nationale (France).";
+const HOSTING_TEXT_GITHUB =
+  "GitHub Pages — GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis (représentant UE : GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Pays-Bas). Comme pour tout site web, l'hébergeur traite techniquement l'adresse IP lors de la connexion afin d'assurer la diffusion et la sécurité du service.";
+
+function createLegalModal() {
+  const trigger = dom.legalTrigger;
+  const overlay = dom.legalOverlay;
+  const closeBtn = dom.legalClose;
+  const hostingEl = dom.legalHostingText;
+
+  let isOpen = false;
+  let lastTriggerEl = null;
+
+  if (hostingEl) {
+    const host = (window.location.hostname || '').toLowerCase();
+    const isForge =
+      host === 'forge.apps.education.fr' || host.endsWith('.forge.apps.education.fr');
+    hostingEl.textContent = isForge ? HOSTING_TEXT_FORGE : HOSTING_TEXT_GITHUB;
+  }
+
+  function open({ triggerEl = null } = {}) {
+    if (!overlay || isOpen) return;
+    isOpen = true;
+    lastTriggerEl = triggerEl || document.activeElement || trigger;
+
+    hapticTap();
+    document.body.classList.add('drawer-open');
+    overlay.classList.add('is-open');
+    overlay.setAttribute('aria-hidden', 'false');
+    if (trigger) trigger.setAttribute('aria-expanded', 'true');
+
+    if (closeBtn) {
+      window.requestAnimationFrame(() => {
+        closeBtn.focus({ preventScroll: true });
+      });
+    }
+  }
+
+  function close({ restoreFocus = true } = {}) {
+    if (!overlay || !isOpen) return;
+    isOpen = false;
+
+    document.body.classList.remove('drawer-open');
+    overlay.classList.remove('is-open');
+    overlay.setAttribute('aria-hidden', 'true');
+    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+
+    if (restoreFocus && lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+      lastTriggerEl.focus({ preventScroll: true });
+    }
+    lastTriggerEl = null;
+  }
+
+  if (trigger) {
+    trigger.addEventListener('click', () => open({ triggerEl: trigger }));
+  }
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => {
+      hapticTap();
+      close();
+    });
+  }
+
+  if (overlay) {
+    overlay.addEventListener('click', (event) => {
+      if (event.target === overlay) {
+        close();
+      }
+    });
+  }
+
+  return {
+    open,
+    close,
+    isOpen: () => isOpen,
+  };
+}
+
+const legalModal = createLegalModal();
+
 function setupBrandHomeLink() {
   if (!dom.brandHomeLink) return;
   dom.brandHomeLink.addEventListener('click', (event) => {
@@ -842,6 +928,7 @@ function setupBrandHomeLink() {
     }
     event.preventDefault();
     hapticTap();
+    if (legalModal.isOpen()) legalModal.close({ restoreFocus: false });
     if (commandPalette.isOpen()) commandPalette.close({ restoreFocus: false });
     if (flashcards.isOpen()) flashcards.close({ restoreFocus: false });
     if (quiz.isOpen()) quiz.close();
@@ -860,6 +947,12 @@ function setupSearchShortcutLabel() {
 function setupKeyboardShortcuts() {
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
+      if (legalModal.isOpen()) {
+        event.preventDefault();
+        legalModal.close();
+        return;
+      }
+
       if (commandPalette.isOpen()) {
         event.preventDefault();
         commandPalette.close();
@@ -887,7 +980,7 @@ function setupKeyboardShortcuts() {
 
     // Cmd+K ou Ctrl+K pour ouvrir / fermer la fenêtre de recherche globale
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-      if (quiz.isOpen() || flashcards.isOpen()) return;
+      if (legalModal.isOpen() || quiz.isOpen() || flashcards.isOpen()) return;
       event.preventDefault();
       if (commandPalette.isOpen()) {
         commandPalette.close();
@@ -904,7 +997,7 @@ function setupKeyboardShortcuts() {
       if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.isContentEditable) {
         return;
       }
-      if (preview.isOpen() || quiz.isOpen() || flashcards.isOpen() || commandPalette.isOpen()) return;
+      if (legalModal.isOpen() || preview.isOpen() || quiz.isOpen() || flashcards.isOpen() || commandPalette.isOpen()) return;
 
       event.preventDefault();
       commandPalette.open({ triggerEl: getActiveSearchTrigger() });
