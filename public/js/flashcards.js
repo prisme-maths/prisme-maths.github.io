@@ -231,7 +231,10 @@ export function createFlashcardsModule({ onProgressChange, onOpenQuiz } = {}) {
     renderCurrentCard({ slide: false });
   }
 
+  let openRequestId = 0;
+
   async function open({ niveau, chapitre, triggerEl }) {
+    const reqId = ++openRequestId;
     lastTriggerEl = triggerEl || null;
     activeContext = { niveau, chapitre };
 
@@ -239,24 +242,44 @@ export function createFlashcardsModule({ onProgressChange, onOpenQuiz } = {}) {
     titleEl.textContent = chapitre.titre;
     counterEl.textContent = '';
     setProgressRatio(0);
-    bodyEl.innerHTML = `<div class="quiz-card"><p class="empty-desc" style="margin:0">Chargement des cartes…</p></div>`;
 
     isOpen = true;
     document.body.classList.add('drawer-open');
-    overlay.classList.add('is-open');
-    overlay.setAttribute('aria-hidden', 'false');
-    dialog.focus({ preventScroll: true });
+
+    const revealOverlay = () => {
+      if (!isOpen || reqId !== openRequestId) return;
+      if (overlay.classList.contains('is-open')) return;
+      overlay.setAttribute('aria-hidden', 'false');
+      void dialog.offsetHeight;
+      window.requestAnimationFrame(() => {
+        if (!isOpen || reqId !== openRequestId) return;
+        overlay.classList.add('is-open');
+        dialog.focus({ preventScroll: true });
+      });
+    };
+
+    let slowTimer = null;
+    if (!cache.has(chapitre.flashcards)) {
+      slowTimer = window.setTimeout(() => {
+        if (!isOpen || reqId !== openRequestId || overlay.classList.contains('is-open')) return;
+        bodyEl.innerHTML = `<div class="quiz-card"><p class="empty-desc" style="margin:0">Chargement des cartes…</p></div>`;
+        revealOverlay();
+      }, 140);
+    }
 
     try {
       currentDeck = await loadDeckData(chapitre.flashcards);
-      if (!isOpen) return;
+      if (slowTimer) window.clearTimeout(slowTimer);
+      if (!isOpen || reqId !== openRequestId) return;
       if (typeof onProgressChange === 'function') {
         onProgressChange();
       }
       startSession({ forceFullDeck: false, shuffled: false });
+      revealOverlay();
     } catch (error) {
+      if (slowTimer) window.clearTimeout(slowTimer);
       console.error('Erreur lors du chargement des flashcards :', error);
-      if (!isOpen) return;
+      if (!isOpen || reqId !== openRequestId) return;
       bodyEl.innerHTML = `
         <div class="quiz-card">
           <p class="empty-title">Impossible de charger les flashcards</p>
@@ -265,12 +288,14 @@ export function createFlashcardsModule({ onProgressChange, onOpenQuiz } = {}) {
         </div>
       `;
       bodyEl.querySelector('#fc-error-close')?.addEventListener('click', close);
+      revealOverlay();
     }
   }
 
   function close({ restoreFocus = true } = {}) {
     if (!isOpen) return;
     isOpen = false;
+    openRequestId += 1;
     document.body.classList.remove('drawer-open');
     overlay.classList.remove('is-open');
     overlay.setAttribute('aria-hidden', 'true');

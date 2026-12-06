@@ -130,22 +130,13 @@ a {
   border: 0;
 }
 
-/* Coque principale — léger recul à l'ouverture d'un tiroir / quiz */
+/* Coque principale — reste stable sous les modales (évite le recalcul du backdrop-filter sur Safari) */
 .page-shell {
   position: relative;
   z-index: 1;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  transform-origin: 50% 24vh;
-  transition:
-    transform var(--duration-slow) var(--ease-out-expo),
-    opacity var(--duration-slow) var(--ease-out-expo);
-}
-
-body.drawer-open .page-shell {
-  transform: scale(0.99);
-  opacity: 0.94;
 }
 
 /* Conteneur centré */
@@ -474,10 +465,6 @@ html:not([data-level='home']) #home-view {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body.drawer-open .page-shell {
-    transform: none;
-  }
-
   .view-stage.is-exiting {
     filter: none;
     transform: none;

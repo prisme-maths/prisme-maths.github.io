@@ -1886,15 +1886,24 @@
   align-items: flex-start;
   justify-content: center;
   padding: max(14px, env(safe-area-inset-top)) 12px 16px;
-  background-color: rgba(15, 23, 42, 0.30);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  opacity: 0;
+  isolation: isolate;
   visibility: hidden;
   pointer-events: none;
-  transition:
-    opacity 220ms var(--ease-out-expo),
-    visibility 0s linear 220ms;
+  transition: visibility 0s linear 220ms;
+}
+
+.cmd-overlay::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: rgba(15, 23, 42, 0.30);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  transform: translateZ(0);
+  transition: opacity 220ms var(--ease-out-expo);
 }
 
 @media (min-width: 640px) {
@@ -1904,15 +1913,18 @@
 }
 
 .cmd-overlay.is-open {
-  opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition:
-    opacity 220ms var(--ease-out-expo),
-    visibility 0s linear 0s;
+  transition: visibility 0s linear 0s;
+}
+
+.cmd-overlay.is-open::before {
+  opacity: 1;
 }
 
 .cmd-dialog {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 610px;
   max-height: min(74dvh, 620px);
@@ -1925,16 +1937,16 @@
     0 24px 64px -16px rgba(15, 23, 42, 0.28),
     0 4px 16px -4px rgba(15, 23, 42, 0.08);
   overflow: hidden;
-  transform: translateY(-10px) scale(0.95);
+  transform: translate3d(0, -10px, 0) scale(0.96);
   opacity: 0;
   transition:
-    transform 340ms var(--ease-pop),
+    transform 320ms var(--ease-pop),
     opacity 200ms var(--ease-out-expo);
   will-change: transform, opacity;
 }
 
 .cmd-overlay.is-open .cmd-dialog {
-  transform: translateY(0) scale(1);
+  transform: translate3d(0, 0, 0) scale(1);
   opacity: 1;
 }
 
@@ -2426,27 +2438,39 @@
   align-items: center;
   justify-content: center;
   padding: max(16px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom));
-  background-color: rgba(15, 23, 42, 0.34);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  opacity: 0;
+  isolation: isolate;
   visibility: hidden;
   pointer-events: none;
-  transition:
-    opacity 220ms var(--ease-out-expo),
-    visibility 0s linear 220ms;
+  transition: visibility 0s linear 220ms;
+}
+
+.legal-overlay::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: rgba(15, 23, 42, 0.34);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  transform: translateZ(0);
+  transition: opacity 220ms var(--ease-out-expo);
 }
 
 .legal-overlay.is-open {
-  opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition:
-    opacity 220ms var(--ease-out-expo),
-    visibility 0s linear 0s;
+  transition: visibility 0s linear 0s;
+}
+
+.legal-overlay.is-open::before {
+  opacity: 1;
 }
 
 .legal-dialog {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 580px;
   max-height: min(84dvh, 680px);
@@ -2459,16 +2483,16 @@
     0 24px 64px -16px rgba(15, 23, 42, 0.28),
     0 4px 16px -4px rgba(15, 23, 42, 0.08);
   overflow: hidden;
-  transform: translateY(10px) scale(0.95);
+  transform: translate3d(0, 10px, 0) scale(0.96);
   opacity: 0;
   transition:
-    transform 340ms var(--ease-pop),
+    transform 320ms var(--ease-pop),
     opacity 200ms var(--ease-out-expo);
   will-change: transform, opacity;
 }
 
 .legal-overlay.is-open .legal-dialog {
-  transform: translateY(0) scale(1);
+  transform: translate3d(0, 0, 0) scale(1);
   opacity: 1;
 }
 

@@ -212,56 +212,66 @@ function pickBalancedFromPool(pool, count, existingCounts = new Map()) {
 }
 
 /**
- * Pioche sans remise persistée dans localStorage :
- * 1. Pioche uniquement parmi les questions non encore vues (équilibré par compétence).
- * 2. S'il reste moins de K questions non vues, prend toutes les restantes,
- *    réinitialise l'historique du cycle dans localStorage, puis complète jusqu'à K
- *    sans doublon dans la série en enregistrant ces nouvelles questions pour le nouveau cycle.
+ * Pioche strictement sans remise persistée dans localStorage :
+ * - Une question n'est consommée dans le cycle qu'au moment où l'élève y répond réellement
+ *   (fermer la modale en cours de série ne brûle jamais les questions non encore vues).
+ * - Tant que toutes les questions du quiz n'ont pas été répondues au moins une fois,
+ *   on pioche exclusivement parmi les questions jamais répondues.
+ * - S'il reste moins de K questions non répondues dans le cycle, elles sont toutes posées
+ *   EN PREMIER dans la série ; les emplacements restants ouvrent ensuite le cycle suivant
+ *   sans doublon dans la série.
  */
 function drawWithoutReplacement(quizData) {
   const validIds = new Set(quizData.questions.map((q) => q.id));
   const seenKey = `${SEEN_STORAGE_PREFIX}${quizData.id}`;
+  const testedKey = `${TESTED_STORAGE_PREFIX}${quizData.id}`;
   const targetCount = Math.min(
     quizData.nombreQuestionsSerie || 10,
     quizData.questions.length
   );
 
+  const testedIds = readIdSet(testedKey, validIds);
   let seenIds = readIdSet(seenKey, validIds);
+
+  // Premier tour complet : garantit que toutes les questions jamais répondues passent d'abord
+  if (testedIds.size < validIds.size) {
+    seenIds = new Set(testedIds);
+    writeIdSet(seenKey, seenIds);
+  } else if (seenIds.size >= validIds.size) {
+    seenIds = new Set();
+    writeIdSet(seenKey, seenIds);
+  }
+
   const unseen = quizData.questions.filter((q) => !seenIds.has(q.id));
 
-  let selected = [];
+  let orderedSelected = [];
   let cycleReset = false;
 
   if (unseen.length >= targetCount) {
-    selected = pickBalancedFromPool(unseen, targetCount);
-    selected.forEach((q) => seenIds.add(q.id));
-    writeIdSet(seenKey, seenIds);
+    orderedSelected = shuffle(pickBalancedFromPool(unseen, targetCount));
   } else {
     cycleReset = seenIds.size > 0;
-    selected = [...unseen];
-    const selectedIds = new Set(selected.map((q) => q.id));
+    // Toutes les questions restantes du cycle actuel passent en premier
+    const remainingFirst = shuffle(unseen);
+    const remainingIds = new Set(remainingFirst.map((q) => q.id));
 
-    const nextCycleSeen = new Set();
-    const needed = targetCount - selected.length;
+    const needed = targetCount - remainingFirst.length;
+    let nextCycleExtras = [];
 
     if (needed > 0) {
       const existingCounts = new Map();
-      selected.forEach((q) => {
+      remainingFirst.forEach((q) => {
         existingCounts.set(q.competence, (existingCounts.get(q.competence) ?? 0) + 1);
       });
 
-      const refillPool = quizData.questions.filter((q) => !selectedIds.has(q.id));
-      const extras = pickBalancedFromPool(refillPool, needed, existingCounts);
-      extras.forEach((q) => {
-        selected.push(q);
-        nextCycleSeen.add(q.id);
-      });
+      const refillPool = quizData.questions.filter((q) => !remainingIds.has(q.id));
+      nextCycleExtras = shuffle(pickBalancedFromPool(refillPool, needed, existingCounts));
     }
 
-    writeIdSet(seenKey, nextCycleSeen);
+    orderedSelected = [...remainingFirst, ...nextCycleExtras];
   }
 
-  const questions = shuffle(selected).map((q) => {
+  const questions = orderedSelected.map((q) => {
     if (q.type === 'qcm') {
       return { ...q, choixMelanges: shuffle(q.choix) };
     }
@@ -273,12 +283,25 @@ function drawWithoutReplacement(quizData) {
 
 function recordTestedQuestion(quizData, questionId) {
   const validIds = new Set(quizData.questions.map((q) => q.id));
+  if (!validIds.has(questionId)) return getTestedCount(quizData);
+
   const testedKey = `${TESTED_STORAGE_PREFIX}${quizData.id}`;
   const testedIds = readIdSet(testedKey, validIds);
-  if (validIds.has(questionId)) {
-    testedIds.add(questionId);
-    writeIdSet(testedKey, testedIds);
+  const wasFirstFullCycle = testedIds.size < validIds.size;
+  testedIds.add(questionId);
+  writeIdSet(testedKey, testedIds);
+
+  const seenKey = `${SEEN_STORAGE_PREFIX}${quizData.id}`;
+  const seenIds = wasFirstFullCycle ? new Set(testedIds) : readIdSet(seenKey, validIds);
+  seenIds.add(questionId);
+
+  // Dès que tout le cycle a été effectivement répondu, on repart sur un cycle neuf
+  if (seenIds.size >= validIds.size) {
+    writeIdSet(seenKey, new Set());
+  } else {
+    writeIdSet(seenKey, seenIds);
   }
+
   return testedIds.size;
 }
 
@@ -330,6 +353,7 @@ export function createQuizModule({ onProgressChange } = {}) {
   const cache = new Map();
 
   let isOpen = false;
+  let openRequestId = 0;
   let lastTriggerEl = null;
   let currentQuiz = null;
   let session = null;
@@ -386,6 +410,10 @@ export function createQuizModule({ onProgressChange } = {}) {
     // Nettoie d'éventuels anciens identifiants si la banque a été modifiée
     const validIds = new Set(data.questions.map((q) => q.id));
     writeIdSet(`${TESTED_STORAGE_PREFIX}${data.id}`, readIdSet(`${TESTED_STORAGE_PREFIX}${data.id}`, validIds));
+    writeIdSet(`${SEEN_STORAGE_PREFIX}${data.id}`, readIdSet(`${SEEN_STORAGE_PREFIX}${data.id}`, validIds));
+    if (typeof onProgressChange === 'function') {
+      onProgressChange();
+    }
     cache.set(url, data);
     return data;
   }
@@ -417,27 +445,54 @@ export function createQuizModule({ onProgressChange } = {}) {
   }
 
   async function open({ niveau, chapitre, triggerEl }) {
+    const reqId = ++openRequestId;
     lastTriggerEl = triggerEl || null;
 
     kickerEl.textContent = `${niveau.label} · CH. ${chapitre.numero} · Se tester`;
     titleEl.textContent = chapitre.titre;
     counterEl.textContent = '';
     setProgressRatio(0);
-    bodyEl.innerHTML = `<div class="quiz-card"><p class="empty-desc" style="margin:0">Chargement de la série…</p></div>`;
 
     isOpen = true;
     document.body.classList.add('drawer-open');
-    overlay.classList.add('is-open');
-    overlay.setAttribute('aria-hidden', 'false');
-    closeBtn.focus({ preventScroll: true });
+
+    const revealOverlay = () => {
+      if (!isOpen || reqId !== openRequestId) return;
+      if (overlay.classList.contains('is-open')) return;
+      overlay.setAttribute('aria-hidden', 'false');
+      void dialog.offsetHeight;
+      window.requestAnimationFrame(() => {
+        if (!isOpen || reqId !== openRequestId) return;
+        overlay.classList.add('is-open');
+        const numericInput = bodyEl.querySelector('#quiz-numeric-input');
+        if (numericInput) {
+          numericInput.focus({ preventScroll: true });
+        } else {
+          closeBtn.focus({ preventScroll: true });
+        }
+      });
+    };
+
+    // Charge les questions avant d'ouvrir la modale (évite le saut de hauteur & freeze du flou Safari)
+    let slowTimer = null;
+    if (!cache.has(chapitre.quiz)) {
+      slowTimer = window.setTimeout(() => {
+        if (!isOpen || reqId !== openRequestId || overlay.classList.contains('is-open')) return;
+        bodyEl.innerHTML = `<div class="quiz-card"><p class="empty-desc" style="margin:0">Chargement de la série…</p></div>`;
+        revealOverlay();
+      }, 140);
+    }
 
     try {
       currentQuiz = await loadQuizData(chapitre.quiz);
-      if (!isOpen) return;
+      if (slowTimer) window.clearTimeout(slowTimer);
+      if (!isOpen || reqId !== openRequestId) return;
       startNewSeries();
+      revealOverlay();
     } catch (error) {
+      if (slowTimer) window.clearTimeout(slowTimer);
       console.error('Erreur lors du chargement du quiz :', error);
-      if (!isOpen) return;
+      if (!isOpen || reqId !== openRequestId) return;
       bodyEl.innerHTML = `
         <div class="quiz-card">
           <p class="empty-title">Impossible de charger le questionnaire</p>
@@ -446,12 +501,14 @@ export function createQuizModule({ onProgressChange } = {}) {
         </div>
       `;
       bodyEl.querySelector('#quiz-error-close')?.addEventListener('click', close);
+      revealOverlay();
     }
   }
 
   function close() {
     if (!isOpen) return;
     isOpen = false;
+    openRequestId += 1;
     calculator.close();
     calculator.reset();
     activeCalcTrigger = null;

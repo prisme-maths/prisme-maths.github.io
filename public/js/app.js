@@ -13,8 +13,8 @@ import {
   updateTypeFiltersState,
 } from './render.js?v=20261206-1';
 import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261206-1';
-import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261206-1';
-import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261206-1';
+import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261206-2';
+import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261206-2';
 import { createCommandPalette } from './search.js?v=20261206-1';
 import { hapticTap } from './haptics.js?v=20261206-1';
 import { showToast } from './toast.js?v=20261206-1';

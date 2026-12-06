@@ -149,6 +149,8 @@
             "droites",
             "propriétés"
           ],
+          "flashcards": "./data/flashcards/6eme-paralleles-perpendiculaires.json",
+          "quiz": "./data/quizzes/6eme-paralleles-perpendiculaires.json",
           "documents": [
             {
               "titre": "Leçon — Droites parallèles et perpendiculaires",
