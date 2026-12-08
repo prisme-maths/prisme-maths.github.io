@@ -1,7 +1,8 @@
 /* Fenêtre de recherche globale (Command Palette) — 6e, 5e et 4e en temps réel */
 
-import { getDocTypeIcon, getTypeBadgeLabel, getTypePluralLabel } from './render.js?v=20261207-1';
-import { isDesktopPreview } from './preview.js?v=20261207-1';
+import { getDocTypeIcon, getTypeBadgeLabel, getTypePluralLabel } from './render.js?v=20261208-1';
+import { isDesktopPreview } from './preview.js?v=20261208-1';
+import { getValidMethods } from './methods.js?v=20261208-1';
 import { hapticTap } from './haptics.js?v=20261206-1';
 
 const ICONS = {
@@ -14,6 +15,11 @@ const ICONS = {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <rect x="3" y="7" width="14" height="13" rx="2.5"></rect>
       <path d="M7 7V5.5A2.5 2.5 0 0 1 9.5 3H19a2.5 2.5 0 0 1 2.5 2.5V15a2.5 2.5 0 0 1-2.5 2.5H17"></path>
+    </svg>
+  `,
+  methods: `
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <polygon points="7.5 5 19.5 12 7.5 19"></polygon>
     </svg>
   `,
   quiz: `
@@ -55,7 +61,9 @@ function buildSearchIndex(niveaux) {
       const docCount = chapitre.documents.length;
 
       // 1. Chapitre
+      const validMethods = getValidMethods(chapitre);
       const extras = [
+        validMethods.length > 0 ? 'Méthodes' : null,
         chapitre.flashcards ? 'Flashcards' : null,
         chapitre.quiz ? 'Quiz' : null,
       ].filter(Boolean);
@@ -69,6 +77,23 @@ function buildSearchIndex(niveaux) {
         tag: 'Chapitre',
         searchText: normalizeText(`chapitre ${chapterBase}`),
       });
+
+      // 2. Méthodes vidéo du chapitre (uniquement si >= 1 URL renseignée)
+      if (validMethods.length > 0) {
+        const methodTitles = validMethods.map((m) => `${m.title} ${m.source}`).join(' ');
+        const mCount = validMethods.length;
+        entries.push({
+          kind: 'methods',
+          niveau,
+          chapitre,
+          title: `Méthodes — ${chapitre.titre}`,
+          subtitle: `CH. ${chapitre.numero} · ${mCount} ${mCount > 1 ? 'vidéos' : 'vidéo'} de méthode`,
+          tag: 'Méthodes',
+          searchText: normalizeText(
+            `methode methodes video videos youtube tuto tutoriel savoir-faire ${methodTitles} ${chapterBase}`
+          ),
+        });
+      }
 
       // 2. Flashcards du chapitre
       if (chapitre.flashcards) {
@@ -126,6 +151,7 @@ export function createCommandPalette({
   getActiveLevelId,
   onSelectChapter,
   onSelectDoc,
+  onSelectMethods,
   onSelectFlashcards,
   onSelectQuiz,
 }) {
@@ -204,6 +230,19 @@ export function createCommandPalette({
           window.open(entry.doc.fichier, '_blank', 'noopener');
         }
         close({ restoreFocus: false });
+      }
+      return;
+    }
+
+    if (entry.kind === 'methods') {
+      if (event) event.preventDefault();
+      close({ restoreFocus: false });
+      if (typeof onSelectMethods === 'function') {
+        onSelectMethods({
+          niveau: entry.niveau,
+          chapitre: entry.chapitre,
+          triggerEl: triggerBtn,
+        });
       }
       return;
     }
@@ -330,6 +369,8 @@ export function createCommandPalette({
         if (isDoc) {
           iconWrap.dataset.type = entry.doc.type;
           iconWrap.innerHTML = getDocTypeIcon(entry.doc.type);
+        } else if (entry.kind === 'methods') {
+          iconWrap.innerHTML = ICONS.methods;
         } else if (entry.kind === 'flashcards') {
           iconWrap.innerHTML = ICONS.flashcards;
         } else if (entry.kind === 'quiz') {

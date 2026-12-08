@@ -8,30 +8,22 @@
     {
       "id": "notations-geometrie",
       "titre": "Utiliser les notations de géométrie ([AB], (AB), ∈, ∉)",
-      "conseil": "Associe chaque objet à sa notation : segment [AB], droite (AB), demi-droite [AB) (origine collée au crochet). Vérifie toujours si le point appartient à la droite entière ou seulement au segment.",
-      "videoUrl": "",
-      "videoLabel": ""
+      "conseil": "Associe chaque objet à sa notation : segment [AB], droite (AB), demi-droite [AB) (origine collée au crochet). Vérifie toujours si le point appartient à la droite entière ou seulement au segment."
     },
     {
       "id": "reconnaitre-positions",
       "titre": "Reconnaître droites sécantes, perpendiculaires et parallèles",
-      "conseil": "Ne confonds pas parallèles (//, même écartement, ne se coupent pas) et perpendiculaires (⊥, se coupent à angle droit, codé par un petit carré). Pense toujours à prolonger mentalement les droites !",
-      "videoUrl": "",
-      "videoLabel": ""
+      "conseil": "Ne confonds pas parallèles (//, même écartement, ne se coupent pas) et perpendiculaires (⊥, se coupent à angle droit, codé par un petit carré). Pense toujours à prolonger mentalement les droites !"
     },
     {
       "id": "figures-quadrillage",
       "titre": "Repérer parallèles et perpendiculaires sur figure ou quadrillage",
-      "conseil": "Sur quadrillage, repère les lignes horizontales/verticales et les diagonales de carreaux (les deux diagonales d'un carré sont perpendiculaires). Sur une figure complexe, repère les angles droits codés.",
-      "videoUrl": "",
-      "videoLabel": ""
+      "conseil": "Sur quadrillage, repère les lignes horizontales/verticales et les diagonales de carreaux (les deux diagonales d'un carré sont perpendiculaires). Sur une figure complexe, repère les angles droits codés."
     },
     {
       "id": "propriete-deux-perpendiculaires",
       "titre": "Appliquer la propriété des deux perpendiculaires",
-      "conseil": "Pour appliquer la propriété fondamentale, vérifie qu'il y a bien deux angles droits codés sur une même droite : « Si deux droites sont perpendiculaires à une même droite, alors elles sont parallèles entre elles. »",
-      "videoUrl": "",
-      "videoLabel": ""
+      "conseil": "Pour appliquer la propriété fondamentale, vérifie qu'il y a bien deux angles droits codés sur une même droite : « Si deux droites sont perpendiculaires à une même droite, alors elles sont parallèles entre elles. »"
     }
   ],
   "questions": [

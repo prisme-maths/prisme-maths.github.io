@@ -34,7 +34,8 @@
   <link rel="stylesheet" href="./css/tokens.css?v=20261206-1">
   <link rel="stylesheet" href="./css/layout.css?v=20261206-2">
   <link rel="stylesheet" href="./css/components.css?v=20261206-2">
-  <link rel="stylesheet" href="./css/quiz.css?v=20261207-1">
+  <link rel="stylesheet" href="./css/quiz.css?v=20261208-1">
+  <link rel="stylesheet" href="./css/methods.css?v=20261208-1">
   <link rel="stylesheet" href="./css/flashcards.css?v=20261206-2">
   <script defer src="./assets/vendor/katex/katex.min.js?v=20261206-1"></script>
 </head>
@@ -361,6 +362,42 @@
     </div>
   </div>
 
+  <!-- Modale « Méthodes » (liens vidéo externes uniquement, zéro iframe) -->
+  <div class="methods-overlay" id="methods-overlay" aria-hidden="true">
+    <div
+      class="methods-dialog"
+      id="methods-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="methods-title"
+    >
+      <header class="methods-header">
+        <div class="quiz-heading">
+          <span class="quiz-kicker" id="methods-kicker"></span>
+          <h3 class="quiz-title" id="methods-title"></h3>
+        </div>
+
+        <div class="quiz-header-right">
+          <span class="quiz-counter" id="methods-counter" aria-live="polite"></span>
+          <button
+            type="button"
+            class="drawer-close"
+            id="methods-close"
+            aria-label="Fermer les méthodes (Échap)"
+            title="Fermer (Échap)"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="methods-body" id="methods-body"></div>
+    </div>
+  </div>
+
   <!-- Modale « Mentions légales & Confidentialité » -->
   <div class="legal-overlay" id="legal-overlay" aria-hidden="true">
     <div
@@ -403,7 +440,7 @@
             Ce site est 100 % statique. Il ne nécessite aucune inscription, ne collecte aucune donnée personnelle, ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience, traceur publicitaire ou ressource externe (polices et moteur mathématique KaTeX hébergés en local).
           </p>
           <p>
-            Certains liens « Méthode » proposés dans les quiz peuvent rediriger vers des vidéos pédagogiques hébergées sur des plateformes externes (comme YouTube), indépendantes de Prisme et soumises à leur propre politique de confidentialité. Aucune donnée n'est transmise tant que l'utilisateur ne clique pas dessus.
+            Les liens proposés dans la rubrique « Méthodes » peuvent rediriger vers des vidéos pédagogiques hébergées sur des plateformes externes (comme YouTube), indépendantes de Prisme et soumises à leur propre politique de confidentialité. Aucune donnée n'est transmise tant que l'utilisateur ne clique pas dessus.
           </p>
         </section>
 
@@ -434,6 +471,6 @@
   <!-- Conteneur de notification Toast -->
   <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./js/app.js?v=20261207-1"></script>
+  <script type="module" src="./js/app.js?v=20261208-1"></script>
 </body>
 </html>

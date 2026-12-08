@@ -11,11 +11,12 @@ import {
   updateLevelTabsState,
   updateSplitDesktopDetail,
   updateTypeFiltersState,
-} from './render.js?v=20261207-1';
-import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261207-1';
-import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261207-1';
+} from './render.js?v=20261208-1';
+import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261208-1';
+import { createMethodsModule, getValidMethods } from './methods.js?v=20261208-1';
+import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261208-1';
 import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261206-2';
-import { createCommandPalette } from './search.js?v=20261207-1';
+import { createCommandPalette } from './search.js?v=20261208-1';
 import { hapticTap } from './haptics.js?v=20261206-1';
 import { showToast } from './toast.js?v=20261206-1';
 
@@ -67,6 +68,7 @@ const dom = {
 };
 
 const preview = createPdfPreview();
+const methodsModal = createMethodsModule();
 const quiz = createQuizModule({
   onProgressChange: () => {
     refreshQuizProgressUI();
@@ -92,7 +94,11 @@ function getDefaultExpandedChapterKey(niveau) {
     return null;
   }
   const populated = niveau.chapitres.filter(
-    (ch) => (ch.documents && ch.documents.length > 0) || ch.flashcards || ch.quiz
+    (ch) =>
+      (ch.documents && ch.documents.length > 0) ||
+      getValidMethods(ch).length > 0 ||
+      ch.flashcards ||
+      ch.quiz
   );
   const targetChapter =
     populated.length > 0
@@ -353,6 +359,10 @@ const commandPalette = createCommandPalette({
         getFlashcardsMeta: getStoredFlashcardsProgress,
         getQuizMeta: getStoredQuizProgress,
         onPreview: handleDocumentPreview,
+        onStartMethods: (payload) => {
+          hapticTap();
+          methodsModal.open(payload);
+        },
         onStartFlashcards: (payload) => {
           hapticTap();
           flashcards.open(payload);
@@ -370,6 +380,12 @@ const commandPalette = createCommandPalette({
   },
   onSelectDoc: ({ niveau, chapitre, doc, triggerEl }) => {
     preview.open({ niveau, chapitre, doc, triggerEl });
+  },
+  onSelectMethods: ({ niveau, chapitre, triggerEl }) => {
+    if (state.view !== 'level' || state.activeLevelId !== niveau.id) {
+      navigateToLevel(niveau.id, { pushHistory: true, animateExit: false });
+    }
+    methodsModal.open({ niveau, chapitre, triggerEl });
   },
   onSelectFlashcards: ({ niveau, chapitre, triggerEl }) => {
     if (state.view !== 'level' || state.activeLevelId !== niveau.id) {
@@ -619,6 +635,10 @@ function handleSelectSplitChapter(chapterKey, chapitre) {
     getFlashcardsMeta: getStoredFlashcardsProgress,
     getQuizMeta: getStoredQuizProgress,
     onPreview: handleDocumentPreview,
+    onStartMethods: (payload) => {
+      hapticTap();
+      methodsModal.open(payload);
+    },
     onStartFlashcards: (payload) => {
       hapticTap();
       flashcards.open(payload);
@@ -743,6 +763,10 @@ function renderLevelContent({ instantPill = false, instantFilterPill = false, an
     getFlashcardsMeta: getStoredFlashcardsProgress,
     getQuizMeta: getStoredQuizProgress,
     onPreview: handleDocumentPreview,
+    onStartMethods: (payload) => {
+      hapticTap();
+      methodsModal.open(payload);
+    },
     onStartFlashcards: (payload) => {
       hapticTap();
       flashcards.open(payload);
@@ -934,6 +958,7 @@ function setupBrandHomeLink() {
     hapticTap();
     if (legalModal.isOpen()) legalModal.close({ restoreFocus: false });
     if (commandPalette.isOpen()) commandPalette.close({ restoreFocus: false });
+    if (methodsModal.isOpen()) methodsModal.close({ restoreFocus: false });
     if (flashcards.isOpen()) flashcards.close({ restoreFocus: false });
     if (quiz.isOpen()) quiz.close();
     if (preview.isOpen()) preview.close();
@@ -963,6 +988,12 @@ function setupKeyboardShortcuts() {
         return;
       }
 
+      if (methodsModal.isOpen()) {
+        event.preventDefault();
+        methodsModal.close();
+        return;
+      }
+
       if (flashcards.isOpen()) {
         event.preventDefault();
         flashcards.close();
@@ -984,7 +1015,7 @@ function setupKeyboardShortcuts() {
 
     // Cmd+K ou Ctrl+K pour ouvrir / fermer la fenêtre de recherche globale
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-      if (legalModal.isOpen() || quiz.isOpen() || flashcards.isOpen()) return;
+      if (legalModal.isOpen() || methodsModal.isOpen() || quiz.isOpen() || flashcards.isOpen()) return;
       event.preventDefault();
       if (commandPalette.isOpen()) {
         commandPalette.close();
@@ -1001,7 +1032,15 @@ function setupKeyboardShortcuts() {
       if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.isContentEditable) {
         return;
       }
-      if (legalModal.isOpen() || preview.isOpen() || quiz.isOpen() || flashcards.isOpen() || commandPalette.isOpen()) return;
+      if (
+        legalModal.isOpen() ||
+        preview.isOpen() ||
+        methodsModal.isOpen() ||
+        quiz.isOpen() ||
+        flashcards.isOpen() ||
+        commandPalette.isOpen()
+      )
+        return;
 
       event.preventDefault();
       commandPalette.open({ triggerEl: getActiveSearchTrigger() });

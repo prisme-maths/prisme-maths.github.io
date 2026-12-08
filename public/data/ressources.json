@@ -5,11 +5,26 @@
       "label": "6e",
       "nomComplet": "Sixième",
       "themes": [
-        { "id": "nombres-calculs", "label": "Nombres et calculs" },
-        { "id": "espace-geometrie", "label": "Espace et géométrie" },
-        { "id": "grandeurs-mesures", "label": "Grandeurs et mesures" },
-        { "id": "donnees-probabilites", "label": "Données et probabilités" },
-        { "id": "proportionnalite", "label": "Proportionnalité" }
+        {
+          "id": "nombres-calculs",
+          "label": "Nombres et calculs"
+        },
+        {
+          "id": "espace-geometrie",
+          "label": "Espace et géométrie"
+        },
+        {
+          "id": "grandeurs-mesures",
+          "label": "Grandeurs et mesures"
+        },
+        {
+          "id": "donnees-probabilites",
+          "label": "Données et probabilités"
+        },
+        {
+          "id": "proportionnalite",
+          "label": "Proportionnalité"
+        }
       ],
       "chapitres": [
         {
@@ -26,6 +41,23 @@
             "soustraction",
             "multiplication",
             "division euclidienne"
+          ],
+          "methods": [
+            {
+              "title": "Lire, écrire et décomposer un nombre entier",
+              "url": "",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Placer un point sur une demi-droite graduée",
+              "url": "",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Poser une addition, soustraction ou multiplication",
+              "url": "",
+              "source": "Yvan Monka"
+            }
           ],
           "documents": [
             {
@@ -93,6 +125,18 @@
             "corde",
             "disque"
           ],
+          "methods": [
+            {
+              "title": "Reporter une longueur au compas",
+              "url": "",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Tracer un cercle connaissant son centre et son rayon",
+              "url": "",
+              "source": "Yvan Monka"
+            }
+          ],
           "documents": [
             {
               "titre": "Leçon — Distances et cercles",
@@ -115,6 +159,23 @@
             "comparaison",
             "énigme",
             "coffre-fort"
+          ],
+          "methods": [
+            {
+              "title": "Passer d'une fraction décimale à une écriture décimale",
+              "url": "",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Comparer et ranger des nombres décimaux",
+              "url": "",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Lire l'abscisse d'un point sur une demi-droite graduée",
+              "url": "",
+              "source": "Yvan Monka"
+            }
           ],
           "documents": [
             {
@@ -151,6 +212,28 @@
           ],
           "flashcards": "./data/flashcards/6eme-paralleles-perpendiculaires.json",
           "quiz": "./data/quizzes/6eme-paralleles-perpendiculaires.json",
+          "methods": [
+            {
+              "title": "Construire deux droites perpendiculaires",
+              "url": "https://www.youtube.com/watch?v=0J59aZmTwJA",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Construire deux droites parallèles",
+              "url": "https://www.youtube.com/watch?v=0J-qLZArCmo",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Reconnaître droites sécantes, perpendiculaires et parallèles",
+              "url": "",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Appliquer la propriété des deux perpendiculaires",
+              "url": "",
+              "source": "Yvan Monka"
+            }
+          ],
           "documents": [
             {
               "titre": "Leçon — Droites parallèles et perpendiculaires",
@@ -399,10 +482,22 @@
       "label": "5e",
       "nomComplet": "Cinquième",
       "themes": [
-        { "id": "nombres-calculs", "label": "Nombres et calculs" },
-        { "id": "espace-geometrie", "label": "Espace et géométrie" },
-        { "id": "proportionnalite-fonctions", "label": "Proportionnalité et fonctions" },
-        { "id": "statistiques-probabilites", "label": "Statistiques et probabilités" }
+        {
+          "id": "nombres-calculs",
+          "label": "Nombres et calculs"
+        },
+        {
+          "id": "espace-geometrie",
+          "label": "Espace et géométrie"
+        },
+        {
+          "id": "proportionnalite-fonctions",
+          "label": "Proportionnalité et fonctions"
+        },
+        {
+          "id": "statistiques-probabilites",
+          "label": "Statistiques et probabilités"
+        }
       ],
       "chapitres": [
         {
@@ -419,6 +514,18 @@
             "différence",
             "produit",
             "quotient"
+          ],
+          "methods": [
+            {
+              "title": "Calculer une expression sans parenthèses (priorités)",
+              "url": "",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Calculer une expression avec parenthèses",
+              "url": "",
+              "source": "Yvan Monka"
+            }
           ],
           "documents": [
             {
@@ -461,6 +568,23 @@
             "triangle",
             "somme des angles",
             "inégalité triangulaire"
+          ],
+          "methods": [
+            {
+              "title": "Reconnaître des angles alternes-internes ou correspondants",
+              "url": "",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Calculer un angle dans un triangle",
+              "url": "",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Utiliser l'inégalité triangulaire",
+              "url": "",
+              "source": "Yvan Monka"
+            }
           ],
           "documents": [
             {
@@ -512,6 +636,18 @@
             "comparaison",
             "simplification"
           ],
+          "methods": [
+            {
+              "title": "Trouver les diviseurs d'un nombre entier",
+              "url": "",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Comparer et simplifier des fractions",
+              "url": "",
+              "source": "Yvan Monka"
+            }
+          ],
           "documents": [
             {
               "titre": "Leçon — Diviseurs et fractions",
@@ -544,6 +680,38 @@
           ],
           "flashcards": "./data/flashcards/5eme-proportionnalite.json",
           "quiz": "./data/quizzes/5eme-proportionnalite.json",
+          "methods": [
+            {
+              "title": "Reconnaître une situation de proportionnalité",
+              "url": "",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Compléter un tableau de proportionnalité",
+              "url": "",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Exprimer et comparer des proportions",
+              "url": "",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Calculer et appliquer un pourcentage",
+              "url": "",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Utiliser et calculer une échelle",
+              "url": "",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Reconnaître un graphique de proportionnalité",
+              "url": "",
+              "source": "Yvan Monka"
+            }
+          ],
           "documents": [
             {
               "titre": "Leçon — Proportionnalité",
@@ -698,10 +866,22 @@
       "label": "4e",
       "nomComplet": "Quatrième",
       "themes": [
-        { "id": "nombres-calculs", "label": "Nombres et calculs" },
-        { "id": "donnees-fonctions", "label": "Données et fonctions" },
-        { "id": "grandeurs-mesures", "label": "Grandeurs et mesures" },
-        { "id": "espace-geometrie", "label": "Espace et géométrie" }
+        {
+          "id": "nombres-calculs",
+          "label": "Nombres et calculs"
+        },
+        {
+          "id": "donnees-fonctions",
+          "label": "Données et fonctions"
+        },
+        {
+          "id": "grandeurs-mesures",
+          "label": "Grandeurs et mesures"
+        },
+        {
+          "id": "espace-geometrie",
+          "label": "Espace et géométrie"
+        }
       ],
       "chapitres": [
         {
@@ -716,6 +896,18 @@
             "triangle rectangle",
             "longueur",
             "géométrie"
+          ],
+          "methods": [
+            {
+              "title": "Calculer l'hypoténuse avec le théorème de Pythagore",
+              "url": "",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Calculer un côté de l'angle droit avec Pythagore",
+              "url": "",
+              "source": "Yvan Monka"
+            }
           ],
           "documents": [
             {
@@ -740,6 +932,18 @@
             "multiplication",
             "division",
             "règle des signes"
+          ],
+          "methods": [
+            {
+              "title": "Additionner et soustraire des nombres relatifs",
+              "url": "",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Multiplier et diviser des nombres relatifs",
+              "url": "",
+              "source": "Yvan Monka"
+            }
           ],
           "documents": [
             {
@@ -769,6 +973,33 @@
           ],
           "flashcards": "./data/flashcards/4eme-divisibilite.json",
           "quiz": "./data/quizzes/4eme-divisibilite.json",
+          "methods": [
+            {
+              "title": "Reconnaître multiples et diviseurs",
+              "url": "",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Appliquer les critères de divisibilité",
+              "url": "",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Reconnaître un nombre premier",
+              "url": "",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Décomposer un entier en produit de facteurs premiers",
+              "url": "",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Rendre une fraction irréductible",
+              "url": "",
+              "source": "Yvan Monka"
+            }
+          ],
           "documents": [
             {
               "titre": "Leçon — Divisibilité et nombres premiers",
@@ -791,6 +1022,23 @@
           ],
           "flashcards": "./data/flashcards/4eme-pythagore-reciproque.json",
           "quiz": "./data/quizzes/4eme-pythagore-reciproque.json",
+          "methods": [
+            {
+              "title": "Démontrer qu'un triangle est rectangle (réciproque de Pythagore)",
+              "url": "",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Démontrer qu'un triangle n'est pas rectangle (contraposée)",
+              "url": "",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Choisir entre théorème, réciproque et contraposée",
+              "url": "",
+              "source": "Yvan Monka"
+            }
+          ],
           "documents": [
             {
               "titre": "Leçon — Réciproque du théorème de Pythagore",

@@ -1,5 +1,7 @@
 /* Rendu DOM modulaire — Lignes PDF cliquables + bandeaux filigrane */
 
+import { getValidMethods } from './methods.js?v=20261208-1';
+
 export const DOC_TYPES = [
   { id: 'tous', label: 'Tous', badge: 'Tous' },
   { id: 'cours', label: 'Cours', badge: 'Cours' },
@@ -46,6 +48,11 @@ const ICONS = {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <rect x="3" y="7" width="14" height="13" rx="2.5"></rect>
       <path d="M7 7V5.5A2.5 2.5 0 0 1 9.5 3H19a2.5 2.5 0 0 1 2.5 2.5V15a2.5 2.5 0 0 1-2.5 2.5H17"></path>
+    </svg>
+  `,
+  methods: `
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <polygon points="7.5 5 19.5 12 7.5 19"></polygon>
     </svg>
   `,
   docCours: `
@@ -123,6 +130,7 @@ export function renderHomeCards(container, niveaux, onSelectLevel) {
     const docCount = niveau.chapitres.reduce((sum, ch) => sum + ch.documents.length, 0);
     const hasQuiz = niveau.chapitres.some((ch) => Boolean(ch.quiz));
     const hasFlashcards = niveau.chapitres.some((ch) => Boolean(ch.flashcards));
+    const hasMethods = niveau.chapitres.some((ch) => getValidMethods(ch).length > 0);
 
     const chLabel = chapCount > 1 ? 'chapitres' : 'chapitre';
     const docLabel = docCount > 1 ? 'fiches' : 'fiche';
@@ -137,6 +145,10 @@ export function renderHomeCards(container, niveaux, onSelectLevel) {
 
     const tags = [];
     const headTags = [];
+    if (hasMethods) {
+      tags.push('<span class="level-card-tag">Méthodes</span>');
+      headTags.push('<span class="level-card-head-tag">Méthodes</span>');
+    }
     if (hasFlashcards) {
       tags.push('<span class="level-card-tag">Flashcards</span>');
       headTags.push('<span class="level-card-head-tag">Flashcards</span>');
@@ -145,7 +157,7 @@ export function renderHomeCards(container, niveaux, onSelectLevel) {
       tags.push('<span class="level-card-tag">Quiz</span>');
       headTags.push('<span class="level-card-head-tag">Quiz</span>');
     }
-    if (!hasFlashcards && !hasQuiz) {
+    if (!hasMethods && !hasFlashcards && !hasQuiz) {
       tags.push('<span class="level-card-tag level-card-tag--muted">Cours &amp; fiches PDF</span>');
       headTags.push('<span class="level-card-head-tag level-card-head-tag--muted">Cours &amp; fiches PDF</span>');
     }
@@ -367,10 +379,20 @@ function buildChapterHeader({ chapitre, bodyId = null, interactiveAccordion = fa
   const metaRight = document.createElement('div');
   metaRight.className = 'chapter-meta-right';
 
-  if (chapitre.flashcards || chapitre.quiz) {
+  const hasMethods = getValidMethods(chapitre).length > 0;
+
+  if (hasMethods || chapitre.flashcards || chapitre.quiz) {
     const miniBadges = document.createElement('span');
     miniBadges.className = 'chapter-mini-badges';
     miniBadges.setAttribute('aria-hidden', 'true');
+
+    if (hasMethods) {
+      const mBadge = document.createElement('span');
+      mBadge.className = 'chapter-mini-badge';
+      mBadge.title = 'Vidéos de méthode disponibles';
+      mBadge.innerHTML = ICONS.methods;
+      miniBadges.appendChild(mBadge);
+    }
 
     if (chapitre.flashcards) {
       const fcBadge = document.createElement('span');
@@ -426,6 +448,45 @@ function buildChapterHeader({ chapitre, bodyId = null, interactiveAccordion = fa
   }
 
   return header;
+}
+
+function buildMethodsBand({ niveau, chapitre, onStartMethods }) {
+  const validMethods = getValidMethods(chapitre);
+  if (validMethods.length === 0 || typeof onStartMethods !== 'function') return null;
+
+  const count = validMethods.length;
+  const badgeText = `${count} ${count > 1 ? 'vidéos' : 'vidéo'}`;
+
+  const band = document.createElement('div');
+  band.className = 'chapter-methods-band';
+
+  const row = document.createElement('div');
+  row.className = 'chapter-methods-row';
+
+  const info = document.createElement('div');
+  info.className = 'chapter-methods-info';
+  info.innerHTML = `
+    <span class="chapter-methods-icon" aria-hidden="true">${ICONS.methods}</span>
+    <div class="chapter-methods-copy">
+      <div class="chapter-methods-heading">
+        <span class="chapter-methods-title">Méthodes</span>
+        <span class="chapter-methods-badge">${badgeText}</span>
+      </div>
+      <span class="chapter-methods-sub">Vidéos de méthode pas à pas</span>
+    </div>
+  `;
+
+  const methodsBtn = document.createElement('button');
+  methodsBtn.type = 'button';
+  methodsBtn.className = 'methods-launch-btn';
+  methodsBtn.innerHTML = `<span>Voir</span>${ICONS.arrowRight}`;
+  methodsBtn.addEventListener('click', () => {
+    onStartMethods({ niveau, chapitre, triggerEl: methodsBtn });
+  });
+
+  row.append(info, methodsBtn);
+  band.appendChild(row);
+  return band;
 }
 
 function buildFlashcardsBand({ niveau, chapitre, getFlashcardsMeta, onStartFlashcards }) {
@@ -552,6 +613,7 @@ function buildChapterCard({
   getFlashcardsMeta,
   getQuizMeta,
   onPreview,
+  onStartMethods,
   onStartFlashcards,
   onStartQuiz,
   onToggleChapter,
@@ -603,6 +665,9 @@ function buildChapterCard({
     body.appendChild(emptyNote);
   }
 
+  const methodsBand = buildMethodsBand({ niveau, chapitre, onStartMethods });
+  if (methodsBand) body.appendChild(methodsBand);
+
   const fcBand = buildFlashcardsBand({ niveau, chapitre, getFlashcardsMeta, onStartFlashcards });
   if (fcBand) body.appendChild(fcBand);
 
@@ -625,6 +690,7 @@ function renderSplitDesktopChapters(
     getFlashcardsMeta,
     getQuizMeta,
     onPreview,
+    onStartMethods,
     onStartFlashcards,
     onStartQuiz,
     onSelectSplitChapter,
@@ -656,6 +722,9 @@ function renderSplitDesktopChapters(
     btn.setAttribute('aria-current', isActive ? 'true' : 'false');
 
     const badges = [];
+    if (getValidMethods(chapitre).length > 0) {
+      badges.push(`<span class="split-item-badge" title="Vidéos de méthode disponibles">${ICONS.methods}</span>`);
+    }
     if (chapitre.flashcards) {
       badges.push(`<span class="split-item-badge" title="Flashcards disponibles">${ICONS.flashcards}</span>`);
     }
@@ -699,6 +768,7 @@ function renderSplitDesktopChapters(
       getFlashcardsMeta,
       getQuizMeta,
       onPreview,
+      onStartMethods,
       onStartFlashcards,
       onStartQuiz,
     })
@@ -716,6 +786,7 @@ export function updateSplitDesktopDetail(
     getFlashcardsMeta,
     getQuizMeta,
     onPreview,
+    onStartMethods,
     onStartFlashcards,
     onStartQuiz,
     scrollMasterItem = false,
@@ -747,6 +818,7 @@ export function updateSplitDesktopDetail(
       getFlashcardsMeta,
       getQuizMeta,
       onPreview,
+      onStartMethods,
       onStartFlashcards,
       onStartQuiz,
     })
@@ -769,6 +841,7 @@ export function renderChapters(
     getFlashcardsMeta,
     getQuizMeta,
     onPreview,
+    onStartMethods,
     onStartFlashcards,
     onStartQuiz,
     onToggleChapter,
@@ -795,6 +868,7 @@ export function renderChapters(
       getFlashcardsMeta,
       getQuizMeta,
       onPreview,
+      onStartMethods,
       onStartFlashcards,
       onStartQuiz,
       onSelectSplitChapter,
@@ -821,6 +895,7 @@ export function renderChapters(
         getFlashcardsMeta,
         getQuizMeta,
         onPreview,
+        onStartMethods,
         onStartFlashcards,
         onStartQuiz,
         onToggleChapter,

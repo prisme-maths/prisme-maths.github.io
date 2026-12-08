@@ -203,11 +203,13 @@ pages:
 
 ---
 
-## 8. Structure des quiz interactifs (sous-thèmes, Bilan mélangé & capsules vidéo « Méthode »)
+## 8. Séparation « Quiz » (sous-thèmes) et « Méthodes » (vidéos externes)
 
-Chaque chapitre doté d'un quiz dispose d'un **unique fichier JSON** dans `public/data/quizzes/<niveau>-<slug>.json`, référencé depuis `public/data/ressources.json` via le champ `"quiz"`.
+Afin de garder chaque espace clair et lisible sur ordinateur comme sur iPhone, les **Quiz** (entraînement par savoir-faire + Bilan mélangé) et les **Méthodes** (vidéos externes pas à pas) sont gérés dans deux structures distinctes et indépendantes.
 
-### Schéma JSON obligatoire pour tout nouveau chapitre
+### 8.1. Structure des fichiers de quiz (`public/data/quizzes/<niveau>-<slug>.json`)
+
+Chaque chapitre doté d'un quiz dispose d'un **unique fichier JSON**, référencé depuis `public/data/ressources.json` via `"quiz"`.
 
 ```json
 {
@@ -220,16 +222,7 @@ Chaque chapitre doté d'un quiz dispose d'un **unique fichier JSON** dans `publi
     {
       "id": "notations-geometrie",
       "titre": "Utiliser les notations de géométrie ([AB], (AB), ∈, ∉)",
-      "conseil": "Associe chaque objet à sa notation : segment [AB], droite (AB), demi-droite [AB)...",
-      "videoUrl": "",
-      "videoLabel": ""
-    },
-    {
-      "id": "construction-equerre",
-      "titre": "Construire une perpendiculaire à l'équerre",
-      "conseil": "",
-      "videoUrl": "https://www.youtube.com/watch?v=...",
-      "videoLabel": "Méthode"
+      "conseil": "Associe chaque objet à sa notation : segment [AB], droite (AB), demi-droite [AB)..."
     }
   ],
   "questions": [
@@ -247,23 +240,31 @@ Chaque chapitre doté d'un quiz dispose d'un **unique fichier JSON** dans `publi
 }
 ```
 
-### Règles pédagogiques & techniques
+- **Sous-thèmes (`subthemes`)** : 3 à 6 savoir-faire clairs par chapitre ; chaque question est rattachée à un sous-thème via `"subthemeId"`. Seuls les sous-thèmes possédant au moins une question apparaissent dans la modale Quiz.
+- **Types de questions** : `"qcm"` (4 choix mélangés), `"vrai-faux"` (`reponse` booléen), `"numerique"` (`reponse` entier strict), avec `"calculatrice": true | false` explicite. Rendu mathématique KaTeX local (`$...$` / `$$...$$`) et SVG inline autonomes.
+- **Vue d'accueil du Quiz** : liste directe des sous-thèmes avec questions (titre, nombre de questions, progression locale `localStorage`, meilleur score) + bloc **« Bilan mélangé »** (`nombreQuestionsSerie` questions équilibrées sans remise, 12 par défaut).
+- **Clés `localStorage`** : `prisme_quiz_tested_<id>`, `prisme_quiz_seen_<id>`, `prisme_quiz_total_<id>`, `prisme_quiz_subscores_<id>` (et `prisme_quiz_subseen_<id>_<subthemeId>` si un sous-thème dépasse 15 questions).
 
-1. **Sous-thèmes (`subthemes`)** :
-   - Découper chaque chapitre en **3 à 6 sous-thèmes** clairs pour un collégien, formulés comme des savoir-faire précis.
-   - Chaque question est obligatoirement rattachée à un sous-thème via `"subthemeId"`.
-   - Chaque sous-thème déclare systématiquement `"videoUrl": ""` et `"videoLabel": ""` (libellé optionnel ; valeur par défaut : `Méthode`).
-2. **Types de questions** :
-   - `"qcm"` (4 choix mélangés automatiquement), `"vrai-faux"` (`reponse` booléen), `"numerique"` (`reponse` entier strict).
-   - `"calculatrice": true | false` explicite sur chaque question.
-   - Rendu mathématique via KaTeX local (`$...$` / `$$...$$`) et figures SVG inline autonomes (`svg`, `svgLegende`).
-3. **Vue d'accueil du quiz & mode « Bilan mélangé »** :
-   - À l'ouverture du quiz d'un chapitre, l'élève accède directement à la liste des sous-thèmes (titre, nombre de questions, progression locale `localStorage`) ainsi qu'au mode **« Bilan mélangé »** qui pioche `nombreQuestionsSerie` questions (par défaut 12, ou moins si la banque est plus courte) équilibrées et sans remise parmi tous les sous-thèmes du chapitre.
-   - Clés `localStorage` : `prisme_quiz_tested_<id>`, `prisme_quiz_seen_<id>`, `prisme_quiz_total_<id>`, `prisme_quiz_subscores_<id>` (et `prisme_quiz_subseen_<id>_<subthemeId>` si un sous-thème dépasse 15 questions).
-4. **Capsules vidéo « Méthode » & conformité RGPD stricte** :
-   - **Zéro capsule vide** : tant que `videoUrl` est vide (`""`), absent ou invalide (hors `http://`/`https://`), rien n'est affiché.
-   - **Affichage automatique dès qu'une URL est renseignée** :
-     1. Sur la ligne du sous-thème dans la liste (`▶ Méthode ↗`), cliquable indépendamment du lancement du quiz.
-     2. Sous la correction en cas de mauvaise réponse (y compris dans le « Bilan mélangé », en remontant au `subthemeId` de la question ratée) : *« Besoin d'un rappel ? Voir la méthode en vidéo ↗ »*.
-   - **Savoir-faire « méthode seule »** : un sous-thème avec **0 question** et une `videoUrl` renseignée s'affiche comme une entrée vidéo seule (utile pour les constructions à l'équerre ou au compas). S'il a 0 question et aucune `videoUrl`, il reste masqué.
-   - **RGPD** : simples liens sortants `target="_blank" rel="noopener noreferrer"` uniquement — **strictement aucune `<iframe>`, aucun lecteur embarqué, aucune miniature YouTube**.
+### 8.2. Structure dédiée « Méthodes » (`methods` dans `public/data/ressources.json`)
+
+Chaque chapitre de `public/data/ressources.json` peut déclarer un tableau `"methods"` indépendant des quiz (ce qui permet d'ajouter des vidéos de construction à l'équerre/compas ou sur un chapitre sans quiz) :
+
+```json
+"methods": [
+  {
+    "title": "Construire une perpendiculaire à l'équerre",
+    "url": "https://www.youtube.com/watch?v=...",
+    "source": "Yvan Monka"
+  },
+  {
+    "title": "Construire une parallèle à la règle et à l'équerre",
+    "url": "",
+    "source": "Yvan Monka"
+  }
+]
+```
+
+- **Règle d'affichage stricte (zéro entrée vide)** :
+  - Tant qu'un chapitre ne comporte **aucune URL non vide valide** (`http://` ou `https://`) dans `methods`, l'entrée **Méthodes** n'apparaît pas du tout sur sa carte (ni dans la recherche `⌘K`).
+  - Dans la modale dédiée **Méthodes**, seules les entrées dont `"url"` est renseigné sont affichées, sous forme de cartes sobres et confortables au doigt (icône vidéo, numéro, titre du savoir-faire, indication « Vidéo · YouTube · Source » et flèche sortante `↗`).
+- **Conformité RGPD stricte** : simples liens externes `target="_blank" rel="noopener noreferrer"` uniquement — **strictement aucune `<iframe>`, aucun lecteur embarqué, aucune miniature YouTube**. Aucune donnée n'est transmise tant que l'utilisateur ne clique pas.

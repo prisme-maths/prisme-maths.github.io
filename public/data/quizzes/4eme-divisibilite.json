@@ -8,37 +8,27 @@
     {
       "id": "multiples-diviseurs",
       "titre": "Reconnaître multiples et diviseurs",
-      "conseil": "Dans une égalité du type a = b × q (avec a, b et q entiers positifs et b ≠ 0), retiens bien le sens : a est un multiple de b et est divisible par b, tandis que b et q sont des diviseurs de a.",
-      "videoUrl": "",
-      "videoLabel": ""
+      "conseil": "Dans une égalité du type a = b × q (avec a, b et q entiers positifs et b ≠ 0), retiens bien le sens : a est un multiple de b et est divisible par b, tandis que b et q sont des diviseurs de a."
     },
     {
       "id": "criteres-divisibilite",
       "titre": "Appliquer les critères de divisibilité",
-      "conseil": "Revois les 6 critères du tableau : par 2 (chiffre des unités 0, 2, 4, 6 ou 8), par 5 (termine par 0 ou 5), par 10 (termine par 0), par 4 (les deux derniers chiffres forment un nombre divisible par 4), par 3 et par 9 (la somme des chiffres est un multiple de 3 ou de 9).",
-      "videoUrl": "",
-      "videoLabel": ""
+      "conseil": "Revois les 6 critères du tableau : par 2 (chiffre des unités 0, 2, 4, 6 ou 8), par 5 (termine par 0 ou 5), par 10 (termine par 0), par 4 (les deux derniers chiffres forment un nombre divisible par 4), par 3 et par 9 (la somme des chiffres est un multiple de 3 ou de 9)."
     },
     {
       "id": "nombres-premiers",
       "titre": "Reconnaître un nombre premier",
-      "conseil": "Un nombre entier naturel est premier s'il possède exactement deux diviseurs distincts : 1 et lui-même. Retiens que 1 n'est pas premier, que 2 est le seul nombre premier pair, et mémorise les 10 nombres premiers inférieurs à 30 : 2, 3, 5, 7, 11, 13, 17, 19, 23 et 29.",
-      "videoUrl": "",
-      "videoLabel": ""
+      "conseil": "Un nombre entier naturel est premier s'il possède exactement deux diviseurs distincts : 1 et lui-même. Retiens que 1 n'est pas premier, que 2 est le seul nombre premier pair, et mémorise les 10 nombres premiers inférieurs à 30 : 2, 3, 5, 7, 11, 13, 17, 19, 23 et 29."
     },
     {
       "id": "decomposition-premiers",
       "titre": "Décomposer en produit de facteurs premiers",
-      "conseil": "Pour décomposer un entier, teste les nombres premiers successifs (2, 3, 5, 7, 11…) et vérifie à la fin que chaque facteur du produit est bien un nombre premier (jamais 4, 6, 9, 10 ou 15).",
-      "videoUrl": "",
-      "videoLabel": ""
+      "conseil": "Pour décomposer un entier, teste les nombres premiers successifs (2, 3, 5, 7, 11…) et vérifie à la fin que chaque facteur du produit est bien un nombre premier (jamais 4, 6, 9, 10 ou 15)."
     },
     {
       "id": "fractions-irreductibles",
       "titre": "Rendre une fraction irréductible",
-      "conseil": "Pour rendre une fraction irréductible, décompose le numérateur et le dénominateur en produit de facteurs premiers, puis simplifie par tous les facteurs communs jusqu'à ce qu'ils n'aient plus aucun diviseur commun autre que 1.",
-      "videoUrl": "",
-      "videoLabel": ""
+      "conseil": "Pour rendre une fraction irréductible, décompose le numérateur et le dénominateur en produit de facteurs premiers, puis simplifie par tous les facteurs communs jusqu'à ce qu'ils n'aient plus aucun diviseur commun autre que 1."
     }
   ],
   "questions": [

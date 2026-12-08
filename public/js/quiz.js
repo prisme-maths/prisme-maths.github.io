@@ -1,4 +1,4 @@
-/* Moteur générique « Quiz » — 100 % statique, sous-thèmes, Bilan mélangé & capsules méthode */
+/* Moteur générique « Quiz » — 100 % statique, sous-thèmes & Bilan mélangé */
 
 import { hapticError, hapticSuccess, hapticTap } from './haptics.js?v=20261206-1';
 import { showToast } from './toast.js?v=20261206-1';
@@ -54,17 +54,6 @@ const ICONS = {
       <line x1="4" y1="4" x2="9" y2="9"></line>
     </svg>
   `,
-  play: `
-    <svg class="quiz-video-play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <polygon points="7 4.8 19.6 12 7 19.2"></polygon>
-    </svg>
-  `,
-  externalLink: `
-    <svg class="quiz-video-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M7 17 17 7"></path>
-      <path d="M8 7h9v9"></path>
-    </svg>
-  `,
   chevronDown: `
     <svg class="mistakes-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <polyline points="6 9 12 15 18 9"></polyline>
@@ -93,24 +82,6 @@ function escapeHtml(text) {
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#39;');
-}
-
-/**
- * Valide une URL externe (uniquement http:// ou https://). Retourne '' sinon.
- */
-function sanitizeExternalUrl(url) {
-  if (typeof url !== 'string') return '';
-  const trimmed = url.trim();
-  if (!trimmed) return '';
-  try {
-    const parsed = new URL(trimmed);
-    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
-      return parsed.href;
-    }
-  } catch {
-    return '';
-  }
-  return '';
 }
 
 /**
@@ -238,7 +209,7 @@ function storeQuizTotal(quizData) {
 }
 
 /**
- * Normalise la structure d'un quiz (nouveau schéma `subthemes` + `subthemeId`,
+ * Normalise la structure d'un quiz (schéma `subthemes` + `subthemeId`,
  * avec compatibilité ascendante pour l'ancien schéma `competences` + `competence`).
  */
 function normalizeQuizData(raw) {
@@ -260,8 +231,6 @@ function normalizeQuizData(raw) {
       id,
       titre: String(st?.titre || st?.nom || id).trim(),
       conseil: String(st?.conseil || '').trim(),
-      videoUrl: sanitizeExternalUrl(st?.videoUrl),
-      videoLabel: typeof st?.videoLabel === 'string' ? st.videoLabel.trim() : '',
     });
   });
 
@@ -286,8 +255,6 @@ function normalizeQuizData(raw) {
         id: resolvedSubthemeId,
         titre: resolvedSubthemeId,
         conseil: '',
-        videoUrl: '',
-        videoLabel: '',
       });
     }
 
@@ -311,14 +278,10 @@ function getSubthemeQuestions(quizData, subthemeId) {
 }
 
 /**
- * Un sous-thème est affiché s'il possède au moins 1 question OU une URL vidéo valide.
- * S'il a 0 question et aucune vidéo, il est masqué.
+ * Uniquement les sous-thèmes possédant au moins 1 question sont affichés dans le Quiz.
  */
 function getVisibleSubthemes(quizData) {
-  return quizData.subthemes.filter((st) => {
-    const qCount = getSubthemeQuestions(quizData, st.id).length;
-    return qCount > 0 || Boolean(st.videoUrl);
-  });
+  return quizData.subthemes.filter((st) => getSubthemeQuestions(quizData, st.id).length > 0);
 }
 
 /**
@@ -371,12 +334,7 @@ function pickBalancedFromPool(pool, count, existingCounts = new Map()) {
 }
 
 /**
- * Pioche strictement sans remise pour le mode « Bilan mélangé », persistée dans localStorage :
- * - Une question n'est consommée dans le cycle qu'au moment où l'élève y répond réellement.
- * - Tant que toutes les questions du chapitre n'ont pas été répondues au moins une fois,
- *   on pioche exclusivement parmi les questions jamais répondues.
- * - S'il reste moins de K questions non répondues dans le cycle, elles sont posées en premier ;
- *   les emplacements restants ouvrent ensuite le cycle suivant sans doublon.
+ * Pioche strictement sans remise pour le mode « Bilan mélangé », persistée dans localStorage.
  */
 function drawMixedWithoutReplacement(quizData) {
   const validIds = new Set(quizData.questions.map((q) => q.id));
@@ -435,9 +393,7 @@ function drawMixedWithoutReplacement(quizData) {
 }
 
 /**
- * Pioche les questions d'un sous-thème donné :
- * - Si le sous-thème compte jusqu'à 15 questions, toutes sont proposées (en ordre aléatoire).
- * - S'il en compte davantage, pioche sans remise dédiée au sous-thème.
+ * Pioche les questions d'un sous-thème donné.
  */
 function drawSubthemeQuestions(quizData, subtheme) {
   const pool = getSubthemeQuestions(quizData, subtheme.id);
@@ -551,27 +507,6 @@ function animateScoreNumber(el, targetScore) {
 
   el.textContent = '0';
   window.requestAnimationFrame(tick);
-}
-
-function buildMethodCapsuleHtml(subtheme, { extraClass = '' } = {}) {
-  const href = sanitizeExternalUrl(subtheme?.videoUrl);
-  if (!href) return '';
-  const label = subtheme.videoLabel || 'Méthode';
-  const ariaLabel = `${label} — ${subtheme.titre} (ouvre une vidéo externe dans un nouvel onglet)`;
-  const classes = extraClass ? `quiz-method-capsule ${extraClass}` : 'quiz-method-capsule';
-  return `
-    <a
-      class="${classes}"
-      href="${escapeHtml(href)}"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="${escapeHtml(ariaLabel)}"
-    >
-      ${ICONS.play}
-      <span>${escapeHtml(label)}</span>
-      ${ICONS.externalLink}
-    </a>
-  `;
 }
 
 export function createQuizModule({ onProgressChange } = {}) {
@@ -738,7 +673,7 @@ export function createQuizModule({ onProgressChange } = {}) {
     const { niveau, chapitre } = currentContext;
     const visibleSubthemes = getVisibleSubthemes(currentQuiz);
 
-    // Repli sécurité si un fichier ne déclare aucun sous-thème exploitable
+    // Repli sécurité si un fichier ne déclare aucun sous-thème
     if (visibleSubthemes.length === 0 && currentQuiz.questions.length > 0) {
       startMixedSeries();
       return;
@@ -761,7 +696,7 @@ export function createQuizModule({ onProgressChange } = {}) {
     const hub = document.createElement('div');
     hub.className = 'quiz-hub quiz-stage';
 
-    // 1. Liste des sous-thèmes (savoir-faire)
+    // 1. Liste des sous-thèmes avec questions uniquement
     if (visibleSubthemes.length > 0) {
       const section = document.createElement('section');
       section.className = 'quiz-hub-section';
@@ -777,91 +712,53 @@ export function createQuizModule({ onProgressChange } = {}) {
       visibleSubthemes.forEach((st, idx) => {
         const stQuestions = getSubthemeQuestions(currentQuiz, st.id);
         const qCount = stQuestions.length;
-        const hasVideo = Boolean(st.videoUrl);
+        const stTested = stQuestions.filter((q) => testedIds.has(q.id)).length;
+        const isComplete = stTested >= qCount;
+        const ratio = stTested / qCount;
+        const bestEntry = subScores[st.id];
         const indexStr = String(idx + 1).padStart(2, '0');
-        const capsuleHtml = buildMethodCapsuleHtml(st, {
-          extraClass: qCount === 0 ? 'quiz-method-capsule--solo' : '',
-        });
 
-        const item = document.createElement('div');
-
-        if (qCount > 0) {
-          const stTested = stQuestions.filter((q) => testedIds.has(q.id)).length;
-          const isComplete = stTested >= qCount;
-          const ratio = stTested / qCount;
-          const bestEntry = subScores[st.id];
-
-          item.className = `quiz-subtheme-card${isComplete ? ' is-done' : ''}${hasVideo ? ' has-video' : ''}`;
-
-          const metaParts = [`<span>${qCount} ${qCount > 1 ? 'questions' : 'question'}</span>`];
-          if (stTested > 0) {
-            metaParts.push(
-              `<span class="quiz-subtheme-dot" aria-hidden="true">·</span><span class="quiz-subtheme-progress-label${isComplete ? ' is-done' : ''}">${stTested} / ${qCount} testées</span>`
-            );
-          }
-          if (bestEntry && bestEntry.total > 0) {
-            metaParts.push(
-              `<span class="quiz-subtheme-dot" aria-hidden="true">·</span><span class="quiz-subtheme-score">Meilleur : ${bestEntry.best}/${bestEntry.total}</span>`
-            );
-          }
-
-          const progressHtml =
-            stTested > 0
-              ? `
-                <span class="quiz-subtheme-bar" aria-hidden="true">
-                  <span class="quiz-subtheme-bar-fill${isComplete ? ' is-done' : ''}" style="--ratio: ${ratio}"></span>
-                </span>
-              `
-              : '';
-
-          const launchBtn = document.createElement('button');
-          launchBtn.type = 'button';
-          launchBtn.className = 'quiz-subtheme-launch';
-          launchBtn.innerHTML = `
-            <span class="quiz-subtheme-index${isComplete ? ' is-done' : ''}" aria-hidden="true">${
-              isComplete ? ICONS.check : indexStr
-            }</span>
-            <span class="quiz-subtheme-copy">
-              <span class="quiz-subtheme-title">${escapeHtml(st.titre)}</span>
-              <span class="quiz-subtheme-meta">${metaParts.join('')}</span>
-              ${progressHtml}
-            </span>
-          `;
-          launchBtn.addEventListener('click', () => {
-            hapticTap();
-            startSubthemeSeries(st);
-          });
-
-          item.appendChild(launchBtn);
-
-          if (hasVideo) {
-            const capsuleWrap = document.createElement('div');
-            capsuleWrap.className = 'quiz-subtheme-capsule-slot';
-            capsuleWrap.innerHTML = capsuleHtml;
-            item.appendChild(capsuleWrap);
-          }
-
-          const arrow = document.createElement('span');
-          arrow.className = 'quiz-subtheme-arrow';
-          arrow.setAttribute('aria-hidden', 'true');
-          arrow.innerHTML = ICONS.arrowRight;
-          item.appendChild(arrow);
-        } else {
-          // Sous-thème « méthode seule » (0 question + URL vidéo renseignée)
-          item.className = 'quiz-subtheme-card quiz-subtheme-card--method-only';
-          item.innerHTML = `
-            <div class="quiz-subtheme-static">
-              <span class="quiz-subtheme-index quiz-subtheme-index--method" aria-hidden="true">${indexStr}</span>
-              <div class="quiz-subtheme-copy">
-                <span class="quiz-subtheme-title">${escapeHtml(st.titre)}</span>
-                <span class="quiz-subtheme-meta">Méthode en vidéo</span>
-              </div>
-            </div>
-            <div class="quiz-subtheme-capsule-slot">${capsuleHtml}</div>
-          `;
+        const metaParts = [`<span>${qCount} ${qCount > 1 ? 'questions' : 'question'}</span>`];
+        if (stTested > 0) {
+          metaParts.push(
+            `<span class="quiz-subtheme-dot" aria-hidden="true">·</span><span class="quiz-subtheme-progress-label${isComplete ? ' is-done' : ''}">${stTested} / ${qCount} testées</span>`
+          );
+        }
+        if (bestEntry && bestEntry.total > 0) {
+          metaParts.push(
+            `<span class="quiz-subtheme-dot" aria-hidden="true">·</span><span class="quiz-subtheme-score">Meilleur : ${bestEntry.best}/${bestEntry.total}</span>`
+          );
         }
 
-        list.appendChild(item);
+        const progressHtml =
+          stTested > 0
+            ? `
+              <span class="quiz-subtheme-bar" aria-hidden="true">
+                <span class="quiz-subtheme-bar-fill${isComplete ? ' is-done' : ''}" style="--ratio: ${ratio}"></span>
+              </span>
+            `
+            : '';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `quiz-subtheme-card${isComplete ? ' is-done' : ''}`;
+        btn.innerHTML = `
+          <span class="quiz-subtheme-index${isComplete ? ' is-done' : ''}" aria-hidden="true">${
+            isComplete ? ICONS.check : indexStr
+          }</span>
+          <span class="quiz-subtheme-copy">
+            <span class="quiz-subtheme-title">${escapeHtml(st.titre)}</span>
+            <span class="quiz-subtheme-meta">${metaParts.join('')}</span>
+            ${progressHtml}
+          </span>
+          <span class="quiz-subtheme-arrow" aria-hidden="true">${ICONS.arrowRight}</span>
+        `;
+        btn.addEventListener('click', () => {
+          hapticTap();
+          startSubthemeSeries(st);
+        });
+
+        list.appendChild(btn);
       });
 
       section.appendChild(list);
@@ -1297,26 +1194,6 @@ export function createQuizModule({ onProgressChange } = {}) {
       }
     }
 
-    // Lien vidéo contextuel discret uniquement en cas de mauvaise réponse ET si le sous-thème a une videoUrl
-    const subtheme = session.subthemeMap.get(q.subthemeId);
-    const videoHref = !isCorrect ? sanitizeExternalUrl(subtheme?.videoUrl) : '';
-    const videoPromptHtml = videoHref
-      ? `
-        <div class="quiz-feedback-video">
-          <a
-            class="quiz-feedback-video-link"
-            href="${escapeHtml(videoHref)}"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            ${ICONS.play}
-            <span>Besoin d'un rappel ? Voir la méthode en vidéo</span>
-            ${ICONS.externalLink}
-          </a>
-        </div>
-      `
-      : '';
-
     // Affichage immédiat du corrigé
     const fb = document.createElement('div');
     fb.className = `quiz-feedback ${isCorrect ? 'quiz-feedback--correct' : 'quiz-feedback--wrong'}`;
@@ -1334,7 +1211,6 @@ export function createQuizModule({ onProgressChange } = {}) {
           : `<p class="quiz-feedback-answer"><strong>Bonne réponse :</strong> ${expectedDisplay}</p>`
       }
       <p class="quiz-feedback-text">${formatMathHtml(q.explication)}</p>
-      ${videoPromptHtml}
     `;
     feedbackSlot.replaceChildren(fb);
 
@@ -1441,7 +1317,7 @@ export function createQuizModule({ onProgressChange } = {}) {
     `;
     wrap.appendChild(scoreCard);
 
-    // 2. Détail visuel par savoir-faire (particulièrement utile en Bilan mélangé)
+    // 2. Détail visuel par savoir-faire (Bilan mélangé)
     if (statsBySub.length > 1) {
       const compSection = document.createElement('section');
       compSection.className = 'summary-section';
@@ -1494,12 +1370,8 @@ export function createQuizModule({ onProgressChange } = {}) {
       toReview.forEach(({ subtheme, ok, total: subTotal }) => {
         const item = document.createElement('div');
         item.className = 'advice-item';
-        const capsuleHtml = buildMethodCapsuleHtml(subtheme, { extraClass: 'quiz-method-capsule--inline' });
         item.innerHTML = `
-          <div class="advice-item-head">
-            <p class="advice-item-title">${escapeHtml(subtheme.titre)} (${ok} / ${subTotal})</p>
-            ${capsuleHtml}
-          </div>
+          <p class="advice-item-title">${escapeHtml(subtheme.titre)} (${ok} / ${subTotal})</p>
           ${subtheme.conseil ? `<p class="advice-item-text">${formatMathHtml(subtheme.conseil)}</p>` : ''}
         `;
         adviceList.appendChild(item);
@@ -1526,7 +1398,6 @@ export function createQuizModule({ onProgressChange } = {}) {
 
       mistakes.forEach(({ question, given }) => {
         const subtheme = session.subthemeMap.get(question.subthemeId);
-        const videoHref = sanitizeExternalUrl(subtheme?.videoUrl);
         const card = document.createElement('article');
         card.className = 'mistake-card';
         card.innerHTML = `
@@ -1537,24 +1408,6 @@ export function createQuizModule({ onProgressChange } = {}) {
             <span class="mistake-expected">Bonne réponse : ${formatMathHtml(formatAnswerDisplay(question, question.reponse))}</span>
           </div>
           <p class="mistake-expl">${formatMathHtml(question.explication)}</p>
-          ${
-            videoHref
-              ? `
-                <div class="quiz-feedback-video quiz-feedback-video--mistake">
-                  <a
-                    class="quiz-feedback-video-link"
-                    href="${escapeHtml(videoHref)}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    ${ICONS.play}
-                    <span>Voir la méthode en vidéo</span>
-                    ${ICONS.externalLink}
-                  </a>
-                </div>
-              `
-              : ''
-          }
         `;
         list.appendChild(card);
       });

@@ -8,30 +8,22 @@
     {
       "id": "choisir-outil",
       "titre": "Choisir entre théorème, réciproque et contraposée",
-      "conseil": "Distingue bien les trois situations : calculer une longueur dans un triangle rectangle → théorème de Pythagore ; prouver qu'un triangle est rectangle → réciproque ; prouver qu'il n'est pas rectangle → contraposée.",
-      "videoUrl": "",
-      "videoLabel": ""
+      "conseil": "Distingue bien les trois situations : calculer une longueur dans un triangle rectangle → théorème de Pythagore ; prouver qu'un triangle est rectangle → réciproque ; prouver qu'il n'est pas rectangle → contraposée."
     },
     {
       "id": "poser-calculs",
       "titre": "Repérer le plus grand côté et poser les calculs séparés",
-      "conseil": "Convertis toujours les longueurs dans la même unité, repère le plus grand côté (sans dire « hypoténuse » avant la preuve), identifie le sommet opposé et pose deux calculs séparés.",
-      "videoUrl": "",
-      "videoLabel": ""
+      "conseil": "Convertis toujours les longueurs dans la même unité, repère le plus grand côté (sans dire « hypoténuse » avant la preuve), identifie le sommet opposé et pose deux calculs séparés."
     },
     {
       "id": "conclure-rediger",
       "titre": "Conclure rigoureusement et éviter les pièges",
-      "conseil": "N'écris jamais « = » avant d'avoir calculé, garde les valeurs exactes, cite la bonne propriété (réciproque si =, contraposée si ≠) et précise le sommet de l'angle droit.",
-      "videoUrl": "",
-      "videoLabel": ""
+      "conseil": "N'écris jamais « = » avant d'avoir calculé, garde les valeurs exactes, cite la bonne propriété (réciproque si =, contraposée si ≠) et précise le sommet de l'angle droit."
     },
     {
       "id": "problemes-concrets",
       "titre": "Résoudre un problème concret avec la réciproque",
-      "conseil": "Repère quel triangle modélise l'angle à vérifier (mur/tablette, diagonale d'un portail ou d'un losange, mât/sol, figures accolées) puis traduis la conclusion géométrique dans le contexte.",
-      "videoUrl": "",
-      "videoLabel": ""
+      "conseil": "Repère quel triangle modélise l'angle à vérifier (mur/tablette, diagonale d'un portail ou d'un losange, mât/sol, figures accolées) puis traduis la conclusion géométrique dans le contexte."
     }
   ],
   "questions": [

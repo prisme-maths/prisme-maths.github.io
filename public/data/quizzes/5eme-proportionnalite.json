@@ -8,44 +8,32 @@
     {
       "id": "reconnaitre-coeff",
       "titre": "Reconnaître une proportionnalité et calculer le coefficient",
-      "conseil": "Vérifie tous les quotients (2e ligne ÷ 1re ligne) : s'ils sont tous égaux, c'est proportionnel et le quotient commun est le coefficient k. Un seul quotient différent suffit pour dire non.",
-      "videoUrl": "",
-      "videoLabel": ""
+      "conseil": "Vérifie tous les quotients (2e ligne ÷ 1re ligne) : s'ils sont tous égaux, c'est proportionnel et le quotient commun est le coefficient k. Un seul quotient différent suffit pour dire non."
     },
     {
       "id": "methodes-calcul",
       "titre": "Calculer par linéarité, retour à l'unité ou coefficient",
-      "conseil": "Choisis toujours la méthode la plus directe : linéarité multiplicative (× ou ÷), linéarité additive (somme de colonnes), retour à l'unité ou multiplication/division par le coefficient.",
-      "videoUrl": "",
-      "videoLabel": ""
+      "conseil": "Choisis toujours la méthode la plus directe : linéarité multiplicative (× ou ÷), linéarité additive (somme de colonnes), retour à l'unité ou multiplication/division par le coefficient."
     },
     {
       "id": "proportions",
       "titre": "Exprimer et comparer des proportions",
-      "conseil": "Une proportion vaut toujours partie ÷ total (n'oublie pas d'additionner les parties pour trouver le total au dénominateur). Pour comparer deux proportions, mets-les au même dénominateur ou sur 100.",
-      "videoUrl": "",
-      "videoLabel": ""
+      "conseil": "Une proportion vaut toujours partie ÷ total (n'oublie pas d'additionner les parties pour trouver le total au dénominateur). Pour comparer deux proportions, mets-les au même dénominateur ou sur 100."
     },
     {
       "id": "pourcentages",
       "titre": "Calculer et appliquer des pourcentages",
-      "conseil": "Retiens les repères (50 % = ÷2, 25 % = ÷4, 75 % = 3/4, 10 % = ÷10). Pour appliquer p %, multiplie par p/100 ; pour retrouver le tout, divise par p/100 (ou passe par 1 %).",
-      "videoUrl": "",
-      "videoLabel": ""
+      "conseil": "Retiens les repères (50 % = ÷2, 25 % = ÷4, 75 % = 3/4, 10 % = ÷10). Pour appliquer p %, multiplie par p/100 ; pour retrouver le tout, divise par p/100 (ou passe par 1 %)."
     },
     {
       "id": "echelles",
       "titre": "Utiliser et calculer une échelle",
-      "conseil": "Convertis toujours les deux longueurs dans la même unité (1 m = 100 cm ; 1 km = 100 000 cm). Plan → réalité : on multiplie ; réalité → plan : on divise.",
-      "videoUrl": "",
-      "videoLabel": ""
+      "conseil": "Convertis toujours les deux longueurs dans la même unité (1 m = 100 cm ; 1 km = 100 000 cm). Plan → réalité : on multiplie ; réalité → plan : on divise."
     },
     {
       "id": "graphiques",
       "titre": "Reconnaître et lire un graphique de proportionnalité",
-      "conseil": "Un graphique traduit une proportionnalité si et seulement si les points sont alignés sur une droite passant par l'origine O(0 ; 0). Le coefficient vaut ordonnée ÷ abscisse.",
-      "videoUrl": "",
-      "videoLabel": ""
+      "conseil": "Un graphique traduit une proportionnalité si et seulement si les points sont alignés sur une droite passant par l'origine O(0 ; 0). Le coefficient vaut ordonnée ÷ abscisse."
     }
   ],
   "questions": [
