@@ -50,7 +50,7 @@
       ],
       "reponse": "De la corde d'escalade vendue $2{,}80\\text{ €}$ le mètre",
       "explication": "Pour la corde, on multiplie toujours la longueur (en $\\text{m}$) par le même nombre $2{,}80$ pour obtenir le prix : c'est proportionnel. La masse d'un chiot n'est pas proportionnelle à son âge, le parking comporte un coût fixe de $4\\text{ €}$, et $3 \\times 4 = 12 \\neq 10$.",
-      "calculatrice": false
+      "calculatrice": true
     },
     {
       "id": "prop-02",
@@ -59,7 +59,7 @@
       "enonce": "Une boulangerie vend $2$ pains au chocolat pour $2{,}60\\text{ €}$ et un sachet de $4$ pains au chocolat pour $4{,}80\\text{ €}$. Le prix est proportionnel au nombre de pains au chocolat.",
       "reponse": false,
       "explication": "Faux. Pour $2$ pains au chocolat, $2{,}60 \\div 2 = 1{,}30\\text{ €}$ l'unité ; pour le sachet de $4$, $4{,}80 \\div 4 = 1{,}20\\text{ €}$ l'unité. Comme $1{,}30 \\neq 1{,}20$, ce n'est pas proportionnel.",
-      "calculatrice": false
+      "calculatrice": true
     },
     {
       "id": "prop-03",
@@ -93,7 +93,7 @@
       "reponse": "Non, car pour $30$ photos le prix devrait être $12\\text{ €}$ et non $11\\text{ €}$",
       "explication": "Pour $10$ photos on paie $4\\text{ €}$ ; s'il y avait proportionnalité, pour $3$ fois plus ($30$ photos), on devrait payer $3 \\times 4 = 12\\text{ €}$ et non $11\\text{ €}$. Un seul contre-exemple suffit pour dire non.",
       "svgLegende": "Tableau de valeurs",
-      "calculatrice": false
+      "calculatrice": true
     },
     {
       "id": "prop-05",
@@ -108,7 +108,7 @@
       ],
       "reponse": "$36$",
       "explication": "À vitesse constante, le coefficient qui fait passer de la durée (en heures) à la distance (en kilomètres) est directement la vitesse moyenne en $\\text{km/h}$, soit $36$.",
-      "calculatrice": false
+      "calculatrice": true
     },
     {
       "id": "prop-06",
@@ -134,7 +134,7 @@
       "enonce": "Dans un tableau de $4$ colonnes, si trois colonnes donnent toutes le même quotient, on peut affirmer que c'est un tableau de proportionnalité sans vérifier la $4^{\\text{e}}$ colonne.",
       "reponse": false,
       "explication": "Faux. Pour prouver qu'un tableau est un tableau de proportionnalité, il faut obligatoirement vérifier toutes les colonnes : la dernière colonne peut casser la proportionnalité.",
-      "calculatrice": false
+      "calculatrice": true
     },
     {
       "id": "prop-08",
@@ -164,7 +164,7 @@
       ],
       "reponse": "$32\\text{ €}$",
       "explication": "Par linéarité multiplicative (ou avec le coefficient $6{,}40$) : $5 \\times 6{,}40 = 32\\text{ €}$ (astuce : $10 \\times 6{,}40 = 64$, et la moitié vaut $32$).",
-      "calculatrice": false
+      "calculatrice": true
     },
     {
       "id": "prop-10",
@@ -205,7 +205,7 @@
       "reponse": "$12{,}8\\text{ m}$",
       "explication": "Méthode la plus rapide : la linéarité additive ! Comme $3 + 5 = 8$, on additionne les deux longueurs : $4{,}8 + 8 = 12{,}8\\text{ m}$.",
       "svgLegende": "Tableau de proportionnalité",
-      "calculatrice": false
+      "calculatrice": true
     },
     {
       "id": "prop-13",
@@ -322,7 +322,7 @@
       ],
       "reponse": "$\\dfrac{12}{30}$",
       "explication": "Il y a $12 + 18 = 30$ jeux au total sur l'étagère. On place toujours le total au dénominateur : la proportion de jeux coopératifs est donc $\\frac{12}{30}$.",
-      "calculatrice": false
+      "calculatrice": true
     },
     {
       "id": "prop-22",
@@ -337,7 +337,7 @@
       ],
       "reponse": "$\\dfrac{16}{40}$",
       "explication": "Le bouquet compte $16 + 24 = 40$ fleurs au total. On place toujours le total au dénominateur : la proportion de tulipes est donc $\\frac{16}{40}$.",
-      "calculatrice": false
+      "calculatrice": true
     },
     {
       "id": "prop-23",
@@ -346,7 +346,7 @@
       "enonce": "Dans un refuge animalier, il y a $9$ chats et $16$ chiens. Hugo affirme que la proportion de chats dans le refuge est de $\\frac{9}{16}$. A-t-il raison ?",
       "reponse": false,
       "explication": "Faux. On place toujours l'effectif total au dénominateur ! Le refuge accueille $9 + 16 = 25$ animaux au total, donc la proportion de chats est $\\frac{9}{25}$.",
-      "calculatrice": false
+      "calculatrice": true
     },
     {
       "id": "prop-24",
@@ -361,7 +361,7 @@
       ],
       "reponse": "Les deux mortiers ont exactement la même proportion de ciment",
       "explication": "Mortier A : total $4 + 12 = 16$ seaux, proportion de ciment $\\frac{4}{16} = \\frac{1}{4}$. Mortier B : total $5 + 15 = 20$ seaux, proportion de ciment $\\frac{5}{20} = \\frac{1}{4}$. Les deux proportions sont identiques !",
-      "calculatrice": false
+      "calculatrice": true
     },
     {
       "id": "prop-25",
@@ -376,7 +376,7 @@
       ],
       "reponse": "La serre Nord ($65\\,\\%$ contre $64\\,\\%$)",
       "explication": "On ramène les deux proportions sur $100$ : serre Nord $\\frac{13}{20} = \\frac{65}{100} = 65\\,\\%$ et serre Sud $\\frac{16}{25} = \\frac{64}{100} = 64\\,\\%$. Comme $65\\,\\% > 64\\,\\%$, c'est la serre Nord.",
-      "calculatrice": false
+      "calculatrice": true
     },
     {
       "id": "prop-26",
@@ -400,7 +400,7 @@
       ],
       "reponse": "$12\\text{ h}$",
       "explication": "Prendre $25\\,\\%$ d'une quantité, c'est en prendre le quart ($\\div 4$) : $48 \\div 4 = 12\\text{ h}$.",
-      "calculatrice": false
+      "calculatrice": true
     },
     {
       "id": "prop-28",
@@ -415,7 +415,7 @@
       ],
       "reponse": "$90\\text{ Mo}$",
       "explication": "$75\\,\\% = \\frac{3}{4}$ (les trois quarts). Le quart de $120\\text{ Mo}$ vaut $120 \\div 4 = 30\\text{ Mo}$, donc les trois quarts valent $3 \\times 30 = 90\\text{ Mo}$.",
-      "calculatrice": false
+      "calculatrice": true
     },
     {
       "id": "prop-29",
@@ -426,7 +426,7 @@
       "reponse": true,
       "explication": "Vrai. L'étiquette est donnée pour $100\\text{ g}$ de fil et indique $12\\text{ g}$ d'élasthanne, soit directement $\\frac{12}{100} = 12\\,\\%$. Or $12\\,\\% < 15\\,\\%$.",
       "svgLegende": "Étiquette textile (valeurs pour 100 g)",
-      "calculatrice": false
+      "calculatrice": true
     },
     {
       "id": "prop-30",
@@ -435,7 +435,7 @@
       "enonce": "Un parc naturel recense $800$ arbres : $430$ sont des chênes et tous les autres sont des hêtres. Un guide affirme que $50\\,\\%$ des arbres du parc sont des hêtres. A-t-il raison ?",
       "reponse": false,
       "explication": "Faux. $50\\,\\%$ de $800$ arbres correspond à la moitié, soit $400$ arbres. Or il y a $800 - 430 = 370$ hêtres, soit $\\frac{370}{800} = 46{,}25\\,\\%$ (moins de $50\\,\\%$).",
-      "calculatrice": false
+      "calculatrice": true
     },
     {
       "id": "prop-31",
@@ -444,7 +444,7 @@
       "enonce": "Sur un présentoir de $32$ albums illustrés, $9$ portent sur l'espace. Clara affirme que plus de $25\\,\\%$ des albums portent sur l'espace. A-t-elle raison ?",
       "reponse": true,
       "explication": "Vrai. $25\\,\\%$ de $32$ albums, c'est le quart : $32 \\div 4 = 8$ albums. Comme $9 > 8$, plus de $25\\,\\%$ des albums portent sur l'espace.",
-      "calculatrice": false
+      "calculatrice": true
     },
     {
       "id": "prop-32",
@@ -459,7 +459,7 @@
       ],
       "reponse": "$52\\,\\%$",
       "explication": "On ramène la proportion sur $100$ en multipliant numérateur et dénominateur par $4$ : $\\frac{13}{25} = \\frac{13 \\times 4}{25 \\times 4} = \\frac{52}{100} = 52\\,\\%$.",
-      "calculatrice": false
+      "calculatrice": true
     },
     {
       "id": "prop-33",
@@ -518,7 +518,7 @@
       ],
       "reponse": "$200\\text{ m}$",
       "explication": "L'échelle $\\frac{1}{20\\,000}$ signifie que $1\\text{ cm}$ sur le plan représente $20\\,000\\text{ cm}$ en réalité. Comme $1\\text{ m} = 100\\text{ cm}$, on obtient $20\\,000\\text{ cm} = 200\\text{ m}$.",
-      "calculatrice": false
+      "calculatrice": true
     },
     {
       "id": "prop-38",
@@ -614,7 +614,7 @@
       "reponse": "$50\\text{ m}$",
       "explication": "On multiplie la longueur du plan par $500$ : $10 \\times 500 = 5\\,000\\text{ cm}$. En convertissant en mètres ($\\div 100$), on obtient $50\\text{ m}$.",
       "svgLegende": "Plan schématique à l'échelle 1 / 500",
-      "calculatrice": false
+      "calculatrice": true
     },
     {
       "id": "prop-44",
@@ -623,7 +623,7 @@
       "enonce": "Sur le plan d'un jardin, une allée réelle de $24\\text{ m}$ est représentée par un trait de $6\\text{ cm}$. L'échelle de ce plan est donc $\\frac{1}{4}$.",
       "reponse": false,
       "explication": "Faux ! Il faut convertir les deux longueurs dans la même unité avant de diviser : $24\\text{ m} = 2\\,400\\text{ cm}$, donc l'échelle est $\\frac{6}{2\\,400} = \\frac{1}{400}$.",
-      "calculatrice": false
+      "calculatrice": true
     },
     {
       "id": "prop-45",
@@ -634,7 +634,7 @@
       "reponse": false,
       "explication": "Faux. Les points sont bien alignés, mais la droite passe par $(0\\,;\\,5)$ (frais de port fixes de $5\\text{ €}$) et non par l'origine $O(0\\,;\\,0)$. Ce n'est pas proportionnel.",
       "svgLegende": "Graphique à lire avec le quadrillage",
-      "calculatrice": false
+      "calculatrice": true
     },
     {
       "id": "prop-46",
@@ -645,7 +645,7 @@
       "reponse": false,
       "explication": "Faux. Le graphique passe bien par l'origine $O(0\\,;\\,0)$, mais les points ne sont pas alignés (la croissance ralentit). La double condition n'est pas respectée.",
       "svgLegende": "Graphique à lire avec le quadrillage",
-      "calculatrice": false
+      "calculatrice": true
     },
     {
       "id": "prop-47",
@@ -662,7 +662,7 @@
       "reponse": "$8\\text{ L}$ ; la situation n'est pas proportionnelle",
       "explication": "À $20\\text{ min}$, la cuve contient $8\\text{ L}$ ; à $50\\text{ min}$, elle contient $16\\text{ L}$. Entre les deux, il est tombé $16 - 8 = 8\\text{ L}$. Les points ne sont pas alignés (par exemple $\\frac{8}{20} = 0{,}4$ mais $\\frac{10}{30} \\neq 0{,}4$) : ce n'est pas proportionnel.",
       "svgLegende": "Graphique à lire avec le quadrillage",
-      "calculatrice": false
+      "calculatrice": true
     },
     {
       "id": "prop-48",
@@ -679,7 +679,7 @@
       "reponse": "$4{,}5$",
       "explication": "On choisit un point précis de la droite, par exemple $(2\\,;\\,9)$ ou $(4\\,;\\,18)$, puis on calcule $\\frac{\\text{ordonnée}}{\\text{abscisse}} = \\frac{9}{2} = \\frac{18}{4} = 4{,}5$ (soit $4{,}5\\text{ kg/m}$).",
       "svgLegende": "Graphique à lire avec le quadrillage",
-      "calculatrice": false
+      "calculatrice": true
     },
     {
       "id": "prop-49",
@@ -696,7 +696,7 @@
       "reponse": "$4\\text{ h}$",
       "explication": "On part de $14$ sur l'axe vertical (Énergie), on rejoint la droite au point $(4\\,;\\,14)$, puis on lit l'abscisse sur l'axe horizontal : il faut $4\\text{ h}$.",
       "svgLegende": "Graphique à lire avec le quadrillage",
-      "calculatrice": false
+      "calculatrice": true
     },
     {
       "id": "prop-50",
@@ -713,7 +713,7 @@
       "reponse": "La formule B est proportionnelle ; pour $8\\text{ h}$, la moins chère est la formule A",
       "explication": "Seule la droite verte (Formule B) passe par l'origine $O(0\\,;\\,0)$ : c'est donc la seule formule proportionnelle au nombre d'heures. Pour $8\\text{ h}$, on lit $120\\text{ €}$ pour la formule A, $140\\text{ €}$ pour la formule C et $160\\text{ €}$ pour la formule B : la moins chère est donc la formule A.",
       "svgLegende": "Graphique à lire avec le quadrillage",
-      "calculatrice": false
+      "calculatrice": true
     }
   ]
 }

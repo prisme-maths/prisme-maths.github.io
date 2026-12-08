@@ -772,33 +772,51 @@
           "quiz": "./data/quizzes/5eme-proportionnalite.json",
           "methods": [
             {
-              "title": "Reconnaître une situation de proportionnalité",
-              "url": "",
+              "group": "Proportionnalité et méthodes",
+              "title": "Reconnaître une situation de proportionnalité dans un tableau",
+              "url": "https://www.youtube.com/watch?v=O7oU-J1OqCw",
               "source": "Yvan Monka"
             },
             {
+              "group": "Proportionnalité et méthodes",
               "title": "Compléter un tableau de proportionnalité",
-              "url": "",
+              "url": "https://www.youtube.com/watch?v=g6O2B_5TuCc",
               "source": "Yvan Monka"
             },
             {
-              "title": "Exprimer et comparer des proportions",
-              "url": "",
+              "group": "Proportionnalité et méthodes",
+              "title": "Résoudre un problème de proportionnalité (4 méthodes)",
+              "url": "https://www.youtube.com/watch?v=O91-Dq06k0U",
               "source": "Yvan Monka"
             },
             {
-              "title": "Calculer et appliquer un pourcentage",
-              "url": "",
+              "group": "Pourcentages",
+              "title": "Appliquer un pourcentage",
+              "url": "https://www.youtube.com/watch?v=2UVaPRdSMl0",
               "source": "Yvan Monka"
             },
             {
-              "title": "Utiliser et calculer une échelle",
-              "url": "",
+              "group": "Pourcentages",
+              "title": "Calculer un pourcentage",
+              "url": "https://www.youtube.com/watch?v=vAK1NWWINi8",
               "source": "Yvan Monka"
             },
             {
-              "title": "Reconnaître un graphique de proportionnalité",
-              "url": "",
+              "group": "Échelles",
+              "title": "Utiliser une échelle",
+              "url": "https://www.youtube.com/watch?v=-nKF5P_xxyQ",
+              "source": "Yvan Monka"
+            },
+            {
+              "group": "Échelles",
+              "title": "Calculer une échelle",
+              "url": "https://www.youtube.com/watch?v=82qxwdhWYq8",
+              "source": "Yvan Monka"
+            },
+            {
+              "group": "Graphiques",
+              "title": "Reconnaître graphiquement la proportionnalité",
+              "url": "https://www.youtube.com/watch?v=VSmXKN5pS-Q",
               "source": "Yvan Monka"
             }
           ],
@@ -1173,7 +1191,7 @@
               "titre": "Leçon — Calcul littéral",
               "type": "cours",
               "fichier": "./pdfs/4eme/ch05-calcul-litteral/ch05-calcul-litteral.pdf",
-              "taille": "180 Ko"
+              "taille": "181 Ko"
             }
           ]
         },
