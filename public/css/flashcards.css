@@ -1,28 +1,28 @@
 /* Module « Flashcards » — Esthétique PRISME, retournement 3D & KaTeX local */
 
-/* --- Accès sobre dans la carte de chapitre (au-dessus de « Se tester ») --- */
+/* --- Carte « Flashcards » dans la zone « S'entraîner & réviser » --- */
 .chapter-fc-band {
   position: relative;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin-top: 12px;
-  padding: 12px 15px 13px;
+  margin-top: 0;
+  padding: 14px 15px;
   border-radius: 14px;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-card);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
   transition:
     border-color var(--duration-fast) var(--ease-out-expo),
     box-shadow var(--duration-fast) var(--ease-out-expo);
 }
 
-.chapter-fc-band:hover {
-  border-color: var(--accent-border);
-}
-
-.chapter-fc-band + .chapter-quiz-band {
-  margin-top: 9px;
+@media (hover: hover) and (pointer: fine) {
+  .chapter-fc-band:hover {
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow-card);
+  }
 }
 
 .chapter-fc-row {
@@ -30,6 +30,29 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  flex: 1;
+}
+
+@media (min-width: 768px) {
+  .chapter-fc-band.tool-card--half {
+    height: 100%;
+    padding: 15px 16px;
+  }
+
+  .chapter-fc-band.tool-card--half .chapter-fc-row {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .chapter-fc-band.tool-card--half .chapter-fc-info {
+    align-items: flex-start;
+  }
+
+  .chapter-fc-band.tool-card--half .fc-launch-btn {
+    width: 100%;
+  }
 }
 
 @media (max-width: 480px) {
@@ -120,6 +143,8 @@
   border: 1px solid var(--accent-border);
   border-radius: var(--radius-pill);
   background-color: var(--accent-soft);
+  background-color: color-mix(in srgb, var(--accent) 10%, #FFFFFF);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
   font-family: var(--font-sans);
   font-size: 0.82rem;
   font-weight: 600;
@@ -131,6 +156,7 @@
     background-color var(--duration-fast) var(--ease-out-expo),
     border-color var(--duration-fast) var(--ease-out-expo),
     color var(--duration-fast) var(--ease-out-expo),
+    box-shadow var(--duration-fast) var(--ease-out-expo),
     transform 130ms var(--ease-out-expo);
 }
 
@@ -141,15 +167,18 @@
   transition: transform 180ms var(--ease-spring);
 }
 
-.fc-launch-btn:hover {
-  background-color: var(--accent);
-  border-color: var(--accent);
-  color: #FFFFFF;
-  transform: translateY(-1px);
-}
+@media (hover: hover) and (pointer: fine) {
+  .fc-launch-btn:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+    box-shadow: 0 2px 6px -1px rgba(15, 23, 42, 0.16);
+    transform: translateY(-1px);
+  }
 
-.fc-launch-btn:hover svg {
-  transform: translateX(2.5px);
+  .fc-launch-btn:hover svg {
+    transform: translateX(2.5px);
+  }
 }
 
 .fc-launch-btn:active {
@@ -158,6 +187,11 @@
 
 .fc-launch-btn:focus:not(:focus-visible) {
   outline: none;
+}
+
+.fc-launch-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 @media (max-width: 480px) {

@@ -1,6 +1,6 @@
 /* Rendu DOM modulaire — Lignes PDF cliquables + bandeaux filigrane */
 
-import { getValidMethods } from './methods.js?v=20261208-1';
+import { getValidMethods } from './methods.js?v=20261208-4';
 
 export const DOC_TYPES = [
   { id: 'tous', label: 'Tous', badge: 'Tous' },
@@ -651,28 +651,72 @@ function buildChapterCard({
   const body = document.createElement('div');
   body.className = 'chapter-body';
 
-  if (chapitre.documents.length > 0) {
-    const list = document.createElement('ul');
-    list.className = 'doc-list';
-    chapitre.documents.forEach((doc) => {
-      list.appendChild(buildDocumentRow({ niveau, chapitre, doc, onPreview }));
-    });
-    body.appendChild(list);
-  } else {
+  const hasDocs = chapitre.documents.length > 0;
+  const methodsBand = buildMethodsBand({ niveau, chapitre, onStartMethods });
+  const fcBand = buildFlashcardsBand({ niveau, chapitre, getFlashcardsMeta, onStartFlashcards });
+  const quizBand = buildQuizBand({ niveau, chapitre, getQuizMeta, onStartQuiz });
+  const hasTools = Boolean(methodsBand || fcBand || quizBand);
+
+  if (!hasDocs && !hasTools) {
     const emptyNote = document.createElement('p');
     emptyNote.className = 'chapter-empty-note';
     emptyNote.textContent = 'Les fiches de ce chapitre seront bientôt disponibles.';
     body.appendChild(emptyNote);
+  } else {
+    // Zone 1 : Cours & exercices (liste compacte PDF uniquement)
+    if (hasDocs) {
+      const docsZone = document.createElement('section');
+      docsZone.className = 'chapter-zone chapter-zone--docs';
+      docsZone.setAttribute('aria-label', 'Cours et exercices');
+
+      const docsTitle = document.createElement('h4');
+      docsTitle.className = 'chapter-zone-title';
+      docsTitle.textContent = 'Cours & exercices';
+
+      const list = document.createElement('ul');
+      list.className = 'doc-list';
+      chapitre.documents.forEach((doc) => {
+        list.appendChild(buildDocumentRow({ niveau, chapitre, doc, onPreview }));
+      });
+
+      docsZone.append(docsTitle, list);
+      body.appendChild(docsZone);
+    }
+
+    // Zone 2 : S'entraîner & réviser (cartes interactives)
+    if (hasTools) {
+      const toolsZone = document.createElement('section');
+      toolsZone.className = 'chapter-zone chapter-zone--tools';
+      toolsZone.setAttribute('aria-label', "S'entraîner et réviser");
+
+      const toolsTitle = document.createElement('h4');
+      toolsTitle.className = 'chapter-zone-title';
+      toolsTitle.textContent = "S'entraîner & réviser";
+
+      const grid = document.createElement('div');
+      grid.className = 'chapter-tools-grid';
+
+      const hasPair = Boolean(methodsBand && fcBand);
+
+      if (methodsBand) {
+        methodsBand.classList.add(hasPair ? 'tool-card--half' : 'tool-card--full');
+        grid.appendChild(methodsBand);
+      }
+
+      if (fcBand) {
+        fcBand.classList.add(hasPair ? 'tool-card--half' : 'tool-card--full');
+        grid.appendChild(fcBand);
+      }
+
+      if (quizBand) {
+        quizBand.classList.add('tool-card--full');
+        grid.appendChild(quizBand);
+      }
+
+      toolsZone.append(toolsTitle, grid);
+      body.appendChild(toolsZone);
+    }
   }
-
-  const methodsBand = buildMethodsBand({ niveau, chapitre, onStartMethods });
-  if (methodsBand) body.appendChild(methodsBand);
-
-  const fcBand = buildFlashcardsBand({ niveau, chapitre, getFlashcardsMeta, onStartFlashcards });
-  if (fcBand) body.appendChild(fcBand);
-
-  const quizBand = buildQuizBand({ niveau, chapitre, getQuizMeta, onStartQuiz });
-  if (quizBand) body.appendChild(quizBand);
 
   bodyInner.appendChild(body);
   bodyCollapse.appendChild(bodyInner);
@@ -932,7 +976,7 @@ function buildDocumentRow({ niveau, chapitre, doc, onPreview }) {
   const typeLabel = document.createElement('span');
   typeLabel.className = 'doc-type-label';
   typeLabel.dataset.type = doc.type;
-  typeLabel.innerHTML = `<span class="doc-type-dot" aria-hidden="true"></span><span>${getTypeBadgeLabel(doc.type)}</span>`;
+  typeLabel.textContent = getTypeBadgeLabel(doc.type);
 
   mainLink.append(title, typeLabel);
   mainLink.addEventListener('click', (event) => {

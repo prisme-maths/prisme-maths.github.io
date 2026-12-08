@@ -127,13 +127,23 @@
           ],
           "methods": [
             {
-              "title": "Reporter une longueur au compas",
-              "url": "",
+              "title": "Connaître le vocabulaire du cercle (rayon et diamètre)",
+              "url": "https://www.youtube.com/watch?v=aWJmz1oM_O0",
               "source": "Yvan Monka"
             },
             {
-              "title": "Tracer un cercle connaissant son centre et son rayon",
-              "url": "",
+              "title": "Construire un cercle (rayon ou diamètre donné)",
+              "url": "https://www.youtube.com/watch?v=ua_7vnf0TF0",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Construire un cercle point par point (même distance)",
+              "url": "https://www.youtube.com/watch?v=tXX1vNK__gM",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Reconnaître des points sur un cercle ou dans un disque",
+              "url": "https://www.youtube.com/watch?v=DrPK1xHEJsU",
               "source": "Yvan Monka"
             }
           ],
@@ -214,6 +224,16 @@
           "quiz": "./data/quizzes/6eme-paralleles-perpendiculaires.json",
           "methods": [
             {
+              "title": "Utiliser les notations en géométrie",
+              "url": "https://www.youtube.com/watch?v=tNSF1F3AMHo",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Utiliser les symboles d'appartenance ∈ et ∉",
+              "url": "https://www.youtube.com/watch?v=s-KelQ875a8",
+              "source": "Yvan Monka"
+            },
+            {
               "title": "Construire deux droites perpendiculaires",
               "url": "https://www.youtube.com/watch?v=0J59aZmTwJA",
               "source": "Yvan Monka"
@@ -252,6 +272,12 @@
               "type": "exercice",
               "fichier": "./pdfs/6eme/ch04-paralleles-perpendiculaires/fiche-exercices-2.pdf",
               "taille": "217 Ko"
+            },
+            {
+              "titre": "Fiche d'exercices n° 3 — Programmes de construction",
+              "type": "exercice",
+              "fichier": "./pdfs/6eme/ch04-paralleles-perpendiculaires/fiche-exercices-3.pdf",
+              "taille": "191 Ko"
             }
           ]
         },
@@ -518,12 +544,22 @@
           "methods": [
             {
               "title": "Calculer une expression sans parenthèses (priorités)",
-              "url": "",
+              "url": "https://www.youtube.com/watch?v=TJH-fiwAt5s",
               "source": "Yvan Monka"
             },
             {
               "title": "Calculer une expression avec parenthèses",
-              "url": "",
+              "url": "https://www.youtube.com/watch?v=kNOR38ZuBRc",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Calculer une expression avec parenthèses doubles",
+              "url": "https://www.youtube.com/watch?v=fCDe27qL4Ko",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Effectuer des calculs avec priorités (niveau approfondi)",
+              "url": "https://www.youtube.com/watch?v=mLlLNM5D66M",
               "source": "Yvan Monka"
             }
           ],
@@ -571,18 +607,57 @@
           ],
           "methods": [
             {
-              "title": "Reconnaître des angles alternes-internes ou correspondants",
-              "url": "",
+              "group": "Angles alternes-internes et correspondants",
+              "title": "Reconnaître des angles alternes-internes",
+              "url": "https://www.youtube.com/watch?v=c8CuPY-KaNM",
               "source": "Yvan Monka"
             },
             {
-              "title": "Calculer un angle dans un triangle",
-              "url": "",
+              "group": "Angles alternes-internes et correspondants",
+              "title": "Reconnaître des angles correspondants",
+              "url": "https://www.youtube.com/watch?v=ErUq2wdA_PE",
               "source": "Yvan Monka"
             },
             {
-              "title": "Utiliser l'inégalité triangulaire",
-              "url": "",
+              "group": "Angles alternes-internes et correspondants",
+              "title": "Utiliser les angles alternes-internes (parallélisme)",
+              "url": "https://www.youtube.com/watch?v=v7XmtQhOP9I",
+              "source": "Yvan Monka"
+            },
+            {
+              "group": "Angles alternes-internes et correspondants",
+              "title": "Utiliser les angles correspondants (parallélisme)",
+              "url": "https://www.youtube.com/watch?v=FJVt0P83iCQ",
+              "source": "Yvan Monka"
+            },
+            {
+              "group": "Somme des angles d'un triangle",
+              "title": "Appliquer la règle des 180° dans un triangle",
+              "url": "https://www.youtube.com/watch?v=S1vCp-O7fbw",
+              "source": "Yvan Monka"
+            },
+            {
+              "group": "Somme des angles d'un triangle",
+              "title": "Calculer un angle et déterminer la nature d'un triangle",
+              "url": "https://www.youtube.com/watch?v=x0UA6kbiDcM",
+              "source": "Yvan Monka"
+            },
+            {
+              "group": "Inégalité triangulaire",
+              "title": "Appliquer l'inégalité triangulaire (triangle constructible)",
+              "url": "https://www.youtube.com/watch?v=JPinXSVQGWE",
+              "source": "Yvan Monka"
+            },
+            {
+              "group": "Inégalité triangulaire",
+              "title": "Appliquer l'inégalité triangulaire (triangle aplati)",
+              "url": "https://www.youtube.com/watch?v=3DD7kj53jI0",
+              "source": "Yvan Monka"
+            },
+            {
+              "group": "Inégalité triangulaire",
+              "title": "Appliquer l'inégalité triangulaire (triangle non constructible)",
+              "url": "https://www.youtube.com/watch?v=hwCjjX6R2XM",
               "source": "Yvan Monka"
             }
           ],
@@ -638,12 +713,27 @@
           ],
           "methods": [
             {
-              "title": "Trouver les diviseurs d'un nombre entier",
-              "url": "",
+              "title": "Trouver des fractions égales",
+              "url": "https://www.youtube.com/watch?v=I7orbsqxB9U",
               "source": "Yvan Monka"
             },
             {
-              "title": "Comparer et simplifier des fractions",
+              "title": "Comparer des fractions (1)",
+              "url": "https://www.youtube.com/watch?v=ZorNhzRGwq4",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Comparer des fractions (2)",
+              "url": "https://www.youtube.com/watch?v=MVnogrTAGy0",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Additionner et soustraire des fractions",
+              "url": "https://www.youtube.com/watch?v=8MRsdipPKz4",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Trouver les diviseurs d'un nombre entier",
               "url": "",
               "source": "Yvan Monka"
             }
@@ -900,12 +990,12 @@
           "methods": [
             {
               "title": "Calculer l'hypoténuse avec le théorème de Pythagore",
-              "url": "",
+              "url": "https://www.youtube.com/watch?v=M9sceJ8gzNc",
               "source": "Yvan Monka"
             },
             {
-              "title": "Calculer un côté de l'angle droit avec Pythagore",
-              "url": "",
+              "title": "Calculer un côté de l'angle droit avec le théorème de Pythagore",
+              "url": "https://www.youtube.com/watch?v=9CIh6GGVu_w",
               "source": "Yvan Monka"
             }
           ],
@@ -935,13 +1025,23 @@
           ],
           "methods": [
             {
-              "title": "Additionner et soustraire des nombres relatifs",
-              "url": "",
+              "title": "Additionner et soustraire deux nombres relatifs",
+              "url": "https://www.youtube.com/watch?v=9L4lz1NMPoY",
               "source": "Yvan Monka"
             },
             {
-              "title": "Multiplier et diviser des nombres relatifs",
-              "url": "",
+              "title": "Calculer un enchaînement d'additions et de soustractions",
+              "url": "https://www.youtube.com/watch?v=pZyqwDHcGwA",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Additionner et soustraire des nombres relatifs avec parenthèses",
+              "url": "https://www.youtube.com/watch?v=ZjrmsHRKajg",
+              "source": "Yvan Monka"
+            },
+            {
+              "title": "Appliquer la règle des signes (multiplication de relatifs)",
+              "url": "https://www.youtube.com/watch?v=q-vHvhiizqY",
               "source": "Yvan Monka"
             }
           ],
@@ -991,7 +1091,7 @@
             },
             {
               "title": "Décomposer un entier en produit de facteurs premiers",
-              "url": "",
+              "url": "https://www.youtube.com/watch?v=BlGaIqNz_pk",
               "source": "Yvan Monka"
             },
             {
@@ -1025,12 +1125,12 @@
           "methods": [
             {
               "title": "Démontrer qu'un triangle est rectangle (réciproque de Pythagore)",
-              "url": "",
+              "url": "https://www.youtube.com/watch?v=puXyHcU5Awg",
               "source": "Yvan Monka"
             },
             {
               "title": "Démontrer qu'un triangle n'est pas rectangle (contraposée)",
-              "url": "",
+              "url": "https://www.youtube.com/watch?v=8vexpFayTbI",
               "source": "Yvan Monka"
             },
             {
@@ -1064,9 +1164,18 @@
             "développer",
             "réduire",
             "factoriser",
-            "distributivité"
+            "distributivité",
+            "identité",
+            "programme de calcul"
           ],
-          "documents": []
+          "documents": [
+            {
+              "titre": "Leçon — Calcul littéral",
+              "type": "cours",
+              "fichier": "./pdfs/4eme/ch05-calcul-litteral/ch05-calcul-litteral.pdf",
+              "taille": "180 Ko"
+            }
+          ]
         },
         {
           "numero": "06",

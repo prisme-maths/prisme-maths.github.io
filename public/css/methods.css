@@ -1,16 +1,17 @@
 /* Module « Méthodes » — Accès chapitre & modale dédiée aux vidéos de méthode */
 
-/* --- Encart « Méthodes » dans la carte de chapitre (affiché uniquement si >= 1 URL renseignée) --- */
+/* --- Carte « Méthodes » dans la zone « S'entraîner & réviser » --- */
 .chapter-methods-band {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin-top: 12px;
-  padding: 12px 15px 13px;
+  margin-top: 0;
+  padding: 14px 15px;
   border-radius: 14px;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-card);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
   transition:
     border-color var(--duration-fast) var(--ease-out-expo),
     box-shadow var(--duration-fast) var(--ease-out-expo);
@@ -19,14 +20,8 @@
 @media (hover: hover) and (pointer: fine) {
   .chapter-methods-band:hover {
     border-color: var(--accent-border);
+    box-shadow: var(--shadow-card);
   }
-}
-
-.chapter-methods-band + .chapter-fc-band,
-.chapter-methods-band + .chapter-quiz-band,
-.chapter-fc-band + .chapter-methods-band,
-.chapter-quiz-band + .chapter-methods-band {
-  margin-top: 9px;
 }
 
 .chapter-methods-row {
@@ -34,6 +29,29 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  flex: 1;
+}
+
+@media (min-width: 768px) {
+  .chapter-methods-band.tool-card--half {
+    height: 100%;
+    padding: 15px 16px;
+  }
+
+  .chapter-methods-band.tool-card--half .chapter-methods-row {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .chapter-methods-band.tool-card--half .chapter-methods-info {
+    align-items: flex-start;
+  }
+
+  .chapter-methods-band.tool-card--half .methods-launch-btn {
+    width: 100%;
+  }
 }
 
 @media (max-width: 480px) {
@@ -118,6 +136,8 @@
   border: 1px solid var(--accent-border);
   border-radius: var(--radius-pill);
   background-color: var(--accent-soft);
+  background-color: color-mix(in srgb, var(--accent) 10%, #FFFFFF);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
   font-family: var(--font-sans);
   font-size: 0.82rem;
   font-weight: 600;
@@ -129,6 +149,7 @@
     background-color var(--duration-fast) var(--ease-out-expo),
     border-color var(--duration-fast) var(--ease-out-expo),
     color var(--duration-fast) var(--ease-out-expo),
+    box-shadow var(--duration-fast) var(--ease-out-expo),
     transform 130ms var(--ease-out-expo);
 }
 
@@ -144,6 +165,7 @@
     background-color: var(--accent);
     border-color: var(--accent);
     color: #FFFFFF;
+    box-shadow: 0 2px 6px -1px rgba(15, 23, 42, 0.16);
     transform: translateY(-1px);
   }
 
@@ -308,11 +330,42 @@
   animation: quizStepEnter 260ms var(--ease-out-expo) backwards;
 }
 
-.methods-section-head {
+.methods-section-head,
+.methods-group-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   padding-inline: 2px;
+}
+
+.methods-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.methods-group + .methods-group {
+  margin-top: 6px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.methods-group-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding-inline: 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+  flex-shrink: 0;
 }
 
 .methods-kicker-label {
@@ -466,14 +519,6 @@
   width: 14px;
   height: 14px;
   transition: transform 180ms var(--ease-spring);
-}
-
-.methods-footnote {
-  margin-top: 4px;
-  padding-inline: 2px;
-  font-size: 0.75rem;
-  line-height: 1.48;
-  color: var(--ink-muted);
 }
 
 .cmd-item-icon[data-kind='methods'][data-level='6eme'] {

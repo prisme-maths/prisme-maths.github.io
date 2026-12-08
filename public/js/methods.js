@@ -74,8 +74,9 @@ export function getValidMethods(chapitre) {
     if (!title || !url) return;
 
     const source = typeof entry?.source === 'string' ? entry.source.trim() : '';
+    const group = typeof entry?.group === 'string' ? entry.group.trim() : '';
     const platform = detectPlatformLabel(url);
-    valid.push({ title, url, source, platform });
+    valid.push({ title, url, source, group, platform });
   });
 
   return valid;
@@ -104,27 +105,17 @@ export function createMethodsModule() {
     titleEl.textContent = chapitre.titre;
     counterEl.textContent = `${items.length} ${items.length > 1 ? 'vidéos' : 'vidéo'}`;
 
-    const stage = document.createElement('div');
-    stage.className = 'methods-stage';
-
-    const head = document.createElement('div');
-    head.className = 'methods-section-head';
-    head.innerHTML = `<h4 class="methods-kicker-label">Vidéos de méthode</h4>`;
-    stage.appendChild(head);
-
-    const list = document.createElement('div');
-    list.className = 'methods-list';
-
-    items.forEach((item, idx) => {
+    const buildMethodCard = (item, idx) => {
       const numStr = String(idx + 1).padStart(2, '0');
       const metaParts = [];
       if (item.platform) {
-        metaParts.push(`Vidéo · ${item.platform}`);
-      } else {
-        metaParts.push('Vidéo externe');
+        metaParts.push(item.platform);
       }
       if (item.source) {
         metaParts.push(item.source);
+      }
+      if (metaParts.length === 0) {
+        metaParts.push('Lien externe');
       }
 
       const link = document.createElement('a');
@@ -155,16 +146,55 @@ export function createMethodsModule() {
         hapticTap();
       });
 
-      list.appendChild(link);
-    });
+      return link;
+    };
 
-    stage.appendChild(list);
+    const stage = document.createElement('div');
+    stage.className = 'methods-stage';
 
-    const note = document.createElement('p');
-    note.className = 'methods-footnote';
-    note.textContent =
-      "Ces liens ouvrent des vidéos pédagogiques externes dans un nouvel onglet. Aucune donnée n'est transmise avant le clic.";
-    stage.appendChild(note);
+    const hasGroups = items.some((it) => Boolean(it.group));
+
+    if (hasGroups) {
+      const grouped = new Map();
+      items.forEach((item) => {
+        const key = item.group || 'Autres méthodes';
+        if (!grouped.has(key)) grouped.set(key, []);
+        grouped.get(key).push(item);
+      });
+
+      grouped.forEach((groupItems, groupTitle) => {
+        const groupSection = document.createElement('section');
+        groupSection.className = 'methods-group';
+
+        const head = document.createElement('div');
+        head.className = 'methods-group-head';
+        head.innerHTML = `
+          <h4 class="methods-kicker-label">${escapeHtml(groupTitle)}</h4>
+          <span class="methods-group-count">${groupItems.length}</span>
+        `;
+
+        const list = document.createElement('div');
+        list.className = 'methods-list';
+        groupItems.forEach((item, idx) => {
+          list.appendChild(buildMethodCard(item, idx));
+        });
+
+        groupSection.append(head, list);
+        stage.appendChild(groupSection);
+      });
+    } else {
+      const head = document.createElement('div');
+      head.className = 'methods-section-head';
+      head.innerHTML = `<h4 class="methods-kicker-label">Vidéos de méthode</h4>`;
+      stage.appendChild(head);
+
+      const list = document.createElement('div');
+      list.className = 'methods-list';
+      items.forEach((item, idx) => {
+        list.appendChild(buildMethodCard(item, idx));
+      });
+      stage.appendChild(list);
+    }
 
     bodyEl.replaceChildren(stage);
     bodyEl.scrollTop = 0;

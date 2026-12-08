@@ -252,7 +252,8 @@ Chaque chapitre de `public/data/ressources.json` peut déclarer un tableau `"met
 ```json
 "methods": [
   {
-    "title": "Construire une perpendiculaire à l'équerre",
+    "group": "Angles alternes-internes et correspondants",
+    "title": "Reconnaître des angles alternes-internes",
     "url": "https://www.youtube.com/watch?v=...",
     "source": "Yvan Monka"
   },
@@ -263,6 +264,8 @@ Chaque chapitre de `public/data/ressources.json` peut déclarer un tableau `"met
   }
 ]
 ```
+
+- **Sous-sections optionnelles (`group`)** : lorsque les entrées d'un chapitre comportent un champ `"group"`, la modale **Méthodes** les regroupe automatiquement en sous-sections distinctes avec compteur et numérotation propre ; sans `"group"`, une liste simple est affichée.
 
 - **Règle d'affichage stricte (zéro entrée vide)** :
   - Tant qu'un chapitre ne comporte **aucune URL non vide valide** (`http://` ou `https://`) dans `methods`, l'entrée **Méthodes** n'apparaît pas du tout sur sa carte (ni dans la recherche `⌘K`).

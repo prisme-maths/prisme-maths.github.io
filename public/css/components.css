@@ -979,9 +979,57 @@
   min-height: 0;
 }
 
-/* Corps de la carte (hauteur naturelle, zéro vide blanc) */
+/* Corps de la carte (deux zones distinctes : Cours & exercices / S'entraîner & réviser) */
 .chapter-body {
-  padding: 8px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 14px 16px 18px;
+}
+
+.chapter-zone {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.chapter-zone--tools {
+  gap: 11px;
+}
+
+.chapter-zone--docs + .chapter-zone--tools {
+  padding-top: 16px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.chapter-zone-title {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  padding-inline: 2px;
+}
+
+/* Grille de cartes interactives (2 colonnes équilibrées sur ordinateur, 1 colonne sur mobile) */
+.chapter-tools-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 768px) {
+  .chapter-tools-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+    align-items: stretch;
+  }
+
+  .chapter-tools-grid > .tool-card--full {
+    grid-column: 1 / -1;
+  }
 }
 
 /* --- Classes mobile (< 768px) : pile de chapitres dépliables façon Apple Wallet (60/120fps iOS) --- */
@@ -1472,8 +1520,8 @@
 }
 
 .doc-icon[data-type='exercice'] {
-  background-color: #EEF2FF;
-  color: #3730A3;
+  background-color: #F3EEFF;
+  color: #5B21B6;
 }
 
 .doc-icon[data-type='corrige'] {
@@ -1490,7 +1538,8 @@
 .doc-row-link {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  align-items: flex-start;
+  gap: 5px;
   min-width: 0;
   flex: 1;
 }
@@ -1523,38 +1572,50 @@
 .doc-type-label {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--ink-muted);
-}
-
-.doc-type-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background-color: currentColor;
-  opacity: 0.7;
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.35;
+  white-space: nowrap;
+  color: var(--ink-secondary);
+  background-color: var(--bg-subtle);
 }
 
 .doc-type-label[data-type='cours'] {
+  background-color: var(--accent-soft);
+  background-color: color-mix(in srgb, var(--accent) 9%, #FFFFFF);
+  border-color: var(--accent-border);
   color: var(--accent-tint-text);
 }
 
 .doc-type-label[data-type='activite'] {
+  background-color: #FEF5E7;
+  border-color: #F3D9B1;
   color: #9A5B13;
 }
 
 .doc-type-label[data-type='exercice'] {
-  color: #4338CA;
+  background-color: #F3EEFF;
+  border-color: #DDD0FA;
+  color: #5B21B6;
 }
 
 .doc-type-label[data-type='corrige'] {
-  color: #15803D;
+  background-color: #ECFDF5;
+  border-color: #BBE5CD;
+  color: #166534;
 }
 
 .doc-type-label[data-type='evaluation'] {
-  color: #BE123C;
+  background-color: #FFF1F2;
+  border-color: #F6C8D1;
+  color: #9F1239;
 }
 
 /* Micro-actions alignées à droite sur la même ligne */
