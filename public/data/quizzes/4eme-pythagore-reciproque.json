@@ -3,33 +3,41 @@
   "niveau": "4eme",
   "chapitreNumero": "04",
   "chapitreTitre": "Réciproque du théorème de Pythagore",
-  "nombreQuestionsSerie": 10,
-  "competences": [
+  "nombreQuestionsSerie": 12,
+  "subthemes": [
     {
-      "id": "outil-logique",
-      "nom": "Choisir le bon outil (théorème, réciproque ou contraposée)",
-      "conseil": "Distingue bien les trois situations : calculer une longueur dans un triangle rectangle → théorème de Pythagore ; prouver qu'un triangle est rectangle → réciproque ; prouver qu'il n'est pas rectangle → contraposée."
+      "id": "choisir-outil",
+      "titre": "Choisir entre théorème, réciproque et contraposée",
+      "conseil": "Distingue bien les trois situations : calculer une longueur dans un triangle rectangle → théorème de Pythagore ; prouver qu'un triangle est rectangle → réciproque ; prouver qu'il n'est pas rectangle → contraposée.",
+      "videoUrl": "",
+      "videoLabel": ""
     },
     {
-      "id": "methode-mise-en-place",
-      "nom": "Repérer le plus grand côté et poser les calculs séparés",
-      "conseil": "Convertis toujours les longueurs dans la même unité, repère le plus grand côté (sans dire « hypoténuse » avant la preuve), identifie le sommet opposé et pose deux calculs séparés."
+      "id": "poser-calculs",
+      "titre": "Repérer le plus grand côté et poser les calculs séparés",
+      "conseil": "Convertis toujours les longueurs dans la même unité, repère le plus grand côté (sans dire « hypoténuse » avant la preuve), identifie le sommet opposé et pose deux calculs séparés.",
+      "videoUrl": "",
+      "videoLabel": ""
     },
     {
-      "id": "conclusion-redaction",
-      "nom": "Conclure rigoureusement et éviter les erreurs de rédaction",
-      "conseil": "N'écris jamais « = » avant d'avoir calculé, garde les valeurs exactes, cite la bonne propriété (réciproque si =, contraposée si ≠) et précise le sommet de l'angle droit."
+      "id": "conclure-rediger",
+      "titre": "Conclure rigoureusement et éviter les pièges",
+      "conseil": "N'écris jamais « = » avant d'avoir calculé, garde les valeurs exactes, cite la bonne propriété (réciproque si =, contraposée si ≠) et précise le sommet de l'angle droit.",
+      "videoUrl": "",
+      "videoLabel": ""
     },
     {
-      "id": "problemes-modelisation",
-      "nom": "Modéliser et interpréter une situation concrète",
-      "conseil": "Repère quel triangle modélise l'angle à vérifier (mur/tablette, diagonale d'un portail ou d'un losange, mât/sol, figures accolées) puis traduis la conclusion géométrique dans le contexte."
+      "id": "problemes-concrets",
+      "titre": "Résoudre un problème concret avec la réciproque",
+      "conseil": "Repère quel triangle modélise l'angle à vérifier (mur/tablette, diagonale d'un portail ou d'un losange, mât/sol, figures accolées) puis traduis la conclusion géométrique dans le contexte.",
+      "videoUrl": "",
+      "videoLabel": ""
     }
   ],
   "questions": [
     {
       "id": "pyth-01",
-      "competence": "outil-logique",
+      "subthemeId": "choisir-outil",
       "type": "qcm",
       "enonce": "Dans le triangle $KNR$ ci-dessous, l'angle droit en $N$ est donné et l'on cherche la longueur $KR$. Quel outil faut-il utiliser ?",
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle KNR rectangle en N avec KN = 9 cm et NR = 14 cm\"><polygon points=\"66.0,40.0 226.0,138.0 66.0,138.0\" fill=\"#FFFFFF\" stroke=\"none\"/><polyline points=\"66.0,126.0 78.0,126.0 78.0,138.0\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\"/><line x1=\"66.0\" y1=\"40.0\" x2=\"226.0\" y2=\"138.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"226.0\" y1=\"138.0\" x2=\"66.0\" y2=\"138.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"66.0\" y1=\"138.0\" x2=\"66.0\" y2=\"40.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"54.9\" y=\"31.7\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">K</text><text x=\"242.7\" y=\"147.3\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">R</text><text x=\"51.1\" y=\"151.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">N</text><text x=\"157.6\" y=\"74.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">?</text><text x=\"146.0\" y=\"159.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">14 cm</text><text x=\"39.0\" y=\"93.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">9 cm</text></svg>",
@@ -46,7 +54,7 @@
     },
     {
       "id": "pyth-02",
-      "competence": "outil-logique",
+      "subthemeId": "choisir-outil",
       "type": "qcm",
       "enonce": "On connaît les longueurs des trois côtés d'un triangle $DGN$ et on veut démontrer qu'il possède un angle droit. Quelle propriété va-t-on citer si l'égalité est vérifiée ?",
       "choix": [
@@ -61,7 +69,7 @@
     },
     {
       "id": "pyth-03",
-      "competence": "outil-logique",
+      "subthemeId": "choisir-outil",
       "type": "qcm",
       "enonce": "Dans un triangle $TVM$ dont le plus grand côté est $[TM]$, on a calculé séparément $TM^2$ et $TV^2 + VM^2$, et les deux nombres obtenus sont différents. Quelle propriété permet de conclure ?",
       "choix": [
@@ -76,7 +84,7 @@
     },
     {
       "id": "pyth-04",
-      "competence": "outil-logique",
+      "subthemeId": "choisir-outil",
       "type": "qcm",
       "enonce": "On observe le triangle $CVH$ ci-dessous ($11\\text{ cm}$, $14\\text{ cm}$, $19\\text{ cm}$). Quelle question correspond à une utilisation de la réciproque ou de la contraposée ?",
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle CVH de côtés 11 cm, 14 cm et 19 cm\"><polygon points=\"62.0,136.0 236.0,144.0 190.0,34.0\" fill=\"#FFFFFF\" stroke=\"none\"/><line x1=\"62.0\" y1=\"136.0\" x2=\"236.0\" y2=\"144.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"236.0\" y1=\"144.0\" x2=\"190.0\" y2=\"34.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"190.0\" y1=\"34.0\" x2=\"62.0\" y2=\"136.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"45.3\" y=\"145.4\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">C</text><text x=\"251.4\" y=\"156.3\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">V</text><text x=\"196.3\" y=\"23.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">H</text><text x=\"148.2\" y=\"161.4\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">19 cm</text><text x=\"237.2\" y=\"82.9\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">14 cm</text><text x=\"111.5\" y=\"70.8\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">11 cm</text></svg>",
@@ -92,7 +100,7 @@
     },
     {
       "id": "pyth-05",
-      "competence": "outil-logique",
+      "subthemeId": "choisir-outil",
       "type": "vrai-faux",
       "enonce": "Vrai ou Faux : La réciproque d'une proposition mathématique vraie est toujours vraie.",
       "reponse": false,
@@ -101,7 +109,7 @@
     },
     {
       "id": "pyth-06",
-      "competence": "outil-logique",
+      "subthemeId": "choisir-outil",
       "type": "qcm",
       "enonce": "Quelle est la réciproque de la proposition : « Si un nombre est un multiple de $4$, alors il est pair » ?",
       "choix": [
@@ -116,7 +124,7 @@
     },
     {
       "id": "pyth-07",
-      "competence": "outil-logique",
+      "subthemeId": "choisir-outil",
       "type": "qcm",
       "enonce": "Dans le triangle $DGL$ ci-dessous, on sait qu'il est rectangle en $G$ et l'on veut trouver la longueur $DG$. Quel outil utilise-t-on ?",
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle DGL rectangle en G avec GL = 11 cm et DL = 16 cm\"><polygon points=\"228.0,38.0 228.0,142.0 70.0,142.0\" fill=\"#FFFFFF\" stroke=\"none\"/><polyline points=\"228.0,130.0 216.0,130.0 216.0,142.0\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\"/><line x1=\"228.0\" y1=\"38.0\" x2=\"228.0\" y2=\"142.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"228.0\" y1=\"142.0\" x2=\"70.0\" y2=\"142.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"70.0\" y1=\"142.0\" x2=\"228.0\" y2=\"38.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"238.6\" y=\"29.4\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">D</text><text x=\"242.6\" y=\"155.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">G</text><text x=\"53.4\" y=\"151.7\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">L</text><text x=\"255.0\" y=\"94.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">?</text><text x=\"149.0\" y=\"163.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">11 cm</text><text x=\"136.6\" y=\"75.2\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">16 cm</text></svg>",
@@ -133,7 +141,7 @@
     },
     {
       "id": "pyth-08",
-      "competence": "outil-logique",
+      "subthemeId": "choisir-outil",
       "type": "vrai-faux",
       "enonce": "Vrai ou Faux : La réciproque du théorème de Pythagore permet de calculer la longueur d'un côté manquant dans un triangle.",
       "reponse": false,
@@ -142,7 +150,7 @@
     },
     {
       "id": "pyth-09",
-      "competence": "outil-logique",
+      "subthemeId": "choisir-outil",
       "type": "qcm",
       "enonce": "Associe correctement chaque situation à l'outil adapté :",
       "choix": [
@@ -157,7 +165,7 @@
     },
     {
       "id": "pyth-10",
-      "competence": "methode-mise-en-place",
+      "subthemeId": "poser-calculs",
       "type": "qcm",
       "enonce": "Dans le triangle $HMP$ ci-dessous ($11\\text{ cm}$, $13\\text{ cm}$, $18\\text{ cm}$), quel côté est le seul qui pourrait être l'hypoténuse ?",
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle HMP de côtés 11 cm, 13 cm et 18 cm\"><polygon points=\"60.0,136.0 234.0,146.0 186.0,36.0\" fill=\"#FFFFFF\" stroke=\"none\"/><line x1=\"60.0\" y1=\"136.0\" x2=\"234.0\" y2=\"146.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"234.0\" y1=\"146.0\" x2=\"186.0\" y2=\"36.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"186.0\" y1=\"36.0\" x2=\"60.0\" y2=\"136.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"43.2\" y=\"145.2\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">H</text><text x=\"249.4\" y=\"158.3\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">M</text><text x=\"192.1\" y=\"25.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">P</text><text x=\"146.0\" y=\"162.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">18 cm</text><text x=\"234.0\" y=\"84.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">13 cm</text><text x=\"108.6\" y=\"71.8\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">11 cm</text></svg>",
@@ -173,7 +181,7 @@
     },
     {
       "id": "pyth-11",
-      "competence": "methode-mise-en-place",
+      "subthemeId": "poser-calculs",
       "type": "qcm",
       "enonce": "Si le triangle $YRT$ ci-dessous ($14\\text{ cm}$, $17\\text{ cm}$, $23\\text{ cm}$) est rectangle, en quel sommet l'angle droit se situera-t-il forcément ?",
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle YRT de côtés 14 cm, 17 cm et 23 cm\"><polygon points=\"66.0,38.0 238.0,68.0 118.0,146.0\" fill=\"#FFFFFF\" stroke=\"none\"/><line x1=\"66.0\" y1=\"38.0\" x2=\"238.0\" y2=\"68.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"238.0\" y1=\"68.0\" x2=\"118.0\" y2=\"146.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"118.0\" y1=\"146.0\" x2=\"66.0\" y2=\"38.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"51.1\" y=\"33.8\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">Y</text><text x=\"255.3\" y=\"69.8\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">R</text><text x=\"112.0\" y=\"166.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">T</text><text x=\"155.2\" y=\"38.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">23 cm</text><text x=\"190.2\" y=\"129.8\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">17 cm</text><text x=\"68.6\" y=\"107.3\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">14 cm</text></svg>",
@@ -189,7 +197,7 @@
     },
     {
       "id": "pyth-12",
-      "competence": "methode-mise-en-place",
+      "subthemeId": "poser-calculs",
       "type": "qcm",
       "enonce": "Dans un triangle $WJL$ tel que $WJ = 8{,}4\\text{ cm}$, $JL = 14{,}5\\text{ cm}$ et $WL = 11{,}2\\text{ cm}$, quels deux calculs séparés faut-il poser ?",
       "choix": [
@@ -204,7 +212,7 @@
     },
     {
       "id": "pyth-13",
-      "competence": "methode-mise-en-place",
+      "subthemeId": "poser-calculs",
       "type": "vrai-faux",
       "enonce": "Vrai ou Faux : Avant d'avoir démontré qu'un triangle est rectangle, il est correct d'écrire « Dans le triangle $NRS$, l'hypoténuse est $[NS]$ ».",
       "reponse": false,
@@ -213,7 +221,7 @@
     },
     {
       "id": "pyth-14",
-      "competence": "methode-mise-en-place",
+      "subthemeId": "poser-calculs",
       "type": "qcm",
       "enonce": "Pour étudier la nature du triangle $ZAB$ ci-dessous ($13\\text{ cm}$, $16\\text{ cm}$, $21\\text{ cm}$), quel est le plus grand côté et quel est son sommet opposé ?",
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle ZAB de côtés 13 cm, 16 cm et 21 cm\"><polygon points=\"226.0,46.0 114.0,144.0 62.0,56.0\" fill=\"#FFFFFF\" stroke=\"none\"/><line x1=\"226.0\" y1=\"46.0\" x2=\"114.0\" y2=\"144.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"114.0\" y1=\"144.0\" x2=\"62.0\" y2=\"56.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"62.0\" y1=\"56.0\" x2=\"226.0\" y2=\"46.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"242.3\" y=\"44.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">Z</text><text x=\"108.6\" y=\"164.2\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">A</text><text x=\"45.5\" y=\"54.9\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">B</text><text x=\"185.5\" y=\"116.7\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">21 cm</text><text x=\"66.0\" y=\"117.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">13 cm</text><text x=\"142.9\" y=\"37.4\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">16 cm</text></svg>",
@@ -229,7 +237,7 @@
     },
     {
       "id": "pyth-15",
-      "competence": "methode-mise-en-place",
+      "subthemeId": "poser-calculs",
       "type": "qcm",
       "enonce": "Dans un triangle $CKV$, on donne $CK = 120\\text{ mm}$, $KV = 16\\text{ cm}$ et $CV = 0{,}2\\text{ m}$. Quelle est la toute première chose à faire ?",
       "choix": [
@@ -244,7 +252,7 @@
     },
     {
       "id": "pyth-16",
-      "competence": "methode-mise-en-place",
+      "subthemeId": "poser-calculs",
       "type": "qcm",
       "enonce": "Dans le triangle $LUP$ ci-dessous ($UP = 95\\text{ mm}$, $LP = 14\\text{ cm}$, $LU = 18\\text{ cm}$), quel est réellement le plus grand côté ?",
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle LUP de côtés 95 mm, 14 cm et 18 cm\"><polygon points=\"226.0,140.0 70.0,130.0 146.0,36.0\" fill=\"#FFFFFF\" stroke=\"none\"/><line x1=\"226.0\" y1=\"140.0\" x2=\"70.0\" y2=\"130.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"70.0\" y1=\"130.0\" x2=\"146.0\" y2=\"36.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"146.0\" y1=\"36.0\" x2=\"226.0\" y2=\"140.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"241.8\" y=\"151.7\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">L</text><text x=\"53.5\" y=\"140.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">U</text><text x=\"145.6\" y=\"24.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">P</text><text x=\"146.9\" y=\"156.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">18 cm</text><text x=\"88.7\" y=\"71.4\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">95 mm</text><text x=\"205.8\" y=\"76.8\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">14 cm</text></svg>",
@@ -260,7 +268,7 @@
     },
     {
       "id": "pyth-17",
-      "competence": "methode-mise-en-place",
+      "subthemeId": "poser-calculs",
       "type": "qcm",
       "enonce": "Dans quel ordre doit-on enchaîner les étapes pour vérifier si un triangle est rectangle ?",
       "choix": [
@@ -275,7 +283,7 @@
     },
     {
       "id": "pyth-18",
-      "competence": "methode-mise-en-place",
+      "subthemeId": "poser-calculs",
       "type": "vrai-faux",
       "enonce": "Vrai ou Faux : Dans un triangle $NRS$ dont le plus grand côté est $[NR]$, on peut isoler n'importe quel côté pour tester l'égalité de Pythagore.",
       "reponse": false,
@@ -284,7 +292,7 @@
     },
     {
       "id": "pyth-19",
-      "competence": "conclusion-redaction",
+      "subthemeId": "conclure-rediger",
       "type": "qcm",
       "enonce": "Pour le triangle $EFK$ ci-dessous ($7\\text{ cm}$, $24\\text{ cm}$, $25\\text{ cm}$), on a calculé séparément : $EK^2 = 625$ et $EF^2 + FK^2 = 625$. Quelle conclusion est parfaitement rédigée ?",
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle EFK de côtés 7 cm, 24 cm et 25 cm\"><polygon points=\"74.0,142.0 228.0,118.0 94.0,38.0\" fill=\"#FFFFFF\" stroke=\"none\"/><line x1=\"74.0\" y1=\"142.0\" x2=\"228.0\" y2=\"118.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"228.0\" y1=\"118.0\" x2=\"94.0\" y2=\"38.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"94.0\" y1=\"38.0\" x2=\"74.0\" y2=\"142.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"59.9\" y=\"156.3\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">E</text><text x=\"245.2\" y=\"125.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">K</text><text x=\"84.8\" y=\"28.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">F</text><text x=\"153.9\" y=\"152.3\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">25 cm</text><text x=\"172.3\" y=\"63.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">24 cm</text><text x=\"57.7\" y=\"88.9\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">7 cm</text></svg>",
@@ -300,7 +308,7 @@
     },
     {
       "id": "pyth-20",
-      "competence": "conclusion-redaction",
+      "subthemeId": "conclure-rediger",
       "type": "qcm",
       "enonce": "Dans un triangle $GHT$ de plus grand côté $[GT]$, on a calculé séparément $GT^2 = 324$ et $GH^2 + HT^2 = 313$. Quelle est la bonne conclusion ?",
       "choix": [
@@ -315,7 +323,7 @@
     },
     {
       "id": "pyth-21",
-      "competence": "conclusion-redaction",
+      "subthemeId": "conclure-rediger",
       "type": "qcm",
       "enonce": "Pour tester si un triangle $VKL$ de plus grand côté $[VL]$ est rectangle, Enzo commence sa copie par : « $VL^2 = VK^2 + KL^2$ ». Quelle erreur de méthode commet-il ?",
       "choix": [
@@ -330,7 +338,7 @@
     },
     {
       "id": "pyth-22",
-      "competence": "conclusion-redaction",
+      "subthemeId": "conclure-rediger",
       "type": "qcm",
       "enonce": "Dans un triangle $DGN$ dont le plus grand côté est $[DN]$, Léa obtient $DN^2 = 196$ et $DG^2 + GN^2 = 185$. Elle conclut : « D'après la réciproque du théorème de Pythagore, $DGN$ n'est pas rectangle. » Que doit-elle corriger ?",
       "choix": [
@@ -345,7 +353,7 @@
     },
     {
       "id": "pyth-23",
-      "competence": "conclusion-redaction",
+      "subthemeId": "conclure-rediger",
       "type": "qcm",
       "enonce": "Pour le triangle $ORS$ ci-dessous ($8\\text{ cm}$, $15\\text{ cm}$, $17\\text{ cm}$), on a vérifié $OS^2 = 289$ et $OR^2 + RS^2 = 289$. Un élève conclut : « D'après la réciproque, $ORS$ est rectangle en $O$. » Quelle est son erreur ?",
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle ORS de côtés 8 cm, 15 cm et 17 cm\"><polygon points=\"72.0,140.0 224.0,140.0 156.0,36.0\" fill=\"#FFFFFF\" stroke=\"none\"/><line x1=\"72.0\" y1=\"140.0\" x2=\"224.0\" y2=\"140.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"224.0\" y1=\"140.0\" x2=\"156.0\" y2=\"36.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"156.0\" y1=\"36.0\" x2=\"72.0\" y2=\"140.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"56.0\" y=\"151.2\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">O</text><text x=\"239.8\" y=\"151.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">S</text><text x=\"157.3\" y=\"24.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">R</text><text x=\"148.0\" y=\"161.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">17 cm</text><text x=\"211.2\" y=\"78.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">15 cm</text><text x=\"94.7\" y=\"76.4\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">8 cm</text></svg>",
@@ -361,7 +369,7 @@
     },
     {
       "id": "pyth-24",
-      "competence": "conclusion-redaction",
+      "subthemeId": "conclure-rediger",
       "type": "qcm",
       "enonce": "Pour vérifier un triangle $BXZ$ ($BX = 15$, $XZ = 8$, $BZ = 17$), Sami calcule : « D'une part $BX^2 = 225$ ; d'autre part $XZ^2 + BZ^2 = 353$ ; donc $BXZ$ n'est pas rectangle. » Pourquoi sa preuve est-elle fausse ?",
       "choix": [
@@ -376,7 +384,7 @@
     },
     {
       "id": "pyth-25",
-      "competence": "conclusion-redaction",
+      "subthemeId": "conclure-rediger",
       "type": "qcm",
       "enonce": "Dans un problème en deux étapes, on obtient la valeur exacte $JK^2 = 41$ (soit $JK \\approx 6{,}4\\text{ cm}$). Pour tester si un second triangle $JKL$ est rectangle, quelle erreur faut-il éviter ?",
       "choix": [
@@ -391,7 +399,7 @@
     },
     {
       "id": "pyth-26",
-      "competence": "conclusion-redaction",
+      "subthemeId": "conclure-rediger",
       "type": "qcm",
       "enonce": "Après avoir vérifié que $NP^2 = MN^2 + MP^2$, Sofia écrit : « D'après la réciproque du théorème de Pythagore, $MNP$ est rectangle. » Que manque-t-il pour que sa conclusion soit complète ?",
       "choix": [
@@ -406,7 +414,7 @@
     },
     {
       "id": "pyth-27",
-      "competence": "conclusion-redaction",
+      "subthemeId": "conclure-rediger",
       "type": "vrai-faux",
       "enonce": "Vrai ou Faux : Si un triangle a l'air d'avoir un angle droit sur le schéma de l'énoncé, cela suffit pour affirmer qu'il est rectangle.",
       "reponse": false,
@@ -415,7 +423,7 @@
     },
     {
       "id": "pyth-28",
-      "competence": "problemes-modelisation",
+      "subthemeId": "problemes-concrets",
       "type": "qcm",
       "enonce": "Nadia fixe une tablette de $45\\text{ cm}$ sur un mur vertical, avec une barre de maintien de $75\\text{ cm}$ fixée $60\\text{ cm}$ plus bas. Elle calcule séparément $75^2 = 5\\,625$ et $45^2 + 60^2 = 5\\,625$. Que peut-elle en déduire ?",
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 182\" role=\"img\" aria-label=\"Tablette fixée sur un mur vertical avec barre de maintien\"><rect x=\"232\" y=\"22\" width=\"24\" height=\"142\" fill=\"#F1F5F9\" stroke=\"#1E293B\" stroke-width=\"1.8\" rx=\"2\"/><line x1=\"232\" y1=\"42\" x2=\"256\" y2=\"30\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/><line x1=\"232\" y1=\"74\" x2=\"256\" y2=\"62\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/><line x1=\"232\" y1=\"106\" x2=\"256\" y2=\"94\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/><line x1=\"232\" y1=\"138\" x2=\"256\" y2=\"126\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/><rect x=\"78\" y=\"42\" width=\"154\" height=\"10\" fill=\"#FDF2F4\" stroke=\"#1E293B\" stroke-width=\"1.8\"/><line x1=\"78\" y1=\"52\" x2=\"232\" y2=\"144\" stroke=\"#8B182C\" stroke-width=\"2.3\" stroke-linecap=\"round\"/><line x1=\"78\" y1=\"52\" x2=\"78\" y2=\"144\" stroke=\"#64748B\" stroke-width=\"1.3\" stroke-dasharray=\"4 3\"/><line x1=\"78\" y1=\"144\" x2=\"232\" y2=\"144\" stroke=\"#64748B\" stroke-width=\"1.3\" stroke-dasharray=\"4 3\"/><text x=\"274\" y=\"96\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#64748B\" transform=\"rotate(90 274 96)\">Mur vertical</text><text x=\"155\" y=\"32\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#1E293B\">45 cm</text><text x=\"46\" y=\"102\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">60 cm</text><text x=\"136\" y=\"114\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#8B182C\">75 cm</text></svg>",
@@ -431,7 +439,7 @@
     },
     {
       "id": "pyth-29",
-      "competence": "problemes-modelisation",
+      "subthemeId": "problemes-concrets",
       "type": "qcm",
       "enonce": "Sur une seconde tablette ($36\\text{ cm}$, hauteur $48\\text{ cm}$, barre $62\\text{ cm}$), on trouve séparément $62^2 = 3\\,844$ et $36^2 + 48^2 = 3\\,600$. Que conclure ?",
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 182\" role=\"img\" aria-label=\"Tablette fixée sur un mur vertical avec barre de maintien\"><rect x=\"232\" y=\"22\" width=\"24\" height=\"142\" fill=\"#F1F5F9\" stroke=\"#1E293B\" stroke-width=\"1.8\" rx=\"2\"/><line x1=\"232\" y1=\"42\" x2=\"256\" y2=\"30\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/><line x1=\"232\" y1=\"74\" x2=\"256\" y2=\"62\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/><line x1=\"232\" y1=\"106\" x2=\"256\" y2=\"94\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/><line x1=\"232\" y1=\"138\" x2=\"256\" y2=\"126\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/><rect x=\"78\" y=\"42\" width=\"154\" height=\"10\" fill=\"#FDF2F4\" stroke=\"#1E293B\" stroke-width=\"1.8\"/><line x1=\"78\" y1=\"52\" x2=\"232\" y2=\"144\" stroke=\"#8B182C\" stroke-width=\"2.3\" stroke-linecap=\"round\"/><line x1=\"78\" y1=\"52\" x2=\"78\" y2=\"144\" stroke=\"#64748B\" stroke-width=\"1.3\" stroke-dasharray=\"4 3\"/><line x1=\"78\" y1=\"144\" x2=\"232\" y2=\"144\" stroke=\"#64748B\" stroke-width=\"1.3\" stroke-dasharray=\"4 3\"/><text x=\"274\" y=\"96\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#64748B\" transform=\"rotate(90 274 96)\">Mur vertical</text><text x=\"155\" y=\"32\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#1E293B\">36 cm</text><text x=\"46\" y=\"102\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">48 cm</text><text x=\"136\" y=\"114\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#8B182C\">62 cm</text></svg>",
@@ -447,7 +455,7 @@
     },
     {
       "id": "pyth-30",
-      "competence": "problemes-modelisation",
+      "subthemeId": "problemes-concrets",
       "type": "qcm",
       "enonce": "Le cerf-volant $FGHK$ ci-dessous est un losange ($4$ côtés de $35\\text{ cm}$) de diagonale $FH = 49\\text{ cm}$. On a trouvé $FH^2 = 2\\,401$ et $FG^2 + GH^2 = 2\\,450$. Est-ce un carré ?",
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 184\" role=\"img\" aria-label=\"Losange à quatre côtés égaux avec une diagonale\"><polygon points=\"150.0,26.0 242.0,92.0 150.0,158.0 58.0,92.0\" fill=\"#FFFFFF\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"150\" y1=\"26\" x2=\"150\" y2=\"158\" stroke=\"#8B182C\" stroke-width=\"2.1\" stroke-linecap=\"round\"/><line x1=\"196.9\" y1=\"53.5\" x2=\"191.1\" y2=\"61.6\" stroke=\"#1E293B\" stroke-width=\"1.5\"/><line x1=\"200.9\" y1=\"56.4\" x2=\"195.1\" y2=\"64.5\" stroke=\"#1E293B\" stroke-width=\"1.5\"/><line x1=\"200.9\" y1=\"127.6\" x2=\"195.1\" y2=\"119.5\" stroke=\"#1E293B\" stroke-width=\"1.5\"/><line x1=\"196.9\" y1=\"130.5\" x2=\"191.1\" y2=\"122.4\" stroke=\"#1E293B\" stroke-width=\"1.5\"/><line x1=\"103.1\" y1=\"130.5\" x2=\"108.9\" y2=\"122.4\" stroke=\"#1E293B\" stroke-width=\"1.5\"/><line x1=\"99.1\" y1=\"127.6\" x2=\"104.9\" y2=\"119.5\" stroke=\"#1E293B\" stroke-width=\"1.5\"/><line x1=\"99.1\" y1=\"56.4\" x2=\"104.9\" y2=\"64.5\" stroke=\"#1E293B\" stroke-width=\"1.5\"/><line x1=\"103.1\" y1=\"53.5\" x2=\"108.9\" y2=\"61.6\" stroke=\"#1E293B\" stroke-width=\"1.5\"/><text x=\"150\" y=\"17\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">F</text><text x=\"258\" y=\"97\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">G</text><text x=\"150\" y=\"174\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">H</text><text x=\"42\" y=\"97\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">K</text><text x=\"218\" y=\"142\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">35 cm</text><text x=\"176\" y=\"96\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#8B182C\">49 cm</text></svg>",
@@ -463,7 +471,7 @@
     },
     {
       "id": "pyth-31",
-      "competence": "problemes-modelisation",
+      "subthemeId": "problemes-concrets",
       "type": "qcm",
       "enonce": "Un menuisier assemble un portail $PQRS$ (côtés $120\\text{ cm}$ et $90\\text{ cm}$) avec une barre diagonale $[PR]$ de $150\\text{ cm}$. On obtient $PR^2 = 22\\,500$ et $PS^2 + SR^2 = 22\\,500$. En quel coin a-t-il prouvé un angle droit ?",
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 180\" role=\"img\" aria-label=\"Portail quadrilatère renforcé par une barre diagonale\"><polygon points=\"66.0,38.0 232.0,32.0 238.0,138.0 72.0,144.0\" fill=\"#FFFFFF\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"66\" y1=\"38\" x2=\"238\" y2=\"138\" stroke=\"#8B182C\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><text x=\"52\" y=\"36\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">P</text><text x=\"246\" y=\"30\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">Q</text><text x=\"252\" y=\"146\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">R</text><text x=\"56\" y=\"152\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">S</text><text x=\"155\" y=\"164\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">120 cm</text><text x=\"36\" y=\"96\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">90 cm</text><text x=\"166\" y=\"79\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#8B182C\" transform=\"rotate(30 166 79)\">150 cm</text></svg>",
@@ -479,7 +487,7 @@
     },
     {
       "id": "pyth-32",
-      "competence": "problemes-modelisation",
+      "subthemeId": "problemes-concrets",
       "type": "qcm",
       "enonce": "Sur cette structure en cascade ($HJK$ rectangle en $H$ avec $HJ = 8\\text{ cm}$, $HK = 6\\text{ cm}$ ; accolé à $JKL$ avec $KL = 11\\text{ cm}$, $JL = 15\\text{ cm}$), quelle démarche en deux étapes permet de savoir si $JKL$ est rectangle ?",
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 182\" role=\"img\" aria-label=\"Deux triangles accolés dont un est déjà rectangle\"><polygon points=\"232.0,142.0 66.0,142.0 232.0,76.0\" fill=\"#FFFFFF\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"232.0,76.0 168.0,28.0 66.0,142.0\" fill=\"#FDF2F4\" fill-opacity=\"0.55\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polyline points=\"232,129 219,129 219,142\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\"/><text x=\"248\" y=\"150\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">H</text><text x=\"50\" y=\"150\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">J</text><text x=\"248\" y=\"78\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">K</text><text x=\"168\" y=\"19\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">L</text><text x=\"148\" y=\"162\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">8 cm</text><text x=\"266\" y=\"114\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">6 cm</text><text x=\"214\" y=\"42\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#8B182C\">11 cm</text><text x=\"98\" y=\"72\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#8B182C\">15 cm</text></svg>",
@@ -496,7 +504,7 @@
     },
     {
       "id": "pyth-33",
-      "competence": "problemes-modelisation",
+      "subthemeId": "problemes-concrets",
       "type": "qcm",
       "enonce": "Un mât $[SB]$ de $4\\text{ m}$ est tenu par un câble $[SA]$ de $5{,}2\\text{ m}$ fixé sur un sol horizontal à $3\\text{ m}$ du pied $B$. On trouve $SA^2 = 27{,}04$ et $SB^2 + BA^2 = 25$. Le mât est-il parfaitement vertical ?",
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 180\" role=\"img\" aria-label=\"Mât SB maintenu au sol par un câble SA\"><line x1=\"40\" y1=\"146\" x2=\"256\" y2=\"146\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"88\" y1=\"146\" x2=\"88\" y2=\"34\" stroke=\"#1E293B\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"88\" y1=\"34\" x2=\"222\" y2=\"146\" stroke=\"#8B182C\" stroke-width=\"2.2\" stroke-dasharray=\"5 3\"/><text x=\"74\" y=\"34\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"13.5\" font-weight=\"700\" fill=\"#1E293B\">S</text><text x=\"86\" y=\"164\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"13.5\" font-weight=\"700\" fill=\"#1E293B\">B</text><text x=\"232\" y=\"162\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"13.5\" font-weight=\"700\" fill=\"#1E293B\">A</text><text x=\"56\" y=\"96\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">4 m</text><text x=\"156\" y=\"165\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">3 m</text><text x=\"174\" y=\"80\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#8B182C\" transform=\"rotate(39 174 80)\">5,2 m</text></svg>",
@@ -512,7 +520,7 @@
     },
     {
       "id": "pyth-34",
-      "competence": "problemes-modelisation",
+      "subthemeId": "problemes-concrets",
       "type": "qcm",
       "enonce": "Pour vérifier qu'un mur de jardin est bien d'équerre au coin $C$, un paysagiste marque un point $A$ sur un mur, un point $B$ sur l'autre mur, puis mesure la distance $AB$. Que doit-il vérifier par le calcul ?",
       "choix": [
@@ -527,7 +535,7 @@
     },
     {
       "id": "pyth-35",
-      "competence": "problemes-modelisation",
+      "subthemeId": "problemes-concrets",
       "type": "vrai-faux",
       "enonce": "Vrai ou Faux : Si un cadre photo quadrilatère a ses côtés opposés égaux et qu'on prouve grâce à la réciproque qu'un seul de ses coins est un angle droit, alors ce cadre est un rectangle.",
       "reponse": true,
@@ -536,7 +544,7 @@
     },
     {
       "id": "pyth-36",
-      "competence": "problemes-modelisation",
+      "subthemeId": "problemes-concrets",
       "type": "qcm",
       "enonce": "Un charpentier veut vérifier qu'un poteau vertical $[PQ]$ forme bien un angle droit avec une poutre $[QR]$. Il mesure aussi la diagonale $[PR]$ en mètres alors que $PQ$ et $QR$ sont en centimètres. Quel piège doit-il absolument éviter ?",
       "choix": [

@@ -200,3 +200,70 @@ pages:
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 ```
+
+---
+
+## 8. Structure des quiz interactifs (sous-thèmes, Bilan mélangé & capsules vidéo « Méthode »)
+
+Chaque chapitre doté d'un quiz dispose d'un **unique fichier JSON** dans `public/data/quizzes/<niveau>-<slug>.json`, référencé depuis `public/data/ressources.json` via le champ `"quiz"`.
+
+### Schéma JSON obligatoire pour tout nouveau chapitre
+
+```json
+{
+  "id": "6eme-paralleles-perpendiculaires",
+  "niveau": "6eme",
+  "chapitreNumero": "04",
+  "chapitreTitre": "Droites parallèles et perpendiculaires",
+  "nombreQuestionsSerie": 12,
+  "subthemes": [
+    {
+      "id": "notations-geometrie",
+      "titre": "Utiliser les notations de géométrie ([AB], (AB), ∈, ∉)",
+      "conseil": "Associe chaque objet à sa notation : segment [AB], droite (AB), demi-droite [AB)...",
+      "videoUrl": "",
+      "videoLabel": ""
+    },
+    {
+      "id": "construction-equerre",
+      "titre": "Construire une perpendiculaire à l'équerre",
+      "conseil": "",
+      "videoUrl": "https://www.youtube.com/watch?v=...",
+      "videoLabel": "Méthode"
+    }
+  ],
+  "questions": [
+    {
+      "id": "par-01",
+      "subthemeId": "notations-geometrie",
+      "type": "qcm",
+      "enonce": "Quelle est la notation exacte de l'objet géométrique représenté ci-dessous ?",
+      "choix": ["$[KR]$", "$(KR)$", "$[KR)$", "$(KR]$"],
+      "reponse": "$[KR]$",
+      "explication": "La ligne s'arrête aux deux extrémités $K$ et $R$ : c'est un segment $[KR]$.",
+      "calculatrice": false
+    }
+  ]
+}
+```
+
+### Règles pédagogiques & techniques
+
+1. **Sous-thèmes (`subthemes`)** :
+   - Découper chaque chapitre en **3 à 6 sous-thèmes** clairs pour un collégien, formulés comme des savoir-faire précis.
+   - Chaque question est obligatoirement rattachée à un sous-thème via `"subthemeId"`.
+   - Chaque sous-thème déclare systématiquement `"videoUrl": ""` et `"videoLabel": ""` (libellé optionnel ; valeur par défaut : `Méthode`).
+2. **Types de questions** :
+   - `"qcm"` (4 choix mélangés automatiquement), `"vrai-faux"` (`reponse` booléen), `"numerique"` (`reponse` entier strict).
+   - `"calculatrice": true | false` explicite sur chaque question.
+   - Rendu mathématique via KaTeX local (`$...$` / `$$...$$`) et figures SVG inline autonomes (`svg`, `svgLegende`).
+3. **Vue d'accueil du quiz & mode « Bilan mélangé »** :
+   - À l'ouverture du quiz d'un chapitre, l'élève accède directement à la liste des sous-thèmes (titre, nombre de questions, progression locale `localStorage`) ainsi qu'au mode **« Bilan mélangé »** qui pioche `nombreQuestionsSerie` questions (par défaut 12, ou moins si la banque est plus courte) équilibrées et sans remise parmi tous les sous-thèmes du chapitre.
+   - Clés `localStorage` : `prisme_quiz_tested_<id>`, `prisme_quiz_seen_<id>`, `prisme_quiz_total_<id>`, `prisme_quiz_subscores_<id>` (et `prisme_quiz_subseen_<id>_<subthemeId>` si un sous-thème dépasse 15 questions).
+4. **Capsules vidéo « Méthode » & conformité RGPD stricte** :
+   - **Zéro capsule vide** : tant que `videoUrl` est vide (`""`), absent ou invalide (hors `http://`/`https://`), rien n'est affiché.
+   - **Affichage automatique dès qu'une URL est renseignée** :
+     1. Sur la ligne du sous-thème dans la liste (`▶ Méthode ↗`), cliquable indépendamment du lancement du quiz.
+     2. Sous la correction en cas de mauvaise réponse (y compris dans le « Bilan mélangé », en remontant au `subthemeId` de la question ratée) : *« Besoin d'un rappel ? Voir la méthode en vidéo ↗ »*.
+   - **Savoir-faire « méthode seule »** : un sous-thème avec **0 question** et une `videoUrl` renseignée s'affiche comme une entrée vidéo seule (utile pour les constructions à l'équerre ou au compas). S'il a 0 question et aucune `videoUrl`, il reste masqué.
+   - **RGPD** : simples liens sortants `target="_blank" rel="noopener noreferrer"` uniquement — **strictement aucune `<iframe>`, aucun lecteur embarqué, aucune miniature YouTube**.

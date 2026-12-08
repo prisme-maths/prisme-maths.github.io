@@ -1,4 +1,4 @@
-/* Moteur générique « Se tester » — 100 % statique, pioche sans remise (localStorage) */
+/* Moteur générique « Quiz » — 100 % statique, sous-thèmes, Bilan mélangé & capsules méthode */
 
 import { hapticError, hapticSuccess, hapticTap } from './haptics.js?v=20261206-1';
 import { showToast } from './toast.js?v=20261206-1';
@@ -7,8 +7,12 @@ import { createQuizCalculator } from './calculator.js?v=20261206-1';
 
 const OPTION_KEYS = ['A', 'B', 'C', 'D'];
 const SEEN_STORAGE_PREFIX = 'prisme_quiz_seen_';
+const SUBSEEN_STORAGE_PREFIX = 'prisme_quiz_subseen_';
 const TESTED_STORAGE_PREFIX = 'prisme_quiz_tested_';
 const TOTAL_STORAGE_PREFIX = 'prisme_quiz_total_';
+const SUBSCORES_STORAGE_PREFIX = 'prisme_quiz_subscores_';
+const DEFAULT_MIXED_COUNT = 12;
+const MAX_SUBTHEME_DIRECT_COUNT = 15;
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 
 const ICONS = {
@@ -24,15 +28,41 @@ const ICONS = {
     </svg>
   `,
   arrowRight: `
-    <svg class="icon-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg class="icon-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M5 12h14"></path>
       <path d="m13 6 6 6-6 6"></path>
+    </svg>
+  `,
+  arrowLeft: `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M19 12H5"></path>
+      <path d="m12 19-7-7 7-7"></path>
     </svg>
   `,
   refresh: `
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
       <polyline points="21 3 21 9 15 9"></polyline>
+    </svg>
+  `,
+  shuffle: `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="16 3 21 3 21 8"></polyline>
+      <line x1="4" y1="20" x2="21" y2="3"></line>
+      <polyline points="21 16 21 21 16 21"></polyline>
+      <line x1="15" y1="15" x2="21" y2="21"></line>
+      <line x1="4" y1="4" x2="9" y2="9"></line>
+    </svg>
+  `,
+  play: `
+    <svg class="quiz-video-play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <polygon points="7 4.8 19.6 12 7 19.2"></polygon>
+    </svg>
+  `,
+  externalLink: `
+    <svg class="quiz-video-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M7 17 17 7"></path>
+      <path d="M8 7h9v9"></path>
     </svg>
   `,
   chevronDown: `
@@ -63,6 +93,24 @@ function escapeHtml(text) {
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#39;');
+}
+
+/**
+ * Valide une URL externe (uniquement http:// ou https://). Retourne '' sinon.
+ */
+function sanitizeExternalUrl(url) {
+  if (typeof url !== 'string') return '';
+  const trimmed = url.trim();
+  if (!trimmed) return '';
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.href;
+    }
+  } catch {
+    return '';
+  }
+  return '';
 }
 
 /**
@@ -111,13 +159,57 @@ function writeIdSet(storageKey, idSet) {
   }
 }
 
+function readSubthemeScores(quizId) {
+  try {
+    const raw = window.localStorage.getItem(`${SUBSCORES_STORAGE_PREFIX}${quizId}`);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+    const clean = {};
+    Object.entries(parsed).forEach(([key, val]) => {
+      if (
+        val &&
+        typeof val === 'object' &&
+        Number.isFinite(val.best) &&
+        Number.isFinite(val.total) &&
+        val.total > 0 &&
+        val.best >= 0
+      ) {
+        clean[key] = {
+          best: Math.min(Math.round(val.best), Math.round(val.total)),
+          total: Math.round(val.total),
+        };
+      }
+    });
+    return clean;
+  } catch {
+    return {};
+  }
+}
+
+function recordSubthemeScore(quizId, subthemeId, score, total) {
+  if (!quizId || !subthemeId || total <= 0) return;
+  try {
+    const scores = readSubthemeScores(quizId);
+    const prev = scores[subthemeId];
+    const prevRatio = prev && prev.total > 0 ? prev.best / prev.total : -1;
+    const nextRatio = score / total;
+    if (!prev || nextRatio > prevRatio || (nextRatio === prevRatio && total >= prev.total)) {
+      scores[subthemeId] = { best: score, total };
+      window.localStorage.setItem(`${SUBSCORES_STORAGE_PREFIX}${quizId}`, JSON.stringify(scores));
+    }
+  } catch {
+    // Ignore si stockage indisponible
+  }
+}
+
 function deriveQuizIdFromUrl(quizUrl) {
   const file = String(quizUrl || '').split('/').pop() || '';
   return file.replace(/\.json$/i, '');
 }
 
 /**
- * Lit de manière synchrone la progression stockée d'un quiz pour l'afficher sur le bouton « Se tester ».
+ * Lit de manière synchrone la progression stockée d'un quiz pour l'afficher sur la carte du chapitre.
  */
 export function getStoredQuizProgress(quizUrl) {
   const quizId = deriveQuizIdFromUrl(quizUrl);
@@ -146,94 +238,158 @@ function storeQuizTotal(quizData) {
 }
 
 /**
- * Normalise les questions d'un quiz en garantissant des identifiants uniques et stables.
+ * Normalise la structure d'un quiz (nouveau schéma `subthemes` + `subthemeId`,
+ * avec compatibilité ascendante pour l'ancien schéma `competences` + `competence`).
  */
-function normalizeQuizQuestions(quizData) {
-  const seenIds = new Set();
-  const questions = (quizData.questions || []).map((q, index) => {
-    let id = typeof q.id === 'string' && q.id.trim() ? q.id.trim() : `${quizData.id}-q${index + 1}`;
-    if (seenIds.has(id)) {
+function normalizeQuizData(raw) {
+  const quizId = typeof raw?.id === 'string' && raw.id.trim() ? raw.id.trim() : 'quiz';
+  const rawSubthemes = Array.isArray(raw?.subthemes)
+    ? raw.subthemes
+    : Array.isArray(raw?.competences)
+      ? raw.competences
+      : [];
+
+  const subthemes = [];
+  const subthemeIds = new Set();
+
+  rawSubthemes.forEach((st, idx) => {
+    const id = typeof st?.id === 'string' && st.id.trim() ? st.id.trim() : `st-${idx + 1}`;
+    if (subthemeIds.has(id)) return;
+    subthemeIds.add(id);
+    subthemes.push({
+      id,
+      titre: String(st?.titre || st?.nom || id).trim(),
+      conseil: String(st?.conseil || '').trim(),
+      videoUrl: sanitizeExternalUrl(st?.videoUrl),
+      videoLabel: typeof st?.videoLabel === 'string' ? st.videoLabel.trim() : '',
+    });
+  });
+
+  const seenQuestionIds = new Set();
+  const questions = (Array.isArray(raw?.questions) ? raw.questions : []).map((q, index) => {
+    let id = typeof q?.id === 'string' && q.id.trim() ? q.id.trim() : `${quizId}-q${index + 1}`;
+    if (seenQuestionIds.has(id)) {
       let suffix = 2;
-      while (seenIds.has(`${id}-${suffix}`)) suffix += 1;
+      while (seenQuestionIds.has(`${id}-${suffix}`)) suffix += 1;
       id = `${id}-${suffix}`;
     }
-    seenIds.add(id);
-    return { ...q, id };
+    seenQuestionIds.add(id);
+
+    const resolvedSubthemeId =
+      (typeof q?.subthemeId === 'string' && q.subthemeId.trim()) ||
+      (typeof q?.competence === 'string' && q.competence.trim()) ||
+      '';
+
+    if (resolvedSubthemeId && !subthemeIds.has(resolvedSubthemeId)) {
+      subthemeIds.add(resolvedSubthemeId);
+      subthemes.push({
+        id: resolvedSubthemeId,
+        titre: resolvedSubthemeId,
+        conseil: '',
+        videoUrl: '',
+        videoLabel: '',
+      });
+    }
+
+    return {
+      ...q,
+      id,
+      subthemeId: resolvedSubthemeId,
+    };
   });
-  return { ...quizData, questions };
+
+  return {
+    ...raw,
+    id: quizId,
+    subthemes,
+    questions,
+  };
+}
+
+function getSubthemeQuestions(quizData, subthemeId) {
+  return quizData.questions.filter((q) => q.subthemeId === subthemeId);
 }
 
 /**
- * Pioche `count` questions dans `pool` en équilibrant les compétences.
+ * Un sous-thème est affiché s'il possède au moins 1 question OU une URL vidéo valide.
+ * S'il a 0 question et aucune vidéo, il est masqué.
+ */
+function getVisibleSubthemes(quizData) {
+  return quizData.subthemes.filter((st) => {
+    const qCount = getSubthemeQuestions(quizData, st.id).length;
+    return qCount > 0 || Boolean(st.videoUrl);
+  });
+}
+
+/**
+ * Pioche `count` questions dans `pool` en équilibrant les sous-thèmes.
  */
 function pickBalancedFromPool(pool, count, existingCounts = new Map()) {
   if (count <= 0 || pool.length === 0) return [];
   if (pool.length <= count) return shuffle(pool);
 
-  const byComp = new Map();
+  const bySub = new Map();
   shuffle(pool).forEach((q) => {
-    if (!byComp.has(q.competence)) {
-      byComp.set(q.competence, []);
+    const key = q.subthemeId || '_default';
+    if (!bySub.has(key)) {
+      bySub.set(key, []);
     }
-    byComp.get(q.competence).push(q);
+    bySub.get(key).push(q);
   });
 
-  const compCounts = new Map(existingCounts);
-  byComp.forEach((_, compId) => {
-    if (!compCounts.has(compId)) compCounts.set(compId, 0);
+  const subCounts = new Map(existingCounts);
+  bySub.forEach((_, subId) => {
+    if (!subCounts.has(subId)) subCounts.set(subId, 0);
   });
 
   const picked = [];
 
   while (picked.length < count) {
-    const availableComps = [...byComp.entries()]
+    const available = [...bySub.entries()]
       .filter(([, list]) => list.length > 0)
-      .map(([compId]) => compId);
+      .map(([subId]) => subId);
 
-    if (availableComps.length === 0) break;
+    if (available.length === 0) break;
 
     let minCount = Infinity;
-    availableComps.forEach((compId) => {
-      const c = compCounts.get(compId) ?? 0;
+    available.forEach((subId) => {
+      const c = subCounts.get(subId) ?? 0;
       if (c < minCount) minCount = c;
     });
 
     const leastRepresented = shuffle(
-      availableComps.filter((compId) => (compCounts.get(compId) ?? 0) === minCount)
+      available.filter((subId) => (subCounts.get(subId) ?? 0) === minCount)
     );
 
-    const chosenComp = leastRepresented[0];
-    const nextQ = byComp.get(chosenComp).pop();
+    const chosenSub = leastRepresented[0];
+    const nextQ = bySub.get(chosenSub).pop();
     picked.push(nextQ);
-    compCounts.set(chosenComp, (compCounts.get(chosenComp) ?? 0) + 1);
+    subCounts.set(chosenSub, (subCounts.get(chosenSub) ?? 0) + 1);
   }
 
   return picked;
 }
 
 /**
- * Pioche strictement sans remise persistée dans localStorage :
- * - Une question n'est consommée dans le cycle qu'au moment où l'élève y répond réellement
- *   (fermer la modale en cours de série ne brûle jamais les questions non encore vues).
- * - Tant que toutes les questions du quiz n'ont pas été répondues au moins une fois,
+ * Pioche strictement sans remise pour le mode « Bilan mélangé », persistée dans localStorage :
+ * - Une question n'est consommée dans le cycle qu'au moment où l'élève y répond réellement.
+ * - Tant que toutes les questions du chapitre n'ont pas été répondues au moins une fois,
  *   on pioche exclusivement parmi les questions jamais répondues.
- * - S'il reste moins de K questions non répondues dans le cycle, elles sont toutes posées
- *   EN PREMIER dans la série ; les emplacements restants ouvrent ensuite le cycle suivant
- *   sans doublon dans la série.
+ * - S'il reste moins de K questions non répondues dans le cycle, elles sont posées en premier ;
+ *   les emplacements restants ouvrent ensuite le cycle suivant sans doublon.
  */
-function drawWithoutReplacement(quizData) {
+function drawMixedWithoutReplacement(quizData) {
   const validIds = new Set(quizData.questions.map((q) => q.id));
   const seenKey = `${SEEN_STORAGE_PREFIX}${quizData.id}`;
   const testedKey = `${TESTED_STORAGE_PREFIX}${quizData.id}`;
   const targetCount = Math.min(
-    quizData.nombreQuestionsSerie || 10,
+    quizData.nombreQuestionsSerie || DEFAULT_MIXED_COUNT,
     quizData.questions.length
   );
 
   const testedIds = readIdSet(testedKey, validIds);
   let seenIds = readIdSet(seenKey, validIds);
 
-  // Premier tour complet : garantit que toutes les questions jamais répondues passent d'abord
   if (testedIds.size < validIds.size) {
     seenIds = new Set(testedIds);
     writeIdSet(seenKey, seenIds);
@@ -251,7 +407,6 @@ function drawWithoutReplacement(quizData) {
     orderedSelected = shuffle(pickBalancedFromPool(unseen, targetCount));
   } else {
     cycleReset = seenIds.size > 0;
-    // Toutes les questions restantes du cycle actuel passent en premier
     const remainingFirst = shuffle(unseen);
     const remainingIds = new Set(remainingFirst.map((q) => q.id));
 
@@ -261,7 +416,8 @@ function drawWithoutReplacement(quizData) {
     if (needed > 0) {
       const existingCounts = new Map();
       remainingFirst.forEach((q) => {
-        existingCounts.set(q.competence, (existingCounts.get(q.competence) ?? 0) + 1);
+        const key = q.subthemeId || '_default';
+        existingCounts.set(key, (existingCounts.get(key) ?? 0) + 1);
       });
 
       const refillPool = quizData.questions.filter((q) => !remainingIds.has(q.id));
@@ -271,17 +427,58 @@ function drawWithoutReplacement(quizData) {
     orderedSelected = [...remainingFirst, ...nextCycleExtras];
   }
 
-  const questions = orderedSelected.map((q) => {
-    if (q.type === 'qcm') {
-      return { ...q, choixMelanges: shuffle(q.choix) };
-    }
-    return { ...q };
-  });
+  const questions = orderedSelected.map((q) =>
+    q.type === 'qcm' ? { ...q, choixMelanges: shuffle(q.choix) } : { ...q }
+  );
 
   return { questions, cycleReset };
 }
 
-function recordTestedQuestion(quizData, questionId) {
+/**
+ * Pioche les questions d'un sous-thème donné :
+ * - Si le sous-thème compte jusqu'à 15 questions, toutes sont proposées (en ordre aléatoire).
+ * - S'il en compte davantage, pioche sans remise dédiée au sous-thème.
+ */
+function drawSubthemeQuestions(quizData, subtheme) {
+  const pool = getSubthemeQuestions(quizData, subtheme.id);
+  if (pool.length === 0) return { questions: [], cycleReset: false };
+
+  let orderedSelected = [];
+  let cycleReset = false;
+
+  if (pool.length <= MAX_SUBTHEME_DIRECT_COUNT) {
+    orderedSelected = shuffle(pool);
+  } else {
+    const validIds = new Set(pool.map((q) => q.id));
+    const seenKey = `${SUBSEEN_STORAGE_PREFIX}${quizData.id}_${subtheme.id}`;
+    const targetCount = Math.min(quizData.nombreQuestionsSerie || DEFAULT_MIXED_COUNT, pool.length);
+    let seenIds = readIdSet(seenKey, validIds);
+    if (seenIds.size >= validIds.size) {
+      seenIds = new Set();
+      writeIdSet(seenKey, seenIds);
+    }
+
+    const unseen = pool.filter((q) => !seenIds.has(q.id));
+    if (unseen.length >= targetCount) {
+      orderedSelected = shuffle(unseen).slice(0, targetCount);
+    } else {
+      cycleReset = seenIds.size > 0;
+      const remainingFirst = shuffle(unseen);
+      const remainingIds = new Set(remainingFirst.map((q) => q.id));
+      const needed = targetCount - remainingFirst.length;
+      const extras = shuffle(pool.filter((q) => !remainingIds.has(q.id))).slice(0, needed);
+      orderedSelected = [...remainingFirst, ...extras];
+    }
+  }
+
+  const questions = orderedSelected.map((q) =>
+    q.type === 'qcm' ? { ...q, choixMelanges: shuffle(q.choix) } : { ...q }
+  );
+
+  return { questions, cycleReset };
+}
+
+function recordTestedQuestion(quizData, questionId, { mode = 'mixed', subthemeId = null } = {}) {
   const validIds = new Set(quizData.questions.map((q) => q.id));
   if (!validIds.has(questionId)) return getTestedCount(quizData);
 
@@ -291,24 +488,40 @@ function recordTestedQuestion(quizData, questionId) {
   testedIds.add(questionId);
   writeIdSet(testedKey, testedIds);
 
-  const seenKey = `${SEEN_STORAGE_PREFIX}${quizData.id}`;
-  const seenIds = wasFirstFullCycle ? new Set(testedIds) : readIdSet(seenKey, validIds);
-  seenIds.add(questionId);
-
-  // Dès que tout le cycle a été effectivement répondu, on repart sur un cycle neuf
-  if (seenIds.size >= validIds.size) {
-    writeIdSet(seenKey, new Set());
-  } else {
-    writeIdSet(seenKey, seenIds);
+  if (mode === 'mixed') {
+    const seenKey = `${SEEN_STORAGE_PREFIX}${quizData.id}`;
+    const seenIds = wasFirstFullCycle ? new Set(testedIds) : readIdSet(seenKey, validIds);
+    seenIds.add(questionId);
+    if (seenIds.size >= validIds.size) {
+      writeIdSet(seenKey, new Set());
+    } else {
+      writeIdSet(seenKey, seenIds);
+    }
+  } else if (subthemeId) {
+    const subPool = getSubthemeQuestions(quizData, subthemeId);
+    if (subPool.length > MAX_SUBTHEME_DIRECT_COUNT) {
+      const subValidIds = new Set(subPool.map((q) => q.id));
+      const subSeenKey = `${SUBSEEN_STORAGE_PREFIX}${quizData.id}_${subthemeId}`;
+      const subSeenIds = readIdSet(subSeenKey, subValidIds);
+      subSeenIds.add(questionId);
+      if (subSeenIds.size >= subValidIds.size) {
+        writeIdSet(subSeenKey, new Set());
+      } else {
+        writeIdSet(subSeenKey, subSeenIds);
+      }
+    }
   }
 
   return testedIds.size;
 }
 
-function getTestedCount(quizData) {
+function getTestedIdSet(quizData) {
   const validIds = new Set(quizData.questions.map((q) => q.id));
-  const testedKey = `${TESTED_STORAGE_PREFIX}${quizData.id}`;
-  return readIdSet(testedKey, validIds).size;
+  return readIdSet(`${TESTED_STORAGE_PREFIX}${quizData.id}`, validIds);
+}
+
+function getTestedCount(quizData) {
+  return getTestedIdSet(quizData).size;
 }
 
 function formatAnswerDisplay(question, value) {
@@ -340,9 +553,31 @@ function animateScoreNumber(el, targetScore) {
   window.requestAnimationFrame(tick);
 }
 
+function buildMethodCapsuleHtml(subtheme, { extraClass = '' } = {}) {
+  const href = sanitizeExternalUrl(subtheme?.videoUrl);
+  if (!href) return '';
+  const label = subtheme.videoLabel || 'Méthode';
+  const ariaLabel = `${label} — ${subtheme.titre} (ouvre une vidéo externe dans un nouvel onglet)`;
+  const classes = extraClass ? `quiz-method-capsule ${extraClass}` : 'quiz-method-capsule';
+  return `
+    <a
+      class="${classes}"
+      href="${escapeHtml(href)}"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="${escapeHtml(ariaLabel)}"
+    >
+      ${ICONS.play}
+      <span>${escapeHtml(label)}</span>
+      ${ICONS.externalLink}
+    </a>
+  `;
+}
+
 export function createQuizModule({ onProgressChange } = {}) {
   const overlay = document.getElementById('quiz-overlay');
   const dialog = document.getElementById('quiz-dialog');
+  const backBtn = document.getElementById('quiz-back');
   const kickerEl = document.getElementById('quiz-kicker');
   const titleEl = document.getElementById('quiz-title');
   const counterEl = document.getElementById('quiz-counter');
@@ -355,7 +590,9 @@ export function createQuizModule({ onProgressChange } = {}) {
   let isOpen = false;
   let openRequestId = 0;
   let lastTriggerEl = null;
+  let currentContext = null; // { niveau, chapitre }
   let currentQuiz = null;
+  let view = 'hub'; // 'hub' | 'question' | 'summary'
   let session = null;
   let activeCalcTrigger = null;
 
@@ -396,6 +633,11 @@ export function createQuizModule({ onProgressChange } = {}) {
     progressFillEl.style.transform = `scaleX(${clamped})`;
   }
 
+  function setBackVisible(visible) {
+    if (!backBtn) return;
+    backBtn.hidden = !visible;
+  }
+
   async function loadQuizData(url) {
     if (cache.has(url)) {
       return cache.get(url);
@@ -405,7 +647,7 @@ export function createQuizModule({ onProgressChange } = {}) {
       throw new Error(`HTTP ${response.status}`);
     }
     const raw = await response.json();
-    const data = normalizeQuizQuestions(raw);
+    const data = normalizeQuizData(raw);
     storeQuizTotal(data);
     // Nettoie d'éventuels anciens identifiants si la banque a été modifiée
     const validIds = new Set(data.questions.map((q) => q.id));
@@ -418,15 +660,26 @@ export function createQuizModule({ onProgressChange } = {}) {
     return data;
   }
 
-  function startNewSeries({ notify = false } = {}) {
-    if (!currentQuiz) return;
+  function prefetchQuiz(url) {
+    if (!url || cache.has(url)) return;
+    loadQuizData(url).catch(() => {
+      // Préchargement silencieux
+    });
+  }
 
-    const { questions, cycleReset } = drawWithoutReplacement(currentQuiz);
-    const compMap = new Map(currentQuiz.competences.map((c) => [c.id, c]));
+  function startSubthemeSeries(subtheme, { notify = false } = {}) {
+    if (!currentQuiz || !subtheme) return;
+    const { questions, cycleReset } = drawSubthemeQuestions(currentQuiz, subtheme);
+    if (questions.length === 0) return;
 
+    const subthemeMap = new Map(currentQuiz.subthemes.map((st) => [st.id, st]));
+
+    view = 'question';
     session = {
+      mode: 'subtheme',
+      subtheme,
       questions,
-      compMap,
+      subthemeMap,
       index: 0,
       selectedValue: null,
       validated: false,
@@ -444,11 +697,225 @@ export function createQuizModule({ onProgressChange } = {}) {
     }
   }
 
+  function startMixedSeries({ notify = false } = {}) {
+    if (!currentQuiz || currentQuiz.questions.length === 0) return;
+
+    const { questions, cycleReset } = drawMixedWithoutReplacement(currentQuiz);
+    const subthemeMap = new Map(currentQuiz.subthemes.map((st) => [st.id, st]));
+
+    view = 'question';
+    session = {
+      mode: 'mixed',
+      subtheme: null,
+      questions,
+      subthemeMap,
+      index: 0,
+      selectedValue: null,
+      validated: false,
+      results: [],
+    };
+
+    renderQuestion({ slideForward: false });
+
+    if (notify) {
+      showToast(
+        cycleReset
+          ? `Nouveau cycle · ${questions.length} questions mélangées`
+          : `Nouveau bilan de ${questions.length} questions prêt`
+      );
+    }
+  }
+
+  function renderHub() {
+    if (!currentQuiz || !currentContext) return;
+
+    calculator.close();
+    calculator.reset();
+    activeCalcTrigger = null;
+    session = null;
+    view = 'hub';
+
+    const { niveau, chapitre } = currentContext;
+    const visibleSubthemes = getVisibleSubthemes(currentQuiz);
+
+    // Repli sécurité si un fichier ne déclare aucun sous-thème exploitable
+    if (visibleSubthemes.length === 0 && currentQuiz.questions.length > 0) {
+      startMixedSeries();
+      return;
+    }
+
+    const totalQuestions = currentQuiz.questions.length;
+    const testedIds = getTestedIdSet(currentQuiz);
+    const testedCount = testedIds.size;
+    const subScores = readSubthemeScores(currentQuiz.id);
+
+    setBackVisible(false);
+    kickerEl.textContent = `${niveau.label} · CH. ${chapitre.numero} · Quiz`;
+    titleEl.textContent = chapitre.titre;
+    counterEl.textContent =
+      testedCount > 0
+        ? `${testedCount} / ${totalQuestions} testées`
+        : `${totalQuestions} ${totalQuestions > 1 ? 'questions' : 'question'}`;
+    setProgressRatio(totalQuestions > 0 ? testedCount / totalQuestions : 0);
+
+    const hub = document.createElement('div');
+    hub.className = 'quiz-hub quiz-stage';
+
+    // 1. Liste des sous-thèmes (savoir-faire)
+    if (visibleSubthemes.length > 0) {
+      const section = document.createElement('section');
+      section.className = 'quiz-hub-section';
+
+      const sectionHead = document.createElement('div');
+      sectionHead.className = 'quiz-hub-section-head';
+      sectionHead.innerHTML = `<h4 class="quiz-hub-kicker">S'entraîner par savoir-faire</h4>`;
+      section.appendChild(sectionHead);
+
+      const list = document.createElement('div');
+      list.className = 'quiz-subthemes-list';
+
+      visibleSubthemes.forEach((st, idx) => {
+        const stQuestions = getSubthemeQuestions(currentQuiz, st.id);
+        const qCount = stQuestions.length;
+        const hasVideo = Boolean(st.videoUrl);
+        const indexStr = String(idx + 1).padStart(2, '0');
+        const capsuleHtml = buildMethodCapsuleHtml(st, {
+          extraClass: qCount === 0 ? 'quiz-method-capsule--solo' : '',
+        });
+
+        const item = document.createElement('div');
+
+        if (qCount > 0) {
+          const stTested = stQuestions.filter((q) => testedIds.has(q.id)).length;
+          const isComplete = stTested >= qCount;
+          const ratio = stTested / qCount;
+          const bestEntry = subScores[st.id];
+
+          item.className = `quiz-subtheme-card${isComplete ? ' is-done' : ''}${hasVideo ? ' has-video' : ''}`;
+
+          const metaParts = [`<span>${qCount} ${qCount > 1 ? 'questions' : 'question'}</span>`];
+          if (stTested > 0) {
+            metaParts.push(
+              `<span class="quiz-subtheme-dot" aria-hidden="true">·</span><span class="quiz-subtheme-progress-label${isComplete ? ' is-done' : ''}">${stTested} / ${qCount} testées</span>`
+            );
+          }
+          if (bestEntry && bestEntry.total > 0) {
+            metaParts.push(
+              `<span class="quiz-subtheme-dot" aria-hidden="true">·</span><span class="quiz-subtheme-score">Meilleur : ${bestEntry.best}/${bestEntry.total}</span>`
+            );
+          }
+
+          const progressHtml =
+            stTested > 0
+              ? `
+                <span class="quiz-subtheme-bar" aria-hidden="true">
+                  <span class="quiz-subtheme-bar-fill${isComplete ? ' is-done' : ''}" style="--ratio: ${ratio}"></span>
+                </span>
+              `
+              : '';
+
+          const launchBtn = document.createElement('button');
+          launchBtn.type = 'button';
+          launchBtn.className = 'quiz-subtheme-launch';
+          launchBtn.innerHTML = `
+            <span class="quiz-subtheme-index${isComplete ? ' is-done' : ''}" aria-hidden="true">${
+              isComplete ? ICONS.check : indexStr
+            }</span>
+            <span class="quiz-subtheme-copy">
+              <span class="quiz-subtheme-title">${escapeHtml(st.titre)}</span>
+              <span class="quiz-subtheme-meta">${metaParts.join('')}</span>
+              ${progressHtml}
+            </span>
+          `;
+          launchBtn.addEventListener('click', () => {
+            hapticTap();
+            startSubthemeSeries(st);
+          });
+
+          item.appendChild(launchBtn);
+
+          if (hasVideo) {
+            const capsuleWrap = document.createElement('div');
+            capsuleWrap.className = 'quiz-subtheme-capsule-slot';
+            capsuleWrap.innerHTML = capsuleHtml;
+            item.appendChild(capsuleWrap);
+          }
+
+          const arrow = document.createElement('span');
+          arrow.className = 'quiz-subtheme-arrow';
+          arrow.setAttribute('aria-hidden', 'true');
+          arrow.innerHTML = ICONS.arrowRight;
+          item.appendChild(arrow);
+        } else {
+          // Sous-thème « méthode seule » (0 question + URL vidéo renseignée)
+          item.className = 'quiz-subtheme-card quiz-subtheme-card--method-only';
+          item.innerHTML = `
+            <div class="quiz-subtheme-static">
+              <span class="quiz-subtheme-index quiz-subtheme-index--method" aria-hidden="true">${indexStr}</span>
+              <div class="quiz-subtheme-copy">
+                <span class="quiz-subtheme-title">${escapeHtml(st.titre)}</span>
+                <span class="quiz-subtheme-meta">Méthode en vidéo</span>
+              </div>
+            </div>
+            <div class="quiz-subtheme-capsule-slot">${capsuleHtml}</div>
+          `;
+        }
+
+        list.appendChild(item);
+      });
+
+      section.appendChild(list);
+      hub.appendChild(section);
+    }
+
+    // 2. Mode « Bilan mélangé »
+    if (totalQuestions > 0) {
+      const mixedCount = Math.min(
+        currentQuiz.nombreQuestionsSerie || DEFAULT_MIXED_COUNT,
+        totalQuestions
+      );
+      const mixedCard = document.createElement('section');
+      mixedCard.className = 'quiz-mixed-card';
+      mixedCard.setAttribute('aria-label', 'Bilan mélangé du chapitre');
+
+      const mixedInfo = document.createElement('div');
+      mixedInfo.className = 'quiz-mixed-info';
+      mixedInfo.innerHTML = `
+        <span class="quiz-mixed-icon" aria-hidden="true">${ICONS.shuffle}</span>
+        <div class="quiz-mixed-copy">
+          <div class="quiz-mixed-heading">
+            <h4 class="quiz-mixed-title">Bilan mélangé</h4>
+            <span class="quiz-mixed-badge">${mixedCount} questions</span>
+          </div>
+          <p class="quiz-mixed-desc">Questions aléatoires sur tous les savoir-faire du chapitre, en conditions de contrôle.</p>
+        </div>
+      `;
+
+      const mixedBtn = document.createElement('button');
+      mixedBtn.type = 'button';
+      mixedBtn.className = 'quiz-btn quiz-btn--primary quiz-mixed-btn';
+      mixedBtn.id = 'quiz-mixed-launch';
+      mixedBtn.innerHTML = `<span>Lancer</span>${ICONS.arrowRight}`;
+      mixedBtn.addEventListener('click', () => {
+        hapticTap();
+        startMixedSeries();
+      });
+
+      mixedCard.append(mixedInfo, mixedBtn);
+      hub.appendChild(mixedCard);
+    }
+
+    bodyEl.replaceChildren(hub);
+    bodyEl.scrollTop = 0;
+  }
+
   async function open({ niveau, chapitre, triggerEl }) {
     const reqId = ++openRequestId;
     lastTriggerEl = triggerEl || null;
+    currentContext = { niveau, chapitre };
 
-    kickerEl.textContent = `${niveau.label} · CH. ${chapitre.numero} · Se tester`;
+    setBackVisible(false);
+    kickerEl.textContent = `${niveau.label} · CH. ${chapitre.numero} · Quiz`;
     titleEl.textContent = chapitre.titre;
     counterEl.textContent = '';
     setProgressRatio(0);
@@ -464,12 +931,7 @@ export function createQuizModule({ onProgressChange } = {}) {
       window.requestAnimationFrame(() => {
         if (!isOpen || reqId !== openRequestId) return;
         overlay.classList.add('is-open');
-        const numericInput = bodyEl.querySelector('#quiz-numeric-input');
-        if (numericInput) {
-          numericInput.focus({ preventScroll: true });
-        } else {
-          closeBtn.focus({ preventScroll: true });
-        }
+        closeBtn.focus({ preventScroll: true });
       });
     };
 
@@ -478,7 +940,7 @@ export function createQuizModule({ onProgressChange } = {}) {
     if (!cache.has(chapitre.quiz)) {
       slowTimer = window.setTimeout(() => {
         if (!isOpen || reqId !== openRequestId || overlay.classList.contains('is-open')) return;
-        bodyEl.innerHTML = `<div class="quiz-card"><p class="empty-desc" style="margin:0">Chargement de la série…</p></div>`;
+        bodyEl.innerHTML = `<div class="quiz-card"><p class="empty-desc" style="margin:0">Chargement du quiz…</p></div>`;
         revealOverlay();
       }, 140);
     }
@@ -487,7 +949,7 @@ export function createQuizModule({ onProgressChange } = {}) {
       currentQuiz = await loadQuizData(chapitre.quiz);
       if (slowTimer) window.clearTimeout(slowTimer);
       if (!isOpen || reqId !== openRequestId) return;
-      startNewSeries();
+      renderHub();
       revealOverlay();
     } catch (error) {
       if (slowTimer) window.clearTimeout(slowTimer);
@@ -512,6 +974,9 @@ export function createQuizModule({ onProgressChange } = {}) {
     calculator.close();
     calculator.reset();
     activeCalcTrigger = null;
+    session = null;
+    view = 'hub';
+    setBackVisible(false);
     document.body.classList.remove('drawer-open');
     overlay.classList.remove('is-open');
     overlay.setAttribute('aria-hidden', 'true');
@@ -537,7 +1002,11 @@ export function createQuizModule({ onProgressChange } = {}) {
       const parsed = Number.parseInt(cleaned, 10);
       return { valid: true, isCorrect: parsed === question.reponse, parsed };
     }
-    return { valid: rawValue !== null && rawValue !== undefined, isCorrect: rawValue === question.reponse, parsed: rawValue };
+    return {
+      valid: rawValue !== null && rawValue !== undefined,
+      isCorrect: rawValue === question.reponse,
+      parsed: rawValue,
+    };
   }
 
   function renderQuestion({ slideForward = true } = {}) {
@@ -556,7 +1025,21 @@ export function createQuizModule({ onProgressChange } = {}) {
 
     const total = session.questions.length;
     const stepNum = session.index + 1;
-    const comp = session.compMap.get(q.competence);
+    const subtheme = session.subthemeMap.get(q.subthemeId);
+
+    const hasHub = getVisibleSubthemes(currentQuiz).length > 0;
+    setBackVisible(hasHub);
+
+    if (currentContext) {
+      const { niveau, chapitre } = currentContext;
+      if (session.mode === 'subtheme' && session.subtheme) {
+        kickerEl.textContent = `${niveau.label} · CH. ${chapitre.numero} · Savoir-faire`;
+        titleEl.textContent = session.subtheme.titre;
+      } else {
+        kickerEl.textContent = `${niveau.label} · CH. ${chapitre.numero} · Bilan mélangé`;
+        titleEl.textContent = chapitre.titre;
+      }
+    }
 
     counterEl.textContent = `Question ${stepNum} / ${total}`;
     setProgressRatio((session.index + (session.validated ? 1 : 0)) / total);
@@ -568,17 +1051,19 @@ export function createQuizModule({ onProgressChange } = {}) {
     card.className = 'quiz-card';
     card.dataset.questionId = q.id;
 
-    // Badge compétence
-    const compPill = document.createElement('div');
-    compPill.className = 'quiz-competence-pill';
-    compPill.textContent = comp ? comp.nom : q.competence;
+    // Badge savoir-faire
+    if (subtheme) {
+      const compPill = document.createElement('div');
+      compPill.className = 'quiz-competence-pill';
+      compPill.textContent = subtheme.titre;
+      card.appendChild(compPill);
+    }
 
     // Énoncé
     const prompt = document.createElement('p');
     prompt.className = 'quiz-prompt';
     prompt.innerHTML = formatMathHtml(q.enonce);
-
-    card.append(compPill, prompt);
+    card.appendChild(prompt);
 
     // Figure géométrique SVG optionnelle
     if (q.svg) {
@@ -764,7 +1249,10 @@ export function createQuizModule({ onProgressChange } = {}) {
       given: parsed,
       isCorrect,
     });
-    recordTestedQuestion(currentQuiz, q.id);
+    recordTestedQuestion(currentQuiz, q.id, {
+      mode: session.mode,
+      subthemeId: session.subtheme?.id || q.subthemeId,
+    });
     if (typeof onProgressChange === 'function') {
       onProgressChange();
     }
@@ -809,6 +1297,26 @@ export function createQuizModule({ onProgressChange } = {}) {
       }
     }
 
+    // Lien vidéo contextuel discret uniquement en cas de mauvaise réponse ET si le sous-thème a une videoUrl
+    const subtheme = session.subthemeMap.get(q.subthemeId);
+    const videoHref = !isCorrect ? sanitizeExternalUrl(subtheme?.videoUrl) : '';
+    const videoPromptHtml = videoHref
+      ? `
+        <div class="quiz-feedback-video">
+          <a
+            class="quiz-feedback-video-link"
+            href="${escapeHtml(videoHref)}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ${ICONS.play}
+            <span>Besoin d'un rappel ? Voir la méthode en vidéo</span>
+            ${ICONS.externalLink}
+          </a>
+        </div>
+      `
+      : '';
+
     // Affichage immédiat du corrigé
     const fb = document.createElement('div');
     fb.className = `quiz-feedback ${isCorrect ? 'quiz-feedback--correct' : 'quiz-feedback--wrong'}`;
@@ -826,6 +1334,7 @@ export function createQuizModule({ onProgressChange } = {}) {
           : `<p class="quiz-feedback-answer"><strong>Bonne réponse :</strong> ${expectedDisplay}</p>`
       }
       <p class="quiz-feedback-text">${formatMathHtml(q.explication)}</p>
+      ${videoPromptHtml}
     `;
     feedbackSlot.replaceChildren(fb);
 
@@ -861,32 +1370,50 @@ export function createQuizModule({ onProgressChange } = {}) {
     calculator.close();
     calculator.reset();
     activeCalcTrigger = null;
+    view = 'summary';
+
     const total = session.questions.length;
     const score = session.results.filter((r) => r.isCorrect).length;
     const scoreRatio = total > 0 ? score / total : 0;
     const mistakes = session.results.filter((r) => !r.isCorrect);
-    const bankSize = currentQuiz.questions.length;
-    const testedCount = getTestedCount(currentQuiz);
+    const isSubthemeMode = session.mode === 'subtheme' && Boolean(session.subtheme);
 
+    if (isSubthemeMode) {
+      recordSubthemeScore(currentQuiz.id, session.subtheme.id, score, total);
+    }
+
+    const bankSize = isSubthemeMode
+      ? getSubthemeQuestions(currentQuiz, session.subtheme.id).length
+      : currentQuiz.questions.length;
+    const testedCount = isSubthemeMode
+      ? getSubthemeQuestions(currentQuiz, session.subtheme.id).filter((q) =>
+          getTestedIdSet(currentQuiz).has(q.id)
+        ).length
+      : getTestedCount(currentQuiz);
+
+    const hasHub = getVisibleSubthemes(currentQuiz).length > 0;
+    setBackVisible(hasHub);
     counterEl.textContent = 'Bilan';
     setProgressRatio(1);
 
-    const statsByComp = currentQuiz.competences
-      .map((comp) => {
-        const items = session.results.filter((r) => r.question.competence === comp.id);
+    const statsBySub = currentQuiz.subthemes
+      .map((st) => {
+        const items = session.results.filter((r) => r.question.subthemeId === st.id);
         const ok = items.filter((r) => r.isCorrect).length;
-        return { comp, ok, total: items.length };
+        return { subtheme: st, ok, total: items.length };
       })
       .filter((entry) => entry.total > 0);
 
-    const toReview = statsByComp.filter((entry) => entry.ok < entry.total);
+    const toReview = statsBySub.filter((entry) => entry.ok < entry.total);
 
     let verdict =
-      'Les notions essentielles demandent encore de l’entraînement : reprends les conseils ci-dessous puis relance une série.';
+      "Les notions essentielles demandent encore de l'entraînement : reprends les conseils ci-dessous puis relance une série.";
     if (score === total) {
-      verdict = 'Maîtrise complète sur cette série — toutes les compétences du chapitre sont validées.';
+      verdict = isSubthemeMode
+        ? 'Maîtrise complète sur ce savoir-faire — tu peux passer au thème suivant ou tenter le bilan mélangé.'
+        : 'Maîtrise complète sur ce bilan — tous les savoir-faire évalués sont validés.';
     } else if (score >= Math.ceil(total * 0.8)) {
-      verdict = 'Très solide. Un rapide point sur les quelques erreurs suffira à consolider le chapitre.';
+      verdict = 'Très solide. Un rapide point sur les quelques erreurs suffira à consolider la méthode.';
     } else if (score >= Math.ceil(total * 0.5)) {
       verdict = 'De bonnes bases. Consolide les points à retravailler ci-dessous avant une nouvelle série.';
     }
@@ -900,7 +1427,9 @@ export function createQuizModule({ onProgressChange } = {}) {
     scoreCard.innerHTML = `
       <div class="summary-score-top">
         <div class="summary-score-main">
-          <span class="summary-score-label">Résultat de la série</span>
+          <span class="summary-score-label">${
+            isSubthemeMode ? 'Résultat du savoir-faire' : 'Résultat du bilan mélangé'
+          }</span>
           <div class="summary-score-value"><span id="summary-score-num">${score}</span><span class="summary-score-total"> / ${total}</span></div>
           <span class="summary-bank-progress">${testedCount} / ${bankSize} questions différentes testées</span>
         </div>
@@ -912,40 +1441,42 @@ export function createQuizModule({ onProgressChange } = {}) {
     `;
     wrap.appendChild(scoreCard);
 
-    // 2. Détail visuel par compétence
-    const compSection = document.createElement('section');
-    compSection.className = 'summary-section';
-    compSection.innerHTML = `<h4 class="summary-section-title">Détail par compétence</h4>`;
+    // 2. Détail visuel par savoir-faire (particulièrement utile en Bilan mélangé)
+    if (statsBySub.length > 1) {
+      const compSection = document.createElement('section');
+      compSection.className = 'summary-section';
+      compSection.innerHTML = `<h4 class="summary-section-title">Détail par savoir-faire</h4>`;
 
-    const compList = document.createElement('div');
-    compList.className = 'competence-breakdown';
+      const compList = document.createElement('div');
+      compList.className = 'competence-breakdown';
 
-    statsByComp.forEach(({ comp, ok, total: compTotal }, idx) => {
-      const isPerfect = ok === compTotal;
-      const ratio = compTotal > 0 ? ok / compTotal : 0;
+      statsBySub.forEach(({ subtheme, ok, total: subTotal }, idx) => {
+        const isPerfect = ok === subTotal;
+        const ratio = subTotal > 0 ? ok / subTotal : 0;
 
-      const row = document.createElement('div');
-      row.className = 'comp-row';
-      row.innerHTML = `
-        <div class="comp-row-head">
-          <span class="comp-name">${escapeHtml(comp.nom)}</span>
-          <span class="comp-score ${isPerfect ? 'is-perfect' : 'is-needs-work'}">${ok} / ${compTotal}</span>
-        </div>
-        <div class="comp-bar-track" aria-hidden="true">
-          <div class="comp-bar-fill ${isPerfect ? 'is-perfect' : ''}" style="--ratio: ${ratio}; --bar-index: ${idx}"></div>
-        </div>
-      `;
-      compList.appendChild(row);
-    });
+        const row = document.createElement('div');
+        row.className = 'comp-row';
+        row.innerHTML = `
+          <div class="comp-row-head">
+            <span class="comp-name">${escapeHtml(subtheme.titre)}</span>
+            <span class="comp-score ${isPerfect ? 'is-perfect' : 'is-needs-work'}">${ok} / ${subTotal}</span>
+          </div>
+          <div class="comp-bar-track" aria-hidden="true">
+            <div class="comp-bar-fill ${isPerfect ? 'is-perfect' : ''}" style="--ratio: ${ratio}; --bar-index: ${idx}"></div>
+          </div>
+        `;
+        compList.appendChild(row);
+      });
 
-    compSection.appendChild(compList);
-    wrap.appendChild(compSection);
+      compSection.appendChild(compList);
+      wrap.appendChild(compSection);
+    }
 
     // 3. Points à retravailler
     const adviceSection = document.createElement('section');
     adviceSection.className = 'summary-section';
     adviceSection.innerHTML = `<h4 class="summary-section-title">${
-      toReview.length > 0 ? 'Points à retravailler' : 'Bilan des compétences'
+      toReview.length > 0 ? 'Points à retravailler' : 'Bilan des savoir-faire'
     }</h4>`;
 
     if (toReview.length === 0) {
@@ -953,19 +1484,23 @@ export function createQuizModule({ onProgressChange } = {}) {
       perfect.className = 'perfect-banner';
       perfect.innerHTML = `
         ${ICONS.check}
-        <span>Aucune erreur sur cette série : chaque compétence évaluée est maîtrisée. Tu peux lancer une nouvelle série pour confirmer sur d'autres questions.</span>
+        <span>Aucune erreur sur cette série : chaque savoir-faire évalué est maîtrisé.</span>
       `;
       adviceSection.appendChild(perfect);
     } else {
       const adviceList = document.createElement('div');
       adviceList.className = 'advice-list';
 
-      toReview.forEach(({ comp, ok, total: compTotal }) => {
+      toReview.forEach(({ subtheme, ok, total: subTotal }) => {
         const item = document.createElement('div');
         item.className = 'advice-item';
+        const capsuleHtml = buildMethodCapsuleHtml(subtheme, { extraClass: 'quiz-method-capsule--inline' });
         item.innerHTML = `
-          <p class="advice-item-title">${escapeHtml(comp.nom)} (${ok} / ${compTotal})</p>
-          <p class="advice-item-text">${formatMathHtml(comp.conseil)}</p>
+          <div class="advice-item-head">
+            <p class="advice-item-title">${escapeHtml(subtheme.titre)} (${ok} / ${subTotal})</p>
+            ${capsuleHtml}
+          </div>
+          ${subtheme.conseil ? `<p class="advice-item-text">${formatMathHtml(subtheme.conseil)}</p>` : ''}
         `;
         adviceList.appendChild(item);
       });
@@ -990,17 +1525,36 @@ export function createQuizModule({ onProgressChange } = {}) {
       list.className = 'mistakes-list';
 
       mistakes.forEach(({ question, given }) => {
-        const comp = session.compMap.get(question.competence);
+        const subtheme = session.subthemeMap.get(question.subthemeId);
+        const videoHref = sanitizeExternalUrl(subtheme?.videoUrl);
         const card = document.createElement('article');
         card.className = 'mistake-card';
         card.innerHTML = `
-          <p class="mistake-comp">${escapeHtml(comp ? comp.nom : question.competence)}</p>
+          <p class="mistake-comp">${escapeHtml(subtheme ? subtheme.titre : question.subthemeId)}</p>
           <p class="mistake-prompt">${formatMathHtml(question.enonce)}</p>
           <div class="mistake-answers">
             <span class="mistake-given">Ta réponse : ${formatMathHtml(formatAnswerDisplay(question, given))}</span>
             <span class="mistake-expected">Bonne réponse : ${formatMathHtml(formatAnswerDisplay(question, question.reponse))}</span>
           </div>
           <p class="mistake-expl">${formatMathHtml(question.explication)}</p>
+          ${
+            videoHref
+              ? `
+                <div class="quiz-feedback-video quiz-feedback-video--mistake">
+                  <a
+                    class="quiz-feedback-video-link"
+                    href="${escapeHtml(videoHref)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    ${ICONS.play}
+                    <span>Voir la méthode en vidéo</span>
+                    ${ICONS.externalLink}
+                  </a>
+                </div>
+              `
+              : ''
+          }
         `;
         list.appendChild(card);
       });
@@ -1016,19 +1570,39 @@ export function createQuizModule({ onProgressChange } = {}) {
     const retryBtn = document.createElement('button');
     retryBtn.type = 'button';
     retryBtn.className = 'quiz-btn quiz-btn--primary';
-    retryBtn.innerHTML = `
-      ${ICONS.refresh}
-      <span>Refaire une série (${total} nouvelles questions)</span>
-    `;
-    retryBtn.addEventListener('click', () => startNewSeries({ notify: true }));
+    retryBtn.innerHTML = isSubthemeMode
+      ? `${ICONS.refresh}<span>Recommencer ce savoir-faire</span>`
+      : `${ICONS.refresh}<span>Nouveau bilan mélangé (${total} questions)</span>`;
+    retryBtn.addEventListener('click', () => {
+      hapticTap();
+      if (isSubthemeMode) {
+        startSubthemeSeries(session.subtheme, { notify: true });
+      } else {
+        startMixedSeries({ notify: true });
+      }
+    });
 
-    const doneBtn = document.createElement('button');
-    doneBtn.type = 'button';
-    doneBtn.className = 'quiz-btn quiz-btn--secondary';
-    doneBtn.textContent = 'Retour aux cours';
-    doneBtn.addEventListener('click', close);
+    actions.appendChild(retryBtn);
 
-    actions.append(retryBtn, doneBtn);
+    if (hasHub) {
+      const hubBtn = document.createElement('button');
+      hubBtn.type = 'button';
+      hubBtn.className = 'quiz-btn quiz-btn--secondary';
+      hubBtn.innerHTML = `${ICONS.arrowLeft}<span>Tous les sous-thèmes</span>`;
+      hubBtn.addEventListener('click', () => {
+        hapticTap();
+        renderHub();
+      });
+      actions.appendChild(hubBtn);
+    } else {
+      const doneBtn = document.createElement('button');
+      doneBtn.type = 'button';
+      doneBtn.className = 'quiz-btn quiz-btn--secondary';
+      doneBtn.textContent = 'Retour aux cours';
+      doneBtn.addEventListener('click', close);
+      actions.appendChild(doneBtn);
+    }
+
     wrap.appendChild(actions);
 
     bodyEl.replaceChildren(wrap);
@@ -1049,6 +1623,14 @@ export function createQuizModule({ onProgressChange } = {}) {
     retryBtn.focus({ preventScroll: true });
   }
 
+  if (backBtn) {
+    backBtn.addEventListener('click', () => {
+      if (!isOpen || view === 'hub') return;
+      hapticTap();
+      renderHub();
+    });
+  }
+
   closeBtn.addEventListener('click', close);
   overlay.addEventListener('click', (event) => {
     if (event.target === overlay) {
@@ -1057,10 +1639,10 @@ export function createQuizModule({ onProgressChange } = {}) {
   });
 
   dialog.addEventListener('keydown', (event) => {
-    if (!isOpen || !session || calculator.isOpen()) return;
+    if (!isOpen || !session || view !== 'question' || calculator.isOpen()) return;
     if (event.key === 'Enter' && session.validated) {
       const nextBtn = bodyEl.querySelector('#quiz-next-btn');
-      if (nextBtn && document.activeElement !== closeBtn) {
+      if (nextBtn && document.activeElement !== closeBtn && document.activeElement !== backBtn) {
         event.preventDefault();
         nextBtn.click();
       }
@@ -1070,6 +1652,7 @@ export function createQuizModule({ onProgressChange } = {}) {
   return {
     open,
     close,
+    prefetchQuiz,
     isOpen: () => isOpen,
   };
 }

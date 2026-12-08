@@ -11,11 +11,11 @@ import {
   updateLevelTabsState,
   updateSplitDesktopDetail,
   updateTypeFiltersState,
-} from './render.js?v=20261206-1';
-import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261206-1';
-import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261206-2';
+} from './render.js?v=20261207-1';
+import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261207-1';
+import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261207-1';
 import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261206-2';
-import { createCommandPalette } from './search.js?v=20261206-1';
+import { createCommandPalette } from './search.js?v=20261207-1';
 import { hapticTap } from './haptics.js?v=20261206-1';
 import { showToast } from './toast.js?v=20261206-1';
 
@@ -533,13 +533,17 @@ function refreshQuizProgressUI() {
     const url = band.dataset.quizUrl;
     if (!url) return;
     const meta = getStoredQuizProgress(url);
-    if (!meta || meta.tested <= 0) return;
+    if (!meta) return;
 
     const badgeEl = band.querySelector('.chapter-quiz-badge');
     if (badgeEl) {
-      badgeEl.textContent = meta.total ? `${meta.tested} / ${meta.total}` : `${meta.tested} testées`;
+      if (meta.tested > 0) {
+        badgeEl.textContent = meta.total ? `${meta.tested} / ${meta.total}` : `${meta.tested} testées`;
+      } else if (meta.total > 0) {
+        badgeEl.textContent = `${meta.total} questions`;
+      }
     }
-    if (meta.total > 0) {
+    if (meta.tested > 0 && meta.total > 0) {
       const ratio = Math.min(1, meta.tested / meta.total);
       let barFill = band.querySelector('.chapter-quiz-progress-fill');
       if (!barFill) {
@@ -1155,11 +1159,14 @@ async function init() {
     renderHomeContent({ animateEnter: true });
   }
 
-  // Précharge discrètement les tailles des paquets de flashcards
+  // Précharge discrètement les tailles des paquets de flashcards et des banques de quiz
   state.niveaux.forEach((niveau) => {
     niveau.chapitres.forEach((ch) => {
       if (ch.flashcards) {
         flashcards.prefetchDeck(ch.flashcards);
+      }
+      if (ch.quiz) {
+        quiz.prefetchQuiz(ch.quiz);
       }
     });
   });

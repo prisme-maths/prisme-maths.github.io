@@ -500,7 +500,9 @@ function buildQuizBand({ niveau, chapitre, getQuizMeta, onStartQuiz }) {
     ? total > 0
       ? `${tested} / ${total}`
       : `${tested} testées`
-    : '10 questions';
+    : total > 0
+      ? `${total} questions`
+      : 'Quiz';
   const ratio = hasProgress && total > 0 ? Math.min(1, tested / total) : 0;
 
   const row = document.createElement('div');
@@ -515,7 +517,7 @@ function buildQuizBand({ niveau, chapitre, getQuizMeta, onStartQuiz }) {
         <span class="chapter-quiz-title">Entraînement interactif</span>
         <span class="chapter-quiz-badge">${badgeText}</span>
       </div>
-      <span class="chapter-quiz-sub">Série de 10 questions · Corrigé immédiat</span>
+      <span class="chapter-quiz-sub">Par savoir-faire ou bilan mélangé · Corrigé immédiat</span>
     </div>
   `;
 

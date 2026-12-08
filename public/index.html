@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="./css/tokens.css?v=20261206-1">
   <link rel="stylesheet" href="./css/layout.css?v=20261206-2">
   <link rel="stylesheet" href="./css/components.css?v=20261206-2">
-  <link rel="stylesheet" href="./css/quiz.css?v=20261206-2">
+  <link rel="stylesheet" href="./css/quiz.css?v=20261207-1">
   <link rel="stylesheet" href="./css/flashcards.css?v=20261206-2">
   <script defer src="./assets/vendor/katex/katex.min.js?v=20261206-1"></script>
 </head>
@@ -287,9 +287,24 @@
       aria-labelledby="quiz-title"
     >
       <header class="quiz-header">
-        <div class="quiz-heading">
-          <span class="quiz-kicker" id="quiz-kicker"></span>
-          <h3 class="quiz-title" id="quiz-title"></h3>
+        <div class="quiz-header-left">
+          <button
+            type="button"
+            class="quiz-back-btn"
+            id="quiz-back"
+            hidden
+            aria-label="Retour aux sous-thèmes"
+            title="Retour aux sous-thèmes"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5"></path>
+              <path d="m12 19-7-7 7-7"></path>
+            </svg>
+          </button>
+          <div class="quiz-heading">
+            <span class="quiz-kicker" id="quiz-kicker"></span>
+            <h3 class="quiz-title" id="quiz-title"></h3>
+          </div>
         </div>
 
         <div class="quiz-header-right">
@@ -387,6 +402,9 @@
           <p>
             Ce site est 100 % statique. Il ne nécessite aucune inscription, ne collecte aucune donnée personnelle, ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience, traceur publicitaire ou ressource externe (polices et moteur mathématique KaTeX hébergés en local).
           </p>
+          <p>
+            Certains liens « Méthode » proposés dans les quiz peuvent rediriger vers des vidéos pédagogiques hébergées sur des plateformes externes (comme YouTube), indépendantes de Prisme et soumises à leur propre politique de confidentialité. Aucune donnée n'est transmise tant que l'utilisateur ne clique pas dessus.
+          </p>
         </section>
 
         <section class="legal-section">
@@ -416,6 +434,6 @@
   <!-- Conteneur de notification Toast -->
   <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./js/app.js?v=20261206-2"></script>
+  <script type="module" src="./js/app.js?v=20261207-1"></script>
 </body>
 </html>

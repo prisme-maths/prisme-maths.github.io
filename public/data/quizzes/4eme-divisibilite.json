@@ -3,38 +3,48 @@
   "niveau": "4eme",
   "chapitreNumero": "03",
   "chapitreTitre": "Divisibilité et nombres premiers",
-  "nombreQuestionsSerie": 10,
-  "competences": [
+  "nombreQuestionsSerie": 12,
+  "subthemes": [
     {
-      "id": "vocabulaire",
-      "nom": "Multiples, diviseurs et vocabulaire",
-      "conseil": "Dans une égalité du type a = b × q (avec a, b et q entiers positifs et b ≠ 0), retiens bien le sens : a est un multiple de b et est divisible par b, tandis que b et q sont des diviseurs de a."
+      "id": "multiples-diviseurs",
+      "titre": "Reconnaître multiples et diviseurs",
+      "conseil": "Dans une égalité du type a = b × q (avec a, b et q entiers positifs et b ≠ 0), retiens bien le sens : a est un multiple de b et est divisible par b, tandis que b et q sont des diviseurs de a.",
+      "videoUrl": "",
+      "videoLabel": ""
     },
     {
-      "id": "criteres",
-      "nom": "Critères de divisibilité",
-      "conseil": "Revois les 6 critères du tableau : par 2 (chiffre des unités 0, 2, 4, 6 ou 8), par 5 (termine par 0 ou 5), par 10 (termine par 0), par 4 (les deux derniers chiffres forment un nombre divisible par 4), par 3 et par 9 (la somme des chiffres est un multiple de 3 ou de 9)."
+      "id": "criteres-divisibilite",
+      "titre": "Appliquer les critères de divisibilité",
+      "conseil": "Revois les 6 critères du tableau : par 2 (chiffre des unités 0, 2, 4, 6 ou 8), par 5 (termine par 0 ou 5), par 10 (termine par 0), par 4 (les deux derniers chiffres forment un nombre divisible par 4), par 3 et par 9 (la somme des chiffres est un multiple de 3 ou de 9).",
+      "videoUrl": "",
+      "videoLabel": ""
     },
     {
-      "id": "premiers",
-      "nom": "Nombres premiers",
-      "conseil": "Un nombre entier naturel est premier s'il possède exactement deux diviseurs distincts : 1 et lui-même. Retiens que 1 n'est pas premier, que 2 est le seul nombre premier pair, et mémorise les 10 nombres premiers inférieurs à 30 : 2, 3, 5, 7, 11, 13, 17, 19, 23 et 29."
+      "id": "nombres-premiers",
+      "titre": "Reconnaître un nombre premier",
+      "conseil": "Un nombre entier naturel est premier s'il possède exactement deux diviseurs distincts : 1 et lui-même. Retiens que 1 n'est pas premier, que 2 est le seul nombre premier pair, et mémorise les 10 nombres premiers inférieurs à 30 : 2, 3, 5, 7, 11, 13, 17, 19, 23 et 29.",
+      "videoUrl": "",
+      "videoLabel": ""
     },
     {
-      "id": "decomposition",
-      "nom": "Décomposition en produit de facteurs premiers",
-      "conseil": "Pour décomposer un entier, teste les nombres premiers successifs (2, 3, 5, 7, 11…) et vérifie à la fin que chaque facteur du produit est bien un nombre premier (jamais 4, 6, 9, 10 ou 15)."
+      "id": "decomposition-premiers",
+      "titre": "Décomposer en produit de facteurs premiers",
+      "conseil": "Pour décomposer un entier, teste les nombres premiers successifs (2, 3, 5, 7, 11…) et vérifie à la fin que chaque facteur du produit est bien un nombre premier (jamais 4, 6, 9, 10 ou 15).",
+      "videoUrl": "",
+      "videoLabel": ""
     },
     {
-      "id": "fractions",
-      "nom": "Simplification de fractions et fraction irréductible",
-      "conseil": "Pour rendre une fraction irréductible, décompose le numérateur et le dénominateur en produit de facteurs premiers, puis simplifie par tous les facteurs communs jusqu'à ce qu'ils n'aient plus aucun diviseur commun autre que 1."
+      "id": "fractions-irreductibles",
+      "titre": "Rendre une fraction irréductible",
+      "conseil": "Pour rendre une fraction irréductible, décompose le numérateur et le dénominateur en produit de facteurs premiers, puis simplifie par tous les facteurs communs jusqu'à ce qu'ils n'aient plus aucun diviseur commun autre que 1.",
+      "videoUrl": "",
+      "videoLabel": ""
     }
   ],
   "questions": [
     {
       "id": "q01",
-      "competence": "vocabulaire",
+      "subthemeId": "multiples-diviseurs",
       "type": "qcm",
       "enonce": "On sait que 168 = 12 × 14. Quelle phrase est vraie ?",
       "choix": [
@@ -49,7 +59,7 @@
     },
     {
       "id": "q02",
-      "competence": "vocabulaire",
+      "subthemeId": "multiples-diviseurs",
       "type": "vrai-faux",
       "enonce": "Comme 135 = 15 × 9, on peut affirmer que 135 est un multiple de 15.",
       "reponse": true,
@@ -58,7 +68,7 @@
     },
     {
       "id": "q03",
-      "competence": "vocabulaire",
+      "subthemeId": "multiples-diviseurs",
       "type": "vrai-faux",
       "enonce": "7 est un multiple de 42.",
       "reponse": false,
@@ -67,7 +77,7 @@
     },
     {
       "id": "q04",
-      "competence": "vocabulaire",
+      "subthemeId": "multiples-diviseurs",
       "type": "qcm",
       "enonce": "On sait que 858 = 26 × 33. Quelle affirmation est fausse ?",
       "choix": [
@@ -82,7 +92,7 @@
     },
     {
       "id": "q05",
-      "competence": "vocabulaire",
+      "subthemeId": "multiples-diviseurs",
       "type": "qcm",
       "enonce": "Quelle est la liste complète de tous les diviseurs positifs de 18 ?",
       "choix": [
@@ -97,7 +107,7 @@
     },
     {
       "id": "q06",
-      "competence": "vocabulaire",
+      "subthemeId": "multiples-diviseurs",
       "type": "numerique",
       "enonce": "On sait que 252 = 18 × q, où q est un nombre entier. Quelle est la valeur de q ?",
       "reponse": 14,
@@ -106,7 +116,7 @@
     },
     {
       "id": "q07",
-      "competence": "criteres",
+      "subthemeId": "criteres-divisibilite",
       "type": "vrai-faux",
       "enonce": "Le nombre 4 728 est divisible par 4.",
       "reponse": true,
@@ -115,7 +125,7 @@
     },
     {
       "id": "q08",
-      "competence": "criteres",
+      "subthemeId": "criteres-divisibilite",
       "type": "vrai-faux",
       "enonce": "Le nombre 5 142 est divisible par 9.",
       "reponse": false,
@@ -124,7 +134,7 @@
     },
     {
       "id": "q09",
-      "competence": "criteres",
+      "subthemeId": "criteres-divisibilite",
       "type": "qcm",
       "enonce": "Parmi les nombres suivants, lequel est divisible à la fois par 3 et par 5 ?",
       "choix": [
@@ -139,7 +149,7 @@
     },
     {
       "id": "q10",
-      "competence": "criteres",
+      "subthemeId": "criteres-divisibilite",
       "type": "qcm",
       "enonce": "Parmi ces quatre nombres, lequel n'est pas divisible par 4 ?",
       "choix": [
@@ -154,7 +164,7 @@
     },
     {
       "id": "q11",
-      "competence": "criteres",
+      "subthemeId": "criteres-divisibilite",
       "type": "qcm",
       "enonce": "On étudie la divisibilité du nombre 7 245 parmi les critères du cours (2, 3, 4, 5, 9, 10). Par quels nombres est-il divisible ?",
       "choix": [
@@ -169,7 +179,7 @@
     },
     {
       "id": "q12",
-      "competence": "criteres",
+      "subthemeId": "criteres-divisibilite",
       "type": "numerique",
       "enonce": "On cherche l'unique chiffre (entre 0 et 9) qui remplace le point dans 5●2 pour que ce nombre soit divisible par 9. Quel est ce chiffre ?",
       "reponse": 2,
@@ -178,7 +188,7 @@
     },
     {
       "id": "q13",
-      "competence": "premiers",
+      "subthemeId": "nombres-premiers",
       "type": "vrai-faux",
       "enonce": "Le nombre 1 est un nombre premier.",
       "reponse": false,
@@ -187,7 +197,7 @@
     },
     {
       "id": "q14",
-      "competence": "premiers",
+      "subthemeId": "nombres-premiers",
       "type": "vrai-faux",
       "enonce": "2 est le seul nombre premier pair.",
       "reponse": true,
@@ -196,7 +206,7 @@
     },
     {
       "id": "q15",
-      "competence": "premiers",
+      "subthemeId": "nombres-premiers",
       "type": "qcm",
       "enonce": "Parmi les nombres suivants, lequel est un nombre premier ?",
       "choix": [
@@ -211,7 +221,7 @@
     },
     {
       "id": "q16",
-      "competence": "premiers",
+      "subthemeId": "nombres-premiers",
       "type": "qcm",
       "enonce": "Parmi ces quatre nombres inférieurs à 100, lequel n'est pas un nombre premier ?",
       "choix": [
@@ -226,7 +236,7 @@
     },
     {
       "id": "q17",
-      "competence": "premiers",
+      "subthemeId": "nombres-premiers",
       "type": "qcm",
       "enonce": "Quelle proposition donne la définition exacte d'un nombre premier ?",
       "choix": [
@@ -241,7 +251,7 @@
     },
     {
       "id": "q18",
-      "competence": "premiers",
+      "subthemeId": "nombres-premiers",
       "type": "numerique",
       "enonce": "Quel est le plus grand nombre premier strictement inférieur à 20 ?",
       "reponse": 19,
@@ -250,7 +260,7 @@
     },
     {
       "id": "q19",
-      "competence": "decomposition",
+      "subthemeId": "decomposition-premiers",
       "type": "qcm",
       "enonce": "Quelle est la décomposition en produit de facteurs premiers du nombre 60 ?",
       "choix": [
@@ -265,7 +275,7 @@
     },
     {
       "id": "q20",
-      "competence": "decomposition",
+      "subthemeId": "decomposition-premiers",
       "type": "vrai-faux",
       "enonce": "L'écriture 84 = 2 × 6 × 7 est une décomposition en produit de facteurs premiers.",
       "reponse": false,
@@ -274,7 +284,7 @@
     },
     {
       "id": "q21",
-      "competence": "decomposition",
+      "subthemeId": "decomposition-premiers",
       "type": "qcm",
       "enonce": "Quelle est la décomposition en produit de facteurs premiers du nombre 90 ?",
       "choix": [
@@ -289,7 +299,7 @@
     },
     {
       "id": "q22",
-      "competence": "decomposition",
+      "subthemeId": "decomposition-premiers",
       "type": "qcm",
       "enonce": "Quelle est la décomposition en produit de facteurs premiers du nombre 140 ?",
       "choix": [
@@ -304,7 +314,7 @@
     },
     {
       "id": "q23",
-      "competence": "decomposition",
+      "subthemeId": "decomposition-premiers",
       "type": "numerique",
       "enonce": "Un nombre entier a pour décomposition en produit de facteurs premiers 2 × 3 × 3 × 7. Quel est ce nombre ?",
       "reponse": 126,
@@ -313,7 +323,7 @@
     },
     {
       "id": "q24",
-      "competence": "decomposition",
+      "subthemeId": "decomposition-premiers",
       "type": "qcm",
       "enonce": "Quelle est la décomposition en produit de facteurs premiers du nombre 180 ?",
       "choix": [
@@ -328,7 +338,7 @@
     },
     {
       "id": "q25",
-      "competence": "fractions",
+      "subthemeId": "fractions-irreductibles",
       "type": "vrai-faux",
       "enonce": "La fraction [[frac:15:21]] est irréductible.",
       "reponse": false,
@@ -337,7 +347,7 @@
     },
     {
       "id": "q26",
-      "competence": "fractions",
+      "subthemeId": "fractions-irreductibles",
       "type": "vrai-faux",
       "enonce": "La fraction [[frac:14:15]] est irréductible.",
       "reponse": true,
@@ -346,7 +356,7 @@
     },
     {
       "id": "q27",
-      "competence": "fractions",
+      "subthemeId": "fractions-irreductibles",
       "type": "qcm",
       "enonce": "Parmi les fractions suivantes, laquelle est irréductible ?",
       "choix": [
@@ -361,7 +371,7 @@
     },
     {
       "id": "q28",
-      "competence": "fractions",
+      "subthemeId": "fractions-irreductibles",
       "type": "qcm",
       "enonce": "Quelle est la forme irréductible de la fraction [[frac:42:60]] ?",
       "choix": [
@@ -376,7 +386,7 @@
     },
     {
       "id": "q29",
-      "competence": "fractions",
+      "subthemeId": "fractions-irreductibles",
       "type": "qcm",
       "enonce": "Quelle est la forme irréductible de la fraction [[frac:84:126]] ?",
       "choix": [
@@ -391,7 +401,7 @@
     },
     {
       "id": "q30",
-      "competence": "fractions",
+      "subthemeId": "fractions-irreductibles",
       "type": "numerique",
       "enonce": "En rendant la fraction [[frac:180:210]] irréductible, on obtient [[frac:a:7]]. Quelle est la valeur du numérateur a ?",
       "reponse": 6,
@@ -400,7 +410,7 @@
     },
     {
       "id": "q31",
-      "competence": "vocabulaire",
+      "subthemeId": "multiples-diviseurs",
       "type": "qcm",
       "enonce": "On sait que 234 = 13 × 18. Quelle phrase est vraie ?",
       "choix": [
@@ -415,7 +425,7 @@
     },
     {
       "id": "q32",
-      "competence": "vocabulaire",
+      "subthemeId": "multiples-diviseurs",
       "type": "vrai-faux",
       "enonce": "Comme 184 = 8 × 23, on peut affirmer que 23 est un diviseur de 184.",
       "reponse": true,
@@ -424,7 +434,7 @@
     },
     {
       "id": "q33",
-      "competence": "vocabulaire",
+      "subthemeId": "multiples-diviseurs",
       "type": "qcm",
       "enonce": "Quelle est la liste complète de tous les diviseurs positifs de 24 ?",
       "choix": [
@@ -439,7 +449,7 @@
     },
     {
       "id": "q34",
-      "competence": "vocabulaire",
+      "subthemeId": "multiples-diviseurs",
       "type": "numerique",
       "enonce": "On sait que 288 = 16 × q, où q est un nombre entier. Quelle est la valeur de q ?",
       "reponse": 18,
@@ -448,7 +458,7 @@
     },
     {
       "id": "q35",
-      "competence": "criteres",
+      "subthemeId": "criteres-divisibilite",
       "type": "vrai-faux",
       "enonce": "Le nombre 6 318 est divisible par 9.",
       "reponse": true,
@@ -457,7 +467,7 @@
     },
     {
       "id": "q36",
-      "competence": "criteres",
+      "subthemeId": "criteres-divisibilite",
       "type": "qcm",
       "enonce": "Parmi les nombres suivants, lequel est divisible à la fois par 2, par 5 et par 9 ?",
       "choix": [
@@ -472,7 +482,7 @@
     },
     {
       "id": "q37",
-      "competence": "criteres",
+      "subthemeId": "criteres-divisibilite",
       "type": "qcm",
       "enonce": "On étudie la divisibilité du nombre 6 420 parmi les critères du cours (2, 3, 4, 5, 9, 10). Par quels nombres est-il divisible ?",
       "choix": [
@@ -487,7 +497,7 @@
     },
     {
       "id": "q38",
-      "competence": "criteres",
+      "subthemeId": "criteres-divisibilite",
       "type": "numerique",
       "enonce": "On cherche l'unique chiffre (entre 0 et 9) qui remplace le point dans 6●5 pour que ce nombre soit divisible par 9. Quel est ce chiffre ?",
       "reponse": 7,
@@ -496,7 +506,7 @@
     },
     {
       "id": "q39",
-      "competence": "premiers",
+      "subthemeId": "nombres-premiers",
       "type": "vrai-faux",
       "enonce": "Le nombre 57 est un nombre premier.",
       "reponse": false,
@@ -505,7 +515,7 @@
     },
     {
       "id": "q40",
-      "competence": "premiers",
+      "subthemeId": "nombres-premiers",
       "type": "vrai-faux",
       "enonce": "Le nombre 91 est un nombre premier.",
       "reponse": false,
@@ -514,7 +524,7 @@
     },
     {
       "id": "q41",
-      "competence": "premiers",
+      "subthemeId": "nombres-premiers",
       "type": "qcm",
       "enonce": "Parmi ces quatre nombres inférieurs à 100, lequel est un nombre premier ?",
       "choix": [
@@ -529,7 +539,7 @@
     },
     {
       "id": "q42",
-      "competence": "premiers",
+      "subthemeId": "nombres-premiers",
       "type": "numerique",
       "enonce": "Combien y a-t-il de nombres premiers inférieurs à 30 ?",
       "reponse": 10,
@@ -538,7 +548,7 @@
     },
     {
       "id": "q43",
-      "competence": "decomposition",
+      "subthemeId": "decomposition-premiers",
       "type": "qcm",
       "enonce": "Quelle est la décomposition en produit de facteurs premiers du nombre 72 ?",
       "choix": [
@@ -553,7 +563,7 @@
     },
     {
       "id": "q44",
-      "competence": "decomposition",
+      "subthemeId": "decomposition-premiers",
       "type": "vrai-faux",
       "enonce": "L'écriture 105 = 3 × 5 × 7 est une décomposition en produit de facteurs premiers.",
       "reponse": true,
@@ -562,7 +572,7 @@
     },
     {
       "id": "q45",
-      "competence": "decomposition",
+      "subthemeId": "decomposition-premiers",
       "type": "qcm",
       "enonce": "Quelle est la décomposition en produit de facteurs premiers du nombre 210 ?",
       "choix": [
@@ -577,7 +587,7 @@
     },
     {
       "id": "q46",
-      "competence": "decomposition",
+      "subthemeId": "decomposition-premiers",
       "type": "numerique",
       "enonce": "Un nombre entier a pour décomposition en produit de facteurs premiers 2 × 2 × 5 × 11. Quel est ce nombre ?",
       "reponse": 220,
@@ -586,7 +596,7 @@
     },
     {
       "id": "q47",
-      "competence": "fractions",
+      "subthemeId": "fractions-irreductibles",
       "type": "vrai-faux",
       "enonce": "La fraction [[frac:18:25]] est irréductible.",
       "reponse": true,
@@ -595,7 +605,7 @@
     },
     {
       "id": "q48",
-      "competence": "fractions",
+      "subthemeId": "fractions-irreductibles",
       "type": "qcm",
       "enonce": "Parmi les fractions suivantes, laquelle n'est pas irréductible ?",
       "choix": [
@@ -610,7 +620,7 @@
     },
     {
       "id": "q49",
-      "competence": "fractions",
+      "subthemeId": "fractions-irreductibles",
       "type": "qcm",
       "enonce": "Quelle est la forme irréductible de la fraction [[frac:75:105]] ?",
       "choix": [
@@ -625,7 +635,7 @@
     },
     {
       "id": "q50",
-      "competence": "fractions",
+      "subthemeId": "fractions-irreductibles",
       "type": "numerique",
       "enonce": "En rendant la fraction [[frac:72:90]] irréductible, on obtient [[frac:4:b]]. Quelle est la valeur du dénominateur b ?",
       "reponse": 5,

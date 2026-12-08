@@ -1,7 +1,7 @@
 /* Fenêtre de recherche globale (Command Palette) — 6e, 5e et 4e en temps réel */
 
-import { getDocTypeIcon, getTypeBadgeLabel, getTypePluralLabel } from './render.js?v=20261206-1';
-import { isDesktopPreview } from './preview.js?v=20261206-1';
+import { getDocTypeIcon, getTypeBadgeLabel, getTypePluralLabel } from './render.js?v=20261207-1';
+import { isDesktopPreview } from './preview.js?v=20261207-1';
 import { hapticTap } from './haptics.js?v=20261206-1';
 
 const ICONS = {
@@ -92,7 +92,7 @@ function buildSearchIndex(niveaux) {
           niveau,
           chapitre,
           title: `Se tester — ${chapitre.titre}`,
-          subtitle: `CH. ${chapitre.numero} · Série de 10 questions · Corrigé immédiat`,
+          subtitle: `CH. ${chapitre.numero} · Par savoir-faire ou bilan mélangé`,
           tag: 'Quiz',
           searchText: normalizeText(
             `quiz test se tester entrainement entrainement interactif qcm serie questions ${chapterBase}`
