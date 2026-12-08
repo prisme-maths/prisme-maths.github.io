@@ -866,10 +866,10 @@ function navigateToLevel(levelId, { pushHistory = true, animateExit = true, expa
   );
 }
 
-const HOSTING_TEXT_FORGE =
-  "La Forge des communs numériques éducatifs — Ministère de l'Éducation nationale (France).";
-const HOSTING_TEXT_GITHUB =
-  "GitHub Pages — GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis (représentant UE : GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Pays-Bas). Comme pour tout site web, l'hébergeur traite techniquement l'adresse IP lors de la connexion afin d'assurer la diffusion et la sécurité du service.";
+const HOSTING_HTML_FORGE =
+  "<strong>La Forge des communs numériques éducatifs</strong> — Ministère de l'Éducation nationale (Direction du numérique pour l'éducation), 110 rue de Grenelle, 75357 Paris SP 07, France. Comme pour tout site web, l'hébergeur traite techniquement les journaux de connexion (dont l'adresse IP) afin d'assurer la diffusion et la sécurité du service.";
+const HOSTING_HTML_GITHUB =
+  "<strong>GitHub Pages</strong> — GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis (représentant dans l'UE : GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Pays-Bas ; entité certifiée au titre du <em>EU-U.S. Data Privacy Framework</em>). Comme pour tout site web, l'hébergeur traite techniquement les journaux de connexion (dont l'adresse IP) afin d'assurer la diffusion et la sécurité du service.";
 
 function createLegalModal() {
   const trigger = dom.legalTrigger;
@@ -882,9 +882,8 @@ function createLegalModal() {
 
   if (hostingEl) {
     const host = (window.location.hostname || '').toLowerCase();
-    const isForge =
-      host === 'forge.apps.education.fr' || host.endsWith('.forge.apps.education.fr');
-    hostingEl.textContent = isForge ? HOSTING_TEXT_FORGE : HOSTING_TEXT_GITHUB;
+    const isForge = host.includes('forge.apps.education.fr');
+    hostingEl.innerHTML = isForge ? HOSTING_HTML_FORGE : HOSTING_HTML_GITHUB;
   }
 
   function open({ triggerEl = null } = {}) {
@@ -893,6 +892,8 @@ function createLegalModal() {
     lastTriggerEl = triggerEl || document.activeElement || trigger;
 
     hapticTap();
+    const legalBody = overlay.querySelector('.legal-body');
+    if (legalBody) legalBody.scrollTop = 0;
     document.body.classList.add('drawer-open');
     overlay.classList.add('is-open');
     overlay.setAttribute('aria-hidden', 'false');
