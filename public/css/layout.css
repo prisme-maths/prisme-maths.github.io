@@ -459,9 +459,70 @@ html:not([data-level='home']) #home-view {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 6px 16px;
+  gap: 8px 16px;
   font-size: 0.82rem;
   color: var(--ink-muted);
+}
+
+.footer-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+.footer-sep {
+  color: var(--border-strong);
+  user-select: none;
+}
+
+@media (max-width: 767px) {
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .footer-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .footer-sep {
+    display: none;
+  }
+}
+
+/* --- Mode « Confort de lecture » (discret, mémorisé en localStorage) --- */
+html.reading-comfort {
+  font-size: 112%;
+}
+
+html.reading-comfort body {
+  line-height: 1.72;
+  letter-spacing: 0.014em;
+  word-spacing: 0.05em;
+}
+
+html.reading-comfort .quiz-question-text,
+html.reading-comfort .quiz-option-text,
+html.reading-comfort .quiz-feedback-text,
+html.reading-comfort .fc-question,
+html.reading-comfort .fc-answer,
+html.reading-comfort .fc-callout-text,
+html.reading-comfort .doc-title,
+html.reading-comfort .method-item-title,
+html.reading-comfort .legal-section p {
+  line-height: 1.76;
+  letter-spacing: 0.018em;
+  word-spacing: 0.06em;
+}
+
+/* Préserve strictement le crénage mathématique KaTeX */
+html.reading-comfort .katex {
+  letter-spacing: normal;
+  word-spacing: normal;
 }
 
 @media (prefers-reduced-motion: reduce) {

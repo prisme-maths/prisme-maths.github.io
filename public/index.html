@@ -12,18 +12,24 @@
   <title>PRISME — Mathématiques au collège</title>
   <script>
     (function () {
-      var hash = location.hash.replace(/^#/, '').trim().toLowerCase();
+      var rawHash = location.hash.replace(/^#/, '').trim().toLowerCase();
+      var levelPart = rawHash.split('/')[0];
       var levels = {
         '6eme': { title: 'Sixième — PRISME', theme: '#E8F0FA' },
         '5eme': { title: 'Cinquième — PRISME', theme: '#E7F3EC' },
         '4eme': { title: 'Quatrième — PRISME', theme: '#F9EBEF' }
       };
-      if (levels[hash]) {
-        document.documentElement.dataset.level = hash;
-        document.title = levels[hash].title;
+      if (levels[levelPart]) {
+        document.documentElement.dataset.level = levelPart;
+        document.title = levels[levelPart].title;
         var meta = document.getElementById('theme-color-meta');
-        if (meta) meta.setAttribute('content', levels[hash].theme);
+        if (meta) meta.setAttribute('content', levels[levelPart].theme);
       }
+      try {
+        if (localStorage.getItem('prisme_reading_comfort') === '1') {
+          document.documentElement.classList.add('reading-comfort');
+        }
+      } catch (e) {}
     })();
   </script>
   <link rel="manifest" href="./manifest.webmanifest?v=20261206-1">
@@ -32,11 +38,11 @@
   <link rel="stylesheet" href="./css/fonts.css?v=20261206-1">
   <link rel="stylesheet" href="./assets/vendor/katex/katex.min.css?v=20261206-1">
   <link rel="stylesheet" href="./css/tokens.css?v=20261206-1">
-  <link rel="stylesheet" href="./css/layout.css?v=20261206-2">
-  <link rel="stylesheet" href="./css/components.css?v=20261208-3">
+  <link rel="stylesheet" href="./css/layout.css?v=20261209-3">
+  <link rel="stylesheet" href="./css/components.css?v=20261209-3">
   <link rel="stylesheet" href="./css/quiz.css?v=20261208-3">
   <link rel="stylesheet" href="./css/methods.css?v=20261208-4">
-  <link rel="stylesheet" href="./css/flashcards.css?v=20261208-3">
+  <link rel="stylesheet" href="./css/flashcards.css?v=20261209-1">
   <script defer src="./assets/vendor/katex/katex.min.js?v=20261206-1"></script>
 </head>
 <body>
@@ -158,16 +164,29 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <span>PRISME · Ressources libres de mathématiques au collège</span>
-        <button
-          type="button"
-          class="footer-legal-btn"
-          id="legal-trigger"
-          aria-haspopup="dialog"
-          aria-controls="legal-dialog"
-          aria-expanded="false"
-        >
-          Mentions légales &amp; Confidentialité
-        </button>
+        <div class="footer-actions">
+          <button
+            type="button"
+            class="footer-comfort-btn"
+            id="comfort-trigger"
+            aria-pressed="false"
+            title="Agrandir légèrement le texte et l'interligne pour faciliter la lecture"
+          >
+            <span class="footer-comfort-aa" aria-hidden="true">Aa</span>
+            <span>Confort de lecture</span>
+          </button>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <button
+            type="button"
+            class="footer-legal-btn"
+            id="legal-trigger"
+            aria-haspopup="dialog"
+            aria-controls="legal-dialog"
+            aria-expanded="false"
+          >
+            Mentions légales &amp; Confidentialité
+          </button>
+        </div>
       </div>
     </footer>
   </div>
@@ -430,7 +449,7 @@
         <section class="legal-section">
           <h4 class="legal-section-title">1. Éditeur et nature du site</h4>
           <p>
-            Prisme est un site personnel indépendant, à but strictement pédagogique et non lucratif, édité à titre non professionnel par <strong>Arno Maillot</strong>, conformément à l'article 1-1 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN).
+            Prisme est un site personnel indépendant, à but strictement pédagogique et non lucratif, édité à titre non professionnel par Arno Maillot, conformément à l'article 1-1 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN).
           </p>
           <p>
             Il propose des ressources de mathématiques de collège (cours, exercices, méthodes, flashcards et quiz) en accès libre et facultatif pour s'entraîner et réviser. Il n'est rattaché à aucun établissement scolaire.
@@ -440,7 +459,7 @@
         <section class="legal-section">
           <h4 class="legal-section-title">2. Propriété intellectuelle</h4>
           <p>
-            Sauf mention contraire, l'ensemble des contenus originaux présents sur ce site (structure, code source, identité visuelle, cours, fiches d'exercices, flashcards et quiz) est la propriété exclusive d'<strong>Arno Maillot</strong>.
+            Sauf mention contraire, l'ensemble des contenus originaux présents sur ce site (structure, code source, identité visuelle, cours, fiches d'exercices, flashcards et quiz) est la propriété exclusive d'Arno Maillot.
           </p>
           <p>
             La consultation, le téléchargement et l'impression de ces ressources sont autorisés dans un cadre strictement personnel, privé ou scolaire (révisions). Toute réutilisation commerciale, redistribution publique ou modification sans autorisation préalable est interdite.
@@ -456,7 +475,7 @@
             Ce site est 100 % statique : <strong>l'éditeur ne collecte aucune donnée personnelle</strong>, n'exige aucune inscription, ne dépose aucun cookie et n'intègre aucun outil de mesure d'audience, traceur publicitaire ou ressource distante (polices et moteur mathématique KaTeX hébergés en local).
           </p>
           <p>
-            La progression dans les flashcards et les quiz est enregistrée exclusivement sur l'appareil de l'utilisateur via le stockage local du navigateur (<code>localStorage</code>), à des fins strictement fonctionnelles. Ces informations ne sont jamais transmises à un serveur et peuvent être effacées à tout moment depuis les paramètres du navigateur ou via les boutons de réinitialisation du site.
+            La progression dans les flashcards et les quiz ainsi que la préférence de confort de lecture sont enregistrées exclusivement sur l'appareil de l'utilisateur via le stockage local du navigateur (<code>localStorage</code>), à des fins strictement fonctionnelles. Ces informations ne sont jamais transmises à un serveur et peuvent être effacées à tout moment depuis les paramètres du navigateur ou via les boutons de réinitialisation du site.
           </p>
         </section>
 
@@ -483,6 +502,6 @@
   <!-- Conteneur de notification Toast -->
   <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./js/app.js?v=20261208-4"></script>
+  <script type="module" src="./js/app.js?v=20261209-2"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 /* Fenêtre de recherche globale (Command Palette) — 6e, 5e et 4e en temps réel */
 
-import { getDocTypeIcon, getTypeBadgeLabel, getTypePluralLabel } from './render.js?v=20261208-4';
-import { isDesktopPreview } from './preview.js?v=20261208-4';
+import { getDocTypeIcon, getTypeBadgeLabel, getTypePluralLabel } from './render.js?v=20261209-1';
+import { isDesktopPreview } from './preview.js?v=20261209-1';
 import { getValidMethods } from './methods.js?v=20261208-4';
 import { hapticTap } from './haptics.js?v=20261206-1';
 
@@ -80,7 +80,7 @@ function buildSearchIndex(niveaux) {
 
       // 2. Méthodes vidéo du chapitre (uniquement si >= 1 URL renseignée)
       if (validMethods.length > 0) {
-        const methodTitles = validMethods.map((m) => `${m.title} ${m.source}`).join(' ');
+        const methodTitles = validMethods.map((m) => `${m.group || ''} ${m.title} ${m.source}`).join(' ');
         const mCount = validMethods.length;
         entries.push({
           kind: 'methods',

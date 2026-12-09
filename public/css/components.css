@@ -168,6 +168,33 @@
   display: none;
 }
 
+.type-filters.has-fade-right:not(.has-fade-left) {
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
+}
+
+.type-filters.has-fade-left:not(.has-fade-right) {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 28px, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 28px, #000 100%);
+}
+
+.type-filters.has-fade-left.has-fade-right {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 24px,
+    #000 calc(100% - 24px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 24px,
+    #000 calc(100% - 24px),
+    transparent 100%
+  );
+}
+
 .filter-pill {
   position: absolute;
   top: 0;
@@ -1032,6 +1059,52 @@
   }
 }
 
+/* --- Micro-progression discrète sur les cartes de chapitres --- */
+.chapter-progress-hairline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background-color: rgba(15, 23, 42, 0.06);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.chapter-progress-hairline-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(var(--chapter-ratio, 0));
+  background-color: var(--accent);
+  transition:
+    transform 380ms var(--ease-out-expo),
+    background-color 220ms ease;
+}
+
+.chapter-progress-hairline-fill.is-done {
+  background-color: #16A34A;
+}
+
+.chapter-done-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background-color: #DCFCE7;
+  border: 1px solid #86EFAC;
+  color: #15803D;
+  flex-shrink: 0;
+}
+
+.chapter-done-dot svg {
+  width: 10px;
+  height: 10px;
+}
+
 /* --- Classes mobile (< 768px) : pile de chapitres dépliables façon Apple Wallet (60/120fps iOS) --- */
 @media (max-width: 767px) {
   .chapter-card {
@@ -1111,6 +1184,57 @@
   .chapter-title {
     font-size: 1.14rem;
     padding-right: 28px;
+  }
+
+  /* Chapitres « À venir » en retrait calme dans la pile mobile */
+  .chapter-card.is-empty:not(.is-expanded) {
+    border: 1px dashed rgba(148, 163, 184, 0.65);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+  }
+
+  .chapter-card.is-empty:not(.is-expanded) .chapter-header {
+    background: linear-gradient(135deg, #EEF1F6 0%, #E7ECF3 100%);
+    color: var(--ink-secondary);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+
+  .chapter-card.is-empty:not(.is-expanded) .chapter-watermark {
+    color: rgba(15, 23, 42, 0.055);
+  }
+
+  .chapter-card.is-empty:not(.is-expanded) .chapter-num {
+    background-color: rgba(15, 23, 42, 0.06);
+    border-color: rgba(15, 23, 42, 0.1);
+    color: var(--ink-muted);
+  }
+
+  .chapter-card.is-empty:not(.is-expanded) .chapter-meta,
+  .chapter-card.is-empty:not(.is-expanded) .chapter-chevron {
+    color: var(--ink-muted);
+  }
+
+  .chapter-card.is-empty:not(.is-expanded) .chapter-title {
+    color: var(--ink-secondary);
+  }
+
+  .chapter-header .chapter-progress-hairline {
+    top: 0;
+    bottom: auto;
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .chapter-header .chapter-progress-hairline-fill {
+    background-color: rgba(255, 255, 255, 0.92);
+  }
+
+  .chapter-header .chapter-progress-hairline-fill.is-done {
+    background-color: #86EFAC;
+  }
+
+  .chapter-header .chapter-done-dot {
+    background-color: rgba(220, 252, 231, 0.24);
+    border-color: rgba(134, 239, 172, 0.65);
+    color: #DCFCE7;
   }
 
   /* Animation hauteur exacte synchronisée + fondu GPU sur le contenu interne */
@@ -1207,6 +1331,8 @@
 
   .split-item {
     position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
     width: 100%;
     display: flex;
     flex-direction: column;
@@ -1224,7 +1350,27 @@
       background-color 200ms var(--ease-out-expo),
       border-color 200ms var(--ease-out-expo),
       box-shadow 220ms var(--ease-out-expo),
+      opacity 180ms ease,
       transform 180ms var(--ease-out-expo);
+  }
+
+  /* Chapitres « À venir » en retrait visuel dans la colonne de gauche */
+  .split-item.is-empty:not(.is-active) {
+    background-color: rgba(244, 246, 250, 0.78);
+    border: 1px dashed rgba(148, 163, 184, 0.58);
+    box-shadow: none;
+    opacity: 0.78;
+  }
+
+  .split-item.is-empty:not(.is-active) .split-item-num {
+    background-color: rgba(15, 23, 42, 0.045);
+    border-color: rgba(15, 23, 42, 0.09);
+    color: var(--ink-muted);
+  }
+
+  .split-item.is-empty:not(.is-active) .split-item-title {
+    color: var(--ink-muted);
+    font-weight: 560;
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -1233,6 +1379,15 @@
       background-color: #FFFFFF;
       box-shadow: 0 4px 14px -6px rgba(15, 23, 42, 0.11);
       transform: translateX(2px);
+    }
+
+    .split-item.is-empty:hover:not(.is-active) {
+      opacity: 0.96;
+      border-style: dashed;
+      border-color: var(--border-strong);
+      background-color: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 2px 8px -4px rgba(15, 23, 42, 0.08);
+      transform: translateX(1px);
     }
   }
 
@@ -1384,6 +1539,24 @@
     opacity: 0.9;
     transform: translateX(0);
     color: #FFFFFF;
+  }
+
+  .split-item.is-active .chapter-progress-hairline {
+    background-color: rgba(255, 255, 255, 0.22);
+  }
+
+  .split-item.is-active .chapter-progress-hairline-fill {
+    background-color: rgba(255, 255, 255, 0.92);
+  }
+
+  .split-item.is-active .chapter-progress-hairline-fill.is-done {
+    background-color: #86EFAC;
+  }
+
+  .split-item.is-active .chapter-done-dot {
+    background-color: rgba(220, 252, 231, 0.24);
+    border-color: rgba(134, 239, 172, 0.65);
+    color: #DCFCE7;
   }
 
   @keyframes splitDetailBlurIn {
@@ -2458,11 +2631,12 @@
 }
 
 /* --- Bouton discret pied de page & Modale « Mentions légales & Confidentialité » --- */
+.footer-comfort-btn,
 .footer-legal-btn {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   padding: 4px 8px;
-  margin-right: -8px;
   border: 0;
   border-radius: 8px;
   background: transparent;
@@ -2475,17 +2649,63 @@
     background-color var(--duration-fast) var(--ease-out-expo);
 }
 
+.footer-legal-btn {
+  margin-right: -8px;
+}
+
+@media (max-width: 767px) {
+  .footer-comfort-btn,
+  .footer-legal-btn {
+    padding: 4px 0;
+    margin-right: 0;
+  }
+}
+
+.footer-comfort-aa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 18px;
+  padding-inline: 5px;
+  border-radius: 5px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-nav);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--ink-secondary);
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.footer-comfort-btn[aria-pressed='true'] {
+  color: var(--accent-tint-text, var(--accent));
+  font-weight: 600;
+}
+
+.footer-comfort-btn[aria-pressed='true'] .footer-comfort-aa {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
 @media (hover: hover) and (pointer: fine) {
+  .footer-comfort-btn:hover,
   .footer-legal-btn:hover {
     color: var(--ink-primary);
     background-color: var(--bg-subtle);
   }
 }
 
+.footer-comfort-btn:focus:not(:focus-visible),
 .footer-legal-btn:focus:not(:focus-visible) {
   outline: none;
 }
 
+.footer-comfort-btn:focus-visible,
 .footer-legal-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;

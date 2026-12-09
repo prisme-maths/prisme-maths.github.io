@@ -4,19 +4,21 @@ import {
   DOC_TYPES,
   initTypeFilters,
   isMobileWalletViewport,
+  refreshChapterListProgress,
   renderChapters,
   renderHomeCards,
   renderLevelTabs,
   syncMobileChapterA11y,
+  syncTypeFiltersFade,
   updateLevelTabsState,
   updateSplitDesktopDetail,
   updateTypeFiltersState,
-} from './render.js?v=20261208-4';
-import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261208-4';
+} from './render.js?v=20261209-1';
+import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261209-1';
 import { createMethodsModule, getValidMethods } from './methods.js?v=20261208-4';
 import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261208-1';
-import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261206-2';
-import { createCommandPalette } from './search.js?v=20261208-4';
+import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261209-1';
+import { createCommandPalette } from './search.js?v=20261209-2';
 import { hapticTap } from './haptics.js?v=20261206-1';
 import { showToast } from './toast.js?v=20261206-1';
 
@@ -62,6 +64,7 @@ const dom = {
   shareBtnLabel: document.getElementById('share-btn-label'),
   themeColorMeta: document.getElementById('theme-color-meta'),
   legalTrigger: document.getElementById('legal-trigger'),
+  comfortTrigger: document.getElementById('comfort-trigger'),
   legalOverlay: document.getElementById('legal-overlay'),
   legalClose: document.getElementById('legal-close'),
   legalHostingText: document.getElementById('legal-hosting-text'),
@@ -86,6 +89,9 @@ const flashcards = createFlashcardsModule({
 let highlightTimer = null;
 let transitionTimer = null;
 let transitionToken = 0;
+let hasModalHistoryEntry = false;
+let ignoringModalPop = false;
+let modalHistoryCleanupTimer = null;
 
 const chapterAnimCleanups = new WeakMap();
 
@@ -260,6 +266,13 @@ function handleToggleChapter(chapterKey, cardEl) {
     changes.push({ card: cardEl, expand: !wasExpanded });
   }
 
+  if (!wasExpanded) {
+    state.activeChapterKey = chapterKey;
+    syncChapterUrl(state.activeLevelId, chapterKey);
+  } else if (state.expandedChapterKey === null) {
+    syncChapterUrl(state.activeLevelId, null);
+  }
+
   animateChapterTransitions(changes, () => {
     if (!wasExpanded) {
       scrollExpandedCardIntoComfortZone(cardEl);
@@ -376,6 +389,10 @@ const commandPalette = createCommandPalette({
       expandChapterCardInPlace(targetKey);
     }
 
+    if (!switching) {
+      syncChapterUrl(niveau.id, targetKey);
+    }
+
     highlightChapterCard(niveau.id, chapitre.numero);
   },
   onSelectDoc: ({ niveau, chapitre, doc, triggerEl }) => {
@@ -401,10 +418,65 @@ const commandPalette = createCommandPalette({
   },
 });
 
-function getLevelFromHash(validIds) {
-  const hash = window.location.hash.replace(/^#/, '').trim().toLowerCase();
-  if (!hash || hash === 'accueil') return null;
-  return validIds.has(hash) ? hash : null;
+function parseLocationHash(validIds) {
+  const raw = window.location.hash.replace(/^#/, '').trim().toLowerCase();
+  if (!raw || raw === 'accueil') return null;
+
+  const [levelPart, chapterPart] = raw.split('/');
+  if (!validIds.has(levelPart)) return null;
+
+  let chapterNum = null;
+  if (chapterPart) {
+    const match = chapterPart.match(/^(?:ch)?(\d{1,2})$/i);
+    if (match) {
+      chapterNum = match[1].padStart(2, '0');
+    }
+  }
+
+  return { levelId: levelPart, chapterNum };
+}
+
+function resolveChapterKeyForNum(niveau, chapterNum) {
+  if (!niveau || !chapterNum || !Array.isArray(niveau.chapitres)) return null;
+  const found = niveau.chapitres.find((ch) => String(ch.numero).padStart(2, '0') === chapterNum);
+  return found ? `${niveau.id}-${found.numero}` : null;
+}
+
+function extractChapterNumFromKey(chapterKey) {
+  if (!chapterKey || typeof chapterKey !== 'string') return null;
+  const idx = chapterKey.lastIndexOf('-');
+  if (idx === -1) return null;
+  const raw = chapterKey.slice(idx + 1).trim();
+  return raw ? raw.padStart(2, '0') : null;
+}
+
+function buildRouteHash(levelId, chapterKey = null) {
+  if (!levelId) return '';
+  const num = extractChapterNumFromKey(chapterKey);
+  return num ? `#${levelId}/ch${num}` : `#${levelId}`;
+}
+
+function commitRouteHistory(stateObj, url, { pushHistory = false } = {}) {
+  window.clearTimeout(modalHistoryCleanupTimer);
+  if (hasModalHistoryEntry) {
+    hasModalHistoryEntry = false;
+    history.replaceState(stateObj, '', url);
+    return;
+  }
+  if (pushHistory) {
+    history.pushState(stateObj, '', url);
+  } else {
+    history.replaceState(stateObj, '', url);
+  }
+}
+
+function syncChapterUrl(levelId, chapterKey) {
+  if (!levelId || hasModalHistoryEntry) return;
+  const nextHash = buildRouteHash(levelId, chapterKey);
+  const chapterNum = extractChapterNumFromKey(chapterKey);
+  if (window.location.hash !== nextHash) {
+    history.replaceState({ view: 'level', levelId, chapterNum }, '', nextHash);
+  }
 }
 
 function getActiveNiveau() {
@@ -539,6 +611,11 @@ function refreshFlashcardsProgressUI() {
       existingTrack.remove();
     }
   });
+
+  refreshChapterListProgress(dom.chaptersContainer, getActiveNiveau(), {
+    getFlashcardsMeta: getStoredFlashcardsProgress,
+    getQuizMeta: getStoredQuizProgress,
+  });
 }
 
 function refreshQuizProgressUI() {
@@ -573,6 +650,11 @@ function refreshQuizProgressUI() {
       }
       barFill.style.setProperty('--quiz-ratio', String(ratio));
     }
+  });
+
+  refreshChapterListProgress(dom.chaptersContainer, getActiveNiveau(), {
+    getFlashcardsMeta: getStoredFlashcardsProgress,
+    getQuizMeta: getStoredQuizProgress,
   });
 }
 
@@ -651,6 +733,8 @@ function handleSelectSplitChapter(chapterKey, chapitre) {
   if (!updated) {
     renderLevelContent({ instantPill: true, instantFilterPill: true, animateEnter: false });
   }
+
+  syncChapterUrl(niveau.id, chapterKey);
 }
 
 let renderedFilterModeKey = null;
@@ -810,7 +894,9 @@ function navigateToHome({ pushHistory = true, animateExit = true } = {}) {
   state.activeLevelId = null;
 
   if (pushHistory && window.location.hash) {
-    history.pushState({ view: 'home' }, '', `${window.location.pathname}${window.location.search}`);
+    commitRouteHistory({ view: 'home' }, `${window.location.pathname}${window.location.search}`, {
+      pushHistory: true,
+    });
   }
 
   if (alreadyHome) {
@@ -839,11 +925,23 @@ function navigateToLevel(levelId, { pushHistory = true, animateExit = true, expa
   state.activeLevelId = levelId;
   state.activeType = 'tous';
   const defaultKey = getDefaultExpandedChapterKey(targetNiveau);
-  state.expandedChapterKey = expandChapterKey || defaultKey;
-  state.activeChapterKey = expandChapterKey || defaultKey;
+  const targetChapterKey = expandChapterKey || defaultKey;
+  state.expandedChapterKey = targetChapterKey;
+  state.activeChapterKey = targetChapterKey;
 
-  if (pushHistory && window.location.hash !== `#${levelId}`) {
-    history.pushState({ view: 'level', levelId }, '', `#${levelId}`);
+  const targetHash = buildRouteHash(levelId, targetChapterKey);
+  if (pushHistory && window.location.hash !== targetHash) {
+    commitRouteHistory(
+      { view: 'level', levelId, chapterNum: extractChapterNumFromKey(targetChapterKey) },
+      targetHash,
+      { pushHistory: true }
+    );
+  } else if (!pushHistory && window.location.hash !== targetHash && !hasModalHistoryEntry) {
+    history.replaceState(
+      { view: 'level', levelId, chapterNum: extractChapterNumFromKey(targetChapterKey) },
+      '',
+      targetHash
+    );
   }
 
   // Fait glisser immédiatement la pilule d'onglet lors d'un changement entre classes
@@ -949,6 +1047,104 @@ function createLegalModal() {
 
 const legalModal = createLegalModal();
 
+function anyModalOpen() {
+  return Boolean(
+    legalModal.isOpen() ||
+      commandPalette.isOpen() ||
+      methodsModal.isOpen() ||
+      flashcards.isOpen() ||
+      quiz.isOpen() ||
+      preview.isOpen()
+  );
+}
+
+function closeTopOpenModal() {
+  if (legalModal.isOpen()) {
+    legalModal.close();
+    return true;
+  }
+  if (commandPalette.isOpen()) {
+    commandPalette.close();
+    return true;
+  }
+  if (methodsModal.isOpen()) {
+    methodsModal.close();
+    return true;
+  }
+  if (flashcards.isOpen()) {
+    flashcards.close();
+    return true;
+  }
+  if (quiz.isOpen()) {
+    quiz.close();
+    return true;
+  }
+  if (preview.isOpen()) {
+    preview.close();
+    return true;
+  }
+  return false;
+}
+
+function closeAllOpenModals() {
+  if (legalModal.isOpen()) legalModal.close({ restoreFocus: false });
+  if (commandPalette.isOpen()) commandPalette.close({ restoreFocus: false });
+  if (methodsModal.isOpen()) methodsModal.close({ restoreFocus: false });
+  if (flashcards.isOpen()) flashcards.close({ restoreFocus: false });
+  if (quiz.isOpen()) quiz.close();
+  if (preview.isOpen()) preview.close();
+}
+
+/**
+ * Permet au bouton Précédent (notamment sur Safari iOS) de fermer la modale active
+ * au lieu de quitter la classe ou de revenir à la page d'accueil.
+ */
+function setupModalHistoryGuard() {
+  const modalIds = [
+    'cmd-overlay',
+    'quiz-overlay',
+    'fc-overlay',
+    'methods-overlay',
+    'legal-overlay',
+    'pdf-drawer',
+  ];
+  const targets = modalIds.map((id) => document.getElementById(id)).filter(Boolean);
+  if (targets.length === 0 || typeof MutationObserver !== 'function') return;
+
+  const syncModalHistory = () => {
+    const open = anyModalOpen();
+    if (open) {
+      window.clearTimeout(modalHistoryCleanupTimer);
+      if (!hasModalHistoryEntry) {
+        hasModalHistoryEntry = true;
+        history.pushState(
+          { ...(history.state || {}), prismeModal: true },
+          '',
+          window.location.href
+        );
+      }
+      return;
+    }
+
+    if (hasModalHistoryEntry) {
+      window.clearTimeout(modalHistoryCleanupTimer);
+      modalHistoryCleanupTimer = window.setTimeout(() => {
+        if (anyModalOpen() || !hasModalHistoryEntry) return;
+        hasModalHistoryEntry = false;
+        if (history.state && history.state.prismeModal) {
+          ignoringModalPop = true;
+          history.back();
+        }
+      }, 0);
+    }
+  };
+
+  const observer = new MutationObserver(syncModalHistory);
+  targets.forEach((el) => {
+    observer.observe(el, { attributes: true, attributeFilter: ['class'] });
+  });
+}
+
 function setupBrandHomeLink() {
   if (!dom.brandHomeLink) return;
   dom.brandHomeLink.addEventListener('click', (event) => {
@@ -1049,6 +1245,61 @@ function setupKeyboardShortcuts() {
   });
 }
 
+function setupReadingComfort() {
+  const btn = dom.comfortTrigger;
+  if (!btn) return;
+  const STORAGE_KEY = 'prisme_reading_comfort';
+
+  const apply = (enabled, { notify = false } = {}) => {
+    document.documentElement.classList.toggle('reading-comfort', enabled);
+    btn.setAttribute('aria-pressed', String(enabled));
+    try {
+      if (enabled) {
+        localStorage.setItem(STORAGE_KEY, '1');
+      } else {
+        localStorage.removeItem(STORAGE_KEY);
+      }
+    } catch {
+      // Ignore en navigation privée stricte
+    }
+
+    if (state.view === 'level' && state.activeLevelId) {
+      window.requestAnimationFrame(() => {
+        updateLevelTabsState(dom.levelTabs, dom.levelPill, state.activeLevelId, true);
+        const niveau = getActiveNiveau();
+        if (niveau) {
+          updateTypeFiltersState(
+            dom.typeFilters,
+            dom.filterPill,
+            computeTypeCounts(niveau),
+            state.activeType,
+            true
+          );
+          syncTypeFiltersFade(dom.typeFilters);
+        }
+      });
+    }
+
+    if (notify) {
+      showToast(enabled ? 'Confort de lecture activé' : 'Confort de lecture désactivé');
+    }
+  };
+
+  let initial = document.documentElement.classList.contains('reading-comfort');
+  try {
+    initial = initial || localStorage.getItem(STORAGE_KEY) === '1';
+  } catch {
+    // Ignore
+  }
+  apply(initial, { notify: false });
+
+  btn.addEventListener('click', () => {
+    hapticTap();
+    const next = !document.documentElement.classList.contains('reading-comfort');
+    apply(next, { notify: true });
+  });
+}
+
 function setupShareButton() {
   let resetTimer = null;
 
@@ -1057,7 +1308,10 @@ function setupShareButton() {
     hapticTap();
 
     const niveau = getActiveNiveau();
-    const shareUrl = `${window.location.href.split('#')[0]}#${state.activeLevelId}`;
+    const activeKey = isMobileWalletViewport() ? state.expandedChapterKey : state.activeChapterKey;
+    const chapterNum = extractChapterNumFromKey(activeKey);
+    const routeHash = buildRouteHash(state.activeLevelId, activeKey);
+    const shareUrl = `${window.location.href.split('#')[0]}${routeHash}`;
 
     try {
       await navigator.clipboard.writeText(shareUrl);
@@ -1077,7 +1331,12 @@ function setupShareButton() {
     dom.shareBtn.title = 'Lien copié';
     dom.shareBtnLabel.textContent = 'Lien copié';
 
-    showToast(`Lien de la classe de ${niveau?.label || state.activeLevelId} copié`);
+    const levelLabel = niveau?.label || state.activeLevelId;
+    showToast(
+      chapterNum
+        ? `Lien du CH. ${chapterNum} (${levelLabel}) copié`
+        : `Lien de la classe de ${levelLabel} copié`
+    );
 
     window.clearTimeout(resetTimer);
     resetTimer = window.setTimeout(() => {
@@ -1112,6 +1371,7 @@ function setupResizeSync() {
       );
     }
     syncMobileChapterA11y(dom.chaptersContainer);
+    syncTypeFiltersFade(dom.typeFilters);
   };
 
   window.addEventListener('resize', reposition);
@@ -1149,7 +1409,8 @@ async function init() {
   }
 
   const validIds = new Set(state.niveaux.map((n) => n.id));
-  const initialHashLevel = getLevelFromHash(validIds);
+  const initialRoute = parseLocationHash(validIds);
+  const initialHashLevel = initialRoute?.levelId || null;
 
   renderLevelTabs(
     dom.levelTabs,
@@ -1168,31 +1429,134 @@ async function init() {
   setupBrandHomeLink();
   setupSearchShortcutLabel();
   setupKeyboardShortcuts();
+  setupReadingComfort();
   setupShareButton();
   setupResizeSync();
+  setupModalHistoryGuard();
+
+  const applyChapterInCurrentLevel = (niveau, targetKey) => {
+    if (!niveau || !targetKey) return;
+    const chapter = niveau.chapitres.find((ch) => `${niveau.id}-${ch.numero}` === targetKey);
+    if (!chapter) return;
+
+    const needsResetType =
+      state.activeType !== 'tous' &&
+      (hasThemeFilters(niveau)
+        ? chapter.theme !== state.activeType
+        : !chapter.documents.some((doc) => doc.type === state.activeType));
+
+    if (needsResetType) {
+      state.activeType = 'tous';
+    }
+
+    state.expandedChapterKey = targetKey;
+    state.activeChapterKey = targetKey;
+
+    if (needsResetType) {
+      renderLevelContent({ instantPill: true, instantFilterPill: true, animateEnter: false });
+    } else if (!isMobileWalletViewport()) {
+      updateSplitDesktopDetail(dom.chaptersContainer, {
+        niveau,
+        chapitre: chapter,
+        getFlashcardsMeta: getStoredFlashcardsProgress,
+        getQuizMeta: getStoredQuizProgress,
+        onPreview: handleDocumentPreview,
+        onStartMethods: (payload) => {
+          hapticTap();
+          methodsModal.open(payload);
+        },
+        onStartFlashcards: (payload) => {
+          hapticTap();
+          flashcards.open(payload);
+        },
+        onStartQuiz: (payload) => {
+          quiz.open(payload);
+        },
+        scrollMasterItem: true,
+      });
+    } else {
+      expandChapterCardInPlace(targetKey);
+      highlightChapterCard(niveau.id, chapter.numero);
+    }
+  };
 
   const syncFromLocation = () => {
-    const nextLevel = getLevelFromHash(validIds);
-    if (nextLevel) {
-      if (state.view !== 'level' || state.activeLevelId !== nextLevel) {
-        navigateToLevel(nextLevel, { pushHistory: false, animateExit: true });
+    const route = parseLocationHash(validIds);
+    if (route) {
+      const targetNiveau = state.niveaux.find((n) => n.id === route.levelId);
+      const requestedKey = resolveChapterKeyForNum(targetNiveau, route.chapterNum);
+      if (state.view !== 'level' || state.activeLevelId !== route.levelId) {
+        navigateToLevel(route.levelId, {
+          pushHistory: false,
+          animateExit: true,
+          expandChapterKey: requestedKey,
+        });
+      } else if (requestedKey && state.activeChapterKey !== requestedKey) {
+        applyChapterInCurrentLevel(targetNiveau, requestedKey);
       }
     } else if (state.view !== 'home') {
       navigateToHome({ pushHistory: false, animateExit: true });
     }
   };
 
-  window.addEventListener('hashchange', syncFromLocation);
-  window.addEventListener('popstate', syncFromLocation);
+  window.addEventListener('hashchange', () => {
+    if (anyModalOpen()) {
+      hasModalHistoryEntry = false;
+      closeAllOpenModals();
+    }
+    syncFromLocation();
+  });
 
-  // Routage initial : racine (sans hash ou #accueil) → toujours Accueil ; hash valide → accès direct classe
+  window.addEventListener('popstate', () => {
+    if (ignoringModalPop) {
+      ignoringModalPop = false;
+      return;
+    }
+
+    if (anyModalOpen()) {
+      hasModalHistoryEntry = false;
+      closeTopOpenModal();
+      return;
+    }
+
+    syncFromLocation();
+  });
+
+  // Routage initial : racine (sans hash ou #accueil) → toujours Accueil ; hash valide → accès direct classe ou chapitre
   if (initialHashLevel) {
     state.view = 'level';
     state.activeLevelId = initialHashLevel;
-    const defaultKey = getDefaultExpandedChapterKey(getActiveNiveau());
-    state.expandedChapterKey = defaultKey;
-    state.activeChapterKey = defaultKey;
+    const activeNiveau = getActiveNiveau();
+    const requestedKey = resolveChapterKeyForNum(activeNiveau, initialRoute?.chapterNum);
+    const initialKey = requestedKey || getDefaultExpandedChapterKey(activeNiveau);
+    state.expandedChapterKey = initialKey;
+    state.activeChapterKey = initialKey;
+    const normalizedHash = buildRouteHash(initialHashLevel, initialKey);
+    if (window.location.hash !== normalizedHash) {
+      history.replaceState(
+        { view: 'level', levelId: initialHashLevel, chapterNum: extractChapterNumFromKey(initialKey) },
+        '',
+        normalizedHash
+      );
+    }
     renderLevelContent({ instantPill: true, instantFilterPill: true, animateEnter: true });
+    if (requestedKey) {
+      const targetChapter = activeNiveau?.chapitres.find(
+        (ch) => `${activeNiveau.id}-${ch.numero}` === requestedKey
+      );
+      if (targetChapter) {
+        window.requestAnimationFrame(() => {
+          if (isMobileWalletViewport()) {
+            highlightChapterCard(activeNiveau.id, targetChapter.numero);
+          } else {
+            const item = dom.chaptersContainer.querySelector(
+              `.split-item[data-chapter-key="${requestedKey}"]`
+            );
+            item?.scrollIntoView({ block: 'nearest', behavior: 'auto' });
+          }
+        });
+      }
+    }
   } else {
     state.view = 'home';
     state.activeLevelId = null;

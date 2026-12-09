@@ -483,9 +483,49 @@
 }
 
 .fc-scene {
+  position: relative;
   perspective: 1200px;
   -webkit-perspective: 1200px;
   width: 100%;
+  touch-action: pan-y;
+  transition:
+    transform 240ms var(--ease-spring),
+    opacity 170ms var(--ease-out-expo);
+  will-change: transform, opacity;
+}
+
+.fc-scene.is-dragging {
+  transition: none;
+}
+
+.fc-swipe-pill {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding-inline: 13px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.22);
+  transition: opacity 80ms linear;
+}
+
+.fc-swipe-pill.is-mastered {
+  background-color: #15803D;
+  color: #FFFFFF;
+}
+
+.fc-swipe-pill.is-again {
+  background-color: #B45309;
+  color: #FFFFFF;
 }
 
 .fc-card {

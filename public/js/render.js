@@ -31,6 +31,11 @@ const ICONS = {
       <path d="m13 6 6 6-6 6"></path>
     </svg>
   `,
+  check: `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+  `,
   download: `
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -266,6 +271,18 @@ export function updateLevelTabsState(container, pillEl, activeLevelId, instant =
   positionSlidingPill(pillEl, activeTab, instant, false);
 }
 
+export function syncTypeFiltersFade(container) {
+  if (!container) return;
+  const maxScroll = container.scrollWidth - container.clientWidth;
+  if (maxScroll <= 3) {
+    container.classList.remove('has-fade-left', 'has-fade-right');
+    return;
+  }
+  const sl = container.scrollLeft;
+  container.classList.toggle('has-fade-left', sl > 4);
+  container.classList.toggle('has-fade-right', sl < maxScroll - 4);
+}
+
 export function initTypeFilters(
   container,
   pillEl,
@@ -276,6 +293,11 @@ export function initTypeFilters(
   container.querySelectorAll('.filter-chip').forEach((el) => el.remove());
   container.setAttribute('aria-label', ariaLabel);
   container.classList.toggle('is-theme-filters', Boolean(isThemeMode));
+
+  if (!container.dataset.fadeBound) {
+    container.dataset.fadeBound = '1';
+    container.addEventListener('scroll', () => syncTypeFiltersFade(container), { passive: true });
+  }
 
   items.forEach((item) => {
     const btn = document.createElement('button');
@@ -324,6 +346,8 @@ export function updateTypeFiltersState(container, pillEl, counts, activeType, in
   if (activeChip && !instant) {
     activeChip.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
   }
+
+  window.requestAnimationFrame(() => syncTypeFiltersFade(container));
 }
 
 export function syncMobileChapterA11y(container) {
@@ -357,7 +381,120 @@ export function syncMobileChapterA11y(container) {
   });
 }
 
-function buildChapterHeader({ chapitre, bodyId = null, interactiveAccordion = false, onToggle = null }) {
+function isChapterEmpty(chapitre) {
+  return (
+    (!chapitre.documents || chapitre.documents.length === 0) &&
+    getValidMethods(chapitre).length === 0 &&
+    !chapitre.flashcards &&
+    !chapitre.quiz
+  );
+}
+
+function computeChapterProgress(chapitre, getFlashcardsMeta, getQuizMeta) {
+  const parts = [];
+
+  if (chapitre.flashcards && typeof getFlashcardsMeta === 'function') {
+    const fc = getFlashcardsMeta(chapitre.flashcards);
+    const mastered = fc?.mastered ?? 0;
+    const total = fc?.total ?? 0;
+    const ratio = total > 0 ? Math.min(1, mastered / total) : mastered > 0 ? 0.35 : 0;
+    parts.push({ ratio, done: total > 0 && mastered >= total });
+  }
+
+  if (chapitre.quiz && typeof getQuizMeta === 'function') {
+    const q = getQuizMeta(chapitre.quiz);
+    const tested = q?.tested ?? 0;
+    const total = q?.total ?? 0;
+    const ratio = total > 0 ? Math.min(1, tested / total) : tested > 0 ? 0.35 : 0;
+    parts.push({ ratio, done: total > 0 && tested >= total });
+  }
+
+  if (parts.length === 0) return null;
+
+  const avgRatio = parts.reduce((sum, p) => sum + p.ratio, 0) / parts.length;
+  if (avgRatio <= 0) return null;
+
+  const isDone = parts.every((p) => p.done);
+  return { ratio: Math.min(1, avgRatio), isDone };
+}
+
+function applyChapterItemProgress(itemEl, metaContainerEl, progress) {
+  if (!itemEl) return;
+
+  const existingBar = itemEl.querySelector(':scope > .chapter-progress-hairline');
+  const existingDot = metaContainerEl?.querySelector('.chapter-done-dot') || null;
+
+  if (!progress || progress.ratio <= 0) {
+    existingBar?.remove();
+    existingDot?.remove();
+    itemEl.classList.remove('has-progress', 'is-mastered');
+    return;
+  }
+
+  itemEl.classList.add('has-progress');
+  itemEl.classList.toggle('is-mastered', progress.isDone);
+
+  let fill = existingBar?.querySelector('.chapter-progress-hairline-fill');
+  if (!fill) {
+    const track = document.createElement('span');
+    track.className = 'chapter-progress-hairline';
+    track.setAttribute('aria-hidden', 'true');
+    fill = document.createElement('span');
+    fill.className = 'chapter-progress-hairline-fill';
+    track.appendChild(fill);
+    itemEl.appendChild(track);
+  }
+  fill.style.setProperty('--chapter-ratio', String(progress.ratio));
+  fill.classList.toggle('is-done', progress.isDone);
+
+  if (metaContainerEl) {
+    if (progress.isDone) {
+      if (!existingDot) {
+        const dot = document.createElement('span');
+        dot.className = 'chapter-done-dot';
+        dot.title = 'Chapitre révisé';
+        dot.setAttribute('aria-label', 'Chapitre révisé');
+        dot.innerHTML = ICONS.check;
+        metaContainerEl.prepend(dot);
+      }
+    } else if (existingDot) {
+      existingDot.remove();
+    }
+  }
+}
+
+export function refreshChapterListProgress(
+  container,
+  niveau,
+  { getFlashcardsMeta, getQuizMeta } = {}
+) {
+  if (!container || !niveau || !Array.isArray(niveau.chapitres)) return;
+  const chapterMap = new Map(niveau.chapitres.map((ch) => [`${niveau.id}-${ch.numero}`, ch]));
+
+  container.querySelectorAll('.split-item[data-chapter-key]').forEach((item) => {
+    const chapitre = chapterMap.get(item.dataset.chapterKey);
+    if (!chapitre) return;
+    const progress = computeChapterProgress(chapitre, getFlashcardsMeta, getQuizMeta);
+    applyChapterItemProgress(item, item.querySelector('.split-item-meta'), progress);
+  });
+
+  container.querySelectorAll('.chapter-card[data-chapter-key]').forEach((card) => {
+    if (card.closest('.split-detail')) return;
+    const chapitre = chapterMap.get(card.dataset.chapterKey);
+    if (!chapitre) return;
+    const header = card.querySelector('.chapter-header');
+    const progress = computeChapterProgress(chapitre, getFlashcardsMeta, getQuizMeta);
+    applyChapterItemProgress(header, header?.querySelector('.chapter-meta-right'), progress);
+  });
+}
+
+function buildChapterHeader({
+  chapitre,
+  bodyId = null,
+  interactiveAccordion = false,
+  onToggle = null,
+  progress = null,
+}) {
   const header = document.createElement('header');
   header.className = 'chapter-header';
   if (bodyId) {
@@ -430,6 +567,10 @@ function buildChapterHeader({ chapitre, bodyId = null, interactiveAccordion = fa
   h3.textContent = chapitre.titre;
 
   header.append(watermark, metaRow, h3);
+
+  if (interactiveAccordion) {
+    applyChapterItemProgress(header, metaRight, progress);
+  }
 
   if (interactiveAccordion && typeof onToggle === 'function') {
     const triggerToggle = () => {
@@ -630,10 +771,20 @@ function buildChapterCard({
   card.style.setProperty('--stagger', String(Math.min(index, 8)));
   card.style.setProperty('--card-z', String(index + 1));
 
+  const emptyChapter = isChapterEmpty(chapitre);
+  if (emptyChapter) {
+    card.classList.add('is-empty');
+  }
+
+  const headerProgress = interactiveAccordion
+    ? computeChapterProgress(chapitre, getFlashcardsMeta, getQuizMeta)
+    : null;
+
   const header = buildChapterHeader({
     chapitre,
     bodyId,
     interactiveAccordion,
+    progress: headerProgress,
     onToggle: () => {
       if (typeof onToggleChapter === 'function') {
         onToggleChapter(chapterKey, card);
@@ -761,6 +912,7 @@ function renderSplitDesktopChapters(
     btn.type = 'button';
     btn.className = 'split-item';
     if (isActive) btn.classList.add('is-active');
+    if (isChapterEmpty(chapitre)) btn.classList.add('is-empty');
     btn.dataset.chapterKey = key;
     btn.style.setProperty('--stagger', String(Math.min(index, 10)));
     btn.setAttribute('aria-current', isActive ? 'true' : 'false');
@@ -790,6 +942,9 @@ function renderSplitDesktopChapters(
       </span>
     `;
     btn.querySelector('.split-item-title').textContent = chapitre.titre;
+
+    const itemProgress = computeChapterProgress(chapitre, getFlashcardsMeta, getQuizMeta);
+    applyChapterItemProgress(btn, btn.querySelector('.split-item-meta'), itemProgress);
 
     btn.addEventListener('click', () => {
       if (typeof onSelectSplitChapter === 'function') {

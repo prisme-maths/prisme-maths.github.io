@@ -438,7 +438,8 @@ export function createFlashcardsModule({ onProgressChange, onOpenQuiz } = {}) {
         </div>
         <div class="fc-face-foot">
           ${ICONS.flip}
-          <span>Toucher pour revoir la question</span>
+          <span class="fc-hint-touch">Glisser ← À revoir · → Je maîtrise</span>
+          <span class="fc-hint-desktop">Cliquer pour revoir la question</span>
         </div>
       </div>
     `;
@@ -478,7 +479,11 @@ export function createFlashcardsModule({ onProgressChange, onOpenQuiz } = {}) {
       actionsSlot.replaceChildren(wrap);
     }
 
+    let justSwiped = false;
+    let isCommittingSwipe = false;
+
     function toggleFlip() {
+      if (isCommittingSwipe) return;
       hapticTap();
       const firstFlip = !session.isFlipped;
       session.isFlipped = !session.isFlipped;
@@ -490,9 +495,143 @@ export function createFlashcardsModule({ onProgressChange, onOpenQuiz } = {}) {
       }
     }
 
-    cardBtn.addEventListener('click', toggleFlip);
+    cardBtn.addEventListener('click', (event) => {
+      if (justSwiped) {
+        event.preventDefault();
+        justSwiped = false;
+        return;
+      }
+      toggleFlip();
+    });
 
-    scene.appendChild(cardBtn);
+    const swipePill = document.createElement('div');
+    swipePill.className = 'fc-swipe-pill';
+    swipePill.setAttribute('aria-hidden', 'true');
+
+    // Geste tactile horizontal sur mobile (recto : retourner ; verso : ← À revoir / → Je maîtrise)
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let lastDx = 0;
+    let swipeAxis = null; // null | 'x' | 'y'
+
+    const resetSwipeVisual = () => {
+      scene.classList.remove('is-dragging');
+      scene.style.transform = '';
+      scene.style.opacity = '';
+      swipePill.style.opacity = '0';
+      swipePill.classList.remove('is-again', 'is-mastered');
+    };
+
+    scene.addEventListener(
+      'touchstart',
+      (event) => {
+        if (isCommittingSwipe || event.touches.length !== 1) return;
+        const touch = event.touches[0];
+        touchStartX = touch.clientX;
+        touchStartY = touch.clientY;
+        lastDx = 0;
+        swipeAxis = null;
+      },
+      { passive: true }
+    );
+
+    scene.addEventListener(
+      'touchmove',
+      (event) => {
+        if (isCommittingSwipe || event.touches.length !== 1) return;
+        const touch = event.touches[0];
+        const dx = touch.clientX - touchStartX;
+        const dy = touch.clientY - touchStartY;
+
+        if (!swipeAxis) {
+          if (Math.hypot(dx, dy) < 10) return;
+          swipeAxis = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'x' : 'y';
+        }
+
+        if (swipeAxis !== 'x') return;
+
+        event.preventDefault();
+        lastDx = dx;
+        scene.classList.add('is-dragging');
+
+        if (session.isFlipped) {
+          const clampedDx = Math.max(-160, Math.min(160, dx));
+          const rot = clampedDx * 0.035;
+          scene.style.transform = `translate3d(${clampedDx}px, 0, 0) rotate(${rot}deg)`;
+
+          const ratio = Math.min(1, Math.max(0, (Math.abs(dx) - 18) / 60));
+          swipePill.style.opacity = String(ratio);
+          if (dx > 0) {
+            swipePill.textContent = 'Je maîtrise →';
+            swipePill.classList.add('is-mastered');
+            swipePill.classList.remove('is-again');
+          } else {
+            swipePill.textContent = '← À revoir';
+            swipePill.classList.add('is-again');
+            swipePill.classList.remove('is-mastered');
+          }
+        } else {
+          // Recto : léger effet élastique, un swipe franc retourne la carte
+          const resistDx = Math.max(-42, Math.min(42, dx * 0.28));
+          scene.style.transform = `translate3d(${resistDx}px, 0, 0)`;
+          swipePill.style.opacity = '0';
+        }
+      },
+      { passive: false }
+    );
+
+    const finishTouch = () => {
+      if (isCommittingSwipe || swipeAxis !== 'x') {
+        swipeAxis = null;
+        return;
+      }
+
+      const dx = lastDx;
+      swipeAxis = null;
+      lastDx = 0;
+
+      if (Math.abs(dx) > 12) {
+        justSwiped = true;
+        window.setTimeout(() => {
+          justSwiped = false;
+        }, 280);
+      }
+
+      if (session.isFlipped && Math.abs(dx) >= 72) {
+        const isMastered = dx > 0;
+        isCommittingSwipe = true;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) {
+          resetSwipeVisual();
+          handleGrade(isMastered);
+          return;
+        }
+        scene.classList.remove('is-dragging');
+        scene.style.transform = `translate3d(${isMastered ? 260 : -260}px, 0, 0) rotate(${isMastered ? 8 : -8}deg)`;
+        scene.style.opacity = '0';
+        window.setTimeout(() => {
+          handleGrade(isMastered);
+        }, 170);
+        return;
+      }
+
+      if (!session.isFlipped && Math.abs(dx) >= 56) {
+        resetSwipeVisual();
+        toggleFlip();
+        return;
+      }
+
+      resetSwipeVisual();
+    };
+
+    scene.addEventListener('touchend', finishTouch, { passive: true });
+    scene.addEventListener('touchcancel', () => {
+      swipeAxis = null;
+      lastDx = 0;
+      resetSwipeVisual();
+    });
+
+    scene.append(cardBtn, swipePill);
     stage.append(scene, actionsSlot);
 
     bodyEl.replaceChildren(toolbar, stage);
