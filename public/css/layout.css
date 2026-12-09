@@ -231,6 +231,32 @@ a {
   gap: 8px;
 }
 
+@media (max-width: 430px) {
+  .top-nav-inner {
+    gap: 8px;
+  }
+
+  .brand-title {
+    font-size: 0.96rem;
+    letter-spacing: 0.045em;
+  }
+
+  .brand-link {
+    gap: 6px;
+    padding: 4px 2px;
+  }
+
+  .brand-mark,
+  .brand-mark svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .top-nav-actions {
+    gap: 5px;
+  }
+}
+
 /* Visibilité contextuelle de la barre supérieure (Accueil vs Classe) */
 html[data-level='home'] .level-tabs,
 html[data-level='home'] .share-btn {

@@ -27,10 +27,18 @@ const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 const EXIT_TRANSITION_MS = 120;
 
 const THEME_COLORS = {
-  home: '#F7F8FA',
-  '6eme': '#E8F0FA',
-  '5eme': '#E7F3EC',
-  '4eme': '#F9EBEF',
+  light: {
+    home: '#F7F8FA',
+    '6eme': '#E8F0FA',
+    '5eme': '#E7F3EC',
+    '4eme': '#F9EBEF',
+  },
+  dark: {
+    home: '#111214',
+    '6eme': '#111214',
+    '5eme': '#111214',
+    '4eme': '#111214',
+  },
 };
 
 const state = {
@@ -62,6 +70,7 @@ const dom = {
   searchKbd: document.getElementById('search-kbd'),
   shareBtn: document.getElementById('share-btn'),
   shareBtnLabel: document.getElementById('share-btn-label'),
+  themeToggleBtn: document.getElementById('theme-toggle-btn'),
   themeColorMeta: document.getElementById('theme-color-meta'),
   legalTrigger: document.getElementById('legal-trigger'),
   comfortTrigger: document.getElementById('comfort-trigger'),
@@ -483,10 +492,15 @@ function getActiveNiveau() {
   return state.niveaux.find((n) => n.id === state.activeLevelId) || null;
 }
 
+function isDarkTheme() {
+  return document.documentElement.dataset.theme === 'dark';
+}
+
 function updateThemeColor(key) {
   const meta = dom.themeColorMeta || document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute('content', THEME_COLORS[key] || THEME_COLORS.home);
+    const palette = isDarkTheme() ? THEME_COLORS.dark : THEME_COLORS.light;
+    meta.setAttribute('content', palette[key] || palette.home);
   }
 }
 
@@ -1245,6 +1259,63 @@ function setupKeyboardShortcuts() {
   });
 }
 
+function setupThemeToggle() {
+  const btn = dom.themeToggleBtn;
+  if (!btn) return;
+  const STORAGE_KEY = 'prisme_theme';
+  const darkMq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  const getSavedTheme = () => {
+    try {
+      const value = localStorage.getItem(STORAGE_KEY);
+      return value === 'dark' || value === 'light' ? value : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const applyTheme = (theme, { persist = false, notify = false } = {}) => {
+    const dark = theme === 'dark';
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    btn.setAttribute('aria-pressed', String(dark));
+    const label = dark ? 'Activer le mode clair' : 'Activer le mode sombre';
+    btn.setAttribute('aria-label', label);
+    btn.title = label;
+
+    if (persist) {
+      try {
+        localStorage.setItem(STORAGE_KEY, dark ? 'dark' : 'light');
+      } catch {
+        // Ignore en navigation privée stricte
+      }
+    }
+
+    const activeKey = state.view === 'level' && state.activeLevelId ? state.activeLevelId : 'home';
+    updateThemeColor(activeKey);
+
+    if (notify) {
+      showToast(dark ? 'Mode sombre activé' : 'Mode clair activé');
+    }
+  };
+
+  const initialSaved = getSavedTheme();
+  const initialTheme = initialSaved || (darkMq && darkMq.matches ? 'dark' : 'light');
+  applyTheme(initialTheme, { persist: false, notify: false });
+
+  btn.addEventListener('click', () => {
+    hapticTap();
+    const next = isDarkTheme() ? 'light' : 'dark';
+    applyTheme(next, { persist: true, notify: true });
+  });
+
+  if (darkMq && typeof darkMq.addEventListener === 'function') {
+    darkMq.addEventListener('change', (event) => {
+      if (getSavedTheme() !== null) return;
+      applyTheme(event.matches ? 'dark' : 'light', { persist: false, notify: false });
+    });
+  }
+}
+
 function setupReadingComfort() {
   const btn = dom.comfortTrigger;
   if (!btn) return;
@@ -1429,6 +1500,7 @@ async function init() {
   setupBrandHomeLink();
   setupSearchShortcutLabel();
   setupKeyboardShortcuts();
+  setupThemeToggle();
   setupReadingComfort();
   setupShareButton();
   setupResizeSync();

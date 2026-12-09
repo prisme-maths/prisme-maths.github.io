@@ -61,6 +61,15 @@
     transform 120ms var(--ease-out-expo);
 }
 
+@media (max-width: 430px) {
+  .level-tab {
+    min-width: 40px;
+    height: 29px;
+    padding-inline: 9px;
+    font-size: 0.8rem;
+  }
+}
+
 @media (min-width: 520px) {
   .level-tab {
     min-width: 58px;
@@ -89,8 +98,9 @@
   color: #FFFFFF;
 }
 
-/* --- Bouton icône discret « Copier le lien » --- */
-.share-btn {
+/* --- Boutons icônes discrets (« Copier le lien » et bascule thème clair/sombre) --- */
+.share-btn,
+.theme-toggle-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -110,23 +120,52 @@
     transform 120ms var(--ease-out-expo);
 }
 
-.share-btn:hover {
+.share-btn:hover,
+.theme-toggle-btn:hover {
   border-color: var(--border-strong);
   background-color: var(--bg-subtle);
   color: var(--ink-primary);
 }
 
-.share-btn:active {
+.share-btn:active,
+.theme-toggle-btn:active {
   transform: scale(0.97);
 }
 
-.share-btn:focus:not(:focus-visible) {
+.share-btn:focus:not(:focus-visible),
+.theme-toggle-btn:focus:not(:focus-visible) {
   outline: none;
 }
 
-.share-btn svg {
+.theme-toggle-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.share-btn svg,
+.theme-toggle-btn svg {
   width: 15px;
   height: 15px;
+}
+
+@media (max-width: 430px) {
+  .share-btn,
+  .theme-toggle-btn {
+    width: 33px;
+    height: 33px;
+  }
+}
+
+.theme-icon-sun {
+  display: none;
+}
+
+html[data-theme='dark'] .theme-icon-moon {
+  display: none;
+}
+
+html[data-theme='dark'] .theme-icon-sun {
+  display: block;
 }
 
 .share-icon-check {
@@ -1083,10 +1122,6 @@
     background-color 220ms ease;
 }
 
-.chapter-progress-hairline-fill.is-done {
-  background-color: #16A34A;
-}
-
 .chapter-done-dot {
   display: inline-flex;
   align-items: center;
@@ -1220,7 +1255,11 @@
   .chapter-header .chapter-progress-hairline {
     top: 0;
     bottom: auto;
-    background-color: rgba(255, 255, 255, 0.2);
+    left: 0;
+    right: 0;
+    height: 3px;
+    border-radius: 0;
+    background-color: rgba(255, 255, 255, 0.22);
   }
 
   .chapter-header .chapter-progress-hairline-fill {
@@ -1228,7 +1267,7 @@
   }
 
   .chapter-header .chapter-progress-hairline-fill.is-done {
-    background-color: #86EFAC;
+    background-color: #FFFFFF;
   }
 
   .chapter-header .chapter-done-dot {
@@ -1550,7 +1589,7 @@
   }
 
   .split-item.is-active .chapter-progress-hairline-fill.is-done {
-    background-color: #86EFAC;
+    background-color: #FFFFFF;
   }
 
   .split-item.is-active .chapter-done-dot {

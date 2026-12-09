@@ -14,16 +14,29 @@
     (function () {
       var rawHash = location.hash.replace(/^#/, '').trim().toLowerCase();
       var levelPart = rawHash.split('/')[0];
+      var savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem('prisme_theme');
+      } catch (e) {}
+      var isDark =
+        savedTheme === 'dark' ||
+        (savedTheme !== 'light' &&
+          window.matchMedia &&
+          window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+
       var levels = {
-        '6eme': { title: 'Sixième — PRISME', theme: '#E8F0FA' },
-        '5eme': { title: 'Cinquième — PRISME', theme: '#E7F3EC' },
-        '4eme': { title: 'Quatrième — PRISME', theme: '#F9EBEF' }
+        '6eme': { title: 'Sixième — PRISME', light: '#E8F0FA', dark: '#111214' },
+        '5eme': { title: 'Cinquième — PRISME', light: '#E7F3EC', dark: '#111214' },
+        '4eme': { title: 'Quatrième — PRISME', light: '#F9EBEF', dark: '#111214' }
       };
+      var meta = document.getElementById('theme-color-meta');
       if (levels[levelPart]) {
         document.documentElement.dataset.level = levelPart;
         document.title = levels[levelPart].title;
-        var meta = document.getElementById('theme-color-meta');
-        if (meta) meta.setAttribute('content', levels[levelPart].theme);
+        if (meta) meta.setAttribute('content', isDark ? levels[levelPart].dark : levels[levelPart].light);
+      } else if (meta) {
+        meta.setAttribute('content', isDark ? '#111214' : '#F7F8FA');
       }
       try {
         if (localStorage.getItem('prisme_reading_comfort') === '1') {
@@ -38,11 +51,12 @@
   <link rel="stylesheet" href="./css/fonts.css?v=20261206-1">
   <link rel="stylesheet" href="./assets/vendor/katex/katex.min.css?v=20261206-1">
   <link rel="stylesheet" href="./css/tokens.css?v=20261206-1">
-  <link rel="stylesheet" href="./css/layout.css?v=20261209-3">
-  <link rel="stylesheet" href="./css/components.css?v=20261209-3">
+  <link rel="stylesheet" href="./css/layout.css?v=20261209-5">
+  <link rel="stylesheet" href="./css/components.css?v=20261209-13">
   <link rel="stylesheet" href="./css/quiz.css?v=20261208-3">
   <link rel="stylesheet" href="./css/methods.css?v=20261208-4">
   <link rel="stylesheet" href="./css/flashcards.css?v=20261209-1">
+  <link rel="stylesheet" href="./css/dark.css?v=20261209-12">
   <script defer src="./assets/vendor/katex/katex.min.js?v=20261206-1"></script>
 </head>
 <body>
@@ -106,6 +120,30 @@
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
             <span class="sr-only" id="share-btn-label">Copier le lien</span>
+          </button>
+
+          <button
+            type="button"
+            class="theme-toggle-btn"
+            id="theme-toggle-btn"
+            aria-label="Activer le mode sombre"
+            title="Activer le mode sombre"
+            aria-pressed="false"
+          >
+            <svg class="theme-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+            <svg class="theme-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
           </button>
         </div>
       </div>
@@ -475,7 +513,7 @@
             Ce site est 100 % statique : <strong>l'éditeur ne collecte aucune donnée personnelle</strong>, n'exige aucune inscription, ne dépose aucun cookie et n'intègre aucun outil de mesure d'audience, traceur publicitaire ou ressource distante (polices et moteur mathématique KaTeX hébergés en local).
           </p>
           <p>
-            La progression dans les flashcards et les quiz ainsi que la préférence de confort de lecture sont enregistrées exclusivement sur l'appareil de l'utilisateur via le stockage local du navigateur (<code>localStorage</code>), à des fins strictement fonctionnelles. Ces informations ne sont jamais transmises à un serveur et peuvent être effacées à tout moment depuis les paramètres du navigateur ou via les boutons de réinitialisation du site.
+            La progression dans les flashcards et les quiz ainsi que les préférences d'affichage (thème clair/sombre et confort de lecture) sont enregistrées exclusivement sur l'appareil de l'utilisateur via le stockage local du navigateur (<code>localStorage</code>), à des fins strictement fonctionnelles. Ces informations ne sont jamais transmises à un serveur et peuvent être effacées à tout moment depuis les paramètres du navigateur ou via les boutons de réinitialisation du site.
           </p>
         </section>
 
@@ -502,6 +540,6 @@
   <!-- Conteneur de notification Toast -->
   <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./js/app.js?v=20261209-2"></script>
+  <script type="module" src="./js/app.js?v=20261209-6"></script>
 </body>
 </html>
