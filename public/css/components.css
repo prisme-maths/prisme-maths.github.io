@@ -1221,35 +1221,41 @@ html[data-theme='dark'] .theme-icon-sun {
     padding-right: 28px;
   }
 
-  /* Chapitres « À venir » en retrait calme dans la pile mobile */
+  /* Chapitres « À venir » très légers et fondus dans la teinte de la page sur mobile */
   .chapter-card.is-empty:not(.is-expanded) {
-    border: 1px dashed rgba(148, 163, 184, 0.65);
-    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+    border: 1px solid rgba(15, 23, 42, 0.075);
+    box-shadow: 0 -2px 8px rgba(15, 23, 42, 0.035);
+    background-color: transparent;
   }
 
   .chapter-card.is-empty:not(.is-expanded) .chapter-header {
-    background: linear-gradient(135deg, #EEF1F6 0%, #E7ECF3 100%);
-    color: var(--ink-secondary);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    background: #F6F7FA;
+    background: color-mix(in srgb, var(--bg-page) 62%, #FFFFFF);
+    color: var(--ink-muted);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
   }
 
   .chapter-card.is-empty:not(.is-expanded) .chapter-watermark {
-    color: rgba(15, 23, 42, 0.055);
+    color: rgba(15, 23, 42, 0.032);
   }
 
   .chapter-card.is-empty:not(.is-expanded) .chapter-num {
-    background-color: rgba(15, 23, 42, 0.06);
-    border-color: rgba(15, 23, 42, 0.1);
+    background-color: rgba(15, 23, 42, 0.045);
+    border-color: transparent;
     color: var(--ink-muted);
+    opacity: 0.78;
   }
 
   .chapter-card.is-empty:not(.is-expanded) .chapter-meta,
   .chapter-card.is-empty:not(.is-expanded) .chapter-chevron {
     color: var(--ink-muted);
+    opacity: 0.62;
   }
 
   .chapter-card.is-empty:not(.is-expanded) .chapter-title {
-    color: var(--ink-secondary);
+    color: var(--ink-muted);
+    font-weight: 500;
+    opacity: 0.82;
   }
 
   .chapter-header .chapter-progress-hairline {
@@ -1393,23 +1399,23 @@ html[data-theme='dark'] .theme-icon-sun {
       transform 180ms var(--ease-out-expo);
   }
 
-  /* Chapitres « À venir » en retrait visuel dans la colonne de gauche */
+  /* Chapitres « À venir » discrets et aériens dans la colonne de gauche */
   .split-item.is-empty:not(.is-active) {
-    background-color: rgba(244, 246, 250, 0.78);
-    border: 1px dashed rgba(148, 163, 184, 0.58);
+    background-color: rgba(255, 255, 255, 0.42);
+    border: 1px dashed rgba(15, 23, 42, 0.13);
     box-shadow: none;
-    opacity: 0.78;
+    opacity: 0.65;
   }
 
   .split-item.is-empty:not(.is-active) .split-item-num {
-    background-color: rgba(15, 23, 42, 0.045);
-    border-color: rgba(15, 23, 42, 0.09);
+    background-color: rgba(15, 23, 42, 0.04);
+    border-color: transparent;
     color: var(--ink-muted);
   }
 
   .split-item.is-empty:not(.is-active) .split-item-title {
     color: var(--ink-muted);
-    font-weight: 560;
+    font-weight: 500;
   }
 
   @media (hover: hover) and (pointer: fine) {
