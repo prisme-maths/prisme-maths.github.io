@@ -1263,7 +1263,6 @@ function setupThemeToggle() {
   const btn = dom.themeToggleBtn;
   if (!btn) return;
   const STORAGE_KEY = 'prisme_theme';
-  const darkMq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
   const getSavedTheme = () => {
     try {
@@ -1276,6 +1275,11 @@ function setupThemeToggle() {
 
   const applyTheme = (theme, { persist = false, notify = false } = {}) => {
     const dark = theme === 'dark';
+
+    if (notify) {
+      document.documentElement.classList.add('is-theme-switching');
+    }
+
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     btn.setAttribute('aria-pressed', String(dark));
     const label = dark ? 'Activer le mode clair' : 'Activer le mode sombre';
@@ -1294,12 +1298,19 @@ function setupThemeToggle() {
     updateThemeColor(activeKey);
 
     if (notify) {
-      showToast(dark ? 'Mode sombre activé' : 'Mode clair activé');
+      // Force le rendu atomique de tous les éléments avant de réactiver les transitions
+      void document.documentElement.offsetHeight;
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          document.documentElement.classList.remove('is-theme-switching');
+          showToast(dark ? 'Mode sombre activé' : 'Mode clair activé');
+        });
+      });
     }
   };
 
-  const initialSaved = getSavedTheme();
-  const initialTheme = initialSaved || (darkMq && darkMq.matches ? 'dark' : 'light');
+  // Mode clair par défaut pour tous les visiteurs (le mode sombre reste activable via la bascule)
+  const initialTheme = getSavedTheme() === 'dark' ? 'dark' : 'light';
   applyTheme(initialTheme, { persist: false, notify: false });
 
   btn.addEventListener('click', () => {
@@ -1307,13 +1318,6 @@ function setupThemeToggle() {
     const next = isDarkTheme() ? 'light' : 'dark';
     applyTheme(next, { persist: true, notify: true });
   });
-
-  if (darkMq && typeof darkMq.addEventListener === 'function') {
-    darkMq.addEventListener('change', (event) => {
-      if (getSavedTheme() !== null) return;
-      applyTheme(event.matches ? 'dark' : 'light', { persist: false, notify: false });
-    });
-  }
 }
 
 function setupReadingComfort() {

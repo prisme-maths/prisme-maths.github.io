@@ -18,11 +18,7 @@
       try {
         savedTheme = localStorage.getItem('prisme_theme');
       } catch (e) {}
-      var isDark =
-        savedTheme === 'dark' ||
-        (savedTheme !== 'light' &&
-          window.matchMedia &&
-          window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var isDark = savedTheme === 'dark';
       document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
 
       var levels = {
@@ -51,7 +47,7 @@
   <link rel="stylesheet" href="./css/fonts.css?v=20261206-1">
   <link rel="stylesheet" href="./assets/vendor/katex/katex.min.css?v=20261206-1">
   <link rel="stylesheet" href="./css/tokens.css?v=20261206-1">
-  <link rel="stylesheet" href="./css/layout.css?v=20261209-5">
+  <link rel="stylesheet" href="./css/layout.css?v=20261209-18">
   <link rel="stylesheet" href="./css/components.css?v=20261209-14">
   <link rel="stylesheet" href="./css/quiz.css?v=20261208-3">
   <link rel="stylesheet" href="./css/methods.css?v=20261208-4">
@@ -540,6 +536,6 @@
   <!-- Conteneur de notification Toast -->
   <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./js/app.js?v=20261209-6"></script>
+  <script type="module" src="./js/app.js?v=20261209-18"></script>
 </body>
 </html>
