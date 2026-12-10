@@ -130,13 +130,29 @@ a {
   border: 0;
 }
 
-/* Coque principale — reste stable sous les modales (évite le recalcul du backdrop-filter sur Safari) */
+/* Coque principale — floutée statiquement sous les modales (évite les coutures de tuiles GPU sur backdrop-filter) */
 .page-shell {
   position: relative;
   z-index: 1;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
+}
+
+@media (min-width: 680px) {
+  .page-shell {
+    transition: filter 220ms var(--ease-out-expo);
+  }
+
+  body.drawer-open .page-shell {
+    filter: blur(5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-shell {
+    transition: none;
+  }
 }
 
 /* Conteneur centré */

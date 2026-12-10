@@ -1016,12 +1016,18 @@
           "motsCles": [
             "pythagore",
             "théorème",
+            "carré",
+            "carré parfait",
             "racine carrée",
             "hypoténuse",
+            "égalité de pythagore",
             "triangle rectangle",
             "longueur",
+            "diagonale",
             "géométrie"
           ],
+          "flashcards": "./data/flashcards/4eme-theoreme-pythagore.json",
+          "quiz": "./data/quizzes/4eme-theoreme-pythagore.json",
           "methods": [
             {
               "title": "Calculer l'hypoténuse avec le théorème de Pythagore",

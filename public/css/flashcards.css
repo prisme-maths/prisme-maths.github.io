@@ -280,11 +280,6 @@
     align-items: center;
     padding: 24px;
   }
-
-  .fc-overlay::before {
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-  }
 }
 
 .fc-dialog {

@@ -241,11 +241,6 @@
     align-items: center;
     padding: 24px;
   }
-
-  .quiz-overlay::before {
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-  }
 }
 
 .quiz-dialog {

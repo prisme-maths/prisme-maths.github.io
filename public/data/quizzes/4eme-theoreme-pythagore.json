@@ -1,0 +1,627 @@
+{
+  "id": "4eme-theoreme-pythagore",
+  "niveau": "4eme",
+  "chapitreNumero": "01",
+  "chapitreTitre": "Théorème de Pythagore",
+  "nombreQuestionsSerie": 12,
+  "subthemes": [
+    {
+      "id": "carre-racine",
+      "titre": "Notion de carré et racine carrée",
+      "conseil": "Rappelle-toi : $a^2 = a \\times a$ (jamais $a \\times 2$). La racine carrée $\\sqrt{a}$ est le nombre positif dont le carré vaut $a$. Mémorise les carrés parfaits jusqu'à $12^2 = 144$."
+    },
+    {
+      "id": "vocabulaire-egalite",
+      "titre": "Triangle rectangle et égalité de Pythagore",
+      "conseil": "Repère toujours l'angle droit en premier : le côté situé en face est l'hypoténuse (le plus grand côté). Dans l'égalité de Pythagore, c'est toujours le carré de l'hypoténuse qui est seul d'un côté."
+    },
+    {
+      "id": "calcul-cote",
+      "titre": "Calculer un côté dans un triangle rectangle",
+      "conseil": "Écris d'abord l'égalité de Pythagore avec les lettres. Pour l'hypoténuse, on additionne les carrés ; pour un côté de l'angle droit, on soustrait. N'oublie jamais la racine carrée à la fin !"
+    },
+    {
+      "id": "problemes-concrets",
+      "titre": "Problèmes concrets avec Pythagore",
+      "conseil": "Convertis toutes les grandeurs dans la même unité, identifie le triangle rectangle (mur/sol, diagonale d'un rectangle ou d'un carré, triangles accolés) et vérifie si tu dois répondre directement ou conclure par comparaison."
+    }
+  ],
+  "questions": [
+    {
+      "id": "pyth1-01",
+      "subthemeId": "carre-racine",
+      "type": "numerique",
+      "enonce": "Calcule mentalement : $11^2$.",
+      "reponse": 121,
+      "explication": "$11^2 = 11 \\times 11 = 121$. C'est l'un des carrés parfaits à connaître par cœur.",
+      "calculatrice": false
+    },
+    {
+      "id": "pyth1-02",
+      "subthemeId": "carre-racine",
+      "type": "qcm",
+      "enonce": "Quelle est la valeur exacte de $6^2$ ?",
+      "choix": [
+        "$36$",
+        "$12$",
+        "$62$",
+        "$18$"
+      ],
+      "reponse": "$36$",
+      "explication": "Élever un nombre au carré signifie le multiplier par lui-même : $6^2 = 6 \\times 6 = 36$ (et surtout pas $6 \\times 2 = 12$).",
+      "calculatrice": false
+    },
+    {
+      "id": "pyth1-03",
+      "subthemeId": "carre-racine",
+      "type": "numerique",
+      "enonce": "Quel nombre positif vérifie l'égalité $\\text{?}^2 = 64$ ?",
+      "reponse": 8,
+      "explication": "$8 \\times 8 = 64$, donc le nombre positif cherché est $8$ (autrement dit $\\sqrt{64} = 8$).",
+      "calculatrice": false
+    },
+    {
+      "id": "pyth1-04",
+      "subthemeId": "carre-racine",
+      "type": "qcm",
+      "enonce": "Calcule mentalement : $\\sqrt{81}$.",
+      "choix": [
+        "$9$",
+        "$40{,}5$",
+        "$18$",
+        "$6\\,561$"
+      ],
+      "reponse": "$9$",
+      "explication": "Comme $9^2 = 9 \\times 9 = 81$ et $9 \\ge 0$, on a $\\sqrt{81} = 9$. Attention à ne pas diviser par $2$ !",
+      "calculatrice": false
+    },
+    {
+      "id": "pyth1-05",
+      "subthemeId": "carre-racine",
+      "type": "numerique",
+      "enonce": "Complète l'égalité : $\\sqrt{\\text{?}} = 7$.",
+      "reponse": 49,
+      "explication": "Le nombre dont la racine carrée vaut $7$ est le carré de $7$ : $7^2 = 49$. En effet, $\\sqrt{49} = 7$.",
+      "calculatrice": false
+    },
+    {
+      "id": "pyth1-06",
+      "subthemeId": "carre-racine",
+      "type": "qcm",
+      "enonce": "Entre quels deux entiers consécutifs est compris $\\sqrt{42}$ ?",
+      "choix": [
+        "$6 < \\sqrt{42} < 7$",
+        "$5 < \\sqrt{42} < 6$",
+        "$7 < \\sqrt{42} < 8$",
+        "$20 < \\sqrt{42} < 22$"
+      ],
+      "reponse": "$6 < \\sqrt{42} < 7$",
+      "explication": "On encadre $42$ par deux carrés parfaits consécutifs : $36 < 42 < 49$, soit $6^2 < 42 < 7^2$. Donc $6 < \\sqrt{42} < 7$.",
+      "calculatrice": false
+    },
+    {
+      "id": "pyth1-07",
+      "subthemeId": "carre-racine",
+      "type": "vrai-faux",
+      "enonce": "Vrai ou Faux : $50$ est un carré parfait.",
+      "reponse": false,
+      "explication": "Faux ! Un carré parfait est le carré d'un entier. Or $7^2 = 49$ et $8^2 = 64$ : il n'existe aucun entier dont le carré vaut $50$.",
+      "calculatrice": false
+    },
+    {
+      "id": "pyth1-08",
+      "subthemeId": "carre-racine",
+      "type": "qcm",
+      "enonce": "À l'aide de la calculatrice, donne la valeur exacte de $\\sqrt{14{,}44}$.",
+      "choix": [
+        "$3{,}8$",
+        "$7{,}22$",
+        "$3{,}6$",
+        "$3{,}2$"
+      ],
+      "reponse": "$3{,}8$",
+      "explication": "À la calculatrice, $\\sqrt{14{,}44} = 3{,}8$ (vérification : $3{,}8 \\times 3{,}8 = 14{,}44$).",
+      "calculatrice": true
+    },
+    {
+      "id": "pyth1-09",
+      "subthemeId": "carre-racine",
+      "type": "qcm",
+      "enonce": "Quel nombre positif $a$ vérifie $\\sqrt{a} = 23$ ?",
+      "choix": [
+        "$529$",
+        "$46$",
+        "$484$",
+        "$523$"
+      ],
+      "reponse": "$529$",
+      "explication": "Pour retrouver $a$ à partir de $\\sqrt{a}$, on élève au carré : $a = 23^2 = 23 \\times 23 = 529$.",
+      "calculatrice": true
+    },
+    {
+      "id": "pyth1-10",
+      "subthemeId": "carre-racine",
+      "type": "qcm",
+      "enonce": "Quelle est la valeur de $\\sqrt{37}$ arrondie au centième ?",
+      "choix": [
+        "$6{,}08$",
+        "$6{,}09$",
+        "$6{,}18$",
+        "$18{,}50$"
+      ],
+      "reponse": "$6{,}08$",
+      "explication": "La calculatrice donne $\\sqrt{37} \\approx 6{,}0827\\dots$. Comme le chiffre des millièmes est $2$ ($< 5$), l'arrondi au centième est $6{,}08$.",
+      "calculatrice": true
+    },
+    {
+      "id": "pyth1-11",
+      "subthemeId": "vocabulaire-egalite",
+      "type": "qcm",
+      "enonce": "Observe le triangle $HNP$ ci-dessous. En quel sommet est-il rectangle et quelle est son hypoténuse ?",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle HNP rectangle en N\"><polygon points=\"108.0,44.0 66.0,128.0 236.0,108.0\" fill=\"#FFFFFF\" stroke=\"none\"/><polyline points=\"103.1,53.8 112.9,58.8 117.8,48.9\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><line x1=\"108.0\" y1=\"44.0\" x2=\"66.0\" y2=\"128.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"108.0\" y1=\"44.0\" x2=\"236.0\" y2=\"108.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"66.0\" y1=\"128.0\" x2=\"236.0\" y2=\"108.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"99.7\" y=\"34.2\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">N</text><text x=\"51.2\" y=\"139.8\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">H</text><text x=\"252.3\" y=\"114.9\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">P</text></svg>",
+      "choix": [
+        "Rectangle en $N$, hypoténuse $[HP]$",
+        "Rectangle en $N$, hypoténuse $[HN]$",
+        "Rectangle en $H$, hypoténuse $[NP]$",
+        "Rectangle en $P$, hypoténuse $[HN]$"
+      ],
+      "reponse": "Rectangle en $N$, hypoténuse $[HP]$",
+      "explication": "Le codage de l'angle droit se trouve au sommet $N$. L'hypoténuse est le côté situé en face de cet angle droit : c'est $[HP]$.",
+      "calculatrice": false
+    },
+    {
+      "id": "pyth1-12",
+      "subthemeId": "vocabulaire-egalite",
+      "type": "qcm",
+      "enonce": "Quelle égalité de Pythagore est vraie dans le triangle $BRS$ ci-dessous ?",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle BRS rectangle en S\"><polygon points=\"214.0,134.0 74.0,108.0 230.0,44.0\" fill=\"#FFFFFF\" stroke=\"none\"/><polyline points=\"203.2,132.0 205.1,121.2 215.9,123.2\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><line x1=\"214.0\" y1=\"134.0\" x2=\"74.0\" y2=\"108.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"214.0\" y1=\"134.0\" x2=\"230.0\" y2=\"44.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"74.0\" y1=\"108.0\" x2=\"230.0\" y2=\"44.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"226.0\" y=\"149.8\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">S</text><text x=\"57.6\" y=\"114.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">B</text><text x=\"242.3\" y=\"37.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">R</text></svg>",
+      "choix": [
+        "$BR^2 = BS^2 + SR^2$",
+        "$BS^2 = BR^2 + SR^2$",
+        "$SR^2 = BS^2 + BR^2$",
+        "$BR = BS + SR$"
+      ],
+      "reponse": "$BR^2 = BS^2 + SR^2$",
+      "explication": "$BRS$ est rectangle en $S$, donc son hypoténuse est $[BR]$. D'après le théorème de Pythagore, $BR^2 = BS^2 + SR^2$ (sans oublier les carrés !).",
+      "calculatrice": false
+    },
+    {
+      "id": "pyth1-13",
+      "subthemeId": "vocabulaire-egalite",
+      "type": "qcm",
+      "enonce": "Le triangle $UVZ$ est rectangle en $V$. Quelle est l'égalité de Pythagore correspondante ?",
+      "choix": [
+        "$UZ^2 = UV^2 + VZ^2$",
+        "$UV^2 = UZ^2 + VZ^2$",
+        "$VZ^2 = UV^2 + UZ^2$",
+        "$UZ^2 = UV^2 - VZ^2$"
+      ],
+      "reponse": "$UZ^2 = UV^2 + VZ^2$",
+      "explication": "L'angle droit est en $V$ : l'hypoténuse est donc le côté $[UZ]$ (les deux autres lettres). D'où $UZ^2 = UV^2 + VZ^2$.",
+      "calculatrice": false
+    },
+    {
+      "id": "pyth1-14",
+      "subthemeId": "vocabulaire-egalite",
+      "type": "qcm",
+      "enonce": "Dans un triangle rectangle $CMT$, on a écrit l'égalité de Pythagore : $CT^2 = CM^2 + MT^2$. En quel point ce triangle est-il rectangle ?",
+      "choix": [
+        "En $M$",
+        "En $C$",
+        "En $T$",
+        "On ne peut pas le savoir"
+      ],
+      "reponse": "En $M$",
+      "explication": "L'hypoténuse est $[CT]$ (le côté isolé). Le sommet de l'angle droit est le point opposé à $[CT]$ — c'est aussi la lettre répétée dans $CM^2 + MT^2$ : le point $M$.",
+      "calculatrice": false
+    },
+    {
+      "id": "pyth1-15",
+      "subthemeId": "vocabulaire-egalite",
+      "type": "vrai-faux",
+      "enonce": "Vrai ou Faux : Dans un triangle rectangle, l'hypoténuse est toujours le côté le plus long.",
+      "reponse": true,
+      "explication": "Vrai ! L'hypoténuse, située en face de l'angle droit, est toujours strictement plus longue que chacun des deux côtés de l'angle droit.",
+      "calculatrice": false
+    },
+    {
+      "id": "pyth1-16",
+      "subthemeId": "vocabulaire-egalite",
+      "type": "qcm",
+      "enonce": "Parmi les trois triangles rectangles $EFK$ ci-dessous, lequel correspond à l'égalité $EK^2 = EF^2 + FK^2$ ?",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 172\" role=\"img\" aria-label=\"Trois triangles EFK rectangles respectivement en E, en F et en K\"><polygon points=\"28,126 28,56 90,126\" fill=\"#FFFFFF\" stroke=\"#1E293B\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><polyline points=\"28.0,118.0 36.0,118.0 36.0,126.0\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><text x=\"17\" y=\"138\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#1E293B\">E</text><text x=\"20\" y=\"48\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#1E293B\">F</text><text x=\"98\" y=\"136\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#1E293B\">K</text><text x=\"54\" y=\"156\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#8B182C\">①</text><polygon points=\"158,56 124,124 196,75\" fill=\"#FFFFFF\" stroke=\"#1E293B\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><polyline points=\"154.4,63.2 161.6,66.7 165.2,59.6\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><text x=\"158\" y=\"45\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#1E293B\">F</text><text x=\"116\" y=\"138\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#1E293B\">E</text><text x=\"205\" y=\"75\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#1E293B\">K</text><text x=\"158\" y=\"156\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#8B182C\">②</text><polygon points=\"280,126 222,126 280,56\" fill=\"#FFFFFF\" stroke=\"#1E293B\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><polyline points=\"272.0,126.0 272.0,118.0 280.0,118.0\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><text x=\"215\" y=\"138\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#1E293B\">E</text><text x=\"284\" y=\"47\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#1E293B\">F</text><text x=\"290\" y=\"138\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#1E293B\">K</text><text x=\"256\" y=\"156\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#8B182C\">③</text></svg>",
+      "svgLegende": "Trois positions possibles de l’angle droit",
+      "choix": [
+        "Le triangle ② (rectangle en $F$)",
+        "Le triangle ① (rectangle en $E$)",
+        "Le triangle ③ (rectangle en $K$)",
+        "Aucun des trois"
+      ],
+      "reponse": "Le triangle ② (rectangle en $F$)",
+      "explication": "L'égalité $EK^2 = EF^2 + FK^2$ signifie que $[EK]$ est l'hypoténuse, donc l'angle droit est au sommet opposé $F$ : c'est le triangle ②.",
+      "calculatrice": false
+    },
+    {
+      "id": "pyth1-17",
+      "subthemeId": "vocabulaire-egalite",
+      "type": "qcm",
+      "enonce": "Observe cette figure composée de deux triangles rectangles. Quelle égalité de Pythagore s'applique au triangle $ABD$ ?",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Figure composée de deux triangles rectangles ABD en D et DBC en B\"><polygon points=\"62,140 62,48 164,140\" fill=\"#FDF2F4\" fill-opacity=\"0.5\" stroke=\"none\"/><polygon points=\"62,48 164,140 238,58\" fill=\"#FFFFFF\" stroke=\"none\"/><polyline points=\"62.0,130.0 72.0,130.0 72.0,140.0\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><polyline points=\"156.6,133.3 163.3,125.9 170.7,132.6\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><line x1=\"62\" y1=\"48\" x2=\"62\" y2=\"140\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"62\" y1=\"140\" x2=\"164\" y2=\"140\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"62\" y1=\"48\" x2=\"164\" y2=\"140\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"164\" y1=\"140\" x2=\"238\" y2=\"58\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"62\" y1=\"48\" x2=\"238\" y2=\"58\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"52\" y=\"40\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">A</text><text x=\"48\" y=\"153\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">D</text><text x=\"166\" y=\"158\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">B</text><text x=\"252\" y=\"56\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">C</text></svg>",
+      "choix": [
+        "$AB^2 = AD^2 + DB^2$",
+        "$AD^2 = AB^2 + DB^2$",
+        "$AC^2 = AB^2 + BC^2$",
+        "$DB^2 = AD^2 + AB^2$"
+      ],
+      "reponse": "$AB^2 = AD^2 + DB^2$",
+      "explication": "D'après le codage, le triangle $ABD$ est rectangle en $D$. Son hypoténuse est donc $[AB]$, ce qui donne $AB^2 = AD^2 + DB^2$.",
+      "calculatrice": false
+    },
+    {
+      "id": "pyth1-18",
+      "subthemeId": "vocabulaire-egalite",
+      "type": "qcm",
+      "enonce": "Sur cette figure, la droite $(KH)$ est perpendiculaire à $(JL)$. Quelle est l'hypoténuse du triangle rectangle $KHL$ ?",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle JKL avec hauteur KH perpendiculaire à JL en H\"><polygon points=\"56,142 246,142 162,40\" fill=\"#FFFFFF\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"162\" y1=\"40\" x2=\"162\" y2=\"142\" stroke=\"#8B182C\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><polyline points=\"162.0,132.0 172.0,132.0 172.0,142.0\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><text x=\"42\" y=\"152\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">J</text><text x=\"162\" y=\"28\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">K</text><text x=\"260\" y=\"152\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">L</text><text x=\"162\" y=\"162\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#8B182C\">H</text></svg>",
+      "choix": [
+        "$[KL]$",
+        "$[KH]$",
+        "$[HL]$",
+        "$[JL]$"
+      ],
+      "reponse": "$[KL]$",
+      "explication": "Le triangle $KHL$ est rectangle en $H$ : le côté opposé à l'angle droit en $H$ est le segment $[KL]$.",
+      "calculatrice": false
+    },
+    {
+      "id": "pyth1-19",
+      "subthemeId": "vocabulaire-egalite",
+      "type": "numerique",
+      "enonce": "Un carré est construit sur chaque côté de ce triangle rectangle. Quelle est, en $\\text{cm}^2$, l'aire du grand carré construit sur l'hypoténuse ?",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 188\" role=\"img\" aria-label=\"Carrés d'aires 19 cm² et 12 cm² sur les côtés de l'angle droit d'un triangle rectangle\"><polygon points=\"116,80 116,116 80,116 80,80\" fill=\"#F8FAFC\" stroke=\"#475569\" stroke-width=\"1.6\"/><polygon points=\"116,116 164,116 164,164 116,164\" fill=\"#F8FAFC\" stroke=\"#475569\" stroke-width=\"1.6\"/><polygon points=\"116,80 164,116 200,68 152,32\" fill=\"#FDF2F4\" stroke=\"#8B182C\" stroke-width=\"1.8\"/><polygon points=\"116,80 116,116 164,116\" fill=\"#FFFFFF\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polyline points=\"116.0,107.0 125.0,107.0 125.0,116.0\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><text x=\"98\" y=\"102\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">19 cm²</text><text x=\"140\" y=\"144\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">12 cm²</text><text x=\"158\" y=\"78\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#8B182C\">? cm²</text></svg>",
+      "svgLegende": "Carrés construits sur les côtés",
+      "reponse": 31,
+      "explication": "D'après le théorème de Pythagore, l'aire du carré construit sur l'hypoténuse est égale à la somme des aires des deux petits carrés : $19 + 12 = 31\\text{ cm}^2$.",
+      "calculatrice": false
+    },
+    {
+      "id": "pyth1-20",
+      "subthemeId": "vocabulaire-egalite",
+      "type": "qcm",
+      "enonce": "Les trois carrés ci-dessous s'appuient sur un triangle rectangle dont l'hypoténuse mesure $17\\text{ cm}$ et un côté de l'angle droit mesure $8\\text{ cm}$. Quelle est la longueur du troisième côté ?",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 188\" role=\"img\" aria-label=\"Carrés sur les côtés d'un triangle rectangle d'hypoténuse 17 cm et de côté 8 cm\"><polygon points=\"116,80 116,116 80,116 80,80\" fill=\"#F8FAFC\" stroke=\"#475569\" stroke-width=\"1.6\"/><polygon points=\"116,116 164,116 164,164 116,164\" fill=\"#F8FAFC\" stroke=\"#475569\" stroke-width=\"1.6\"/><polygon points=\"116,80 164,116 200,68 152,32\" fill=\"#FDF2F4\" stroke=\"#8B182C\" stroke-width=\"1.8\"/><polygon points=\"116,80 116,116 164,116\" fill=\"#FFFFFF\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polyline points=\"116.0,107.0 125.0,107.0 125.0,116.0\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><text x=\"64\" y=\"102\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1E293B\">8 cm</text><text x=\"140\" y=\"179\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#8B182C\">? cm</text><text x=\"197\" y=\"46\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#8B182C\">17 cm</text></svg>",
+      "svgLegende": "Carrés construits sur les côtés",
+      "choix": [
+        "$15\\text{ cm}$",
+        "$9\\text{ cm}$",
+        "$12\\text{ cm}$",
+        "$25\\text{ cm}$"
+      ],
+      "reponse": "$15\\text{ cm}$",
+      "explication": "L'aire du grand carré vaut $17^2 = 289\\text{ cm}^2$ et celle du petit carré vaut $8^2 = 64\\text{ cm}^2$. L'aire du carré manquant est $289 - 64 = 225\\text{ cm}^2$, donc son côté mesure $\\sqrt{225} = 15\\text{ cm}$.",
+      "calculatrice": true
+    },
+    {
+      "id": "pyth1-21",
+      "subthemeId": "calcul-cote",
+      "type": "qcm",
+      "enonce": "Le triangle $DFG$ est rectangle en $F$, avec $DF = 5\\text{ cm}$ et $FG = 12\\text{ cm}$. Calcule la longueur $DG$.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle DFG rectangle en F avec DF = 5 cm et FG = 12 cm\"><polygon points=\"76.0,138.0 76.0,52.0 226.0,138.0\" fill=\"#FFFFFF\" stroke=\"none\"/><polyline points=\"76.0,127.0 87.0,127.0 87.0,138.0\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><line x1=\"76.0\" y1=\"138.0\" x2=\"76.0\" y2=\"52.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"76.0\" y1=\"138.0\" x2=\"226.0\" y2=\"138.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"76.0\" y1=\"52.0\" x2=\"226.0\" y2=\"138.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"61.7\" y=\"150.7\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">F</text><text x=\"65.2\" y=\"44.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">D</text><text x=\"241.9\" y=\"147.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">G</text><text x=\"50.0\" y=\"99.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">5 cm</text><text x=\"151.0\" y=\"160.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">12 cm</text><text x=\"165.0\" y=\"83.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#8B182C\">?</text></svg>",
+      "choix": [
+        "$13\\text{ cm}$",
+        "$17\\text{ cm}$",
+        "$10{,}9\\text{ cm}$",
+        "$169\\text{ cm}$"
+      ],
+      "reponse": "$13\\text{ cm}$",
+      "explication": "$DFG$ est rectangle en $F$, donc $DG^2 = DF^2 + FG^2 = 5^2 + 12^2 = 25 + 144 = 169$. Ainsi $DG = \\sqrt{169} = 13\\text{ cm}$.",
+      "calculatrice": true
+    },
+    {
+      "id": "pyth1-22",
+      "subthemeId": "calcul-cote",
+      "type": "qcm",
+      "enonce": "Le triangle $MNP$ est rectangle en $N$, avec $MN = 8\\text{ cm}$ et $NP = 15\\text{ cm}$. Calcule la longueur $MP$.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle MNP rectangle en N avec MN = 8 cm et NP = 15 cm\"><polygon points=\"222.0,138.0 74.0,138.0 222.0,46.0\" fill=\"#FFFFFF\" stroke=\"none\"/><polyline points=\"211.0,138.0 211.0,127.0 222.0,127.0\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><line x1=\"222.0\" y1=\"138.0\" x2=\"74.0\" y2=\"138.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"222.0\" y1=\"138.0\" x2=\"222.0\" y2=\"46.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"74.0\" y1=\"138.0\" x2=\"222.0\" y2=\"46.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"236.0\" y=\"151.2\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">N</text><text x=\"58.2\" y=\"147.4\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">P</text><text x=\"232.3\" y=\"37.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">M</text><text x=\"148.0\" y=\"160.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">15 cm</text><text x=\"250.0\" y=\"96.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">8 cm</text><text x=\"134.0\" y=\"80.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#8B182C\">?</text></svg>",
+      "choix": [
+        "$17\\text{ cm}$",
+        "$23\\text{ cm}$",
+        "$12{,}7\\text{ cm}$",
+        "$289\\text{ cm}$"
+      ],
+      "reponse": "$17\\text{ cm}$",
+      "explication": "$MNP$ est rectangle en $N$, donc $MP^2 = MN^2 + NP^2 = 8^2 + 15^2 = 64 + 225 = 289$. Ainsi $MP = \\sqrt{289} = 17\\text{ cm}$.",
+      "calculatrice": true
+    },
+    {
+      "id": "pyth1-23",
+      "subthemeId": "calcul-cote",
+      "type": "qcm",
+      "enonce": "Le triangle $KRS$ est rectangle en $R$, avec $KR = 12\\text{ cm}$ et $RS = 16\\text{ cm}$. Calcule la longueur $KS$.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle KRS rectangle en R avec KR = 12 cm et RS = 16 cm\"><polygon points=\"78.0,46.0 78.0,138.0 220.0,46.0\" fill=\"#FFFFFF\" stroke=\"none\"/><polyline points=\"78.0,57.0 89.0,57.0 89.0,46.0\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><line x1=\"78.0\" y1=\"46.0\" x2=\"78.0\" y2=\"138.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"78.0\" y1=\"46.0\" x2=\"220.0\" y2=\"46.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"78.0\" y1=\"138.0\" x2=\"220.0\" y2=\"46.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"64.2\" y=\"41.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">R</text><text x=\"67.9\" y=\"155.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">K</text><text x=\"235.7\" y=\"45.4\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">S</text><text x=\"50.0\" y=\"96.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">12 cm</text><text x=\"149.0\" y=\"32.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">16 cm</text><text x=\"165.0\" y=\"110.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#8B182C\">?</text></svg>",
+      "choix": [
+        "$20\\text{ cm}$",
+        "$28\\text{ cm}$",
+        "$10{,}6\\text{ cm}$",
+        "$400\\text{ cm}$"
+      ],
+      "reponse": "$20\\text{ cm}$",
+      "explication": "$KRS$ est rectangle en $R$, donc $KS^2 = KR^2 + RS^2 = 12^2 + 16^2 = 144 + 256 = 400$. Ainsi $KS = \\sqrt{400} = 20\\text{ cm}$.",
+      "calculatrice": true
+    },
+    {
+      "id": "pyth1-24",
+      "subthemeId": "calcul-cote",
+      "type": "qcm",
+      "enonce": "Le triangle $VWZ$ est rectangle en $W$, avec $VW = 7\\text{ cm}$ et $VZ = 25\\text{ cm}$. Calcule la longueur $WZ$.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle VWZ rectangle en W avec VW = 7 cm et VZ = 25 cm\"><polygon points=\"76.0,138.0 76.0,56.0 230.0,138.0\" fill=\"#FFFFFF\" stroke=\"none\"/><polyline points=\"76.0,127.0 87.0,127.0 87.0,138.0\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><line x1=\"76.0\" y1=\"138.0\" x2=\"76.0\" y2=\"56.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"76.0\" y1=\"138.0\" x2=\"230.0\" y2=\"138.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"76.0\" y1=\"56.0\" x2=\"230.0\" y2=\"138.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"61.4\" y=\"150.3\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">W</text><text x=\"64.7\" y=\"48.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">V</text><text x=\"245.9\" y=\"146.7\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">Z</text><text x=\"50.0\" y=\"101.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">7 cm</text><text x=\"153.0\" y=\"160.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#8B182C\">?</text><text x=\"171.0\" y=\"85.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">25 cm</text></svg>",
+      "choix": [
+        "$24\\text{ cm}$",
+        "$26\\text{ cm}$",
+        "$18\\text{ cm}$",
+        "$576\\text{ cm}$"
+      ],
+      "reponse": "$24\\text{ cm}$",
+      "explication": "$[VZ]$ est l'hypoténuse : $VZ^2 = VW^2 + WZ^2$, donc $WZ^2 = 25^2 - 7^2 = 625 - 49 = 576$. Ainsi $WZ = \\sqrt{576} = 24\\text{ cm}$.",
+      "calculatrice": true
+    },
+    {
+      "id": "pyth1-25",
+      "subthemeId": "calcul-cote",
+      "type": "qcm",
+      "enonce": "Le triangle $ABC$ est rectangle en $B$, avec $AC = 41\\text{ mm}$ et $BC = 9\\text{ mm}$. Calcule la longueur $AB$.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle ABC rectangle en B avec BC = 9 mm et AC = 41 mm\"><polygon points=\"224.0,46.0 76.0,46.0 224.0,136.0\" fill=\"#FFFFFF\" stroke=\"none\"/><polyline points=\"213.0,46.0 213.0,57.0 224.0,57.0\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><line x1=\"224.0\" y1=\"46.0\" x2=\"76.0\" y2=\"46.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"224.0\" y1=\"46.0\" x2=\"224.0\" y2=\"136.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"76.0\" y1=\"46.0\" x2=\"224.0\" y2=\"136.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"238.1\" y=\"41.9\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">B</text><text x=\"60.2\" y=\"45.7\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">A</text><text x=\"234.5\" y=\"153.2\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">C</text><text x=\"150.0\" y=\"32.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#8B182C\">?</text><text x=\"254.0\" y=\"95.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">9 mm</text><text x=\"132.0\" y=\"109.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">41 mm</text></svg>",
+      "choix": [
+        "$40\\text{ mm}$",
+        "$42\\text{ mm}$",
+        "$32\\text{ mm}$",
+        "$50\\text{ mm}$"
+      ],
+      "reponse": "$40\\text{ mm}$",
+      "explication": "$[AC]$ est l'hypoténuse : $AB^2 = AC^2 - BC^2 = 41^2 - 9^2 = 1\\,681 - 81 = 1\\,600$. Ainsi $AB = \\sqrt{1\\,600} = 40\\text{ mm}$.",
+      "calculatrice": true
+    },
+    {
+      "id": "pyth1-26",
+      "subthemeId": "calcul-cote",
+      "type": "qcm",
+      "enonce": "Le triangle $HJL$ est rectangle en $J$, avec $HJ = 4{,}8\\text{ cm}$ et $JL = 6{,}4\\text{ cm}$. Calcule la longueur $HL$.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle HJL rectangle en J avec HJ = 4,8 cm et JL = 6,4 cm\"><polygon points=\"78.0,138.0 78.0,48.0 216.0,138.0\" fill=\"#FFFFFF\" stroke=\"none\"/><polyline points=\"78.0,127.0 89.0,127.0 89.0,138.0\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><line x1=\"78.0\" y1=\"138.0\" x2=\"78.0\" y2=\"48.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"78.0\" y1=\"138.0\" x2=\"216.0\" y2=\"138.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"78.0\" y1=\"48.0\" x2=\"216.0\" y2=\"138.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"64.2\" y=\"151.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">J</text><text x=\"68.0\" y=\"39.4\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">H</text><text x=\"231.7\" y=\"147.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">L</text><text x=\"48.0\" y=\"97.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">4,8 cm</text><text x=\"147.0\" y=\"160.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">6,4 cm</text><text x=\"163.0\" y=\"81.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#8B182C\">?</text></svg>",
+      "choix": [
+        "$8\\text{ cm}$",
+        "$11{,}2\\text{ cm}$",
+        "$4{,}2\\text{ cm}$",
+        "$64\\text{ cm}$"
+      ],
+      "reponse": "$8\\text{ cm}$",
+      "explication": "$HL^2 = HJ^2 + JL^2 = 4{,}8^2 + 6{,}4^2 = 23{,}04 + 40{,}96 = 64$. Donc $HL = \\sqrt{64} = 8\\text{ cm}$.",
+      "calculatrice": true
+    },
+    {
+      "id": "pyth1-27",
+      "subthemeId": "calcul-cote",
+      "type": "qcm",
+      "enonce": "Le triangle $PQR$ est rectangle en $Q$, avec $PR = 8{,}5\\text{ cm}$ et $PQ = 5{,}1\\text{ cm}$. Calcule la longueur $QR$.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle PQR rectangle en Q avec PQ = 5,1 cm et PR = 8,5 cm\"><polygon points=\"220.0,138.0 80.0,138.0 220.0,46.0\" fill=\"#FFFFFF\" stroke=\"none\"/><polyline points=\"209.0,138.0 209.0,127.0 220.0,127.0\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><line x1=\"220.0\" y1=\"138.0\" x2=\"80.0\" y2=\"138.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"220.0\" y1=\"138.0\" x2=\"220.0\" y2=\"46.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"80.0\" y1=\"138.0\" x2=\"220.0\" y2=\"46.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"233.8\" y=\"151.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">Q</text><text x=\"64.3\" y=\"147.7\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">R</text><text x=\"230.0\" y=\"37.4\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">P</text><text x=\"150.0\" y=\"160.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#8B182C\">?</text><text x=\"250.0\" y=\"96.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">5,1 cm</text><text x=\"128.0\" y=\"80.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">8,5 cm</text></svg>",
+      "choix": [
+        "$6{,}8\\text{ cm}$",
+        "$9{,}9\\text{ cm}$",
+        "$3{,}4\\text{ cm}$",
+        "$7{,}4\\text{ cm}$"
+      ],
+      "reponse": "$6{,}8\\text{ cm}$",
+      "explication": "$[PR]$ est l'hypoténuse : $QR^2 = PR^2 - PQ^2 = 8{,}5^2 - 5{,}1^2 = 72{,}25 - 26{,}01 = 46{,}24$. Donc $QR = \\sqrt{46{,}24} = 6{,}8\\text{ cm}$.",
+      "calculatrice": true
+    },
+    {
+      "id": "pyth1-28",
+      "subthemeId": "calcul-cote",
+      "type": "qcm",
+      "enonce": "Le triangle $STU$ est rectangle en $T$, avec $ST = 6\\text{ cm}$ et $TU = 9\\text{ cm}$. Quelle est la longueur $SU$ arrondie au dixième ?",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle STU rectangle en T avec ST = 6 cm et TU = 9 cm\"><polygon points=\"78.0,138.0 78.0,52.0 222.0,138.0\" fill=\"#FFFFFF\" stroke=\"none\"/><polyline points=\"78.0,127.0 89.0,127.0 89.0,138.0\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><line x1=\"78.0\" y1=\"138.0\" x2=\"78.0\" y2=\"52.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"78.0\" y1=\"138.0\" x2=\"222.0\" y2=\"138.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"78.0\" y1=\"52.0\" x2=\"222.0\" y2=\"138.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"63.8\" y=\"151.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">T</text><text x=\"67.4\" y=\"43.8\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">S</text><text x=\"237.8\" y=\"147.2\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">U</text><text x=\"52.0\" y=\"99.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">6 cm</text><text x=\"150.0\" y=\"160.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">9 cm</text><text x=\"164.0\" y=\"83.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#8B182C\">?</text></svg>",
+      "choix": [
+        "$10{,}8\\text{ cm}$",
+        "$10{,}9\\text{ cm}$",
+        "$6{,}7\\text{ cm}$",
+        "$15\\text{ cm}$"
+      ],
+      "reponse": "$10{,}8\\text{ cm}$",
+      "explication": "$SU^2 = ST^2 + TU^2 = 6^2 + 9^2 = 36 + 81 = 117$. Donc $SU = \\sqrt{117} \\approx 10{,}816\\dots$, soit $10{,}8\\text{ cm}$ au dixième près.",
+      "calculatrice": true
+    },
+    {
+      "id": "pyth1-29",
+      "subthemeId": "calcul-cote",
+      "type": "qcm",
+      "enonce": "Le triangle $XYZ$ est rectangle en $Y$, avec $XZ = 11{,}4\\text{ cm}$ et $XY = 7{,}2\\text{ cm}$. Quelle est la longueur $YZ$ arrondie au dixième ?",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle XYZ rectangle en Y avec XY = 7,2 cm et XZ = 11,4 cm\"><polygon points=\"222.0,46.0 78.0,46.0 222.0,138.0\" fill=\"#FFFFFF\" stroke=\"none\"/><polyline points=\"211.0,46.0 211.0,57.0 222.0,57.0\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><line x1=\"222.0\" y1=\"46.0\" x2=\"78.0\" y2=\"46.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"222.0\" y1=\"46.0\" x2=\"222.0\" y2=\"138.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"78.0\" y1=\"46.0\" x2=\"222.0\" y2=\"138.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"235.9\" y=\"41.6\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">Y</text><text x=\"62.3\" y=\"45.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">Z</text><text x=\"232.2\" y=\"155.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">X</text><text x=\"150.0\" y=\"32.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#8B182C\">?</text><text x=\"252.0\" y=\"96.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">7,2 cm</text><text x=\"126.0\" y=\"110.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">11,4 cm</text></svg>",
+      "choix": [
+        "$8{,}8\\text{ cm}$",
+        "$13{,}5\\text{ cm}$",
+        "$4{,}2\\text{ cm}$",
+        "$8{,}9\\text{ cm}$"
+      ],
+      "reponse": "$8{,}8\\text{ cm}$",
+      "explication": "$[XZ]$ est l'hypoténuse : $YZ^2 = XZ^2 - XY^2 = 11{,}4^2 - 7{,}2^2 = 129{,}96 - 51{,}84 = 78{,}12$. Ainsi $YZ = \\sqrt{78{,}12} \\approx 8{,}838\\dots$, soit $8{,}8\\text{ cm}$ au dixième près.",
+      "calculatrice": true
+    },
+    {
+      "id": "pyth1-30",
+      "subthemeId": "calcul-cote",
+      "type": "vrai-faux",
+      "enonce": "Vrai ou Faux : Dans un triangle $EFG$ rectangle en $E$ tel que $FG = 14\\text{ cm}$ et $EF = 9\\text{ cm}$, on calcule $EG^2 = 14^2 + 9^2$.",
+      "reponse": false,
+      "explication": "Faux ! Le triangle est rectangle en $E$, donc $[FG]$ est l'hypoténuse. On cherche le côté de l'angle droit $[EG]$, il faut donc soustraire : $EG^2 = 14^2 - 9^2$.",
+      "calculatrice": false
+    },
+    {
+      "id": "pyth1-31",
+      "subthemeId": "problemes-concrets",
+      "type": "qcm",
+      "enonce": "Sur cette figure, $MNP$ est rectangle en $N$ ($MN = 24\\text{ cm}$, $NP = 18\\text{ cm}$) et $MPQ$ est rectangle en $P$ ($MQ = 34\\text{ cm}$). Calcule $MP$, puis la longueur $PQ$.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Deux triangles rectangles accolés MNP (24 cm, 18 cm) et MPQ (hypoténuse 34 cm)\"><polygon points=\"62,142 62,40 144,142\" fill=\"#FFFFFF\" stroke=\"none\"/><polygon points=\"62,40 144,142 238,66\" fill=\"#FDF2F4\" fill-opacity=\"0.45\" stroke=\"none\"/><polyline points=\"62.0,132.0 72.0,132.0 72.0,142.0\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><polyline points=\"137.7,134.2 145.5,127.9 151.8,135.7\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><line x1=\"62\" y1=\"40\" x2=\"62\" y2=\"142\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"62\" y1=\"142\" x2=\"144\" y2=\"142\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"62\" y1=\"40\" x2=\"144\" y2=\"142\" stroke=\"#8B182C\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><line x1=\"144\" y1=\"142\" x2=\"238\" y2=\"66\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"62\" y1=\"40\" x2=\"238\" y2=\"66\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"52\" y=\"33\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">M</text><text x=\"48\" y=\"155\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">N</text><text x=\"148\" y=\"160\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">P</text><text x=\"252\" y=\"68\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">Q</text><text x=\"34\" y=\"95\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">24 cm</text><text x=\"103\" y=\"160\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">18 cm</text><text x=\"155\" y=\"42\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">34 cm</text><text x=\"206\" y=\"118\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#8B182C\">?</text></svg>",
+      "choix": [
+        "$16\\text{ cm}$",
+        "$30\\text{ cm}$",
+        "$45{,}3\\text{ cm}$",
+        "$20\\text{ cm}$"
+      ],
+      "reponse": "$16\\text{ cm}$",
+      "explication": "Étape 1 (dans $MNP$ rectangle en $N$) : $MP^2 = 24^2 + 18^2 = 576 + 324 = 900$, donc $MP = 30\\text{ cm}$.\nÉtape 2 (dans $MPQ$ rectangle en $P$) : $PQ^2 = MQ^2 - MP^2 = 34^2 - 30^2 = 1\\,156 - 900 = 256$, donc $PQ = \\sqrt{256} = 16\\text{ cm}$.",
+      "calculatrice": true
+    },
+    {
+      "id": "pyth1-32",
+      "subthemeId": "problemes-concrets",
+      "type": "qcm",
+      "enonce": "Une pâtissière veut poser un gâteau carré de $22\\text{ cm}$ de côté sur un plat rond de $30\\text{ cm}$ de diamètre sans que les coins ne dépassent. Le plat est-il assez grand ?",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Gâteau carré de 22 cm de côté posé sur un plat circulaire de 30 cm de diamètre\"><circle cx=\"150\" cy=\"86\" r=\"56\" fill=\"#F8FAFC\" stroke=\"#475569\" stroke-width=\"1.8\"/><rect x=\"108\" y=\"44\" width=\"84\" height=\"84\" fill=\"#FDF2F4\" fill-opacity=\"0.72\" stroke=\"#1E293B\" stroke-width=\"2\" rx=\"2\"/><line x1=\"108\" y1=\"128\" x2=\"192\" y2=\"44\" stroke=\"#8B182C\" stroke-width=\"2.2\" stroke-dasharray=\"5 3\"/><polyline points=\"108.0,119.0 117.0,119.0 117.0,128.0\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><text x=\"150\" y=\"160\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#1E293B\">22 cm</text><text x=\"68\" y=\"90\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#1E293B\">22 cm</text><text x=\"242\" y=\"90\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#475569\">Ø 30 cm</text></svg>",
+      "svgLegende": "Vue de dessus (non à l’échelle)",
+      "choix": [
+        "Non, car la diagonale du gâteau mesure environ $31{,}1\\text{ cm}$",
+        "Oui, car $22\\text{ cm} < 30\\text{ cm}$",
+        "Oui, car la diagonale du gâteau mesure $28\\text{ cm}$",
+        "Non, car le périmètre vaut $88\\text{ cm}$"
+      ],
+      "reponse": "Non, car la diagonale du gâteau mesure environ $31{,}1\\text{ cm}$",
+      "explication": "La diagonale du carré vaut $\\sqrt{22^2 + 22^2} = \\sqrt{968} \\approx 31{,}1\\text{ cm}$. Comme $31{,}1\\text{ cm} > 30\\text{ cm}$, les coins dépassent du plat rond.",
+      "calculatrice": true
+    },
+    {
+      "id": "pyth1-33",
+      "subthemeId": "problemes-concrets",
+      "type": "qcm",
+      "enonce": "Une échelle de $5\\text{ m}$ est appuyée contre un mur vertical. Son pied se trouve à $1{,}4\\text{ m}$ du mur sur un sol horizontal. À quelle hauteur du mur arrive le sommet de l'échelle ?",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 180\" role=\"img\" aria-label=\"Échelle de 5 m posée contre un mur vertical à 1,4 m du pied du mur\"><rect x=\"52\" y=\"22\" width=\"22\" height=\"126\" fill=\"#F1F5F9\" stroke=\"#1E293B\" stroke-width=\"1.8\"/><line x1=\"40\" y1=\"148\" x2=\"256\" y2=\"148\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><polyline points=\"74.0,138.0 84.0,138.0 84.0,148.0\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><line x1=\"74\" y1=\"34\" x2=\"186\" y2=\"148\" stroke=\"#8B182C\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"148\" y=\"84\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#8B182C\">5 m</text><text x=\"130\" y=\"167\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">1,4 m</text><text x=\"92\" y=\"96\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#8B182C\">?</text><text x=\"63\" y=\"90\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"10.5\" font-weight=\"600\" fill=\"#64748B\" transform=\"rotate(-90 63 90)\">Mur</text></svg>",
+      "svgLegende": "Schéma de l’échelle contre le mur",
+      "choix": [
+        "$4{,}8\\text{ m}$",
+        "$5{,}2\\text{ m}$",
+        "$3{,}6\\text{ m}$",
+        "$4{,}4\\text{ m}$"
+      ],
+      "reponse": "$4{,}8\\text{ m}$",
+      "explication": "Le mur et le sol forment un angle droit, et l'échelle est l'hypoténuse ($5\\text{ m}$). La hauteur $h$ vérifie $h^2 = 5^2 - 1{,}4^2 = 25 - 1{,}96 = 23{,}04$, donc $h = \\sqrt{23{,}04} = 4{,}8\\text{ m}$.",
+      "calculatrice": true
+    },
+    {
+      "id": "pyth1-34",
+      "subthemeId": "problemes-concrets",
+      "type": "qcm",
+      "enonce": "Un écran rectangulaire mesure $64\\text{ cm}$ de large pour $36\\text{ cm}$ de haut. Quelle est la longueur de sa diagonale arrondie au dixième de centimètre ?",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 164\" role=\"img\" aria-label=\"Écran rectangulaire de 64 cm de large sur 36 cm de haut avec sa diagonale\"><rect x=\"56\" y=\"34\" width=\"188\" height=\"106\" fill=\"#F8FAFC\" stroke=\"#1E293B\" stroke-width=\"2.2\" rx=\"6\"/><line x1=\"60\" y1=\"136\" x2=\"240\" y2=\"38\" stroke=\"#8B182C\" stroke-width=\"2.2\" stroke-dasharray=\"5 3\"/><polyline points=\"60.0,126.0 70.0,126.0 70.0,136.0\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><line x1=\"132\" y1=\"140\" x2=\"168\" y2=\"140\" stroke=\"#1E293B\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"150\" y=\"24\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">64 cm</text><text x=\"270\" y=\"91\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">36 cm</text><text x=\"148\" y=\"80\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#8B182C\">?</text></svg>",
+      "svgLegende": "Dimensions de l’écran",
+      "choix": [
+        "$73{,}4\\text{ cm}$",
+        "$52{,}9\\text{ cm}$",
+        "$100\\text{ cm}$",
+        "$73{,}5\\text{ cm}$"
+      ],
+      "reponse": "$73{,}4\\text{ cm}$",
+      "explication": "La diagonale est l'hypoténuse : $d^2 = 64^2 + 36^2 = 4\\,096 + 1\\,296 = 5\\,392$. Ainsi $d = \\sqrt{5\\,392} \\approx 73{,}43\\text{ cm}$, soit $73{,}4\\text{ cm}$ au dixième près.",
+      "calculatrice": true
+    },
+    {
+      "id": "pyth1-35",
+      "subthemeId": "problemes-concrets",
+      "type": "qcm",
+      "enonce": "Un câble tendu relie le sommet d'un mât vertical de $7{,}2\\text{ m}$ à un piquet planté au sol horizontal à $5{,}4\\text{ m}$ du pied du mât. Quelle est la longueur du câble ?",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Mât vertical de 7,2 m maintenu par un câble fixé au sol à 5,4 m du pied\"><line x1=\"40\" y1=\"144\" x2=\"262\" y2=\"144\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"94\" y1=\"30\" x2=\"94\" y2=\"144\" stroke=\"#1E293B\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><line x1=\"94\" y1=\"32\" x2=\"218\" y2=\"144\" stroke=\"#8B182C\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"218\" cy=\"144\" r=\"3.5\" fill=\"#8B182C\"/><polyline points=\"94.0,134.0 104.0,134.0 104.0,144.0\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><text x=\"66\" y=\"92\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">7,2 m</text><text x=\"156\" y=\"164\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">5,4 m</text><text x=\"172\" y=\"80\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#8B182C\">?</text></svg>",
+      "svgLegende": "Mât haubané",
+      "choix": [
+        "$9\\text{ m}$",
+        "$12{,}6\\text{ m}$",
+        "$4{,}8\\text{ m}$",
+        "$81\\text{ m}$"
+      ],
+      "reponse": "$9\\text{ m}$",
+      "explication": "Le câble est l'hypoténuse du triangle rectangle : $L^2 = 7{,}2^2 + 5{,}4^2 = 51{,}84 + 29{,}16 = 81$. Donc $L = \\sqrt{81} = 9\\text{ m}$.",
+      "calculatrice": true
+    },
+    {
+      "id": "pyth1-36",
+      "subthemeId": "problemes-concrets",
+      "type": "qcm",
+      "enonce": "Un bricoleur veut poser à plat une tringle rigide de $1{,}65\\text{ m}$ dans un coffre rectangulaire de $1{,}40\\text{ m}$ de long sur $0{,}90\\text{ m}$ de large. Peut-elle entrer en diagonale ?",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 168\" role=\"img\" aria-label=\"Coffre rectangulaire vu de dessus de 1,40 m sur 0,90 m avec une tringle en diagonale\"><rect x=\"64\" y=\"38\" width=\"172\" height=\"106\" fill=\"#F8FAFC\" stroke=\"#1E293B\" stroke-width=\"2\" rx=\"4\"/><line x1=\"68\" y1=\"140\" x2=\"232\" y2=\"42\" stroke=\"#8B182C\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><polyline points=\"68.0,130.0 78.0,130.0 78.0,140.0\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><text x=\"150\" y=\"27\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">1,40 m</text><text x=\"264\" y=\"95\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">0,90 m</text><text x=\"132\" y=\"72\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#8B182C\" paint-order=\"stroke\" stroke=\"#F8FAFC\" stroke-width=\"4\" stroke-linejoin=\"round\">Tringle 1,65 m ?</text></svg>",
+      "svgLegende": "Coffre vu de dessus",
+      "choix": [
+        "Oui, car la diagonale du coffre mesure environ $1{,}66\\text{ m}$",
+        "Non, car la tringle dépasse la longueur de $1{,}40\\text{ m}$",
+        "Non, car la diagonale mesure environ $1{,}52\\text{ m}$",
+        "Oui, car $1{,}40 + 0{,}90 = 2{,}30\\text{ m}$"
+      ],
+      "reponse": "Oui, car la diagonale du coffre mesure environ $1{,}66\\text{ m}$",
+      "explication": "La diagonale du fond du coffre vaut $\\sqrt{1{,}40^2 + 0{,}90^2} = \\sqrt{1{,}96 + 0{,}81} = \\sqrt{2{,}77} \\approx 1{,}66\\text{ m}$. Comme $1{,}65\\text{ m} < 1{,}66\\text{ m}$, la tringle entre bien en diagonale.",
+      "calculatrice": true
+    },
+    {
+      "id": "pyth1-37",
+      "subthemeId": "problemes-concrets",
+      "type": "qcm",
+      "enonce": "Un parc rectangulaire mesure $60\\text{ m}$ sur $45\\text{ m}$. Au lieu de longer deux côtés pour rejoindre le coin opposé, Léo emprunte l'allée diagonale. Quelle distance économise-t-il ?",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Parc rectangulaire de 60 m sur 45 m traversé par une allée diagonale\"><rect x=\"64\" y=\"36\" width=\"172\" height=\"108\" fill=\"#F0FDF4\" stroke=\"#1E293B\" stroke-width=\"2\" rx=\"3\"/><line x1=\"64\" y1=\"144\" x2=\"236\" y2=\"36\" stroke=\"#8B182C\" stroke-width=\"2.4\" stroke-dasharray=\"6 3\"/><polyline points=\"226.0,144.0 226.0,134.0 236.0,134.0\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><circle cx=\"64\" cy=\"144\" r=\"4\" fill=\"#1E293B\"/><circle cx=\"236\" cy=\"36\" r=\"4\" fill=\"#8B182C\"/><text x=\"150\" y=\"163\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">60 m</text><text x=\"260\" y=\"94\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">45 m</text><text x=\"122\" y=\"70\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#8B182C\" paint-order=\"stroke\" stroke=\"#F0FDF4\" stroke-width=\"4\" stroke-linejoin=\"round\">Allée directe</text></svg>",
+      "svgLegende": "Plan du parc rectangulaire",
+      "choix": [
+        "$30\\text{ m}$",
+        "$75\\text{ m}$",
+        "$15\\text{ m}$",
+        "$105\\text{ m}$"
+      ],
+      "reponse": "$30\\text{ m}$",
+      "explication": "En longeant deux côtés, Léo parcourt $60 + 45 = 105\\text{ m}$. Par la diagonale, il parcourt $\\sqrt{60^2 + 45^2} = \\sqrt{5\\,625} = 75\\text{ m}$. Il économise donc $105 - 75 = 30\\text{ m}$.",
+      "calculatrice": true
+    },
+    {
+      "id": "pyth1-38",
+      "subthemeId": "problemes-concrets",
+      "type": "qcm",
+      "enonce": "Un portail rectangulaire mesure $2{,}4\\text{ m}$ de large et $100\\text{ cm}$ de haut. Quelle est la longueur exacte de la barre de renfort posée sur sa diagonale ?",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 156\" role=\"img\" aria-label=\"Portail rectangulaire de 2,4 m de large et 100 cm de haut renforcé en diagonale\"><rect x=\"56\" y=\"48\" width=\"188\" height=\"84\" fill=\"#F8FAFC\" stroke=\"#1E293B\" stroke-width=\"2.2\" rx=\"2\"/><line x1=\"56\" y1=\"132\" x2=\"244\" y2=\"48\" stroke=\"#8B182C\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><polyline points=\"234.0,132.0 234.0,122.0 244.0,122.0\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><text x=\"150\" y=\"37\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">2,4 m</text><text x=\"272\" y=\"94\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">100 cm</text><text x=\"148\" y=\"82\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#8B182C\">?</text></svg>",
+      "svgLegende": "Portail rectangulaire",
+      "choix": [
+        "$2{,}6\\text{ m}$",
+        "$3{,}4\\text{ m}$",
+        "$2{,}2\\text{ m}$",
+        "$100{,}0\\text{ m}$"
+      ],
+      "reponse": "$2{,}6\\text{ m}$",
+      "explication": "On convertit d'abord dans la même unité : $100\\text{ cm} = 1\\text{ m}$. La barre est l'hypoténuse : $d^2 = 2{,}4^2 + 1^2 = 5{,}76 + 1 = 6{,}76$, donc $d = \\sqrt{6{,}76} = 2{,}6\\text{ m}$.",
+      "calculatrice": true
+    },
+    {
+      "id": "pyth1-39",
+      "subthemeId": "problemes-concrets",
+      "type": "qcm",
+      "enonce": "Un voilier quitte le port, navigue $16\\text{ km}$ plein Est puis tourne à angle droit et parcourt $30\\text{ km}$ plein Nord. À quelle distance à vol d'oiseau se trouve-t-il du port ?",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 174\" role=\"img\" aria-label=\"Trajet d'un voilier de 16 km vers l'Est puis 30 km vers le Nord\"><line x1=\"88\" y1=\"138\" x2=\"188\" y2=\"138\" stroke=\"#1E293B\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"188\" y1=\"138\" x2=\"188\" y2=\"34\" stroke=\"#1E293B\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"88\" y1=\"138\" x2=\"188\" y2=\"34\" stroke=\"#8B182C\" stroke-width=\"2.2\" stroke-dasharray=\"5 3\"/><polyline points=\"178.0,138.0 178.0,128.0 188.0,128.0\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><circle cx=\"88\" cy=\"138\" r=\"4\" fill=\"#1E293B\"/><circle cx=\"188\" cy=\"34\" r=\"4\" fill=\"#8B182C\"/><text x=\"66\" y=\"143\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#1E293B\">Port</text><text x=\"218\" y=\"38\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#8B182C\">Voilier</text><text x=\"138\" y=\"158\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">16 km (Est)</text><text x=\"228\" y=\"92\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">30 km (Nord)</text><text x=\"122\" y=\"80\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#8B182C\">?</text></svg>",
+      "svgLegende": "Trajet du voilier",
+      "choix": [
+        "$34\\text{ km}$",
+        "$46\\text{ km}$",
+        "$25{,}4\\text{ km}$",
+        "$32\\text{ km}$"
+      ],
+      "reponse": "$34\\text{ km}$",
+      "explication": "Le trajet forme un triangle rectangle : la distance directe est l'hypoténuse. $d^2 = 16^2 + 30^2 = 256 + 900 = 1\\,156$, donc $d = \\sqrt{1\\,156} = 34\\text{ km}$.",
+      "calculatrice": true
+    },
+    {
+      "id": "pyth1-40",
+      "subthemeId": "problemes-concrets",
+      "type": "qcm",
+      "enonce": "Dans un parc accrobranche, une tyrolienne relie une plateforme située à $11\\text{ m}$ du sol à une seconde plateforme située à $3\\text{ m}$ du sol. Les deux arbres verticaux sont distants de $15\\text{ m}$ au sol. Quelle est la longueur du câble tendu ?",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Tyrolienne entre une plateforme à 11 m et une autre à 3 m espacées de 15 m\"><line x1=\"36\" y1=\"146\" x2=\"264\" y2=\"146\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"78\" y1=\"34\" x2=\"78\" y2=\"146\" stroke=\"#1E293B\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"224\" y1=\"114\" x2=\"224\" y2=\"146\" stroke=\"#1E293B\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"78\" y1=\"114\" x2=\"224\" y2=\"114\" stroke=\"#64748B\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><polyline points=\"78.0,104.0 88.0,104.0 88.0,114.0\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><line x1=\"78\" y1=\"34\" x2=\"224\" y2=\"114\" stroke=\"#8B182C\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><circle cx=\"78\" cy=\"34\" r=\"3.5\" fill=\"#8B182C\"/><circle cx=\"224\" cy=\"114\" r=\"3.5\" fill=\"#8B182C\"/><text x=\"52\" y=\"92\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">11 m</text><text x=\"246\" y=\"134\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">3 m</text><text x=\"151\" y=\"164\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">15 m</text><text x=\"160\" y=\"64\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#8B182C\">?</text></svg>",
+      "svgLegende": "Profil de la tyrolienne",
+      "choix": [
+        "$17\\text{ m}$",
+        "$18{,}6\\text{ m}$",
+        "$23\\text{ m}$",
+        "$12{,}7\\text{ m}$"
+      ],
+      "reponse": "$17\\text{ m}$",
+      "explication": "La différence de hauteur entre les deux plateformes est $11 - 3 = 8\\text{ m}$. Dans le triangle rectangle supérieur (côtés $8\\text{ m}$ et $15\\text{ m}$), le câble vaut $\\sqrt{8^2 + 15^2} = \\sqrt{64 + 225} = \\sqrt{289} = 17\\text{ m}$.",
+      "calculatrice": true
+    }
+  ]
+}

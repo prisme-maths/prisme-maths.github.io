@@ -234,11 +234,6 @@
     align-items: center;
     padding: 24px;
   }
-
-  .methods-overlay::before {
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-  }
 }
 
 .methods-dialog {

@@ -1,6 +1,6 @@
 /* Service Worker léger — PRISME (accès hors-ligne aux flashcards, quiz et interface) */
 
-const CACHE_NAME = 'prisme-offline-v20261210-1';
+const CACHE_NAME = 'prisme-offline-v20261210-3';
 
 const CORE_ASSETS = [
   './',

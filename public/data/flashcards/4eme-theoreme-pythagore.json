@@ -1,0 +1,112 @@
+{
+  "id": "4eme-theoreme-pythagore",
+  "niveau": "4eme",
+  "chapitreNumero": "01",
+  "chapitreTitre": "Théorème de Pythagore",
+  "cartes": [
+    {
+      "id": "fc-pyth1-01",
+      "categorie": "Définition",
+      "recto": "Que signifie « élever un nombre $a$ au carré » (noté $a^2$) et quelle erreur faut-il absolument éviter ?",
+      "verso": "Le carré d'un nombre $a$ est le produit de ce nombre par lui-même : $a^2 = a \\times a$.\nIl ne faut surtout pas le multiplier par $2$ !",
+      "exemple": "$6^2 = 6 \\times 6 = 36$ (et non $12$) ; $11^2 = 11 \\times 11 = 121$."
+    },
+    {
+      "id": "fc-pyth1-02",
+      "categorie": "Définition",
+      "recto": "Qu'est-ce que la racine carrée d'un nombre positif $a$ (notée $\\sqrt{a}$) ?",
+      "verso": "La racine carrée d'un nombre positif $a$ est le nombre positif dont le carré est égal à $a$.",
+      "exemple": "$\\sqrt{49} = 7$ car $7^2 = 49$ et $7 \\ge 0$. De même, $\\sqrt{81} = 9$."
+    },
+    {
+      "id": "fc-pyth1-03",
+      "categorie": "Méthode",
+      "recto": "Qu'appelle-t-on un carré parfait et quels sont les carrés parfaits des entiers de $1$ à $12$ ?",
+      "verso": "Un carré parfait est le carré d'un nombre entier. Sa racine carrée est donc un nombre entier.\nÀ connaître par cœur : $1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144$.",
+      "astuce": "Connaître cette liste par cœur permet de reconnaître immédiatement les racines carrées exactes et d'encadrer les autres !"
+    },
+    {
+      "id": "fc-pyth1-04",
+      "categorie": "Méthode",
+      "recto": "Comment encadrer mentalement $\\sqrt{58}$ entre deux nombres entiers consécutifs ?",
+      "verso": "On encadre $58$ entre deux carrés parfaits consécutifs :\n$49 < 58 < 64$, soit $7^2 < 58 < 8^2$.\nOn en déduit : $7 < \\sqrt{58} < 8$.",
+      "astuce": "Cette méthode est très utile pour vérifier l'ordre de grandeur d'un résultat affiché à la calculatrice."
+    },
+    {
+      "id": "fc-pyth1-05",
+      "categorie": "Définition",
+      "recto": "Qu'est-ce que l'hypoténuse d'un triangle rectangle ? Quelle est celle du triangle $DMV$ ci-dessous ?",
+      "svgRecto": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle DMV rectangle en M\"><polygon points=\"188.0,52.0 80.0,133.0 236.0,116.0\" fill=\"#FFFFFF\" stroke=\"none\"/><polyline points=\"179.2,58.6 185.8,67.4 194.6,60.8\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><line x1=\"188.0\" y1=\"52.0\" x2=\"80.0\" y2=\"133.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"188.0\" y1=\"52.0\" x2=\"236.0\" y2=\"116.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"80.0\" y1=\"133.0\" x2=\"236.0\" y2=\"116.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"194.3\" y=\"41.3\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">M</text><text x=\"64.5\" y=\"143.2\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">D</text><text x=\"252.1\" y=\"124.2\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">V</text></svg>",
+      "svgVerso": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle DMV rectangle en M avec l'hypoténuse DV en évidence\"><polygon points=\"188.0,52.0 80.0,133.0 236.0,116.0\" fill=\"#FFFFFF\" stroke=\"none\"/><polyline points=\"179.2,58.6 185.8,67.4 194.6,60.8\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><line x1=\"188.0\" y1=\"52.0\" x2=\"80.0\" y2=\"133.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"188.0\" y1=\"52.0\" x2=\"236.0\" y2=\"116.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"80.0\" y1=\"133.0\" x2=\"236.0\" y2=\"116.0\" stroke=\"#8B182C\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><text x=\"194.3\" y=\"41.3\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">M</text><text x=\"64.5\" y=\"143.2\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">D</text><text x=\"252.1\" y=\"124.2\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">V</text><text x=\"162.0\" y=\"146.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#8B182C\">Hypoténuse</text></svg>",
+      "verso": "Dans un triangle rectangle, l'hypoténuse est le côté opposé à l'angle droit : c'est toujours le plus grand des trois côtés.\nIci $DMV$ est rectangle en $M$, donc son hypoténuse est le côté $[DV]$.",
+      "astuce": "Le nom de l'hypoténuse est formé par les deux lettres qui ne sont PAS le sommet de l'angle droit."
+    },
+    {
+      "id": "fc-pyth1-06",
+      "categorie": "Définition",
+      "recto": "Quel est l'énoncé du théorème de Pythagore ?",
+      "verso": "Si un triangle est rectangle, alors le carré de la longueur de son hypoténuse est égal à la somme des carrés des longueurs des deux autres côtés.",
+      "exemple": "Dans un triangle $KLM$ rectangle en $L$, l'hypoténuse est $[KM]$, donc : $KM^2 = KL^2 + LM^2$."
+    },
+    {
+      "id": "fc-pyth1-07",
+      "categorie": "Méthode",
+      "recto": "Comment interpréter le théorème de Pythagore à l'aide des aires des trois carrés construits sur les côtés ?",
+      "svgVerso": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 188\" role=\"img\" aria-label=\"Carrés d'aires 9 cm², 16 cm² et 25 cm² construits sur un triangle rectangle\"><polygon points=\"116,80 116,116 80,116 80,80\" fill=\"#F8FAFC\" stroke=\"#475569\" stroke-width=\"1.6\"/><polygon points=\"116,116 164,116 164,164 116,164\" fill=\"#F8FAFC\" stroke=\"#475569\" stroke-width=\"1.6\"/><polygon points=\"116,80 164,116 200,68 152,32\" fill=\"#FDF2F4\" stroke=\"#8B182C\" stroke-width=\"1.8\"/><polygon points=\"116,80 116,116 164,116\" fill=\"#FFFFFF\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polyline points=\"116.0,107.0 125.0,107.0 125.0,116.0\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><text x=\"98\" y=\"102\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">9 cm²</text><text x=\"140\" y=\"144\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">16 cm²</text><text x=\"158\" y=\"78\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#8B182C\">25 cm²</text></svg>",
+      "svgLegende": "Aire du grand carré = somme des deux petits",
+      "verso": "L'aire du carré construit sur l'hypoténuse est égale à la somme des aires des deux carrés construits sur les côtés de l'angle droit.",
+      "exemple": "Si les deux petits carrés ont pour aires $9\\text{ cm}^2$ et $16\\text{ cm}^2$, le grand carré a pour aire $9 + 16 = 25\\text{ cm}^2$ (soit un côté de $\\sqrt{25} = 5\\text{ cm}$)."
+    },
+    {
+      "id": "fc-pyth1-08",
+      "categorie": "Piège",
+      "recto": "Avant d'appliquer le théorème de Pythagore, quelle phrase d'introduction est indispensable ?",
+      "verso": "Il faut toujours préciser que le triangle est rectangle et en quel sommet, puis citer le théorème :\n« Le triangle $DMV$ est rectangle en $M$, donc d'après le théorème de Pythagore : $DV^2 = DM^2 + MV^2$. »",
+      "astuce": "Sans angle droit (codé ou donné dans l'énoncé), le théorème de Pythagore ne s'applique pas !"
+    },
+    {
+      "id": "fc-pyth1-09",
+      "categorie": "Méthode",
+      "recto": "Comment calculer la longueur de l'hypoténuse $[FH]$ dans ce triangle $FGH$ rectangle en $G$ ?",
+      "svgRecto": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle FGH rectangle en G avec FG = 8 cm et GH = 15 cm\"><polygon points=\"76.0,138.0 76.0,44.0 224.0,138.0\" fill=\"#FFFFFF\" stroke=\"none\"/><polyline points=\"76.0,127.0 87.0,127.0 87.0,138.0\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><line x1=\"76.0\" y1=\"138.0\" x2=\"76.0\" y2=\"44.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"76.0\" y1=\"138.0\" x2=\"224.0\" y2=\"138.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"76.0\" y1=\"44.0\" x2=\"224.0\" y2=\"138.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"62.1\" y=\"151.3\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">G</text><text x=\"65.8\" y=\"35.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">F</text><text x=\"239.7\" y=\"147.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">H</text><text x=\"50.0\" y=\"95.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">8 cm</text><text x=\"150.0\" y=\"160.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">15 cm</text><text x=\"164.0\" y=\"79.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#8B182C\">?</text></svg>",
+      "verso": "On écrit l'égalité de Pythagore, on remplace par les longueurs connues, on additionne les carrés puis on prend la racine carrée :\n$FH^2 = FG^2 + GH^2 = 8^2 + 15^2 = 64 + 225 = 289$\n$FH = \\sqrt{289} = 17\\text{ cm}$.",
+      "astuce": "Pour trouver l'hypoténuse (le plus grand côté), on additionne les deux carrés !"
+    },
+    {
+      "id": "fc-pyth1-10",
+      "categorie": "Méthode",
+      "recto": "Comment calculer la longueur du côté de l'angle droit $[PQ]$ dans ce triangle $NPQ$ rectangle en $P$ ?",
+      "svgRecto": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle NPQ rectangle en P avec NP = 12 cm et NQ = 13 cm\"><polygon points=\"76.0,138.0 76.0,44.0 224.0,138.0\" fill=\"#FFFFFF\" stroke=\"none\"/><polyline points=\"76.0,127.0 87.0,127.0 87.0,138.0\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\" stroke-linejoin=\"miter\"/><line x1=\"76.0\" y1=\"138.0\" x2=\"76.0\" y2=\"44.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"76.0\" y1=\"138.0\" x2=\"224.0\" y2=\"138.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"76.0\" y1=\"44.0\" x2=\"224.0\" y2=\"138.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"62.1\" y=\"151.3\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">P</text><text x=\"65.8\" y=\"35.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">N</text><text x=\"239.7\" y=\"147.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">Q</text><text x=\"48.0\" y=\"95.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">12 cm</text><text x=\"150.0\" y=\"160.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#8B182C\">?</text><text x=\"168.0\" y=\"79.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">13 cm</text></svg>",
+      "verso": "On écrit d'abord l'égalité de Pythagore avec l'hypoténuse seule à gauche, puis on soustrait les carrés :\n$NQ^2 = NP^2 + PQ^2$\n$13^2 = 12^2 + PQ^2 \\Rightarrow PQ^2 = 169 - 144 = 25$\n$PQ = \\sqrt{25} = 5\\text{ cm}$.",
+      "astuce": "Pour trouver un côté de l'angle droit, on soustrait toujours le petit carré au grand carré !"
+    },
+    {
+      "id": "fc-pyth1-11",
+      "categorie": "Piège",
+      "recto": "Comment vérifier en 2 secondes qu'on n'a pas confondu addition et soustraction de carrés ?",
+      "verso": "Compare ton résultat final avec les autres côtés :\n• Si tu calcules l'hypoténuse, elle doit être strictement plus grande que les deux autres côtés.\n• Si tu calcules un côté de l'angle droit, il doit être strictement plus petit que l'hypoténuse.",
+      "astuce": "Si tu trouves un côté de l'angle droit plus grand que l'hypoténuse, c'est que tu as additionné au lieu de soustraire !"
+    },
+    {
+      "id": "fc-pyth1-12",
+      "categorie": "Piège",
+      "recto": "Quelles sont les deux erreurs fréquentes à la toute dernière étape d'un calcul de Pythagore ?",
+      "verso": "1. Oublier de prendre la racine carrée (donner $AB^2$ au lieu de $AB$).\n2. Utiliser le signe « $=$ » au lieu de « $\\approx$ » lorsqu'on donne une valeur arrondie.",
+      "exemple": "Si $AB^2 = 45$, on écrit $AB = \\sqrt{45} \\approx 6{,}7\\text{ cm}$ (valeur arrondie au dixième)."
+    },
+    {
+      "id": "fc-pyth1-14",
+      "categorie": "Méthode",
+      "recto": "Comment calculer la longueur de la diagonale d'un rectangle (écran, terrain, portail) ou d'un carré ?",
+      "verso": "Une diagonale découpe un rectangle (ou un carré) en deux triangles rectangles dont les côtés de l'angle droit sont la longueur et la largeur.\nLa diagonale est l'hypoténuse : $d = \\sqrt{L^2 + l^2}$.",
+      "exemple": "Pour un écran de $60\\text{ cm}$ sur $45\\text{ cm}$ : $d = \\sqrt{60^2 + 45^2} = \\sqrt{5\\,625} = 75\\text{ cm}$."
+    },
+    {
+      "id": "fc-pyth1-15",
+      "categorie": "Piège",
+      "recto": "Dans un problème concret (échelle, mât, tyrolienne, coffre), quels réflexes éviteront les erreurs ?",
+      "verso": "1. Convertir toutes les longueurs dans la même unité avant de calculer.\n2. Faire un croquis codé avec l'angle droit (mur vertical / sol horizontal) pour identifier clairement l'hypoténuse.\n3. Répondre par une phrase complète avec la bonne unité.",
+      "astuce": "Attention aux hauteurs relatives (par exemple entre deux plateformes situées à $11\\text{ m}$ et $3\\text{ m}$ du sol, le dénivelé vaut $11 - 3 = 8\\text{ m}$)."
+    }
+  ]
+}
