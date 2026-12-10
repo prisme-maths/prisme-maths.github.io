@@ -255,6 +255,50 @@ html[data-theme='dark'] .doc-action--primary {
   color: #0B0C0F;
 }
 
+/* Passerelle bilan Quiz & pilule Reprendre en mode sombre */
+html[data-theme='dark'] .summary-bridge {
+  background-color: #161920;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+html[data-theme='dark'] .summary-bridge-btn {
+  background-color: var(--dark-accent-soft);
+  border-color: var(--dark-accent-border);
+  color: var(--dark-accent-text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme='dark'] .summary-bridge-btn:hover {
+    background-color: var(--dark-accent);
+    border-color: var(--dark-accent);
+    color: #0B0C0F;
+  }
+}
+
+html[data-theme='dark'] .home-resume-pill {
+  background-color: #161920;
+  border-color: rgba(255, 255, 255, 0.13);
+  box-shadow: 0 4px 16px -6px rgba(0, 0, 0, 0.55);
+}
+
+html[data-theme='dark'] .home-resume-pill[data-resume-level='6eme'] {
+  --resume-accent: #93C5FD;
+  --resume-soft: rgba(96, 165, 250, 0.14);
+  --resume-border: rgba(96, 165, 250, 0.42);
+}
+
+html[data-theme='dark'] .home-resume-pill[data-resume-level='5eme'] {
+  --resume-accent: #58BC8E;
+  --resume-soft: rgba(51, 138, 98, 0.16);
+  --resume-border: rgba(82, 183, 136, 0.45);
+}
+
+html[data-theme='dark'] .home-resume-pill[data-resume-level='4eme'] {
+  --resume-accent: #FDA4AF;
+  --resume-soft: rgba(244, 114, 138, 0.14);
+  --resume-border: rgba(244, 114, 138, 0.42);
+}
+
 /* --- Cartes d'outils (Méthodes, Flashcards, Quiz) : vrai contraste interne --- */
 html[data-theme='dark'] .chapter-methods-band,
 html[data-theme='dark'] .chapter-fc-band,

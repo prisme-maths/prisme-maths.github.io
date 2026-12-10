@@ -13,12 +13,12 @@ import {
   updateLevelTabsState,
   updateSplitDesktopDetail,
   updateTypeFiltersState,
-} from './render.js?v=20261209-1';
-import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261209-1';
-import { createMethodsModule, getValidMethods } from './methods.js?v=20261208-4';
-import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261208-1';
-import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261209-1';
-import { createCommandPalette } from './search.js?v=20261209-2';
+} from './render.js?v=20261210-2';
+import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261210-2';
+import { createMethodsModule, getValidMethods } from './methods.js?v=20261210-2';
+import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261210-2';
+import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261210-2';
+import { createCommandPalette } from './search.js?v=20261210-2';
 import { hapticTap } from './haptics.js?v=20261206-1';
 import { showToast } from './toast.js?v=20261206-1';
 
@@ -61,6 +61,7 @@ const dom = {
   homeView: document.getElementById('home-view'),
   homeHead: document.getElementById('home-head'),
   homeLevelsGrid: document.getElementById('home-levels-grid'),
+  homeResumeWrap: document.getElementById('home-resume-wrap'),
   levelView: document.getElementById('level-view'),
   levelHead: document.getElementById('level-head'),
   levelTitle: document.getElementById('level-title'),
@@ -85,6 +86,12 @@ const quiz = createQuizModule({
   onProgressChange: () => {
     refreshQuizProgressUI();
   },
+  onOpenMethods: (payload) => {
+    methodsModal.open(payload);
+  },
+  onOpenFlashcards: (payload) => {
+    flashcards.open(payload);
+  },
 });
 const flashcards = createFlashcardsModule({
   onProgressChange: () => {
@@ -98,8 +105,8 @@ const flashcards = createFlashcardsModule({
 let highlightTimer = null;
 let transitionTimer = null;
 let transitionToken = 0;
-let hasModalHistoryEntry = false;
-let ignoringModalPop = false;
+let modalHistoryDepth = 0;
+let ignoringModalPopCount = 0;
 let modalHistoryCleanupTimer = null;
 
 const chapterAnimCleanups = new WeakMap();
@@ -108,6 +115,13 @@ function getDefaultExpandedChapterKey(niveau) {
   if (!niveau || !Array.isArray(niveau.chapitres) || niveau.chapitres.length === 0) {
     return null;
   }
+
+  // Reprend automatiquement le dernier chapitre consulté dans cette classe (si mémorisé localement)
+  const savedKey = getSavedChapterKeyForLevel(niveau);
+  if (savedKey) {
+    return savedKey;
+  }
+
   const populated = niveau.chapitres.filter(
     (ch) =>
       (ch.documents && ch.documents.length > 0) ||
@@ -277,6 +291,7 @@ function handleToggleChapter(chapterKey, cardEl) {
 
   if (!wasExpanded) {
     state.activeChapterKey = chapterKey;
+    saveLastVisitedChapter(state.activeLevelId, chapterKey);
     syncChapterUrl(state.activeLevelId, chapterKey);
   } else if (state.expandedChapterKey === null) {
     syncChapterUrl(state.activeLevelId, null);
@@ -399,6 +414,7 @@ const commandPalette = createCommandPalette({
     }
 
     if (!switching) {
+      saveLastVisitedChapter(niveau.id, targetKey);
       syncChapterUrl(niveau.id, targetKey);
     }
 
@@ -467,8 +483,8 @@ function buildRouteHash(levelId, chapterKey = null) {
 
 function commitRouteHistory(stateObj, url, { pushHistory = false } = {}) {
   window.clearTimeout(modalHistoryCleanupTimer);
-  if (hasModalHistoryEntry) {
-    hasModalHistoryEntry = false;
+  if (modalHistoryDepth > 0) {
+    modalHistoryDepth = 0;
     history.replaceState(stateObj, '', url);
     return;
   }
@@ -480,7 +496,7 @@ function commitRouteHistory(stateObj, url, { pushHistory = false } = {}) {
 }
 
 function syncChapterUrl(levelId, chapterKey) {
-  if (!levelId || hasModalHistoryEntry) return;
+  if (!levelId || modalHistoryDepth > 0) return;
   const nextHash = buildRouteHash(levelId, chapterKey);
   const chapterNum = extractChapterNumFromKey(chapterKey);
   if (window.location.hash !== nextHash) {
@@ -700,6 +716,139 @@ function runViewTransition(applyNextView, { animateExit = true } = {}) {
   }, EXIT_TRANSITION_MS);
 }
 
+const LAST_CHAPTER_STORAGE_KEY = 'prisme_last_chapter';
+const LAST_CHAPTER_BY_LEVEL_KEY = 'prisme_last_chapter_by_level';
+
+function getSavedChapterKeyForLevel(niveau) {
+  if (!niveau || !Array.isArray(niveau.chapitres)) return null;
+  try {
+    const raw = localStorage.getItem(LAST_CHAPTER_BY_LEVEL_KEY);
+    if (!raw) return null;
+    const map = JSON.parse(raw);
+    if (!map || typeof map !== 'object') return null;
+    const savedNum = map[niveau.id];
+    if (typeof savedNum !== 'string' || !savedNum) return null;
+    const found = niveau.chapitres.find(
+      (ch) => String(ch.numero).padStart(2, '0') === String(savedNum).padStart(2, '0')
+    );
+    return found ? `${niveau.id}-${found.numero}` : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveLastVisitedChapter(levelId, chapterKey) {
+  const chapterNum = extractChapterNumFromKey(chapterKey);
+  if (!levelId || !chapterNum) return;
+  try {
+    localStorage.setItem(LAST_CHAPTER_STORAGE_KEY, JSON.stringify({ levelId, chapterNum }));
+    const rawMap = localStorage.getItem(LAST_CHAPTER_BY_LEVEL_KEY);
+    const map = rawMap ? JSON.parse(rawMap) : {};
+    if (map && typeof map === 'object' && !Array.isArray(map)) {
+      map[levelId] = chapterNum;
+      localStorage.setItem(LAST_CHAPTER_BY_LEVEL_KEY, JSON.stringify(map));
+    }
+  } catch {
+    // Ignore en navigation privée stricte
+  }
+}
+
+function readLastVisitedChapter() {
+  try {
+    const raw = localStorage.getItem(LAST_CHAPTER_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed.levelId !== 'string' || typeof parsed.chapterNum !== 'string') {
+      return null;
+    }
+    const niveau = state.niveaux.find((n) => n.id === parsed.levelId);
+    if (!niveau) return null;
+    const chapitre = niveau.chapitres.find(
+      (ch) => String(ch.numero).padStart(2, '0') === String(parsed.chapterNum).padStart(2, '0')
+    );
+    if (!chapitre) return null;
+    return { niveau, chapitre };
+  } catch {
+    return null;
+  }
+}
+
+function clearLastVisitedChapter() {
+  try {
+    localStorage.removeItem(LAST_CHAPTER_STORAGE_KEY);
+  } catch {
+    // Ignore
+  }
+}
+
+function renderHomeResumeBanner() {
+  const wrap = dom.homeResumeWrap;
+  if (!wrap) return;
+
+  const last = readLastVisitedChapter();
+  if (!last) {
+    wrap.hidden = true;
+    wrap.replaceChildren();
+    return;
+  }
+
+  const { niveau, chapitre } = last;
+  const pill = document.createElement('div');
+  pill.className = 'home-resume-pill';
+  pill.dataset.resumeLevel = niveau.id;
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.id = 'home-resume-btn';
+  btn.className = 'home-resume-btn';
+  btn.setAttribute(
+    'aria-label',
+    `Reprendre ${niveau.nomComplet}, chapitre ${chapitre.numero} : ${chapitre.titre}`
+  );
+  btn.innerHTML = `
+    <span class="home-resume-kicker">Reprendre</span>
+    <span class="home-resume-badge">${niveau.label} · CH. ${chapitre.numero}</span>
+    <span class="home-resume-title"></span>
+    <span class="home-resume-arrow" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14"></path>
+        <path d="m13 6 6 6-6 6"></path>
+      </svg>
+    </span>
+  `;
+  btn.querySelector('.home-resume-title').textContent = chapitre.titre;
+  btn.addEventListener('click', () => {
+    hapticTap();
+    navigateToLevel(niveau.id, {
+      pushHistory: true,
+      animateExit: true,
+      expandChapterKey: `${niveau.id}-${chapitre.numero}`,
+    });
+  });
+
+  const dismissBtn = document.createElement('button');
+  dismissBtn.type = 'button';
+  dismissBtn.className = 'home-resume-dismiss';
+  dismissBtn.setAttribute('aria-label', 'Masquer le raccourci Reprendre');
+  dismissBtn.title = 'Masquer';
+  dismissBtn.innerHTML = `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M18 6 6 18"></path>
+      <path d="m6 6 12 12"></path>
+    </svg>
+  `;
+  dismissBtn.addEventListener('click', () => {
+    hapticTap();
+    clearLastVisitedChapter();
+    wrap.hidden = true;
+    wrap.replaceChildren();
+  });
+
+  pill.append(btn, dismissBtn);
+  wrap.replaceChildren(pill);
+  wrap.hidden = false;
+}
+
 function renderHomeContent({ animateEnter = true } = {}) {
   document.documentElement.dataset.level = 'home';
   document.title = 'PRISME — Mathématiques au collège';
@@ -712,6 +861,7 @@ function renderHomeContent({ animateEnter = true } = {}) {
     hapticTap();
     navigateToLevel(levelId, { pushHistory: true, animateExit: true });
   });
+  renderHomeResumeBanner();
 
   if (animateEnter) {
     replayAnimation(dom.homeHead, 'is-entering');
@@ -748,6 +898,7 @@ function handleSelectSplitChapter(chapterKey, chapitre) {
     renderLevelContent({ instantPill: true, instantFilterPill: true, animateEnter: false });
   }
 
+  saveLastVisitedChapter(niveau.id, chapterKey);
   syncChapterUrl(niveau.id, chapterKey);
 }
 
@@ -942,6 +1093,7 @@ function navigateToLevel(levelId, { pushHistory = true, animateExit = true, expa
   const targetChapterKey = expandChapterKey || defaultKey;
   state.expandedChapterKey = targetChapterKey;
   state.activeChapterKey = targetChapterKey;
+  saveLastVisitedChapter(levelId, targetChapterKey);
 
   const targetHash = buildRouteHash(levelId, targetChapterKey);
   if (pushHistory && window.location.hash !== targetHash) {
@@ -950,7 +1102,7 @@ function navigateToLevel(levelId, { pushHistory = true, animateExit = true, expa
       targetHash,
       { pushHistory: true }
     );
-  } else if (!pushHistory && window.location.hash !== targetHash && !hasModalHistoryEntry) {
+  } else if (!pushHistory && window.location.hash !== targetHash && modalHistoryDepth === 0) {
     history.replaceState(
       { view: 'level', levelId, chapterNum: extractChapterNumFromKey(targetChapterKey) },
       '',
@@ -1061,15 +1213,19 @@ function createLegalModal() {
 
 const legalModal = createLegalModal();
 
+function getOpenModalCount() {
+  let count = 0;
+  if (legalModal.isOpen()) count += 1;
+  if (commandPalette.isOpen()) count += 1;
+  if (methodsModal.isOpen()) count += 1;
+  if (flashcards.isOpen()) count += 1;
+  if (quiz.isOpen()) count += 1;
+  if (preview.isOpen()) count += 1;
+  return count;
+}
+
 function anyModalOpen() {
-  return Boolean(
-    legalModal.isOpen() ||
-      commandPalette.isOpen() ||
-      methodsModal.isOpen() ||
-      flashcards.isOpen() ||
-      quiz.isOpen() ||
-      preview.isOpen()
-  );
+  return getOpenModalCount() > 0;
 }
 
 function closeTopOpenModal() {
@@ -1126,13 +1282,13 @@ function setupModalHistoryGuard() {
   if (targets.length === 0 || typeof MutationObserver !== 'function') return;
 
   const syncModalHistory = () => {
-    const open = anyModalOpen();
-    if (open) {
+    const openCount = getOpenModalCount();
+    if (openCount > modalHistoryDepth) {
       window.clearTimeout(modalHistoryCleanupTimer);
-      if (!hasModalHistoryEntry) {
-        hasModalHistoryEntry = true;
+      while (modalHistoryDepth < openCount) {
+        modalHistoryDepth += 1;
         history.pushState(
-          { ...(history.state || {}), prismeModal: true },
+          { ...(history.state || {}), prismeModal: true, modalDepth: modalHistoryDepth },
           '',
           window.location.href
         );
@@ -1140,14 +1296,16 @@ function setupModalHistoryGuard() {
       return;
     }
 
-    if (hasModalHistoryEntry) {
+    if (openCount < modalHistoryDepth) {
       window.clearTimeout(modalHistoryCleanupTimer);
       modalHistoryCleanupTimer = window.setTimeout(() => {
-        if (anyModalOpen() || !hasModalHistoryEntry) return;
-        hasModalHistoryEntry = false;
+        const currentOpen = getOpenModalCount();
+        const excess = modalHistoryDepth - currentOpen;
+        if (excess <= 0) return;
+        modalHistoryDepth = currentOpen;
         if (history.state && history.state.prismeModal) {
-          ignoringModalPop = true;
-          history.back();
+          ignoringModalPopCount += 1;
+          history.go(-excess);
         }
       }, 0);
     }
@@ -1577,20 +1735,20 @@ async function init() {
 
   window.addEventListener('hashchange', () => {
     if (anyModalOpen()) {
-      hasModalHistoryEntry = false;
+      modalHistoryDepth = 0;
       closeAllOpenModals();
     }
     syncFromLocation();
   });
 
   window.addEventListener('popstate', () => {
-    if (ignoringModalPop) {
-      ignoringModalPop = false;
+    if (ignoringModalPopCount > 0) {
+      ignoringModalPopCount -= 1;
       return;
     }
 
     if (anyModalOpen()) {
-      hasModalHistoryEntry = false;
+      modalHistoryDepth = Math.max(0, modalHistoryDepth - 1);
       closeTopOpenModal();
       return;
     }
@@ -1607,6 +1765,7 @@ async function init() {
     const initialKey = requestedKey || getDefaultExpandedChapterKey(activeNiveau);
     state.expandedChapterKey = initialKey;
     state.activeChapterKey = initialKey;
+    saveLastVisitedChapter(initialHashLevel, initialKey);
     const normalizedHash = buildRouteHash(initialHashLevel, initialKey);
     if (window.location.hash !== normalizedHash) {
       history.replaceState(
@@ -1616,17 +1775,24 @@ async function init() {
       );
     }
     renderLevelContent({ instantPill: true, instantFilterPill: true, animateEnter: true });
-    if (requestedKey) {
+    if (initialKey) {
       const targetChapter = activeNiveau?.chapitres.find(
-        (ch) => `${activeNiveau.id}-${ch.numero}` === requestedKey
+        (ch) => `${activeNiveau.id}-${ch.numero}` === initialKey
       );
       if (targetChapter) {
         window.requestAnimationFrame(() => {
           if (isMobileWalletViewport()) {
-            highlightChapterCard(activeNiveau.id, targetChapter.numero);
+            if (requestedKey) {
+              highlightChapterCard(activeNiveau.id, targetChapter.numero);
+            } else {
+              const card = dom.chaptersContainer.querySelector(
+                `.chapter-card[data-chapter-key="${initialKey}"]`
+              );
+              if (card) scrollExpandedCardIntoComfortZone(card);
+            }
           } else {
             const item = dom.chaptersContainer.querySelector(
-              `.split-item[data-chapter-key="${requestedKey}"]`
+              `.split-item[data-chapter-key="${initialKey}"]`
             );
             item?.scrollIntoView({ block: 'nearest', behavior: 'auto' });
           }
@@ -1653,3 +1819,12 @@ async function init() {
 }
 
 init();
+
+// Enregistrement discret du Service Worker pour permettre l'accès hors-ligne aux flashcards et quiz
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
+      // Silencieux si non supporté ou contexte restreint
+    });
+  });
+}

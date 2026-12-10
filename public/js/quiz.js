@@ -4,6 +4,7 @@ import { hapticError, hapticSuccess, hapticTap } from './haptics.js?v=20261206-1
 import { showToast } from './toast.js?v=20261206-1';
 import { renderMathText } from './math.js?v=20261206-1';
 import { createQuizCalculator } from './calculator.js?v=20261206-1';
+import { getValidMethods } from './methods.js?v=20261210-2';
 
 const OPTION_KEYS = ['A', 'B', 'C', 'D'];
 const SEEN_STORAGE_PREFIX = 'prisme_quiz_seen_';
@@ -43,6 +44,17 @@ const ICONS = {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
       <polyline points="21 3 21 9 15 9"></polyline>
+    </svg>
+  `,
+  methods: `
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <polygon points="7.5 5 19.5 12 7.5 19"></polygon>
+    </svg>
+  `,
+  flashcards: `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="7" width="14" height="13" rx="2.5"></rect>
+      <path d="M7 7V5.5A2.5 2.5 0 0 1 9.5 3H19a2.5 2.5 0 0 1 2.5 2.5V15a2.5 2.5 0 0 1-2.5 2.5H17"></path>
     </svg>
   `,
   shuffle: `
@@ -509,7 +521,7 @@ function animateScoreNumber(el, targetScore) {
   window.requestAnimationFrame(tick);
 }
 
-export function createQuizModule({ onProgressChange } = {}) {
+export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashcards } = {}) {
   const overlay = document.getElementById('quiz-overlay');
   const dialog = document.getElementById('quiz-dialog');
   const backBtn = document.getElementById('quiz-back');
@@ -659,6 +671,33 @@ export function createQuizModule({ onProgressChange } = {}) {
           : `Nouveau bilan de ${questions.length} questions prêt`
       );
     }
+  }
+
+  function startRetryMistakesSeries(mistakeQuestions, { originMode = 'mixed', originSubtheme = null } = {}) {
+    if (!currentQuiz || !Array.isArray(mistakeQuestions) || mistakeQuestions.length === 0) return;
+
+    const questions = shuffle(mistakeQuestions);
+    const subthemeMap = new Map(currentQuiz.subthemes.map((st) => [st.id, st]));
+
+    view = 'question';
+    session = {
+      mode: 'retry',
+      originMode,
+      subtheme: originSubtheme,
+      questions,
+      subthemeMap,
+      index: 0,
+      selectedValue: null,
+      validated: false,
+      results: [],
+    };
+
+    renderQuestion({ slideForward: false });
+    showToast(
+      questions.length > 1
+        ? `Reprise de tes ${questions.length} erreurs`
+        : 'Reprise de ton erreur'
+    );
   }
 
   function renderHub() {
@@ -929,7 +968,10 @@ export function createQuizModule({ onProgressChange } = {}) {
 
     if (currentContext) {
       const { niveau, chapitre } = currentContext;
-      if (session.mode === 'subtheme' && session.subtheme) {
+      if (session.mode === 'retry') {
+        kickerEl.textContent = `${niveau.label} · CH. ${chapitre.numero} · Reprise des erreurs`;
+        titleEl.textContent = session.subtheme ? session.subtheme.titre : chapitre.titre;
+      } else if (session.mode === 'subtheme' && session.subtheme) {
         kickerEl.textContent = `${niveau.label} · CH. ${chapitre.numero} · Savoir-faire`;
         titleEl.textContent = session.subtheme.titre;
       } else {
@@ -1252,16 +1294,19 @@ export function createQuizModule({ onProgressChange } = {}) {
     const score = session.results.filter((r) => r.isCorrect).length;
     const scoreRatio = total > 0 ? score / total : 0;
     const mistakes = session.results.filter((r) => !r.isCorrect);
+    const isRetryMode = session.mode === 'retry';
     const isSubthemeMode = session.mode === 'subtheme' && Boolean(session.subtheme);
+    const originIsSubtheme =
+      isSubthemeMode || (isRetryMode && session.originMode === 'subtheme' && Boolean(session.subtheme));
 
     if (isSubthemeMode) {
       recordSubthemeScore(currentQuiz.id, session.subtheme.id, score, total);
     }
 
-    const bankSize = isSubthemeMode
+    const bankSize = originIsSubtheme
       ? getSubthemeQuestions(currentQuiz, session.subtheme.id).length
       : currentQuiz.questions.length;
-    const testedCount = isSubthemeMode
+    const testedCount = originIsSubtheme
       ? getSubthemeQuestions(currentQuiz, session.subtheme.id).filter((q) =>
           getTestedIdSet(currentQuiz).has(q.id)
         ).length
@@ -1285,9 +1330,11 @@ export function createQuizModule({ onProgressChange } = {}) {
     let verdict =
       "Les notions essentielles demandent encore de l'entraînement : reprends les conseils ci-dessous puis relance une série.";
     if (score === total) {
-      verdict = isSubthemeMode
-        ? 'Maîtrise complète sur ce savoir-faire — tu peux passer au thème suivant ou tenter le bilan mélangé.'
-        : 'Maîtrise complète sur ce bilan — tous les savoir-faire évalués sont validés.';
+      verdict = isRetryMode
+        ? 'Bravo ! Toutes tes erreurs précédentes sont maintenant corrigées.'
+        : isSubthemeMode
+          ? 'Maîtrise complète sur ce savoir-faire — tu peux passer au thème suivant ou tenter le bilan mélangé.'
+          : 'Maîtrise complète sur ce bilan — tous les savoir-faire évalués sont validés.';
     } else if (score >= Math.ceil(total * 0.8)) {
       verdict = 'Très solide. Un rapide point sur les quelques erreurs suffira à consolider la méthode.';
     } else if (score >= Math.ceil(total * 0.5)) {
@@ -1304,7 +1351,11 @@ export function createQuizModule({ onProgressChange } = {}) {
       <div class="summary-score-top">
         <div class="summary-score-main">
           <span class="summary-score-label">${
-            isSubthemeMode ? 'Résultat du savoir-faire' : 'Résultat du bilan mélangé'
+            isRetryMode
+              ? 'Résultat de la reprise des erreurs'
+              : isSubthemeMode
+                ? 'Résultat du savoir-faire'
+                : 'Résultat du bilan mélangé'
           }</span>
           <div class="summary-score-value"><span id="summary-score-num">${score}</span><span class="summary-score-total"> / ${total}</span></div>
           <span class="summary-bank-progress">${testedCount} / ${bankSize} questions différentes testées</span>
@@ -1416,19 +1467,93 @@ export function createQuizModule({ onProgressChange } = {}) {
       wrap.appendChild(details);
     }
 
+    // 4 bis. Passerelle discrète « Erreur → Méthodes / Flashcards » si score < 80 %
+    if (mistakes.length > 0 && scoreRatio < 0.8 && currentContext?.chapitre) {
+      const ch = currentContext.chapitre;
+      const canMethods = getValidMethods(ch).length > 0 && typeof onOpenMethods === 'function';
+      const canFlashcards = Boolean(ch.flashcards) && typeof onOpenFlashcards === 'function';
+
+      if (canMethods || canFlashcards) {
+        const bridge = document.createElement('div');
+        bridge.className = 'summary-bridge';
+        bridge.innerHTML = `<p class="summary-bridge-label">Besoin d'un rappel avant de retenter ?</p>`;
+
+        const bridgeLinks = document.createElement('div');
+        bridgeLinks.className = 'summary-bridge-actions';
+
+        if (canMethods) {
+          const mBtn = document.createElement('button');
+          mBtn.type = 'button';
+          mBtn.className = 'summary-bridge-btn';
+          mBtn.id = 'quiz-bridge-methods';
+          mBtn.innerHTML = `${ICONS.methods}<span>Revoir les vidéos de méthode</span>`;
+          mBtn.addEventListener('click', () => {
+            hapticTap();
+            onOpenMethods({
+              niveau: currentContext.niveau,
+              chapitre: ch,
+              triggerEl: mBtn,
+              fromQuizBilan: true,
+            });
+          });
+          bridgeLinks.appendChild(mBtn);
+        }
+
+        if (canFlashcards) {
+          const fcBtn = document.createElement('button');
+          fcBtn.type = 'button';
+          fcBtn.className = 'summary-bridge-btn';
+          fcBtn.id = 'quiz-bridge-flashcards';
+          fcBtn.innerHTML = `${ICONS.flashcards}<span>Réviser les flashcards</span>`;
+          fcBtn.addEventListener('click', () => {
+            hapticTap();
+            onOpenFlashcards({
+              niveau: currentContext.niveau,
+              chapitre: ch,
+              triggerEl: fcBtn,
+              fromQuizBilan: true,
+            });
+          });
+          bridgeLinks.appendChild(fcBtn);
+        }
+
+        bridge.appendChild(bridgeLinks);
+        wrap.appendChild(bridge);
+      }
+    }
+
     // 5. Actions finales
     const actions = document.createElement('div');
     actions.className = 'summary-actions';
 
+    let primaryFocusBtn = null;
+
+    if (mistakes.length > 0) {
+      const retryMistakesBtn = document.createElement('button');
+      retryMistakesBtn.type = 'button';
+      retryMistakesBtn.id = 'quiz-retry-mistakes-btn';
+      retryMistakesBtn.className = 'quiz-btn quiz-btn--primary';
+      retryMistakesBtn.innerHTML = `${ICONS.refresh}<span>Refaire mes erreurs (${mistakes.length})</span>`;
+      const mistakeQuestions = mistakes.map((m) => m.question);
+      const originMode = originIsSubtheme ? 'subtheme' : 'mixed';
+      const originSubtheme = originIsSubtheme ? session.subtheme : null;
+      retryMistakesBtn.addEventListener('click', () => {
+        hapticTap();
+        startRetryMistakesSeries(mistakeQuestions, { originMode, originSubtheme });
+      });
+      actions.appendChild(retryMistakesBtn);
+      primaryFocusBtn = retryMistakesBtn;
+    }
+
     const retryBtn = document.createElement('button');
     retryBtn.type = 'button';
-    retryBtn.className = 'quiz-btn quiz-btn--primary';
-    retryBtn.innerHTML = isSubthemeMode
+    retryBtn.className = mistakes.length > 0 ? 'quiz-btn quiz-btn--secondary' : 'quiz-btn quiz-btn--primary';
+    retryBtn.innerHTML = originIsSubtheme
       ? `${ICONS.refresh}<span>Recommencer ce savoir-faire</span>`
-      : `${ICONS.refresh}<span>Nouveau bilan mélangé (${total} questions)</span>`;
+      : `${ICONS.refresh}<span>Nouveau bilan mélangé</span>`;
     retryBtn.addEventListener('click', () => {
       hapticTap();
-      if (isSubthemeMode) {
+      if (originIsSubtheme) {
         startSubthemeSeries(session.subtheme, { notify: true });
       } else {
         startMixedSeries({ notify: true });
@@ -1436,6 +1561,7 @@ export function createQuizModule({ onProgressChange } = {}) {
     });
 
     actions.appendChild(retryBtn);
+    if (!primaryFocusBtn) primaryFocusBtn = retryBtn;
 
     if (hasHub) {
       const hubBtn = document.createElement('button');
@@ -1473,7 +1599,7 @@ export function createQuizModule({ onProgressChange } = {}) {
       });
     });
 
-    retryBtn.focus({ preventScroll: true });
+    primaryFocusBtn.focus({ preventScroll: true });
   }
 
   if (backBtn) {

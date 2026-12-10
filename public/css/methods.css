@@ -198,7 +198,7 @@
 .methods-overlay {
   position: fixed;
   inset: 0;
-  z-index: 70;
+  z-index: 74;
   display: flex;
   align-items: stretch;
   justify-content: center;
@@ -210,13 +210,12 @@
 
 .methods-overlay::before {
   content: '';
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   background-color: rgba(15, 23, 42, 0.34);
   opacity: 0;
-  transform: translateZ(0);
   transition: opacity 240ms var(--ease-out-expo);
 }
 
@@ -257,11 +256,10 @@
   transition:
     transform 340ms var(--ease-pop),
     opacity 220ms var(--ease-out-expo);
-  will-change: transform, opacity;
 }
 
 .methods-overlay.is-open .methods-dialog {
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: none;
   opacity: 1;
 }
 

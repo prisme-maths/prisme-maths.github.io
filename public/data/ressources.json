@@ -1052,12 +1052,23 @@
             "opérations",
             "opposés",
             "abscisse",
+            "droite graduée",
             "comparaison",
+            "distance à zéro",
+            "encadrement",
             "somme algébrique",
+            "addition",
+            "soustraction",
+            "parenthèses",
             "multiplication",
             "division",
+            "produit",
+            "quotient",
+            "facteurs négatifs",
             "règle des signes"
           ],
+          "flashcards": "./data/flashcards/4eme-nombres-relatifs.json",
+          "quiz": "./data/quizzes/4eme-nombres-relatifs.json",
           "methods": [
             {
               "title": "Additionner et soustraire deux nombres relatifs",

@@ -1,6 +1,6 @@
 /* Rendu DOM modulaire — Lignes PDF cliquables + bandeaux filigrane */
 
-import { getValidMethods } from './methods.js?v=20261208-4';
+import { getValidMethods } from './methods.js?v=20261210-2';
 
 export const DOC_TYPES = [
   { id: 'tous', label: 'Tous', badge: 'Tous' },

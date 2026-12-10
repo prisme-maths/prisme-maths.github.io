@@ -1,0 +1,601 @@
+{
+  "id": "4eme-nombres-relatifs",
+  "niveau": "4eme",
+  "chapitreNumero": "02",
+  "chapitreTitre": "Opérations sur les nombres relatifs",
+  "nombreQuestionsSerie": 12,
+  "subthemes": [
+    {
+      "id": "comparaison-droite",
+      "titre": "Comparaison et droites graduées",
+      "conseil": "Repère toujours le pas de graduation entre deux repères connus. Entre deux nombres négatifs, le plus grand est celui qui est le plus proche de $0$ (distance à zéro la plus petite)."
+    },
+    {
+      "id": "addition-soustraction",
+      "titre": "Addition et soustraction de nombres relatifs",
+      "conseil": "Supprime d'abord les parenthèses ($-(-a)=+a$, $+(-a)=-a$), puis additionne les gains entre eux et les pertes entre elles avant de regarder l'écart."
+    },
+    {
+      "id": "multiplication-division",
+      "titre": "Multiplication et division de nombres relatifs",
+      "conseil": "Pour multiplier ou diviser deux relatifs : mêmes signes $\\Rightarrow +$, signes contraires $\\Rightarrow -$, puis opère sur les distances à zéro. Ne confonds pas produit et somme !"
+    },
+    {
+      "id": "plusieurs-relatifs",
+      "titre": "Multiplication et division de plusieurs nombres relatifs",
+      "conseil": "Vérifie d'abord s'il y a un facteur $0$. Sinon, compte tous les facteurs négatifs (numérateur + dénominateur) : nombre pair $\\Rightarrow +$, nombre impair $\\Rightarrow -$, puis regroupe astucieusement."
+    }
+  ],
+  "questions": [
+    {
+      "id": "rel-01",
+      "subthemeId": "comparaison-droite",
+      "type": "qcm",
+      "enonce": "Quelle est l'abscisse du point $R$ placé sur cette droite graduée ?",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 96\" role=\"img\" aria-label=\"Droite graduée au demi avec le point R entre −5 et −4\"><line x1=\"12.0\" y1=\"56.0\" x2=\"308.0\" y2=\"56.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><polyline points=\"302.0,51.5 308.0,56.0 302.0,60.5\" fill=\"none\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"22.0\" y1=\"49.0\" x2=\"22.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"40.1\" y1=\"51.5\" x2=\"40.1\" y2=\"60.5\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"58.3\" y1=\"49.0\" x2=\"58.3\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"76.4\" y1=\"51.5\" x2=\"76.4\" y2=\"60.5\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"94.5\" y1=\"49.0\" x2=\"94.5\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"112.7\" y1=\"51.5\" x2=\"112.7\" y2=\"60.5\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"130.8\" y1=\"49.0\" x2=\"130.8\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"148.9\" y1=\"51.5\" x2=\"148.9\" y2=\"60.5\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"167.1\" y1=\"49.0\" x2=\"167.1\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"185.2\" y1=\"51.5\" x2=\"185.2\" y2=\"60.5\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"203.3\" y1=\"49.0\" x2=\"203.3\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"221.5\" y1=\"51.5\" x2=\"221.5\" y2=\"60.5\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"239.6\" y1=\"47.0\" x2=\"239.6\" y2=\"65.0\" stroke=\"#1E293B\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"257.7\" y1=\"51.5\" x2=\"257.7\" y2=\"60.5\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"275.9\" y1=\"49.0\" x2=\"275.9\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"294.0\" y1=\"51.5\" x2=\"294.0\" y2=\"60.5\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"22.0\" y=\"81.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#475569\">−6</text><text x=\"58.3\" y=\"81.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#475569\">−5</text><text x=\"94.5\" y=\"81.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#475569\">−4</text><text x=\"130.8\" y=\"81.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#475569\">−3</text><text x=\"167.1\" y=\"81.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#475569\">−2</text><text x=\"203.3\" y=\"81.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#475569\">−1</text><text x=\"239.6\" y=\"81.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1E293B\">0</text><text x=\"275.9\" y=\"81.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#475569\">1</text><circle cx=\"76.4\" cy=\"56.0\" r=\"4.8\" fill=\"#8B182C\" stroke=\"#FFFFFF\" stroke-width=\"1.6\"/><text x=\"76.4\" y=\"40.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"13.5\" font-weight=\"700\" fill=\"#8B182C\">R</text></svg>",
+      "svgLegende": "Droite graduée régulièrement",
+      "choix": [
+        "$-4{,}5$",
+        "$-3{,}5$",
+        "$-5{,}5$",
+        "$4{,}5$"
+      ],
+      "reponse": "$-4{,}5$",
+      "explication": "Entre $0$ et $1$, il y a $2$ intervalles égaux : chaque graduation vaut $0{,}5$. Le point $R$ se trouve à mi-chemin entre $-4$ et $-5$, donc son abscisse est $-4{,}5$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-02",
+      "subthemeId": "comparaison-droite",
+      "type": "qcm",
+      "enonce": "Quelle est l'abscisse du point $S$ placé sur cette droite graduée aux dixièmes ?",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 96\" role=\"img\" aria-label=\"Droite graduée au dixième entre −2 et 0 avec le point S à trois graduations à gauche de −1\"><line x1=\"12.0\" y1=\"56.0\" x2=\"308.0\" y2=\"56.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><polyline points=\"302.0,51.5 308.0,56.0 302.0,60.5\" fill=\"none\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"22.0\" y1=\"49.0\" x2=\"22.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"35.6\" y1=\"51.5\" x2=\"35.6\" y2=\"60.5\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"49.2\" y1=\"51.5\" x2=\"49.2\" y2=\"60.5\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"62.8\" y1=\"51.5\" x2=\"62.8\" y2=\"60.5\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"76.4\" y1=\"51.5\" x2=\"76.4\" y2=\"60.5\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"90.0\" y1=\"49.0\" x2=\"90.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"103.6\" y1=\"51.5\" x2=\"103.6\" y2=\"60.5\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"117.2\" y1=\"51.5\" x2=\"117.2\" y2=\"60.5\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"130.8\" y1=\"51.5\" x2=\"130.8\" y2=\"60.5\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"144.4\" y1=\"51.5\" x2=\"144.4\" y2=\"60.5\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"158.0\" y1=\"49.0\" x2=\"158.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"171.6\" y1=\"51.5\" x2=\"171.6\" y2=\"60.5\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"185.2\" y1=\"51.5\" x2=\"185.2\" y2=\"60.5\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"198.8\" y1=\"51.5\" x2=\"198.8\" y2=\"60.5\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"212.4\" y1=\"51.5\" x2=\"212.4\" y2=\"60.5\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"226.0\" y1=\"49.0\" x2=\"226.0\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"239.6\" y1=\"51.5\" x2=\"239.6\" y2=\"60.5\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"253.2\" y1=\"51.5\" x2=\"253.2\" y2=\"60.5\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"266.8\" y1=\"51.5\" x2=\"266.8\" y2=\"60.5\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"280.4\" y1=\"51.5\" x2=\"280.4\" y2=\"60.5\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"294.0\" y1=\"47.0\" x2=\"294.0\" y2=\"65.0\" stroke=\"#1E293B\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"22.0\" y=\"81.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#475569\">−2</text><text x=\"90.0\" y=\"81.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#475569\">−1,5</text><text x=\"158.0\" y=\"81.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#475569\">−1</text><text x=\"226.0\" y=\"81.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#475569\">−0,5</text><text x=\"294.0\" y=\"81.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1E293B\">0</text><circle cx=\"117.2\" cy=\"56.0\" r=\"4.8\" fill=\"#8B182C\" stroke=\"#FFFFFF\" stroke-width=\"1.6\"/><text x=\"117.2\" y=\"40.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"13.5\" font-weight=\"700\" fill=\"#8B182C\">S</text></svg>",
+      "svgLegende": "Droite graduée au dixième",
+      "choix": [
+        "$-1{,}3$",
+        "$-0{,}7$",
+        "$-1{,}7$",
+        "$-2{,}3$"
+      ],
+      "reponse": "$-1{,}3$",
+      "explication": "Chaque petite graduation vaut $0{,}1$. Le point $S$ est à $3$ graduations à gauche de $-1$ (donc plus loin de $0$ que $-1$) : son abscisse est $-1{,}3$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-03",
+      "subthemeId": "comparaison-droite",
+      "type": "qcm",
+      "enonce": "Quelle est l'abscisse du point $T$ sur cette droite graduée ?",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 96\" role=\"img\" aria-label=\"Droite graduée autour de −60 et −40 avec le point T à deux graduations à gauche de −40\"><line x1=\"12.0\" y1=\"56.0\" x2=\"308.0\" y2=\"56.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><polyline points=\"302.0,51.5 308.0,56.0 302.0,60.5\" fill=\"none\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"22.0\" y1=\"51.5\" x2=\"22.0\" y2=\"60.5\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"60.9\" y1=\"49.0\" x2=\"60.9\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"99.7\" y1=\"51.5\" x2=\"99.7\" y2=\"60.5\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"138.6\" y1=\"51.5\" x2=\"138.6\" y2=\"60.5\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"177.4\" y1=\"51.5\" x2=\"177.4\" y2=\"60.5\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"216.3\" y1=\"51.5\" x2=\"216.3\" y2=\"60.5\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><line x1=\"255.1\" y1=\"49.0\" x2=\"255.1\" y2=\"63.0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"294.0\" y1=\"51.5\" x2=\"294.0\" y2=\"60.5\" stroke=\"#94A3B8\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><text x=\"60.9\" y=\"81.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#475569\">−60</text><text x=\"255.1\" y=\"81.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#475569\">−40</text><circle cx=\"177.4\" cy=\"56.0\" r=\"4.8\" fill=\"#8B182C\" stroke=\"#FFFFFF\" stroke-width=\"1.6\"/><text x=\"177.4\" y=\"40.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"13.5\" font-weight=\"700\" fill=\"#8B182C\">T</text></svg>",
+      "svgLegende": "Droite graduée régulièrement",
+      "choix": [
+        "$-48$",
+        "$-52$",
+        "$-42$",
+        "$-44$"
+      ],
+      "reponse": "$-48$",
+      "explication": "Entre $-60$ et $-40$, l'écart de $20$ unités est découpé en $5$ intervalles : chaque graduation vaut $20 \\div 5 = 4$. Le point $T$ est à $2$ graduations à gauche de $-40$, soit $-40 - 8 = -48$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-04",
+      "subthemeId": "comparaison-droite",
+      "type": "vrai-faux",
+      "enonce": "Vrai ou Faux : $-6{,}042 > -6{,}04$.",
+      "reponse": false,
+      "explication": "Faux ! En écrivant $-6{,}04 = -6{,}040$, on voit que $6{,}042 > 6{,}040$. Comme les deux nombres sont négatifs, celui qui a la plus grande distance à zéro est le plus petit : $-6{,}042 < -6{,}04$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-05",
+      "subthemeId": "comparaison-droite",
+      "type": "qcm",
+      "enonce": "Quelle comparaison entre $-2{,}6$ et $-2{,}57$ est exacte ?",
+      "choix": [
+        "$-2{,}6 < -2{,}57$",
+        "$-2{,}6 > -2{,}57$",
+        "$-2{,}6 = -2{,}57$",
+        "On ne peut pas les comparer"
+      ],
+      "reponse": "$-2{,}6 < -2{,}57$",
+      "explication": "On écrit $-2{,}6 = -2{,}60$. Comme $2{,}60 > 2{,}57$, le nombre $-2{,}60$ est plus éloigné de $0$ que $-2{,}57$ ; il est donc plus petit : $-2{,}6 < -2{,}57$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-06",
+      "subthemeId": "comparaison-droite",
+      "type": "qcm",
+      "enonce": "Quel est l'encadrement correct de $-7{,}3$ par deux entiers relatifs consécutifs ?",
+      "choix": [
+        "$-8 < -7{,}3 < -7$",
+        "$-7 < -7{,}3 < -8$",
+        "$-7 < -7{,}3 < -6$",
+        "$-9 < -7{,}3 < -8$"
+      ],
+      "reponse": "$-8 < -7{,}3 < -7$",
+      "explication": "Sur la droite graduée, $-7{,}3$ est situé entre $-8$ (à gauche) et $-7$ (à droite). Comme $-8 < -7$, on écrit $-8 < -7{,}3 < -7$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-07",
+      "subthemeId": "comparaison-droite",
+      "type": "qcm",
+      "enonce": "Quel nombre entier relatif est strictement compris entre $-12{,}4$ et $-11{,}2$ ?",
+      "choix": [
+        "$-12$",
+        "$-11$",
+        "$-13$",
+        "$12$"
+      ],
+      "reponse": "$-12$",
+      "explication": "On a bien $-12{,}4 < -12 < -11{,}2$ : $-12$ est l'unique entier relatif situé entre $-12{,}4$ et $-11{,}2$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-08",
+      "subthemeId": "comparaison-droite",
+      "type": "qcm",
+      "enonce": "Quelle liste range les nombres $4{,}3$ ; $-1{,}8$ ; $-4{,}2$ ; $0$ et $-0{,}7$ dans l'ordre croissant ?",
+      "choix": [
+        "$-4{,}2 < -1{,}8 < -0{,}7 < 0 < 4{,}3$",
+        "$-0{,}7 < -1{,}8 < -4{,}2 < 0 < 4{,}3$",
+        "$4{,}3 < 0 < -0{,}7 < -1{,}8 < -4{,}2$",
+        "$-4{,}2 < -1{,}8 < 0 < -0{,}7 < 4{,}3$"
+      ],
+      "reponse": "$-4{,}2 < -1{,}8 < -0{,}7 < 0 < 4{,}3$",
+      "explication": "L'ordre croissant va du plus petit au plus grand : d'abord les négatifs du plus éloigné au plus proche de $0$ ($-4{,}2$, puis $-1{,}8$, puis $-0{,}7$), ensuite $0$, puis les positifs ($4{,}3$).",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-09",
+      "subthemeId": "comparaison-droite",
+      "type": "qcm",
+      "enonce": "À l'aube, on relève les températures dans quatre stations de ski : Val-Thorens ($-11{,}4\\,^\\circ\\text{C}$), Tignes ($-11{,}08\\,^\\circ\\text{C}$), Chamonix ($-11{,}6\\,^\\circ\\text{C}$) et Isola ($-11{,}35\\,^\\circ\\text{C}$). Quelle station a connu la température la plus élevée (la moins froide) ?",
+      "choix": [
+        "Tignes",
+        "Chamonix",
+        "Val-Thorens",
+        "Isola"
+      ],
+      "reponse": "Tignes",
+      "explication": "Toutes les températures sont négatives : la plus élevée est la plus proche de $0$. En écrivant $-11{,}40$, $-11{,}08$, $-11{,}60$ et $-11{,}35$, la plus petite distance à zéro est $11{,}08$ : c'est donc Tignes ($-11{,}08\\,^\\circ\\text{C}$).",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-10",
+      "subthemeId": "comparaison-droite",
+      "type": "numerique",
+      "enonce": "Quelle est la distance à zéro du nombre relatif $-29$ ?",
+      "reponse": 29,
+      "explication": "La distance à zéro d'un nombre relatif est toujours un nombre positif (sa valeur sans le signe). La distance à zéro de $-29$ est donc $29$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-11",
+      "subthemeId": "addition-soustraction",
+      "type": "qcm",
+      "enonce": "Calcule : $9 - 24$.",
+      "choix": [
+        "$-15$",
+        "$15$",
+        "$-33$",
+        "$33$"
+      ],
+      "reponse": "$-15$",
+      "explication": "Gain de $9$, perte de $24$ : les pertes l'emportent, et l'écart vaut $24 - 9 = 15$. Donc $9 - 24 = -15$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-12",
+      "subthemeId": "addition-soustraction",
+      "type": "qcm",
+      "enonce": "Calcule : $-14 - 7$.",
+      "choix": [
+        "$-21$",
+        "$21$",
+        "$-7$",
+        "$7$"
+      ],
+      "reponse": "$-21$",
+      "explication": "On additionne deux pertes : perdre $14$ puis perdre $7$, c'est perdre $21$ au total. Attention, ce n'est pas un produit ! Donc $-14 - 7 = -21$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-13",
+      "subthemeId": "addition-soustraction",
+      "type": "qcm",
+      "enonce": "Calcule : $-6{,}4 - 8{,}6$.",
+      "choix": [
+        "$-15$",
+        "$15$",
+        "$-2{,}2$",
+        "$-14$"
+      ],
+      "reponse": "$-15$",
+      "explication": "Les deux termes sont négatifs : on additionne leurs distances à zéro ($6{,}4 + 8{,}6 = 15$) et on garde le signe $-$, soit $-15$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-14",
+      "subthemeId": "addition-soustraction",
+      "type": "qcm",
+      "enonce": "Calcule : $-1{,}7 + 50$.",
+      "choix": [
+        "$48{,}3$",
+        "$-48{,}3$",
+        "$51{,}7$",
+        "$-51{,}7$"
+      ],
+      "reponse": "$48{,}3$",
+      "explication": "Perte de $1{,}7$ et gain de $50$ : le gain l'emporte, et $50 - 1{,}7 = 48{,}3$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-15",
+      "subthemeId": "addition-soustraction",
+      "type": "qcm",
+      "enonce": "Calcule : $(-18) + (+25) + (-11)$.",
+      "choix": [
+        "$-4$",
+        "$4$",
+        "$-54$",
+        "$18$"
+      ],
+      "reponse": "$-4$",
+      "explication": "On supprime les parenthèses : $-18 + 25 - 11$. Pertes : $18 + 11 = 29$ ; gains : $25$. Écart : $29 - 25 = 4$, les pertes l'emportent $\\Rightarrow -4$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-16",
+      "subthemeId": "addition-soustraction",
+      "type": "qcm",
+      "enonce": "Calcule : $(-11) - (+9) - (-6)$.",
+      "choix": [
+        "$-14$",
+        "$-26$",
+        "$4$",
+        "$-4$"
+      ],
+      "reponse": "$-14$",
+      "explication": "Avec la règle des signes : $-(+9) = -9$ et $-(-6) = +6$. On obtient $-11 - 9 + 6 = -20 + 6 = -14$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-17",
+      "subthemeId": "addition-soustraction",
+      "type": "qcm",
+      "enonce": "Quelle écriture simplifiée sans parenthèses est égale à $(+7) - (-12) + (-8) - (+15)$ ?",
+      "choix": [
+        "$7 + 12 - 8 - 15$",
+        "$7 - 12 - 8 + 15$",
+        "$7 + 12 + 8 - 15$",
+        "$7 - 12 + 8 - 15$"
+      ],
+      "reponse": "$7 + 12 - 8 - 15$",
+      "explication": "Deux signes identiques donnent $+$ ($-(-12) = +12$), deux signes contraires donnent $-$ ($+(-8) = -8$ et $-(+15) = -15$). On obtient $7 + 12 - 8 - 15$ (qui vaut $19 - 23 = -4$).",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-18",
+      "subthemeId": "addition-soustraction",
+      "type": "qcm",
+      "enonce": "Calcule la somme algébrique : $8 - 13 + 5 - 17 + 11 - 22$.",
+      "choix": [
+        "$-28$",
+        "$28$",
+        "$-24$",
+        "$-32$"
+      ],
+      "reponse": "$-28$",
+      "explication": "Gains (positifs) : $8 + 5 + 11 = 24$. Pertes (négatifs) : $13 + 17 + 22 = 52$. On calcule $24 - 52 = -28$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-19",
+      "subthemeId": "addition-soustraction",
+      "type": "qcm",
+      "enonce": "Calcule astucieusement : $(+7{,}8) + (-19) + (-2{,}8) + (+19) + (-11)$.",
+      "choix": [
+        "$-6$",
+        "$6$",
+        "$-16$",
+        "$-21$"
+      ],
+      "reponse": "$-6$",
+      "explication": "Les nombres opposés $-19$ et $+19$ s'annulent ($0$), et $7{,}8 - 2{,}8 = 5$. Il reste simplement $5 - 11 = -6$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-20",
+      "subthemeId": "addition-soustraction",
+      "type": "vrai-faux",
+      "enonce": "Vrai ou Faux : $(-16) - (-9) = -25$.",
+      "reponse": false,
+      "explication": "Faux ! Soustraire $-9$ revient à ajouter $+9$ (car $-(-9) = +9$). Donc $(-16) - (-9) = -16 + 9 = -7$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-21",
+      "subthemeId": "multiplication-division",
+      "type": "qcm",
+      "enonce": "Calcule : $(-8) \\times (-9)$.",
+      "choix": [
+        "$72$",
+        "$-72$",
+        "$-17$",
+        "$17$"
+      ],
+      "reponse": "$72$",
+      "explication": "Produit de deux nombres de même signe (deux $-$) : le résultat est positif, et $8 \\times 9 = 72$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-22",
+      "subthemeId": "multiplication-division",
+      "type": "qcm",
+      "enonce": "Attention à ne pas confondre les opérations ! Quelle ligne est exacte pour $7 \\times (-3)$ et $7 + (-3)$ ?",
+      "choix": [
+        "$7 \\times (-3) = -21$ et $7 + (-3) = 4$",
+        "$7 \\times (-3) = -21$ et $7 + (-3) = -10$",
+        "$7 \\times (-3) = 21$ et $7 + (-3) = 4$",
+        "$7 \\times (-3) = -10$ et $7 + (-3) = -21$"
+      ],
+      "reponse": "$7 \\times (-3) = -21$ et $7 + (-3) = 4$",
+      "explication": "Dans $7 \\times (-3)$, on multiplie deux nombres de signes contraires ($-21$). Dans $7 + (-3) = 7 - 3$, on effectue une somme algébrique ($4$).",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-23",
+      "subthemeId": "multiplication-division",
+      "type": "qcm",
+      "enonce": "Calcule : $(-0{,}6) \\times (-9)$.",
+      "choix": [
+        "$5{,}4$",
+        "$-5{,}4$",
+        "$54$",
+        "$-54$"
+      ],
+      "reponse": "$5{,}4$",
+      "explication": "Deux nombres négatifs donnent un produit positif ($+$). Puis $0{,}6 \\times 9 = 5{,}4$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-24",
+      "subthemeId": "multiplication-division",
+      "type": "qcm",
+      "enonce": "Calcule : $40 \\times (-0{,}7)$.",
+      "choix": [
+        "$-28$",
+        "$28$",
+        "$-2{,}8$",
+        "$2{,}8$"
+      ],
+      "reponse": "$-28$",
+      "explication": "Signes contraires $\\Rightarrow$ résultat négatif. Ensuite $40 \\times 0{,}7 = 4 \\times 7 = 28$, donc $-28$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-25",
+      "subthemeId": "multiplication-division",
+      "type": "vrai-faux",
+      "enonce": "Vrai ou Faux : $(-43) \\times 0 = -43$.",
+      "reponse": false,
+      "explication": "Faux ! Multiplier n'importe quel nombre relatif par $0$ donne toujours $0$ : $(-43) \\times 0 = 0$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-26",
+      "subthemeId": "multiplication-division",
+      "type": "qcm",
+      "enonce": "Par quel nombre faut-il compléter l'égalité : $(-7) \\times \\text{?} = 56$ ?",
+      "choix": [
+        "$-8$",
+        "$8$",
+        "$-49$",
+        "$63$"
+      ],
+      "reponse": "$-8$",
+      "explication": "Le produit $56$ est positif et le premier facteur $-7$ est négatif : le facteur manquant doit être négatif. Comme $7 \\times 8 = 56$, il s'agit de $-8$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-27",
+      "subthemeId": "multiplication-division",
+      "type": "qcm",
+      "enonce": "Par quel nombre faut-il compléter l'égalité : $(-15) \\times \\text{?} = -90$ ?",
+      "choix": [
+        "$6$",
+        "$-6$",
+        "$75$",
+        "$-75$"
+      ],
+      "reponse": "$6$",
+      "explication": "Le produit $-90$ est négatif et $-15$ est déjà négatif : le facteur manquant doit être positif. Comme $15 \\times 6 = 90$, c'est $6$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-28",
+      "subthemeId": "multiplication-division",
+      "type": "qcm",
+      "enonce": "Calcule le quotient : $\\dfrac{54}{-9}$.",
+      "choix": [
+        "$-6$",
+        "$6$",
+        "$-7$",
+        "$7$"
+      ],
+      "reponse": "$-6$",
+      "explication": "Numérateur et dénominateur sont de signes contraires, donc le quotient est négatif. Comme $54 \\div 9 = 6$, on obtient $-6$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-29",
+      "subthemeId": "multiplication-division",
+      "type": "qcm",
+      "enonce": "Calcule le quotient : $\\dfrac{-18{,}6}{-3}$.",
+      "choix": [
+        "$6{,}2$",
+        "$-6{,}2$",
+        "$6{,}3$",
+        "$-6{,}3$"
+      ],
+      "reponse": "$6{,}2$",
+      "explication": "Les deux nombres sont négatifs (mêmes signes) : le quotient est positif. Et $18{,}6 \\div 3 = 6{,}2$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-30",
+      "subthemeId": "multiplication-division",
+      "type": "qcm",
+      "enonce": "Calcule le quotient : $\\dfrac{-4{,}5}{0{,}5}$.",
+      "choix": [
+        "$-9$",
+        "$9$",
+        "$-2{,}25$",
+        "$-90$"
+      ],
+      "reponse": "$-9$",
+      "explication": "Signes contraires $\\Rightarrow$ résultat négatif. Diviser par $0{,}5$ revient à multiplier par $2$ ($4{,}5 \\div 0{,}5 = 9$), donc $-9$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-31",
+      "subthemeId": "plusieurs-relatifs",
+      "type": "numerique",
+      "enonce": "Dans le produit $(-6) \\times 4 \\times (-9) \\times (-2) \\times 8 \\times (-5) \\times (-1)$, combien y a-t-il de facteurs négatifs ?",
+      "reponse": 5,
+      "explication": "Les facteurs négatifs sont $-6$, $-9$, $-2$, $-5$ et $-1$ : il y en a $5$ ($5$ est impair, donc ce produit est négatif).",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-32",
+      "subthemeId": "plusieurs-relatifs",
+      "type": "qcm",
+      "enonce": "Sans calculer sa valeur, quel est le signe du produit $3 \\times (-7) \\times (-2{,}4) \\times 5 \\times (-0{,}8) \\times (-11)$ ?",
+      "choix": [
+        "Positif",
+        "Négatif",
+        "Nul (égal à $0$)",
+        "Impossible à savoir sans calculatrice"
+      ],
+      "reponse": "Positif",
+      "explication": "Aucun facteur ne vaut $0$. On compte les facteurs négatifs : $-7$, $-2{,}4$, $-0{,}8$ et $-11$, soit $4$ facteurs négatifs. Comme $4$ est pair, le produit est positif.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-33",
+      "subthemeId": "plusieurs-relatifs",
+      "type": "vrai-faux",
+      "enonce": "Vrai ou Faux : Le produit $(-8{,}4) \\times (-3) \\times 0 \\times 12{,}5 \\times (-1{,}6)$ est négatif car il comporte $3$ facteurs négatifs.",
+      "reponse": false,
+      "explication": "Faux ! Ce produit contient le facteur $0$ : il est donc immédiatement égal à $0$ (il n'est ni strictement positif ni strictement négatif).",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-34",
+      "subthemeId": "plusieurs-relatifs",
+      "type": "qcm",
+      "enonce": "Calcule mentalement : $(-4) \\times (-5) \\times (-3)$.",
+      "choix": [
+        "$-60$",
+        "$60$",
+        "$-12$",
+        "$12$"
+      ],
+      "reponse": "$-60$",
+      "explication": "Il y a $3$ facteurs négatifs ($3$ est impair $\\Rightarrow -$). Puis $4 \\times 5 \\times 3 = 20 \\times 3 = 60$, donc $-60$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-35",
+      "subthemeId": "plusieurs-relatifs",
+      "type": "qcm",
+      "enonce": "Calcule mentalement : $(-2) \\times 7 \\times (-6)$.",
+      "choix": [
+        "$84$",
+        "$-84$",
+        "$-15$",
+        "$15$"
+      ],
+      "reponse": "$84$",
+      "explication": "Il y a $2$ facteurs négatifs ($2$ est pair $\\Rightarrow +$). Puis $2 \\times 7 \\times 6 = 14 \\times 6 = 84$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-36",
+      "subthemeId": "plusieurs-relatifs",
+      "type": "qcm",
+      "enonce": "Que vaut le produit $\\underbrace{(-1) \\times (-1) \\times \\dots \\times (-1)}_{142\\text{ facteurs}}$ ?",
+      "choix": [
+        "$1$",
+        "$-1$",
+        "$-142$",
+        "$142$"
+      ],
+      "reponse": "$1$",
+      "explication": "Il y a $142$ facteurs négatifs : $142$ est un nombre pair, donc le résultat est positif. Comme $1 \\times 1 \\times \\dots \\times 1 = 1$, le produit vaut $1$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-37",
+      "subthemeId": "plusieurs-relatifs",
+      "type": "qcm",
+      "enonce": "Calcule mentalement grâce à des regroupements astucieux : $(-25) \\times (-9) \\times (-4) \\times 5 \\times (-2)$.",
+      "choix": [
+        "$9\\,000$",
+        "$-9\\,000$",
+        "$900$",
+        "$-900$"
+      ],
+      "reponse": "$9\\,000$",
+      "explication": "Il y a $4$ facteurs négatifs ($4$ est pair $\\Rightarrow +$). On regroupe $(25 \\times 4) \\times (5 \\times 2) \\times 9 = 100 \\times 10 \\times 9 = 9\\,000$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-38",
+      "subthemeId": "plusieurs-relatifs",
+      "type": "qcm",
+      "enonce": "Calcule mentalement grâce à des regroupements astucieux : $(-2) \\times (-0{,}25) \\times (-5) \\times 6{,}4 \\times (-4)$.",
+      "choix": [
+        "$64$",
+        "$-64$",
+        "$6{,}4$",
+        "$-6{,}4$"
+      ],
+      "reponse": "$64$",
+      "explication": "Il y a $4$ facteurs négatifs ($4$ est pair $\\Rightarrow +$). On regroupe $(2 \\times 5) \\times (0{,}25 \\times 4) \\times 6{,}4 = 10 \\times 1 \\times 6{,}4 = 64$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-39",
+      "subthemeId": "plusieurs-relatifs",
+      "type": "qcm",
+      "enonce": "Par quel nombre faut-il compléter l'égalité : $(-4) \\times 3 \\times \\text{?} = 72$ ?",
+      "choix": [
+        "$-6$",
+        "$6$",
+        "$-84$",
+        "$84$"
+      ],
+      "reponse": "$-6$",
+      "explication": "On calcule d'abord $(-4) \\times 3 = -12$. L'égalité devient $(-12) \\times \\text{?} = 72$ : il faut un deuxième $-$ et $12 \\times 6 = 72$, donc $-6$.",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-40",
+      "subthemeId": "plusieurs-relatifs",
+      "type": "qcm",
+      "enonce": "Calcule : $\\dfrac{(-9) \\times (-4) \\times (-5) \\times 2}{(-6) \\times (-10) \\times 2}$.",
+      "choix": [
+        "$-3$",
+        "$3$",
+        "$-6$",
+        "$6$"
+      ],
+      "reponse": "$-3$",
+      "explication": "On compte tous les signes $-$ : $3$ au numérateur et $2$ au dénominateur, soit $5$ signes $-$ au total ($5$ est impair $\\Rightarrow -$). Pour les distances à zéro : $\\dfrac{9 \\times 4 \\times 5 \\times 2}{6 \\times 10 \\times 2} = \\dfrac{360}{120} = 3$. Résultat : $-3$.",
+      "calculatrice": false
+    }
+  ]
+}

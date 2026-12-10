@@ -88,18 +88,22 @@ export function createMethodsModule() {
   const kickerEl = document.getElementById('methods-kicker');
   const titleEl = document.getElementById('methods-title');
   const counterEl = document.getElementById('methods-counter');
+  const backBtn = document.getElementById('methods-back');
   const closeBtn = document.getElementById('methods-close');
   const bodyEl = document.getElementById('methods-body');
 
   let isOpen = false;
   let lastTriggerEl = null;
 
-  function open({ niveau, chapitre, triggerEl = null }) {
+  function open({ niveau, chapitre, triggerEl = null, fromQuizBilan = false }) {
     if (!overlay || !dialog || !bodyEl) return;
     const items = getValidMethods(chapitre);
     if (items.length === 0) return;
 
     lastTriggerEl = triggerEl || document.activeElement || null;
+    if (backBtn) {
+      backBtn.hidden = !fromQuizBilan;
+    }
 
     kickerEl.textContent = `${niveau.label} · CH. ${chapitre.numero} · Méthodes`;
     titleEl.textContent = chapitre.titre;
@@ -215,14 +219,30 @@ export function createMethodsModule() {
   function close({ restoreFocus = true } = {}) {
     if (!overlay || !isOpen) return;
     isOpen = false;
-    document.body.classList.remove('drawer-open');
     overlay.classList.remove('is-open');
     overlay.setAttribute('aria-hidden', 'true');
+    if (backBtn) {
+      backBtn.hidden = true;
+    }
+    if (
+      !document.querySelector(
+        '.quiz-overlay.is-open, .fc-overlay.is-open, .cmd-overlay.is-open, .legal-overlay.is-open, #pdf-drawer.is-open'
+      )
+    ) {
+      document.body.classList.remove('drawer-open');
+    }
 
     if (restoreFocus && lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
       lastTriggerEl.focus({ preventScroll: true });
     }
     lastTriggerEl = null;
+  }
+
+  if (backBtn) {
+    backBtn.addEventListener('click', () => {
+      hapticTap();
+      close();
+    });
   }
 
   if (closeBtn) {

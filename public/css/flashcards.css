@@ -256,13 +256,12 @@
 
 .fc-overlay::before {
   content: '';
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   background-color: rgba(15, 23, 42, 0.34);
   opacity: 0;
-  transform: translateZ(0);
   transition: opacity 240ms var(--ease-out-expo);
 }
 
@@ -303,11 +302,10 @@
   transition:
     transform 340ms var(--ease-pop),
     opacity 220ms var(--ease-out-expo);
-  will-change: transform, opacity;
 }
 
 .fc-overlay.is-open .fc-dialog {
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: none;
   opacity: 1;
 }
 
@@ -355,6 +353,7 @@
   flex: 1;
   overflow-y: auto;
   overflow-x: hidden;
+  contain: layout paint;
   padding: 16px 18px 26px;
   display: flex;
   flex-direction: column;
@@ -491,11 +490,11 @@
   transition:
     transform 240ms var(--ease-spring),
     opacity 170ms var(--ease-out-expo);
-  will-change: transform, opacity;
 }
 
 .fc-scene.is-dragging {
   transition: none;
+  will-change: transform, opacity;
 }
 
 .fc-swipe-pill {
@@ -541,7 +540,6 @@
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
   transition: transform 520ms var(--ease-spring);
-  will-change: transform;
 }
 
 @media (min-width: 680px) {

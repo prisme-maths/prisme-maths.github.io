@@ -217,13 +217,12 @@
 
 .quiz-overlay::before {
   content: '';
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   background-color: rgba(15, 23, 42, 0.34);
   opacity: 0;
-  transform: translateZ(0);
   transition: opacity 240ms var(--ease-out-expo);
 }
 
@@ -264,11 +263,10 @@
   transition:
     transform 340ms var(--ease-pop),
     opacity 220ms var(--ease-out-expo);
-  will-change: transform, opacity;
 }
 
 .quiz-overlay.is-open .quiz-dialog {
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: none;
   opacity: 1;
 }
 
@@ -1269,6 +1267,77 @@
   font-size: 0.83rem;
   line-height: 1.48;
   color: var(--ink-secondary);
+}
+
+/* Passerelle discrète « Erreur → Méthodes / Flashcards » dans le bilan */
+.summary-bridge {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 15px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-card);
+}
+
+.summary-bridge-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.summary-bridge-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.summary-bridge-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding-inline: 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--accent-border);
+  background-color: var(--accent-soft);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-tint-text);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-expo),
+    border-color var(--duration-fast) var(--ease-out-expo),
+    color var(--duration-fast) var(--ease-out-expo),
+    transform 120ms var(--ease-out-expo);
+}
+
+.summary-bridge-btn svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .summary-bridge-btn:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+}
+
+.summary-bridge-btn:active {
+  transform: scale(0.97);
+}
+
+.summary-bridge-btn:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.summary-bridge-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .summary-actions {

@@ -137,6 +137,7 @@ export function createFlashcardsModule({ onProgressChange, onOpenQuiz } = {}) {
   const titleEl = document.getElementById('fc-title');
   const counterEl = document.getElementById('fc-counter');
   const progressFillEl = document.getElementById('fc-progress-fill');
+  const backBtn = document.getElementById('fc-back');
   const closeBtn = document.getElementById('fc-close');
   const bodyEl = document.getElementById('fc-body');
 
@@ -147,6 +148,7 @@ export function createFlashcardsModule({ onProgressChange, onOpenQuiz } = {}) {
   let activeContext = null; // { niveau, chapitre }
   let currentDeck = null;
   let session = null;
+  let openedFromQuizBilan = false;
 
   function setProgressRatio(ratio) {
     const clamped = Math.max(0, Math.min(1, ratio));
@@ -233,10 +235,14 @@ export function createFlashcardsModule({ onProgressChange, onOpenQuiz } = {}) {
 
   let openRequestId = 0;
 
-  async function open({ niveau, chapitre, triggerEl }) {
+  async function open({ niveau, chapitre, triggerEl, fromQuizBilan = false }) {
     const reqId = ++openRequestId;
     lastTriggerEl = triggerEl || null;
     activeContext = { niveau, chapitre };
+    openedFromQuizBilan = Boolean(fromQuizBilan);
+    if (backBtn) {
+      backBtn.hidden = !openedFromQuizBilan;
+    }
 
     kickerEl.textContent = `${niveau.label} · CH. ${chapitre.numero} · Flashcards`;
     titleEl.textContent = chapitre.titre;
@@ -296,9 +302,19 @@ export function createFlashcardsModule({ onProgressChange, onOpenQuiz } = {}) {
     if (!isOpen) return;
     isOpen = false;
     openRequestId += 1;
-    document.body.classList.remove('drawer-open');
+    openedFromQuizBilan = false;
+    if (backBtn) {
+      backBtn.hidden = true;
+    }
     overlay.classList.remove('is-open');
     overlay.setAttribute('aria-hidden', 'true');
+    if (
+      !document.querySelector(
+        '.quiz-overlay.is-open, .methods-overlay.is-open, .cmd-overlay.is-open, .legal-overlay.is-open, #pdf-drawer.is-open'
+      )
+    ) {
+      document.body.classList.remove('drawer-open');
+    }
 
     if (typeof onProgressChange === 'function') {
       onProgressChange();
@@ -712,7 +728,17 @@ export function createFlashcardsModule({ onProgressChange, onOpenQuiz } = {}) {
     const actions = document.createElement('div');
     actions.className = 'fc-summary-actions';
 
-    if (activeContext?.chapitre?.quiz && typeof onOpenQuiz === 'function') {
+    if (openedFromQuizBilan) {
+      const backQuizBtn = document.createElement('button');
+      backQuizBtn.type = 'button';
+      backQuizBtn.className = 'quiz-btn quiz-btn--primary';
+      backQuizBtn.textContent = 'Retour au bilan du quiz';
+      backQuizBtn.addEventListener('click', () => {
+        hapticTap();
+        close();
+      });
+      actions.appendChild(backQuizBtn);
+    } else if (activeContext?.chapitre?.quiz && typeof onOpenQuiz === 'function') {
       const quizBridgeBtn = document.createElement('button');
       quizBridgeBtn.type = 'button';
       quizBridgeBtn.className = 'quiz-btn quiz-btn--primary';
@@ -730,7 +756,9 @@ export function createFlashcardsModule({ onProgressChange, onOpenQuiz } = {}) {
     const restartBtn = document.createElement('button');
     restartBtn.type = 'button';
     restartBtn.className =
-      activeContext?.chapitre?.quiz ? 'quiz-btn quiz-btn--secondary' : 'quiz-btn quiz-btn--primary';
+      openedFromQuizBilan || activeContext?.chapitre?.quiz
+        ? 'quiz-btn quiz-btn--secondary'
+        : 'quiz-btn quiz-btn--primary';
     restartBtn.innerHTML = `${ICONS.reset}<span>Recommencer</span>`;
     restartBtn.addEventListener('click', () => {
       hapticTap();
@@ -738,18 +766,28 @@ export function createFlashcardsModule({ onProgressChange, onOpenQuiz } = {}) {
       showToast('Nouvelle session de révision prête');
     });
 
-    const closeActionBtn = document.createElement('button');
-    closeActionBtn.type = 'button';
-    closeActionBtn.className = 'quiz-btn quiz-btn--secondary';
-    closeActionBtn.textContent = 'Retour aux cours';
-    closeActionBtn.addEventListener('click', () => close());
-
-    actions.append(restartBtn, closeActionBtn);
+    if (openedFromQuizBilan) {
+      actions.append(restartBtn);
+    } else {
+      const closeActionBtn = document.createElement('button');
+      closeActionBtn.type = 'button';
+      closeActionBtn.className = 'quiz-btn quiz-btn--secondary';
+      closeActionBtn.textContent = 'Retour aux cours';
+      closeActionBtn.addEventListener('click', () => close());
+      actions.append(restartBtn, closeActionBtn);
+    }
     wrap.append(card, actions);
     bodyEl.replaceChildren(wrap);
     bodyEl.scrollTop = 0;
 
     (actions.querySelector('button') || restartBtn).focus({ preventScroll: true });
+  }
+
+  if (backBtn) {
+    backBtn.addEventListener('click', () => {
+      hapticTap();
+      close();
+    });
   }
 
   closeBtn.addEventListener('click', () => close());
