@@ -3,7 +3,7 @@
 import { hapticError, hapticSuccess, hapticTap } from './haptics.js?v=20261206-1';
 import { showToast } from './toast.js?v=20261206-1';
 import { renderMathText } from './math.js?v=20261206-1';
-import { createQuizCalculator } from './calculator.js?v=20261206-1';
+import { createQuizCalculator } from './calculator.js?v=20261211-1';
 import { getValidMethods } from './methods.js?v=20261210-2';
 
 const OPTION_KEYS = ['A', 'B', 'C', 'D'];
@@ -952,8 +952,9 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
       return;
     }
 
-    // Réinitialise l'écran à chaque nouvelle question et referme si désactivée
-    calculator.reset();
+    // Vide la ligne active à chaque nouvelle question (conserve l'historique durant la session)
+    // et referme automatiquement la calculatrice si la question suivante ne l'autorise pas
+    calculator.clearLine();
     const allowCalc = isCalculatorAllowed(q);
     if (!allowCalc) {
       calculator.close();

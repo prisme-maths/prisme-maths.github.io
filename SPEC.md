@@ -271,3 +271,38 @@ Chaque chapitre de `public/data/ressources.json` peut déclarer un tableau `"met
   - Tant qu'un chapitre ne comporte **aucune URL non vide valide** (`http://` ou `https://`) dans `methods`, l'entrée **Méthodes** n'apparaît pas du tout sur sa carte (ni dans la recherche `⌘K`).
   - Dans la modale dédiée **Méthodes**, seules les entrées dont `"url"` est renseigné sont affichées, sous forme de cartes sobres et confortables au doigt (icône vidéo, numéro, titre du savoir-faire, indication « Vidéo · YouTube · Source » et flèche sortante `↗`).
 - **Conformité RGPD stricte** : simples liens externes `target="_blank" rel="noopener noreferrer"` uniquement — **strictement aucune `<iframe>`, aucun lecteur embarqué, aucune miniature YouTube**. Aucune donnée n'est transmise tant que l'utilisateur ne clique pas.
+
+---
+
+## 9. Calculatrice scientifique collège intégrée aux quiz (`public/js/calculator.js`)
+
+Une calculatrice scientifique complète de niveau collège (6e à 3e), codée en **100 % JavaScript natif** (zéro bibliothèque externe, zéro `eval()` / `new Function()`), est intégrée exclusivement à la modale Quiz.
+
+### 9.1. Condition d'affichage et cycle de vie
+- **Autorisation question par question** : le bouton `Calculatrice` n'apparaît que lorsque `question.calculatrice === true` (ou à défaut `quiz.calculatrice === true`). Aucun bouton global ailleurs sur le site.
+- **Masquage automatique** : dès que l'élève passe à une question où la calculatrice n'est pas autorisée, la fenêtre se ferme et se masque automatiquement.
+- **Historique persistant et réinitialisation** : l'historique (jusqu'aux 20 derniers calculs) reste conservé pendant toute la question en cours (et peut être vidé manuellement via le bouton `Vider`, double-clic sur `AC` ou `2nde + AC`). Il est entièrement réinitialisé lorsqu'on ferme la modale Quiz, qu'on revient au hub des sous-thèmes ou qu'on atteint l'écran Bilan.
+
+### 9.2. Écran multi-lignes & réutilisation des résultats
+- **Barre d'état** : indicateurs **`DEG`** (degrés actifs par défaut) et **`2nde`** (allumé lorsqu'une fonction secondaire est armée pour le prochain appui), plus un bouton discret `Vider`.
+- **Zone d'historique défilable** (3 à 4 lignes visibles d'un coup, scroll sur les 20 derniers calculs) : chaque ligne affiche l'expression calculée à gauche et le résultat aligné à droite (pratique pour la réciproque de Pythagore : `7,5² = 56,25` puis `4,5² + 6² = 56,25` restent lisibles ensemble).
+- **Réutilisation rapide** : touche **`Rép`** (insère le dernier résultat calculé) et **clic sur une ligne d'historique** (injecte directement le résultat dans la saisie active, ou recharge l'expression si c'était une erreur).
+- **Ligne de saisie active** : police monospace contrastée avec curseur visible et fermeture automatique des parenthèses ouvrantes en fin de ligne.
+
+### 9.3. Clavier collège complet avec touche `2nde`
+- **Bloc scientifique (6 colonnes × 2 lignes)** :
+  - `2nde` (bascule temporaire pour un appui), `cos` (`arccos`), `sin` (`arcsin`), `tan` (`arctan`), `π` (`×10ˣ`), `S⇔D`.
+  - `x²` (`xʸ`), `√` (insère `√(`), `a/b` (barre de fraction `/`), `⊢` (division euclidienne), `(`, `)`.
+- **Pavé principal (5 colonnes × 4 lignes)** : chiffres `0`–`9`, virgule `,`, signe négatif `(-)`, `Rép`, `+`, `−`, `×`, `÷` (`2nde` : `⊢`), `⌫` (efface proprement un caractère ou un nom de fonction), `AC` (`2nde` ou double-clic : vide l'historique), `=`.
+
+### 9.4. Moteur mathématique rigoureux (descente récursive + rationnels exacts `BigInt`)
+- **Priorités opératoires strictes** : parenthèses, puissances associatives à droite (`2^3^2 = 512`), signes unaires (`-3² = -9` vs `(-3)² = 9`), multiplications/divisions, additions/soustractions.
+- **Multiplication implicite** : `2π`, `3(4+5)`, `(2+3)(4+1)`, `2√(9)`, `2Rép`, `3cos(60)`.
+- **Arithmétique exacte sans erreur IEEE 754** : les nombres décimaux et fractions sont calculés en rationnels irréductibles `BigInt` (`0,1 + 0,2 = 0,3`, `5,2² = 27,04 ⇔ 676/25`, `2/3 + 1/6 = 5/6 ⇔ 0,8333333333`).
+- **Trigonométrie en degrés avec valeurs remarquables exactes** : `cos(60) = 0,5`, `cos(90) = 0`, `arccos(0,5) = 60`, `tan(90)` → `Domaine invalide`.
+- **Division euclidienne (`⊢`)** : `17 ⊢ 5` → `Q = 3 ; R = 2` (entiers positifs uniquement, diviseur non nul).
+- **Messages d'erreur propres en français** : `Division par 0`, `Erreur de syntaxe`, `Domaine invalide`, `Résultat hors limite` (jamais `NaN` ni `Infinity`).
+
+### 9.5. Ergonomie ordinateur et mobile
+- **Ordinateur (`>= 640px`)** : fenêtre flottante compacte (`344px`), déplaçable à la souris via sa barre de titre (*Pointer Events*, poignée 6 points, curseur `grab`/`grabbing`) avec butée stricte dans le viewport (y compris au redimensionnement). Le clavier physique pilote la calculatrice tant qu'aucun champ `<input>` / `<textarea>` du quiz n'a le focus.
+- **Mobile / iPhone (`< 640px`)** : tiroir ancré en bas d'écran (*bottom sheet*) sans glisser-déposer instable, repliable/dépliable en un tap et respectant `env(safe-area-inset-bottom)` et la barre inférieure Safari iOS.

@@ -17,8 +17,8 @@
     },
     {
       "id": "conclure-rediger",
-      "titre": "Conclure rigoureusement et éviter les pièges",
-      "conseil": "N'écris jamais « = » avant d'avoir calculé, garde les valeurs exactes, cite la bonne propriété (réciproque si =, contraposée si ≠) et précise le sommet de l'angle droit."
+      "titre": "Appliquer la réciproque du théorème de Pythagore",
+      "conseil": "Repère le plus grand côté (après conversion si besoin), calcule séparément son carré et la somme des carrés des deux autres côtés avec la calculatrice, puis conclus en citant la réciproque (avec le sommet de l'angle droit) ou la contraposée."
     },
     {
       "id": "problemes-concrets",
@@ -414,6 +414,89 @@
       "calculatrice": false
     },
     {
+      "id": "pyth-40",
+      "subthemeId": "conclure-rediger",
+      "type": "qcm",
+      "enonce": "On considère le triangle $LMP$ ci-dessous tel que $LM = 4{,}5\\text{ cm}$, $MP = 6\\text{ cm}$ et $LP = 7{,}5\\text{ cm}$. Calcule séparément $LP^2$ et $LM^2 + MP^2$ puis conclus : le triangle $LMP$ est-il rectangle ?",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle LMP de côtés 4,5 cm, 6 cm et 7,5 cm\"><polygon points=\"70.0,138.0 134.0,42.0 234.0,138.0\" fill=\"#FFFFFF\" stroke=\"none\"/><line x1=\"70.0\" y1=\"138.0\" x2=\"134.0\" y2=\"42.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"134.0\" y1=\"42.0\" x2=\"234.0\" y2=\"138.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"234.0\" y1=\"138.0\" x2=\"70.0\" y2=\"138.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"55.3\" y=\"148.7\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">L</text><text x=\"131.1\" y=\"30.8\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">M</text><text x=\"249.0\" y=\"148.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">P</text><text x=\"76.0\" y=\"88.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">4,5 cm</text><text x=\"208.0\" y=\"84.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">6 cm</text><text x=\"152.0\" y=\"160.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">7,5 cm</text></svg>",
+      "svgLegende": "Figure non à l'échelle",
+      "choix": [
+        "Oui, rectangle en $M$ (d'après la réciproque : $56{,}25 = 56{,}25$)",
+        "Oui, rectangle en $L$ (d'après la réciproque : $56{,}25 = 56{,}25$)",
+        "Non, pas rectangle (d'après la contraposée : $56{,}25 \\neq 54{,}25$)",
+        "Non, pas rectangle (d'après la contraposée : $56{,}25 \\neq 60{,}25$)"
+      ],
+      "reponse": "Oui, rectangle en $M$ (d'après la réciproque : $56{,}25 = 56{,}25$)",
+      "explication": "Le plus grand côté est $[LP]$. D'une part $LP^2 = 7{,}5^2 = 56{,}25$ ; d'autre part $LM^2 + MP^2 = 4{,}5^2 + 6^2 = 20{,}25 + 36 = 56{,}25$. Comme $LP^2 = LM^2 + MP^2$, d'après la réciproque du théorème de Pythagore, $LMP$ est rectangle en $M$.",
+      "calculatrice": true
+    },
+    {
+      "id": "pyth-41",
+      "subthemeId": "conclure-rediger",
+      "type": "qcm",
+      "enonce": "Dans le triangle $KRT$ ci-dessous, $KR = 5{,}4\\text{ cm}$, $RT = 7{,}2\\text{ cm}$ et $KT = 9{,}2\\text{ cm}$. Calcule séparément $KT^2$ et $KR^2 + RT^2$ puis conclus.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle KRT de côtés 5,4 cm, 7,2 cm et 9,2 cm\"><polygon points=\"68.0,44.0 96.0,140.0 234.0,114.0\" fill=\"#FFFFFF\" stroke=\"none\"/><line x1=\"68.0\" y1=\"44.0\" x2=\"96.0\" y2=\"140.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"96.0\" y1=\"140.0\" x2=\"234.0\" y2=\"114.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"234.0\" y1=\"114.0\" x2=\"68.0\" y2=\"44.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"55.8\" y=\"38.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">K</text><text x=\"85.3\" y=\"156.4\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">R</text><text x=\"249.8\" y=\"120.8\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">T</text><text x=\"54.0\" y=\"98.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">5,4 cm</text><text x=\"171.0\" y=\"149.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">7,2 cm</text><text x=\"167.0\" y=\"67.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">9,2 cm</text></svg>",
+      "svgLegende": "Figure non à l'échelle",
+      "choix": [
+        "Non, pas rectangle (d'après la contraposée : $84{,}64 \\neq 81$)",
+        "Oui, rectangle en $R$ (d'après la réciproque : $81 = 81$)",
+        "Non, pas rectangle (d'après la contraposée : $84{,}64 \\neq 86$)",
+        "Oui, rectangle en $K$ (d'après la réciproque : $84{,}64 = 84{,}64$)"
+      ],
+      "reponse": "Non, pas rectangle (d'après la contraposée : $84{,}64 \\neq 81$)",
+      "explication": "Le plus grand côté est $[KT]$. D'une part $KT^2 = 9{,}2^2 = 84{,}64$ ; d'autre part $KR^2 + RT^2 = 5{,}4^2 + 7{,}2^2 = 29{,}16 + 51{,}84 = 81$. Comme $KT^2 \\neq KR^2 + RT^2$, d'après la contraposée du théorème de Pythagore, $KRT$ n'est pas rectangle.",
+      "calculatrice": true
+    },
+    {
+      "id": "pyth-42",
+      "subthemeId": "conclure-rediger",
+      "type": "qcm",
+      "enonce": "Soit le triangle $SUV$ ci-dessous avec $SU = 7{,}7\\text{ cm}$, $UV = 3{,}6\\text{ cm}$ et $SV = 8{,}5\\text{ cm}$. En calculant les deux membres séparément, que peux-tu conclure ?",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle SUV de côtés 3,6 cm, 7,7 cm et 8,5 cm\"><polygon points=\"66.0,132.0 230.0,140.0 196.0,42.0\" fill=\"#FFFFFF\" stroke=\"none\"/><line x1=\"66.0\" y1=\"132.0\" x2=\"230.0\" y2=\"140.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"230.0\" y1=\"140.0\" x2=\"196.0\" y2=\"42.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"196.0\" y1=\"42.0\" x2=\"66.0\" y2=\"132.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"50.6\" y=\"140.8\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">S</text><text x=\"244.1\" y=\"152.1\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">V</text><text x=\"203.3\" y=\"32.3\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">U</text><text x=\"148.0\" y=\"158.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">8,5 cm</text><text x=\"241.0\" y=\"93.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">3,6 cm</text><text x=\"107.0\" y=\"79.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">7,7 cm</text></svg>",
+      "svgLegende": "Figure non à l'échelle",
+      "choix": [
+        "Oui, rectangle en $U$ ($SV^2 = 72{,}25$ et $SU^2 + UV^2 = 72{,}25$)",
+        "Oui, rectangle en $S$ ($SV^2 = 72{,}25$ et $SU^2 + UV^2 = 72{,}25$)",
+        "Non, pas rectangle ($SV^2 = 72{,}25$ et $SU^2 + UV^2 = 70{,}25$)",
+        "Non, pas rectangle ($SV^2 = 72{,}25$ et $SU^2 + UV^2 = 74{,}25$)"
+      ],
+      "reponse": "Oui, rectangle en $U$ ($SV^2 = 72{,}25$ et $SU^2 + UV^2 = 72{,}25$)",
+      "explication": "Le plus grand côté est $[SV]$. D'une part $SV^2 = 8{,}5^2 = 72{,}25$ ; d'autre part $SU^2 + UV^2 = 7{,}7^2 + 3{,}6^2 = 59{,}29 + 12{,}96 = 72{,}25$. D'après la réciproque, $SUV$ est rectangle en $U$.",
+      "calculatrice": true
+    },
+    {
+      "id": "pyth-43",
+      "subthemeId": "conclure-rediger",
+      "type": "qcm",
+      "enonce": "Un triangle $WYZ$ a pour côtés $WY = 11{,}2\\text{ cm}$, $WZ = 6{,}5\\text{ cm}$ et $YZ = 13\\text{ cm}$. Repère le plus grand côté, effectue les deux calculs séparés puis conclus.",
+      "choix": [
+        "Non, pas rectangle (d'après la contraposée : $169 \\neq 167{,}69$)",
+        "Oui, rectangle en $W$ (d'après la réciproque : $169 = 169$)",
+        "Oui, rectangle en $Y$ (d'après la réciproque : $169 = 169$)",
+        "Non, pas rectangle (d'après la contraposée : $169 \\neq 165{,}69$)"
+      ],
+      "reponse": "Non, pas rectangle (d'après la contraposée : $169 \\neq 167{,}69$)",
+      "explication": "Le plus grand côté est $[YZ]$ ($13\\text{ cm}$). D'une part $YZ^2 = 13^2 = 169$ ; d'autre part $WY^2 + WZ^2 = 11{,}2^2 + 6{,}5^2 = 125{,}44 + 42{,}25 = 167{,}69$. Comme $169 \\neq 167{,}69$, d'après la contraposée, $WYZ$ n'est pas rectangle.",
+      "calculatrice": true
+    },
+    {
+      "id": "pyth-44",
+      "subthemeId": "conclure-rediger",
+      "type": "qcm",
+      "enonce": "Le triangle $ACJ$ ci-dessous mesure $AC = 2{,}1\\text{ dm}$, $CJ = 20\\text{ cm}$ et $AJ = 290\\text{ mm}$. Après conversion dans la même unité, effectue les deux calculs séparés et conclus.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 176\" role=\"img\" aria-label=\"Triangle ACJ de côtés 2,1 dm, 20 cm et 290 mm\"><polygon points=\"68.0,138.0 232.0,138.0 154.0,40.0\" fill=\"#FFFFFF\" stroke=\"none\"/><line x1=\"68.0\" y1=\"138.0\" x2=\"232.0\" y2=\"138.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"232.0\" y1=\"138.0\" x2=\"154.0\" y2=\"40.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"154.0\" y1=\"40.0\" x2=\"68.0\" y2=\"138.0\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"53.1\" y=\"148.3\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">A</text><text x=\"246.8\" y=\"148.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">J</text><text x=\"154.7\" y=\"28.5\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">C</text><text x=\"150.0\" y=\"160.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">290 mm</text><text x=\"219.0\" y=\"83.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">20 cm</text><text x=\"83.0\" y=\"83.0\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">2,1 dm</text></svg>",
+      "svgLegende": "Figure non à l'échelle — attention aux unités",
+      "choix": [
+        "Oui, rectangle en $C$ ($AJ^2 = 841$ et $AC^2 + CJ^2 = 841$ en $\\text{cm}^2$)",
+        "Oui, rectangle en $A$ ($AJ^2 = 841$ et $AC^2 + CJ^2 = 841$ en $\\text{cm}^2$)",
+        "Non, pas rectangle ($290^2 \\neq 2{,}1^2 + 20^2$)",
+        "Non, pas rectangle ($AJ^2 = 841$ et $AC^2 + CJ^2 = 821$ en $\\text{cm}^2$)"
+      ],
+      "reponse": "Oui, rectangle en $C$ ($AJ^2 = 841$ et $AC^2 + CJ^2 = 841$ en $\\text{cm}^2$)",
+      "explication": "On convertit tout en centimètres : $AC = 21\\text{ cm}$, $CJ = 20\\text{ cm}$ et $AJ = 29\\text{ cm}$. Le plus grand côté est $[AJ]$. D'une part $AJ^2 = 29^2 = 841$ ; d'autre part $AC^2 + CJ^2 = 21^2 + 20^2 = 441 + 400 = 841$. D'après la réciproque, $ACJ$ est rectangle en $C$.",
+      "calculatrice": true
+    },
+    {
       "id": "pyth-28",
       "subthemeId": "problemes-concrets",
       "type": "qcm",
@@ -604,6 +687,74 @@
       ],
       "reponse": "Oui : $AB^2 = 64$ et $FA^2 + FB^2 = 64$, donc d'après la réciproque, $FAB$ est rectangle en $F$",
       "explication": "Le plus grand côté est la poutre $[AB]$ ($8\\text{ m}$). D'une part $AB^2 = 8^2 = 64$ ; d'autre part $FA^2 + FB^2 = 4{,}8^2 + 6{,}4^2 = 23{,}04 + 40{,}96 = 64$. Comme $AB^2 = FA^2 + FB^2$, d'après la réciproque, les deux versants forment bien un angle droit au faîtage $F$.",
+      "calculatrice": true
+    },
+    {
+      "id": "pyth-45",
+      "subthemeId": "problemes-concrets",
+      "type": "qcm",
+      "enonce": "Un encadreur contrôle l'angle au coin $L$ d'un cadre photo $KLMN$ : il mesure $KL = 54\\text{ cm}$, $LM = 72\\text{ cm}$ et la diagonale $KM = 90\\text{ cm}$. Calcule séparément $KM^2$ et $KL^2 + LM^2$ : le coin $L$ est-il bien d'équerre ?",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 180\" role=\"img\" aria-label=\"Cadre photo KLMN de côtés 54 cm et 72 cm avec sa diagonale KM de 90 cm\"><rect x=\"64\" y=\"34\" width=\"172\" height=\"106\" fill=\"#F8FAFC\" stroke=\"#1E293B\" stroke-width=\"2.2\" rx=\"2\"/><rect x=\"74\" y=\"44\" width=\"152\" height=\"86\" fill=\"#FFFFFF\" stroke=\"#CBD5E1\" stroke-width=\"1.2\"/><line x1=\"64\" y1=\"34\" x2=\"236\" y2=\"140\" stroke=\"#8B182C\" stroke-width=\"2.3\" stroke-linecap=\"round\"/><text x=\"50\" y=\"34\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">K</text><text x=\"50\" y=\"148\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">L</text><text x=\"250\" y=\"148\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">M</text><text x=\"250\" y=\"34\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">N</text><text x=\"34\" y=\"92\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">54 cm</text><text x=\"150\" y=\"160\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">72 cm</text><text x=\"166\" y=\"79\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#8B182C\" transform=\"rotate(31 166 79)\">90 cm</text></svg>",
+      "svgLegende": "Schéma non à l'échelle",
+      "choix": [
+        "Oui : $KM^2 = 8\\,100$ et $KL^2 + LM^2 = 8\\,100$, donc d'après la réciproque, le coin $L$ est droit",
+        "Non : $KM^2 = 8\\,100$ et $KL^2 + LM^2 = 8\\,000$, donc d'après la contraposée, le coin $L$ penche",
+        "Oui : mais l'angle droit prouvé se situe au coin $K$",
+        "Non : car $54 + 72 \\neq 90$"
+      ],
+      "reponse": "Oui : $KM^2 = 8\\,100$ et $KL^2 + LM^2 = 8\\,100$, donc d'après la réciproque, le coin $L$ est droit",
+      "explication": "Dans $KLM$, le plus grand côté est $[KM]$. D'une part $KM^2 = 90^2 = 8\\,100$ ; d'autre part $KL^2 + LM^2 = 54^2 + 72^2 = 2\\,916 + 5\\,184 = 8\\,100$. Comme $KM^2 = KL^2 + LM^2$, d'après la réciproque du théorème de Pythagore, l'angle en $L$ est bien droit.",
+      "calculatrice": true
+    },
+    {
+      "id": "pyth-46",
+      "subthemeId": "problemes-concrets",
+      "type": "qcm",
+      "enonce": "Un poteau $[PH]$ de $3{,}3\\text{ m}$ est retenu sur un sol horizontal par un câble $[PA]$ de $6{,}4\\text{ m}$ fixé à $5{,}6\\text{ m}$ du pied $H$. Calcule séparément $PA^2$ et $PH^2 + HA^2$ : le poteau est-il parfaitement vertical ?",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 180\" role=\"img\" aria-label=\"Poteau PH de 3,3 m haubané au sol par un câble PA de 6,4 m à 5,6 m du pied\"><line x1=\"36\" y1=\"146\" x2=\"264\" y2=\"146\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"88\" y1=\"146\" x2=\"94\" y2=\"38\" stroke=\"#1E293B\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"94\" y1=\"38\" x2=\"232\" y2=\"146\" stroke=\"#8B182C\" stroke-width=\"2.3\" stroke-dasharray=\"5 3\"/><circle cx=\"232\" cy=\"146\" r=\"3.5\" fill=\"#8B182C\"/><text x=\"84\" y=\"28\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">P</text><text x=\"86\" y=\"165\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">H</text><text x=\"242\" y=\"164\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">A</text><text x=\"58\" y=\"96\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">3,3 m</text><text x=\"160\" y=\"166\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">5,6 m</text><text x=\"178\" y=\"82\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#8B182C\" transform=\"rotate(38 178 82)\">6,4 m</text></svg>",
+      "svgLegende": "Schéma non à l'échelle",
+      "choix": [
+        "Non : $PA^2 = 40{,}96$ et $PH^2 + HA^2 = 42{,}25$, donc d'après la contraposée, le poteau penche",
+        "Oui : $PA^2 = 42{,}25$ et $PH^2 + HA^2 = 42{,}25$, donc d'après la réciproque, le poteau est vertical",
+        "Non : $PA^2 = 40{,}96$ et $PH^2 + HA^2 = 38{,}25$, donc le câble est trop long",
+        "Oui : l'écart est faible donc le poteau peut être considéré vertical"
+      ],
+      "reponse": "Non : $PA^2 = 40{,}96$ et $PH^2 + HA^2 = 42{,}25$, donc d'après la contraposée, le poteau penche",
+      "explication": "Le plus grand côté est $[PA]$. D'une part $PA^2 = 6{,}4^2 = 40{,}96$ ; d'autre part $PH^2 + HA^2 = 3{,}3^2 + 5{,}6^2 = 10{,}89 + 31{,}36 = 42{,}25$. Comme $40{,}96 \\neq 42{,}25$, d'après la contraposée, $PHA$ n'est pas rectangle en $H$ : le poteau penche.",
+      "calculatrice": true
+    },
+    {
+      "id": "pyth-47",
+      "subthemeId": "problemes-concrets",
+      "type": "qcm",
+      "enonce": "Un jardinier trace un potager triangulaire $PQR$ avec trois piquets espacés de $PQ = 2{,}8\\text{ m}$, $QR = 4{,}5\\text{ m}$ et $PR = 5{,}3\\text{ m}$. Calcule séparément $PR^2$ et $PQ^2 + QR^2$ : les deux bordures $[PQ]$ et $[QR]$ sont-elles perpendiculaires ?",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 180\" role=\"img\" aria-label=\"Potager triangulaire PQR délimité par trois piquets à 2,8 m, 4,5 m et 5,3 m\"><polygon points=\"74,142 74,46 226,142\" fill=\"#F0FDF4\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"74\" y1=\"46\" x2=\"226\" y2=\"142\" stroke=\"#8B182C\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><circle cx=\"74\" cy=\"46\" r=\"3.6\" fill=\"#1E293B\"/><circle cx=\"74\" cy=\"142\" r=\"3.6\" fill=\"#1E293B\"/><circle cx=\"226\" cy=\"142\" r=\"3.6\" fill=\"#1E293B\"/><text x=\"64\" y=\"36\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">P</text><text x=\"58\" y=\"154\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">Q</text><text x=\"242\" y=\"150\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">R</text><text x=\"44\" y=\"98\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">2,8 m</text><text x=\"150\" y=\"162\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"600\" fill=\"#334155\">4,5 m</text><text x=\"166\" y=\"83\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#8B182C\" transform=\"rotate(32 166 83)\">5,3 m</text></svg>",
+      "svgLegende": "Schéma non à l'échelle",
+      "choix": [
+        "Oui : $PR^2 = 28{,}09$ et $PQ^2 + QR^2 = 28{,}09$, donc d'après la réciproque, elles sont perpendiculaires en $Q$",
+        "Non : $PR^2 = 28{,}09$ et $PQ^2 + QR^2 = 27{,}09$, donc d'après la contraposée, l'angle en $Q$ n'est pas droit",
+        "Oui : mais l'angle droit se situe au piquet $P$",
+        "Non : car $2{,}8 + 4{,}5 > 5{,}3$"
+      ],
+      "reponse": "Oui : $PR^2 = 28{,}09$ et $PQ^2 + QR^2 = 28{,}09$, donc d'après la réciproque, elles sont perpendiculaires en $Q$",
+      "explication": "Le plus grand côté est $[PR]$. D'une part $PR^2 = 5{,}3^2 = 28{,}09$ ; d'autre part $PQ^2 + QR^2 = 2{,}8^2 + 4{,}5^2 = 7{,}84 + 20{,}25 = 28{,}09$. Comme $PR^2 = PQ^2 + QR^2$, d'après la réciproque, $PQR$ est rectangle en $Q$ : les bordures $[PQ]$ et $[QR]$ sont bien perpendiculaires.",
+      "calculatrice": true
+    },
+    {
+      "id": "pyth-48",
+      "subthemeId": "problemes-concrets",
+      "type": "qcm",
+      "enonce": "Cette pièce métallique est formée du triangle $ABE$ rectangle en $A$ ($AB = 3{,}2\\text{ cm}$, $AE = 2{,}4\\text{ cm}$) accolé au triangle $BEC$ ($EC = 12\\text{ cm}$, $BC = 12{,}8\\text{ cm}$). Calcule d'abord $BE^2$, puis teste si le triangle $BEC$ est rectangle.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 180\" role=\"img\" aria-label=\"Pièce métallique formée du triangle ABE rectangle en A et du triangle BEC\"><polygon points=\"62,142 62,64 134,142\" fill=\"#FFFFFF\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"62,64 134,142 238,52\" fill=\"#FDF2F4\" fill-opacity=\"0.52\" stroke=\"#1E293B\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polyline points=\"62,131 73,131 73,142\" fill=\"none\" stroke=\"#8B182C\" stroke-width=\"1.8\"/><line x1=\"62\" y1=\"64\" x2=\"238\" y2=\"52\" stroke=\"#8B182C\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"48\" y=\"154\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">A</text><text x=\"52\" y=\"54\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">B</text><text x=\"138\" y=\"160\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">E</text><text x=\"252\" y=\"52\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1E293B\">C</text><text x=\"34\" y=\"106\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">3,2 cm</text><text x=\"98\" y=\"160\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">2,4 cm</text><text x=\"150\" y=\"42\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#8B182C\">12,8 cm</text><text x=\"206\" y=\"114\" text-anchor=\"middle\" font-family=\"Inter, -apple-system, BlinkMacSystemFont, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#334155\">12 cm</text></svg>",
+      "svgLegende": "Figure non à l'échelle (angle droit en A donné)",
+      "choix": [
+        "Non : $BE^2 = 16$, puis $BC^2 = 163{,}84$ et $BE^2 + EC^2 = 160$, donc $BEC$ n'est pas rectangle",
+        "Oui : $BE^2 = 16$, puis $BC^2 = 160$ et $BE^2 + EC^2 = 160$, donc $BEC$ est rectangle en $E$",
+        "Oui : $BE = 5{,}6\\text{ cm}$, donc $BEC$ est rectangle en $E$",
+        "Non : $BE^2 = 4{,}48$, puis $BC^2 \\neq BE^2 + EC^2$"
+      ],
+      "reponse": "Non : $BE^2 = 16$, puis $BC^2 = 163{,}84$ et $BE^2 + EC^2 = 160$, donc $BEC$ n'est pas rectangle",
+      "explication": "Étape 1 (Pythagore dans $ABE$ rectangle en $A$) : $BE^2 = AB^2 + AE^2 = 3{,}2^2 + 2{,}4^2 = 10{,}24 + 5{,}76 = 16$ (soit $BE = 4\\text{ cm}$).\nÉtape 2 (dans $BEC$, plus grand côté $[BC]$) : d'une part $BC^2 = 12{,}8^2 = 163{,}84$ ; d'autre part $BE^2 + EC^2 = 16 + 12^2 = 16 + 144 = 160$. Comme $163{,}84 \\neq 160$, d'après la contraposée, $BEC$ n'est pas rectangle.",
       "calculatrice": true
     }
   ]

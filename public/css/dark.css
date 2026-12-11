@@ -683,6 +683,83 @@ html[data-theme='dark'] .chapter-fc-progress-fill.is-done {
 html[data-theme='dark'] .quiz-calc-panel {
   background-color: #161920;
   border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 24px 52px -12px rgba(0, 0, 0, 0.72),
+    0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme='dark'] .calc-screen {
+  background-color: #0E1015;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+html[data-theme='dark'] .calc-badge--deg {
+  background-color: #1B1F28;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--ink-secondary);
+}
+
+html[data-theme='dark'] .calc-badge--shift {
+  background-color: rgba(245, 158, 11, 0.2);
+  border-color: rgba(251, 191, 36, 0.55);
+  color: #FDE68A;
+}
+
+html[data-theme='dark'] .calc-history-row:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+html[data-theme='dark'] .calc-history-row.is-error .calc-history-res,
+html[data-theme='dark'] .calc-input-line.is-error {
+  color: #FCA5A5;
+}
+
+html[data-theme='dark'] .calc-key {
+  background-color: #1C2029;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #F3F5F8;
+}
+
+html[data-theme='dark'] .calc-key--sci,
+html[data-theme='dark'] .calc-key--fn {
+  background-color: #13161D;
+  color: #C7CFD9;
+}
+
+html[data-theme='dark'] .calc-key--util {
+  background-color: #222631;
+  color: #D5DCE6;
+}
+
+html[data-theme='dark'] .calc-key--ac {
+  color: #FCA5A5;
+}
+
+html[data-theme='dark'] .calc-key--shift {
+  background-color: rgba(245, 158, 11, 0.16);
+  border-color: rgba(251, 191, 36, 0.36);
+  color: #FDE68A;
+}
+
+html[data-theme='dark'] .calc-key--shift.is-active {
+  background-color: #D97706;
+  border-color: #F59E0B;
+  color: #FFFFFF;
+}
+
+html[data-theme='dark'] .calc-key-sec {
+  color: #FBBF24;
+}
+
+html[data-theme='dark'] .quiz-calc-panel.is-shift .calc-key.has-shift {
+  border-color: rgba(251, 191, 36, 0.55);
+  background-color: rgba(245, 158, 11, 0.14);
+  color: #FDE68A;
+}
+
+html[data-theme='dark'] .calc-key--equals {
+  background: var(--accent);
+  color: #FFFFFF;
 }
 
 /* --- Flashcards : pastilles & boutons de tri --- */
