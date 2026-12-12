@@ -15,10 +15,10 @@
   --border-hairline: #EFEFEF;
   --border-strong: rgba(15, 23, 42, 0.16);
 
-  /* Encres nettes et lisibles */
+  /* Encres nettes et lisibles (contrastes WCAG AA vérifiés) */
   --ink-primary: #0F172A;
-  --ink-secondary: #525E70;
-  --ink-muted: #7C8798;
+  --ink-secondary: #475569;
+  --ink-muted: #616C7E;
 
   /* Palette active par défaut (Accueil neutre ardoise profond) */
   --accent: #1E293B;

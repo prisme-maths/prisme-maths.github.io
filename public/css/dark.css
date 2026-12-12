@@ -18,10 +18,10 @@ html[data-theme='dark'] {
   --border-hairline: rgba(255, 255, 255, 0.085);
   --border-strong: rgba(255, 255, 255, 0.24);
 
-  /* Encres à haut contraste sans éblouissement */
+  /* Encres à haut contraste sans éblouissement (WCAG AA vérifiés) */
   --ink-primary: #F3F5F8;
-  --ink-secondary: #AAB2C0;
-  --ink-muted: #7A8394;
+  --ink-secondary: #B0B8C5;
+  --ink-muted: #8B95A6;
 
   /* Couleur de touche par défaut (Accueil neutre acier clair) */
   --dark-accent: #94A3B8;
