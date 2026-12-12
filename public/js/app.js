@@ -13,12 +13,12 @@ import {
   updateLevelTabsState,
   updateSplitDesktopDetail,
   updateTypeFiltersState,
-} from './render.js?v=20261210-2';
-import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261210-2';
+} from './render.js?v=20261212-3';
+import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261212-3';
 import { createMethodsModule, getValidMethods } from './methods.js?v=20261210-2';
-import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261212-1';
+import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261212-3';
 import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261210-2';
-import { createCommandPalette } from './search.js?v=20261210-2';
+import { createCommandPalette } from './search.js?v=20261212-3';
 import { hapticTap } from './haptics.js?v=20261206-1';
 import { showToast } from './toast.js?v=20261206-1';
 
@@ -496,12 +496,15 @@ function commitRouteHistory(stateObj, url, { pushHistory = false } = {}) {
 }
 
 function syncChapterUrl(levelId, chapterKey) {
-  if (!levelId || modalHistoryDepth > 0) return;
+  if (!levelId || anyModalOpen()) return;
   const nextHash = buildRouteHash(levelId, chapterKey);
+  if (window.location.hash === nextHash) return;
   const chapterNum = extractChapterNumFromKey(chapterKey);
-  if (window.location.hash !== nextHash) {
-    history.replaceState({ view: 'level', levelId, chapterNum }, '', nextHash);
+  if (modalHistoryDepth > 0) {
+    commitRouteHistory({ view: 'level', levelId, chapterNum }, nextHash, { pushHistory: false });
+    return;
   }
+  history.replaceState({ view: 'level', levelId, chapterNum }, '', nextHash);
 }
 
 function getActiveNiveau() {
@@ -658,16 +661,28 @@ function refreshQuizProgressUI() {
     const meta = getStoredQuizProgress(url);
     if (!meta) return;
 
+    const mastered = meta.mastered ?? 0;
+    const tested = meta.tested ?? 0;
+    const total = meta.total ?? 0;
+    const isDone = total > 0 && mastered >= total;
+
     const badgeEl = band.querySelector('.chapter-quiz-badge');
     if (badgeEl) {
-      if (meta.tested > 0) {
-        badgeEl.textContent = meta.total ? `${meta.tested} / ${meta.total}` : `${meta.tested} testées`;
-      } else if (meta.total > 0) {
-        badgeEl.textContent = `${meta.total} questions`;
+      if (mastered > 0) {
+        badgeEl.textContent = total > 0 ? `${mastered} / ${total} maîtrisées` : `${mastered} maîtrisées`;
+      } else if (tested > 0 && total > 0) {
+        badgeEl.textContent = `0 / ${total} maîtrisées`;
+      } else if (total > 0) {
+        badgeEl.textContent = `${total} questions`;
+      } else {
+        badgeEl.textContent = 'Quiz';
       }
+      badgeEl.classList.toggle('is-done', isDone);
     }
-    if (meta.tested > 0 && meta.total > 0) {
-      const ratio = Math.min(1, meta.tested / meta.total);
+
+    const existingTrack = band.querySelector('.chapter-quiz-progress');
+    if (mastered > 0 && total > 0) {
+      const ratio = Math.min(1, mastered / total);
       let barFill = band.querySelector('.chapter-quiz-progress-fill');
       if (!barFill) {
         const track = document.createElement('div');
@@ -678,7 +693,10 @@ function refreshQuizProgressUI() {
         track.appendChild(barFill);
         band.appendChild(track);
       }
+      barFill.classList.toggle('is-done', isDone);
       barFill.style.setProperty('--quiz-ratio', String(ratio));
+    } else if (existingTrack) {
+      existingTrack.remove();
     }
   });
 

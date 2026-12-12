@@ -3,13 +3,14 @@
 import { hapticError, hapticSuccess, hapticTap } from './haptics.js?v=20261206-1';
 import { showToast } from './toast.js?v=20261206-1';
 import { renderMathText } from './math.js?v=20261206-1';
-import { createQuizCalculator } from './calculator.js?v=20261212-1';
+import { createQuizCalculator } from './calculator.js?v=20261212-3';
 import { getValidMethods } from './methods.js?v=20261210-2';
 
 const OPTION_KEYS = ['A', 'B', 'C', 'D'];
 const SEEN_STORAGE_PREFIX = 'prisme_quiz_seen_';
 const SUBSEEN_STORAGE_PREFIX = 'prisme_quiz_subseen_';
 const TESTED_STORAGE_PREFIX = 'prisme_quiz_tested_';
+const MASTERED_STORAGE_PREFIX = 'prisme_quiz_mastered_';
 const TOTAL_STORAGE_PREFIX = 'prisme_quiz_total_';
 const SUBSCORES_STORAGE_PREFIX = 'prisme_quiz_subscores_';
 const DEFAULT_MIXED_COUNT = 12;
@@ -199,11 +200,13 @@ export function getStoredQuizProgress(quizUrl) {
   if (!quizId) return null;
   try {
     const rawTested = readIdSet(`${TESTED_STORAGE_PREFIX}${quizId}`, null).size;
+    const rawMastered = readIdSet(`${MASTERED_STORAGE_PREFIX}${quizId}`, null).size;
     const rawTotal = window.localStorage.getItem(`${TOTAL_STORAGE_PREFIX}${quizId}`);
     const parsedTotal = rawTotal ? Number.parseInt(rawTotal, 10) : 0;
     const total = Number.isFinite(parsedTotal) && parsedTotal > 0 ? parsedTotal : 0;
     const tested = total > 0 ? Math.min(rawTested, total) : rawTested;
-    return { tested, total };
+    const mastered = total > 0 ? Math.min(rawMastered, total) : rawMastered;
+    return { mastered, tested, total };
   } catch {
     return null;
   }
@@ -489,9 +492,25 @@ function recordTestedQuestion(quizData, questionId, { mode = 'mixed', subthemeId
   return testedIds.size;
 }
 
+function recordMasteredQuestion(quizData, questionId) {
+  const validIds = new Set(quizData.questions.map((q) => q.id));
+  if (!validIds.has(questionId)) return 0;
+
+  const masteredKey = `${MASTERED_STORAGE_PREFIX}${quizData.id}`;
+  const masteredIds = readIdSet(masteredKey, validIds);
+  masteredIds.add(questionId);
+  writeIdSet(masteredKey, masteredIds);
+  return masteredIds.size;
+}
+
 function getTestedIdSet(quizData) {
   const validIds = new Set(quizData.questions.map((q) => q.id));
   return readIdSet(`${TESTED_STORAGE_PREFIX}${quizData.id}`, validIds);
+}
+
+function getMasteredIdSet(quizData) {
+  const validIds = new Set(quizData.questions.map((q) => q.id));
+  return readIdSet(`${MASTERED_STORAGE_PREFIX}${quizData.id}`, validIds);
 }
 
 function getTestedCount(quizData) {
@@ -605,6 +624,7 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
     // Nettoie d'éventuels anciens identifiants si la banque a été modifiée
     const validIds = new Set(data.questions.map((q) => q.id));
     writeIdSet(`${TESTED_STORAGE_PREFIX}${data.id}`, readIdSet(`${TESTED_STORAGE_PREFIX}${data.id}`, validIds));
+    writeIdSet(`${MASTERED_STORAGE_PREFIX}${data.id}`, readIdSet(`${MASTERED_STORAGE_PREFIX}${data.id}`, validIds));
     writeIdSet(`${SEEN_STORAGE_PREFIX}${data.id}`, readIdSet(`${SEEN_STORAGE_PREFIX}${data.id}`, validIds));
     if (typeof onProgressChange === 'function') {
       onProgressChange();
@@ -690,7 +710,9 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
   function startRetryMistakesSeries(mistakeQuestions, { originMode = 'mixed', originSubtheme = null } = {}) {
     if (!currentQuiz || !Array.isArray(mistakeQuestions) || mistakeQuestions.length === 0) return;
 
-    const questions = shuffle(mistakeQuestions);
+    const questions = shuffle(mistakeQuestions).map((q) =>
+      q.type === 'qcm' ? { ...q, choixMelanges: shuffle(q.choix) } : { ...q }
+    );
     const subthemeMap = new Map(currentQuiz.subthemes.map((st) => [st.id, st]));
 
     view = 'question';
@@ -733,18 +755,18 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
     }
 
     const totalQuestions = currentQuiz.questions.length;
-    const testedIds = getTestedIdSet(currentQuiz);
-    const testedCount = testedIds.size;
+    const masteredIds = getMasteredIdSet(currentQuiz);
+    const masteredCount = masteredIds.size;
     const subScores = readSubthemeScores(currentQuiz.id);
 
     setBackVisible(false);
     kickerEl.textContent = `${niveau.label} · CH. ${chapitre.numero} · Quiz`;
     titleEl.textContent = chapitre.titre;
     counterEl.textContent =
-      testedCount > 0
-        ? `${testedCount} / ${totalQuestions} testées`
+      masteredCount > 0
+        ? `${masteredCount} / ${totalQuestions} maîtrisées`
         : `${totalQuestions} ${totalQuestions > 1 ? 'questions' : 'question'}`;
-    setProgressRatio(totalQuestions > 0 ? testedCount / totalQuestions : 0);
+    setProgressRatio(totalQuestions > 0 ? masteredCount / totalQuestions : 0);
 
     const hub = document.createElement('div');
     hub.className = 'quiz-hub quiz-stage';
@@ -765,16 +787,16 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
       visibleSubthemes.forEach((st, idx) => {
         const stQuestions = getSubthemeQuestions(currentQuiz, st.id);
         const qCount = stQuestions.length;
-        const stTested = stQuestions.filter((q) => testedIds.has(q.id)).length;
-        const isComplete = stTested >= qCount;
-        const ratio = stTested / qCount;
+        const stMastered = stQuestions.filter((q) => masteredIds.has(q.id)).length;
+        const isComplete = stMastered >= qCount;
+        const ratio = stMastered / qCount;
         const bestEntry = subScores[st.id];
         const indexStr = String(idx + 1).padStart(2, '0');
 
         const metaParts = [`<span>${qCount} ${qCount > 1 ? 'questions' : 'question'}</span>`];
-        if (stTested > 0) {
+        if (stMastered > 0) {
           metaParts.push(
-            `<span class="quiz-subtheme-dot" aria-hidden="true">·</span><span class="quiz-subtheme-progress-label${isComplete ? ' is-done' : ''}">${stTested} / ${qCount} testées</span>`
+            `<span class="quiz-subtheme-dot" aria-hidden="true">·</span><span class="quiz-subtheme-progress-label${isComplete ? ' is-done' : ''}">${stMastered} / ${qCount} maîtrisées</span>`
           );
         }
         if (bestEntry && bestEntry.total > 0) {
@@ -784,7 +806,7 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
         }
 
         const progressHtml =
-          stTested > 0
+          stMastered > 0
             ? `
               <span class="quiz-subtheme-bar" aria-hidden="true">
                 <span class="quiz-subtheme-bar-fill${isComplete ? ' is-done' : ''}" style="--ratio: ${ratio}"></span>
@@ -1114,23 +1136,26 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
       numericInput.id = 'quiz-numeric-input';
       numericInput.className = 'quiz-number-input';
       numericInput.type = 'text';
-      numericInput.inputMode = 'numeric';
-      numericInput.pattern = '[0-9]*';
+      numericInput.inputMode = Number(q.reponse) < 0 ? 'text' : 'numeric';
+      numericInput.pattern = '-?[0-9]*';
       numericInput.autocomplete = 'off';
       numericInput.placeholder = 'Ta réponse…';
 
       numericInput.addEventListener('input', () => {
         if (session.validated) return;
-        const cleaned = numericInput.value.replace(/[^\d]/g, '');
+        const raw = numericInput.value.replace(/−/g, '-');
+        const isNeg = raw.startsWith('-');
+        const digits = raw.replace(/[^\d]/g, '');
+        const cleaned = isNeg ? `-${digits}` : digits;
         if (numericInput.value !== cleaned) {
           numericInput.value = cleaned;
         }
         session.selectedValue = cleaned;
-        if (validateBtn) validateBtn.disabled = cleaned.length === 0;
+        if (validateBtn) validateBtn.disabled = !/^-?\d+$/.test(cleaned);
       });
 
       numericInput.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' && !session.validated && numericInput.value.trim().length > 0) {
+        if (event.key === 'Enter' && !session.validated && /^-?\d+$/.test(numericInput.value.trim())) {
           event.preventDefault();
           validateCurrentAnswer(card, feedbackSlot, actionsRow);
         }
@@ -1207,6 +1232,9 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
       mode: session.mode,
       subthemeId: session.subtheme?.id || q.subthemeId,
     });
+    if (isCorrect) {
+      recordMasteredQuestion(currentQuiz, q.id);
+    }
     if (typeof onProgressChange === 'function') {
       onProgressChange();
     }

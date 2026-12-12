@@ -1,6 +1,6 @@
 /* Service Worker léger — PRISME (accès hors-ligne aux flashcards, quiz et interface) */
 
-const CACHE_NAME = 'prisme-offline-v20261212-2';
+const CACHE_NAME = 'prisme-offline-v20261212-3';
 
 const CORE_ASSETS = [
   './',
@@ -13,7 +13,11 @@ const CORE_ASSETS = [
   './assets/fonts/inter-latin.woff2',
   './assets/fonts/inter-latin-ext.woff2',
   './assets/fonts/jetbrains-mono-latin.woff2',
+  './assets/fonts/jetbrains-mono-latin-ext.woff2',
   './assets/fonts/newsreader-latin.woff2',
+  './assets/fonts/newsreader-latin-ext.woff2',
+  './assets/fonts/newsreader-italic-latin.woff2',
+  './assets/fonts/newsreader-italic-latin-ext.woff2',
   './assets/vendor/katex/katex.min.css',
   './assets/vendor/katex/katex.min.js',
   './assets/vendor/katex/fonts/KaTeX_AMS-Regular.woff2',

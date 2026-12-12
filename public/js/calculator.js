@@ -1297,12 +1297,16 @@ export function createQuizCalculator({ mountEl, onToggle } = {}) {
       return;
     }
 
-    const tokenText =
-      item.kind === 'euclid'
-        ? String(item.quotient)
-        : item.mode === 'fraction' && item.fractionFormatted
-          ? `(${item.fractionFormatted})`
-          : item.decimalFormatted;
+    let tokenText;
+    if (item.kind === 'euclid') {
+      tokenText = String(item.quotient);
+    } else if (item.mode === 'fraction' && item.fractionFormatted) {
+      tokenText = `(${item.fractionFormatted})`;
+    } else {
+      const raw = item.decimalFormatted;
+      const needsParens = raw.includes('×10^') || raw.startsWith('-') || raw.startsWith('−');
+      tokenText = needsParens ? `(${raw})` : raw;
+    }
 
     if (justEvaluated || !expr) {
       expr = tokenText;
@@ -1677,7 +1681,12 @@ export function createQuizCalculator({ mountEl, onToggle } = {}) {
       if (justEvaluated) {
         const baseStr = lastResult && lastResult.kind === 'euclid' ? String(lastResult.quotient) : expr;
         justEvaluated = false;
-        if (baseStr.startsWith('-') || baseStr.startsWith('−') || baseStr.includes('/')) {
+        if (
+          baseStr.startsWith('-') ||
+          baseStr.startsWith('−') ||
+          baseStr.includes('/') ||
+          baseStr.includes('×10^')
+        ) {
           expr = `(${baseStr})${suffix}`;
         } else {
           expr = `${baseStr}${suffix}`;
@@ -1797,7 +1806,7 @@ export function createQuizCalculator({ mountEl, onToggle } = {}) {
     } else if (event.key === '*' || event.key === 'x' || event.key === 'X') {
       mapped = '×';
     } else if (event.key === '/') {
-      mapped = 'frac';
+      mapped = '÷';
     } else if (event.key === '%') {
       mapped = 'pct';
     } else if (event.key === '(' || event.key === ')') {

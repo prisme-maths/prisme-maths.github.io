@@ -403,10 +403,10 @@ function computeChapterProgress(chapitre, getFlashcardsMeta, getQuizMeta) {
 
   if (chapitre.quiz && typeof getQuizMeta === 'function') {
     const q = getQuizMeta(chapitre.quiz);
-    const tested = q?.tested ?? 0;
+    const mastered = q?.mastered ?? 0;
     const total = q?.total ?? 0;
-    const ratio = total > 0 ? Math.min(1, tested / total) : tested > 0 ? 0.35 : 0;
-    parts.push({ ratio, done: total > 0 && tested >= total });
+    const ratio = total > 0 ? Math.min(1, mastered / total) : mastered > 0 ? 0.35 : 0;
+    parts.push({ ratio, done: total > 0 && mastered >= total });
   }
 
   if (parts.length === 0) return null;
@@ -695,17 +695,20 @@ function buildQuizBand({ niveau, chapitre, getQuizMeta, onStartQuiz }) {
   band.className = 'chapter-quiz-band';
   band.dataset.quizUrl = chapitre.quiz;
 
+  const mastered = quizMeta?.mastered ?? 0;
   const tested = quizMeta?.tested ?? 0;
   const total = quizMeta?.total ?? 0;
-  const hasProgress = tested > 0;
-  const badgeText = hasProgress
-    ? total > 0
-      ? `${tested} / ${total}`
-      : `${tested} testées`
-    : total > 0
-      ? `${total} questions`
-      : 'Quiz';
-  const ratio = hasProgress && total > 0 ? Math.min(1, tested / total) : 0;
+  const isDone = total > 0 && mastered >= total;
+  const hasProgress = mastered > 0;
+  let badgeText = 'Quiz';
+  if (mastered > 0) {
+    badgeText = total > 0 ? `${mastered} / ${total} maîtrisées` : `${mastered} maîtrisées`;
+  } else if (tested > 0 && total > 0) {
+    badgeText = `0 / ${total} maîtrisées`;
+  } else if (total > 0) {
+    badgeText = `${total} questions`;
+  }
+  const ratio = hasProgress && total > 0 ? Math.min(1, mastered / total) : 0;
 
   const row = document.createElement('div');
   row.className = 'chapter-quiz-row';
@@ -717,7 +720,7 @@ function buildQuizBand({ niveau, chapitre, getQuizMeta, onStartQuiz }) {
     <div class="chapter-quiz-copy">
       <div class="chapter-quiz-heading">
         <span class="chapter-quiz-title">Entraînement interactif</span>
-        <span class="chapter-quiz-badge">${badgeText}</span>
+        <span class="chapter-quiz-badge${isDone ? ' is-done' : ''}">${badgeText}</span>
       </div>
       <span class="chapter-quiz-sub">Par savoir-faire ou bilan mélangé · Corrigé immédiat</span>
     </div>
@@ -738,7 +741,7 @@ function buildQuizBand({ niveau, chapitre, getQuizMeta, onStartQuiz }) {
     const progressTrack = document.createElement('div');
     progressTrack.className = 'chapter-quiz-progress';
     progressTrack.setAttribute('aria-hidden', 'true');
-    progressTrack.innerHTML = `<div class="chapter-quiz-progress-fill" style="--quiz-ratio: ${ratio}"></div>`;
+    progressTrack.innerHTML = `<div class="chapter-quiz-progress-fill${isDone ? ' is-done' : ''}" style="--quiz-ratio: ${ratio}"></div>`;
     band.appendChild(progressTrack);
   }
 

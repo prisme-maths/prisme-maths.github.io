@@ -94,13 +94,14 @@ Source unique de vérité éditable à la main sans toucher au HTML :
 ### 5.1. Quiz (`public/data/quizzes/<niveau>-<slug>.json`)
 - **Découpage par savoir-faire (`subthemes`)** + **Bilan mélangé** (`nombreQuestionsSerie`, 12 par défaut).
 - **Mélange systématique** : les questions d'un sous-thème sont mélangées à chaque lancement (avec tirage sans remise sur les sous-thèmes de plus de 15 questions et rotation garantie de la première question), et les choix QCM sont mélangés à chaque affichage.
-- **Types de questions** : `"qcm"` (4 choix), `"vrai-faux"` (booléen), `"numerique"` (entier), avec `"calculatrice": true | false` explicite, formules KaTeX et schémas SVG inline.
-- **Bilan pédagogique** : bouton **« Refaire mes erreurs (N) »** en 1 clic, et passerelle **« Revoir les vidéos de méthode / Réviser les flashcards »** ouvrant la modale correspondante *par-dessus* le bilan avec bouton retour `←` pour reprendre ensuite ses erreurs sans perdre la session.
-- **Clés `localStorage`** : `prisme_quiz_tested_<id>`, `prisme_quiz_seen_<id>`, `prisme_quiz_total_<id>`, `prisme_quiz_subscores_<id>`, `prisme_quiz_subseen_<id>_<subthemeId>`.
+- **Types de questions** : `"qcm"` (4 choix), `"vrai-faux"` (booléen), `"numerique"` (entier relatif signé, avec clavier adapté pour les réponses négatives), avec `"calculatrice": true | false` explicite, formules KaTeX et schémas SVG inline.
+- **Bilan pédagogique** : bouton **« Refaire mes erreurs (N) »** en 1 clic (avec remélange des choix QCM), et passerelle **« Revoir les vidéos de méthode / Réviser les flashcards »** ouvrant la modale correspondante *par-dessus* le bilan avec bouton retour `←` pour reprendre ensuite ses erreurs sans perdre la session.
+- **Progression basée sur la réussite** : la micro-barre de progression du chapitre, la coche verte « Chapitre révisé » et la jauge de l'encart Quiz ne progressent qu'avec les questions réellement réussies (`prisme_quiz_mastered_<id>`), tandis que `prisme_quiz_tested_<id>` et `prisme_quiz_seen_<id>` pilotent la pioche sans remise et le bilan.
+- **Clés `localStorage`** : `prisme_quiz_mastered_<id>`, `prisme_quiz_tested_<id>`, `prisme_quiz_seen_<id>`, `prisme_quiz_total_<id>`, `prisme_quiz_subscores_<id>`, `prisme_quiz_subseen_<id>_<subthemeId>`.
 
 ### 5.2. Flashcards (`public/data/flashcards/<niveau>-<slug>.json`)
 - Cartes recto/verso avec retournement 3D, schémas SVG (`svgRecto` / `svgVerso`), encart *Astuce* ou *Exemple*, et tri actif **« À revoir » / « Je maîtrise »** (clavier `Espace`, `←`, `→` sur ordinateur ; geste tactile *swipe* sur mobile).
-- **Clés `localStorage`** : `prisme_fc_mastered_<id>`, `prisme_fc_total_<id>`.
+- **Clés `localStorage`** : `prisme_flashcards_mastered_<id>`, `prisme_flashcards_total_<id>`.
 
 ### 5.3. Méthodes (`methods` dans `public/data/ressources.json`)
 - Regroupement optionnel par sous-sections (`"group"`).
