@@ -120,3 +120,124 @@
   --accent-border: #F2CFD6;
   --accent-tint-text: #7A1426;
 }
+
+/* ============================================================================
+ * Thème sombre calibré — Variables centralisées (graphite + micro-touches)
+ * ============================================================================ */
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Surfaces : fond profond → cartes → bandeaux → surfaces élevées */
+  --bg-page: #0B0C0F;
+  --bg-page-end: #0B0C0F;
+  --bg-surface: #161920;
+  --bg-surface-empty: #101217;
+  --bg-surface-recessed: #111319;
+  --bg-surface-control: #14171E;
+  --bg-surface-header: #1B1F28;
+  --bg-surface-band: #1D212A;
+  --bg-surface-elevated: #1F232D;
+  --bg-surface-btn: #252A36;
+  --bg-nav: rgba(11, 12, 15, 0.88);
+  --bg-row-hover: #1E222B;
+  --bg-subtle: rgba(255, 255, 255, 0.075);
+
+  /* Bordures nettes qui détachent les plans */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-hairline: rgba(255, 255, 255, 0.085);
+  --border-nav: rgba(255, 255, 255, 0.1);
+  --border-panel: rgba(255, 255, 255, 0.12);
+  --border-card: rgba(255, 255, 255, 0.13);
+  --border-modal: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.24);
+
+  /* Encres à haut contraste sans éblouissement (WCAG AA vérifiés) */
+  --ink-primary: #F3F5F8;
+  --ink-secondary: #B0B8C5;
+  --ink-muted: #8B95A6;
+  --ink-on-light: #0B0C0F;
+
+  /* Palettes de référence sombres par classe (réutilisées accueil, reprise, ⌘K) */
+  --dark-6eme-accent: #60A5FA;
+  --dark-6eme-soft: rgba(96, 165, 250, 0.13);
+  --dark-6eme-border: rgba(96, 165, 250, 0.42);
+  --dark-6eme-text: #93C5FD;
+
+  --dark-5eme-accent: #338A62;
+  --dark-5eme-soft: rgba(51, 138, 98, 0.16);
+  --dark-5eme-border: rgba(82, 183, 136, 0.45);
+  --dark-5eme-text: #58BC8E;
+
+  --dark-4eme-accent: #F4728A;
+  --dark-4eme-soft: rgba(244, 114, 138, 0.13);
+  --dark-4eme-border: rgba(244, 114, 138, 0.42);
+  --dark-4eme-text: #FDA4AF;
+
+  /* Couleur de touche par défaut (Accueil neutre acier clair) */
+  --dark-accent: #94A3B8;
+  --dark-accent-soft: rgba(148, 163, 184, 0.14);
+  --dark-accent-border: rgba(148, 163, 184, 0.42);
+  --dark-accent-text: #CBD5E1;
+
+  --accent: #272B36;
+  --accent-light: #323745;
+  --accent-deep: #1B1E26;
+  --accent-soft: var(--dark-accent-soft);
+  --accent-border: var(--dark-accent-border);
+  --accent-tint-text: var(--dark-accent-text);
+
+  /* Couleurs sémantiques sombres (juste / faux / alerte) */
+  --dark-success-bg: rgba(52, 211, 153, 0.12);
+  --dark-success-border: rgba(52, 211, 153, 0.34);
+  --dark-success-ink: #6EE7B7;
+  --dark-success-solid: #34D399;
+
+  --dark-danger-bg: rgba(248, 113, 113, 0.13);
+  --dark-danger-border: rgba(248, 113, 113, 0.36);
+  --dark-danger-ink: #FCA5A5;
+
+  --dark-warning-bg: rgba(251, 191, 36, 0.12);
+  --dark-warning-border: rgba(251, 191, 36, 0.34);
+  --dark-warning-ink: #FCD34D;
+
+  /* Voiles & ombres sombres */
+  --dark-backdrop: rgba(0, 0, 0, 0.72);
+  --dark-modal-shadow: 0 28px 68px -18px rgba(0, 0, 0, 0.82);
+  --level-active-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.65);
+
+  --shadow-card:
+    0 1px 2px rgba(0, 0, 0, 0.45),
+    0 10px 26px -10px rgba(0, 0, 0, 0.65);
+  --shadow-card-hover:
+    0 4px 14px rgba(0, 0, 0, 0.52),
+    0 18px 36px -12px rgba(0, 0, 0, 0.72);
+  --shadow-pill:
+    0 1px 4px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-level-pill: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --shadow-drawer:
+    -20px 0 56px -14px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+html[data-theme='dark'][data-level='6eme'] {
+  --dark-accent: var(--dark-6eme-accent);
+  --dark-accent-soft: var(--dark-6eme-soft);
+  --dark-accent-border: rgba(96, 165, 250, 0.45);
+  --dark-accent-text: var(--dark-6eme-text);
+}
+
+html[data-theme='dark'][data-level='5eme'] {
+  --dark-accent: var(--dark-5eme-accent);
+  --dark-accent-soft: var(--dark-5eme-soft);
+  --dark-accent-border: rgba(82, 183, 136, 0.48);
+  --dark-accent-text: var(--dark-5eme-text);
+}
+
+html[data-theme='dark'][data-level='4eme'] {
+  --dark-accent: var(--dark-4eme-accent);
+  --dark-accent-soft: var(--dark-4eme-soft);
+  --dark-accent-border: rgba(244, 114, 138, 0.45);
+  --dark-accent-text: var(--dark-4eme-text);
+}

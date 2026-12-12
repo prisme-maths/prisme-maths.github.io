@@ -1634,12 +1634,6 @@
   letter-spacing: 0.05em;
 }
 
-.calc-badge--deg {
-  background-color: #FFFFFF;
-  border: 1px solid rgba(15, 23, 42, 0.12);
-  color: #334155;
-}
-
 .calc-badge--shift {
   background-color: #0E7AD1;
   border: 1px solid #0B6CB8;

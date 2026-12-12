@@ -1,115 +1,10 @@
-/* Thème sombre équilibré — PRISME (graphite contrasté + micro-touches de couleur sur bordures, pilules et icônes) */
-
-html[data-theme='dark'] {
-  color-scheme: dark;
-
-  /* Séparation franche des plans : fond profond → cartes → surfaces élevées */
-  --bg-page: #0B0C0F;
-  --bg-page-end: #0B0C0F;
-  --bg-surface: #161920;
-  --bg-surface-elevated: #1F232D;
-  --bg-nav: rgba(11, 12, 15, 0.88);
-  --bg-row-hover: #1E222B;
-  --bg-subtle: rgba(255, 255, 255, 0.075);
-
-  /* Bordures nettes qui détachent bien les cadres */
-  --border-nav: rgba(255, 255, 255, 0.1);
-  --border-card: rgba(255, 255, 255, 0.13);
-  --border-hairline: rgba(255, 255, 255, 0.085);
-  --border-strong: rgba(255, 255, 255, 0.24);
-
-  /* Encres à haut contraste sans éblouissement (WCAG AA vérifiés) */
-  --ink-primary: #F3F5F8;
-  --ink-secondary: #B0B8C5;
-  --ink-muted: #8B95A6;
-
-  /* Couleur de touche par défaut (Accueil neutre acier clair) */
-  --dark-accent: #94A3B8;
-  --dark-accent-soft: rgba(148, 163, 184, 0.14);
-  --dark-accent-border: rgba(148, 163, 184, 0.42);
-  --dark-accent-text: #CBD5E1;
-
-  --accent: #272B36;
-  --accent-light: #323745;
-  --accent-deep: #1B1E26;
-  --accent-soft: var(--dark-accent-soft);
-  --accent-border: var(--dark-accent-border);
-  --accent-tint-text: var(--dark-accent-text);
-
-  /* Ombres nettes pour détacher chaque carte */
-  --shadow-card:
-    0 1px 2px rgba(0, 0, 0, 0.45),
-    0 10px 26px -10px rgba(0, 0, 0, 0.65);
-  --shadow-card-hover:
-    0 4px 14px rgba(0, 0, 0, 0.52),
-    0 18px 36px -12px rgba(0, 0, 0, 0.72);
-  --shadow-pill:
-    0 1px 4px rgba(0, 0, 0, 0.5),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --shadow-level-pill:
-    0 2px 8px rgba(0, 0, 0, 0.5);
-  --shadow-drawer:
-    -20px 0 56px -14px rgba(0, 0, 0, 0.75),
-    0 0 0 1px rgba(255, 255, 255, 0.12);
-}
-
-/* Micro-touches de couleur par niveau (bordures fines, badges, icônes — zéro grand bloc coloré) */
-html[data-theme='dark'][data-level='home'] {
-  --bg-page: #0B0C0F;
-  --bg-page-end: #0B0C0F;
-  --dark-accent: #94A3B8;
-  --dark-accent-soft: rgba(148, 163, 184, 0.14);
-  --dark-accent-border: rgba(148, 163, 184, 0.4);
-  --dark-accent-text: #CBD5E1;
-}
-
-html[data-theme='dark'][data-level='6eme'] {
-  --bg-page: #0B0C0F;
-  --bg-page-end: #0B0C0F;
-  --dark-accent: #60A5FA;
-  --dark-accent-soft: rgba(96, 165, 250, 0.13);
-  --dark-accent-border: rgba(96, 165, 250, 0.45);
-  --dark-accent-text: #93C5FD;
-}
-
-html[data-theme='dark'][data-level='5eme'] {
-  --bg-page: #0B0C0F;
-  --bg-page-end: #0B0C0F;
-  --dark-accent: #338A62;
-  --dark-accent-soft: rgba(51, 138, 98, 0.16);
-  --dark-accent-border: rgba(82, 183, 136, 0.48);
-  --dark-accent-text: #58BC8E;
-}
-
-html[data-theme='dark'][data-level='4eme'] {
-  --bg-page: #0B0C0F;
-  --bg-page-end: #0B0C0F;
-  --dark-accent: #F4728A;
-  --dark-accent-soft: rgba(244, 114, 138, 0.13);
-  --dark-accent-border: rgba(244, 114, 138, 0.45);
-  --dark-accent-text: #FDA4AF;
-}
-
-html[data-theme='dark'][data-level='6eme'],
-html[data-theme='dark'][data-level='5eme'],
-html[data-theme='dark'][data-level='4eme'] {
-  --accent: #272B36;
-  --accent-light: #323745;
-  --accent-deep: #1B1E26;
-  --accent-soft: var(--dark-accent-soft);
-  --accent-border: var(--dark-accent-border);
-  --accent-tint-text: var(--dark-accent-text);
-  --level-active-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.65);
-}
+/* Thème sombre équilibré — PRISME (surcharges ciblées appuyées sur les tokens de tokens.css) */
 
 /* Fond uni sombre neutre (zéro halo coloré envahissant) */
-html[data-theme='dark'] .ambient-wash--home,
-html[data-theme='dark'] .ambient-wash--6eme,
-html[data-theme='dark'] .ambient-wash--5eme,
-html[data-theme='dark'] .ambient-wash--4eme {
+html[data-theme='dark'] .ambient-wash {
   background:
     radial-gradient(ellipse 80% 45% at 50% -15%, rgba(255, 255, 255, 0.03), transparent 70%),
-    linear-gradient(180deg, #0E1015 0%, #0B0C0F 55%, #0B0C0F 100%);
+    linear-gradient(180deg, #0E1015 0%, var(--bg-page) 55%, var(--bg-page) 100%);
 }
 
 /* --- Barre de navigation, titres & filtres --- */
@@ -121,7 +16,7 @@ html[data-theme='dark'] .level-title {
 
 html[data-theme='dark'] .level-tabs,
 html[data-theme='dark'] .type-filters {
-  background-color: #14171E;
+  background-color: var(--bg-surface-control);
   border: 1px solid rgba(255, 255, 255, 0.09);
 }
 
@@ -130,63 +25,50 @@ html[data-theme='dark'] .level-pill {
   border: 1px solid var(--dark-accent-border);
 }
 
-html[data-theme='dark'] .level-tab[aria-selected='true'] {
+html[data-theme='dark'] .level-tab[aria-selected='true'],
+html[data-theme='dark'] .filter-chip[aria-pressed='true'] .filter-count {
   color: var(--dark-accent-text);
 }
 
 html[data-theme='dark'] .filter-pill {
   background-color: #242935;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--border-modal);
 }
 
 html[data-theme='dark'] .filter-chip[aria-pressed='true'] {
   color: #FFFFFF;
 }
 
-html[data-theme='dark'] .filter-chip[aria-pressed='true'] .filter-count {
-  color: var(--dark-accent-text);
-}
-
-html[data-theme='dark'] .search-trigger,
-html[data-theme='dark'] .nav-search-btn {
-  background-color: #161920;
-  border-color: rgba(255, 255, 255, 0.13);
-}
-
 /* --- Cartes d'accueil : cadre sombre net + liseré supérieur coloré par classe --- */
-html[data-theme='dark'] .level-card {
-  background-color: #161920;
-  border-color: rgba(255, 255, 255, 0.12);
+html[data-theme='dark'] .level-card[data-card-level] {
+  --card-hover-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.7);
 }
 
 html[data-theme='dark'] .level-card[data-card-level='6eme'] {
-  --card-accent: #60A5FA;
-  --card-accent-light: #93C5FD;
-  --card-soft: rgba(96, 165, 250, 0.13);
-  --card-border: rgba(96, 165, 250, 0.42);
-  --card-hover-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.7);
+  --card-accent: var(--dark-6eme-accent);
+  --card-accent-light: var(--dark-6eme-text);
+  --card-soft: var(--dark-6eme-soft);
+  --card-border: var(--dark-6eme-border);
 }
 
 html[data-theme='dark'] .level-card[data-card-level='5eme'] {
-  --card-accent: #338A62;
-  --card-accent-light: #58BC8E;
-  --card-soft: rgba(51, 138, 98, 0.16);
-  --card-border: rgba(82, 183, 136, 0.45);
-  --card-hover-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.7);
+  --card-accent: var(--dark-5eme-accent);
+  --card-accent-light: var(--dark-5eme-text);
+  --card-soft: var(--dark-5eme-soft);
+  --card-border: var(--dark-5eme-border);
 }
 
 html[data-theme='dark'] .level-card[data-card-level='4eme'] {
-  --card-accent: #F4728A;
-  --card-accent-light: #FDA4AF;
-  --card-soft: rgba(244, 114, 138, 0.13);
-  --card-border: rgba(244, 114, 138, 0.42);
-  --card-hover-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.7);
+  --card-accent: var(--dark-4eme-accent);
+  --card-accent-light: var(--dark-4eme-text);
+  --card-soft: var(--dark-4eme-soft);
+  --card-border: var(--dark-4eme-border);
 }
 
 html[data-theme='dark'] .level-card-header {
   background: linear-gradient(180deg, #1E222C 0%, #191C24 100%);
   border-top: 3px solid var(--card-accent);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 html[data-theme='dark'] .level-card-kicker {
@@ -200,7 +82,30 @@ html[data-theme='dark'] .level-card-cta {
   color: var(--card-accent-light);
 }
 
-/* --- Micro-touches de couleur sur icônes, liens & badges clés --- */
+/* --- Pilule Reprendre (Accueil) --- */
+html[data-theme='dark'] .home-resume-pill {
+  box-shadow: 0 4px 16px -6px rgba(0, 0, 0, 0.55);
+}
+
+html[data-theme='dark'] .home-resume-pill[data-resume-level='6eme'] {
+  --resume-accent: var(--dark-6eme-text);
+  --resume-soft: var(--dark-6eme-soft);
+  --resume-border: var(--dark-6eme-border);
+}
+
+html[data-theme='dark'] .home-resume-pill[data-resume-level='5eme'] {
+  --resume-accent: var(--dark-5eme-text);
+  --resume-soft: var(--dark-5eme-soft);
+  --resume-border: var(--dark-5eme-border);
+}
+
+html[data-theme='dark'] .home-resume-pill[data-resume-level='4eme'] {
+  --resume-accent: var(--dark-4eme-text);
+  --resume-soft: var(--dark-4eme-soft);
+  --resume-border: var(--dark-4eme-border);
+}
+
+/* --- Micro-touches de couleur sur icônes, liens & titres clés --- */
 html[data-theme='dark'] .share-btn.is-copied,
 html[data-theme='dark'] .search-trigger:hover .search-trigger-icon,
 html[data-theme='dark'] .nav-search-btn:hover svg,
@@ -210,32 +115,17 @@ html[data-theme='dark'] .method-card-icon,
 html[data-theme='dark'] .method-card-ext,
 html[data-theme='dark'] .chapter-fc-icon,
 html[data-theme='dark'] .chapter-quiz-icon,
-html[data-theme='dark'] .quiz-category-pill,
 html[data-theme='dark'] .quiz-calc-trigger.is-active,
 html[data-theme='dark'] .comp-score,
 html[data-theme='dark'] .mistake-comp,
-html[data-theme='dark'] .quiz-calc-toggle[aria-expanded='true'],
-html[data-theme='dark'] .calc-key--op,
 html[data-theme='dark'] .quiz-subtheme-card:hover .quiz-subtheme-arrow,
-html[data-theme='dark'] .quiz-mixed-card:hover .quiz-subtheme-arrow,
 html[data-theme='dark'] .quiz-mixed-icon,
-html[data-theme='dark'] .quiz-mixed-badge,
 html[data-theme='dark'] .cmd-search-icon,
 html[data-theme='dark'] .cmd-item.is-active .cmd-item-arrow,
 html[data-theme='dark'] .drawer-meta,
 html[data-theme='dark'] .empty-btn:hover,
-html[data-theme='dark'] .legal-section-title,
-html[data-theme='dark'] .legal-section a {
+html[data-theme='dark'] .legal-section-title {
   color: var(--dark-accent-text);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  html[data-theme='dark'] .method-card:hover .method-card-icon,
-  html[data-theme='dark'] .method-card:hover .method-card-ext {
-    background-color: var(--dark-accent);
-    border-color: var(--dark-accent);
-    color: #0B0C0F;
-  }
 }
 
 html[data-theme='dark'] .comp-bar-fill,
@@ -246,72 +136,38 @@ html[data-theme='dark'] .footer-comfort-btn[aria-pressed='true'] .footer-comfort
 }
 
 html[data-theme='dark'] .footer-comfort-btn[aria-pressed='true'] .footer-comfort-aa {
-  color: #0B0C0F;
-}
-
-html[data-theme='dark'] .doc-action--primary {
-  background-color: #F3F5F8;
-  border-color: #F3F5F8;
-  color: #0B0C0F;
-}
-
-/* Passerelle bilan Quiz & pilule Reprendre en mode sombre */
-html[data-theme='dark'] .summary-bridge {
-  background-color: #161920;
-  border-color: rgba(255, 255, 255, 0.12);
-}
-
-html[data-theme='dark'] .summary-bridge-btn {
-  background-color: var(--dark-accent-soft);
-  border-color: var(--dark-accent-border);
-  color: var(--dark-accent-text);
+  color: var(--ink-on-light);
 }
 
 @media (hover: hover) and (pointer: fine) {
+  html[data-theme='dark'] .method-card:hover .method-card-icon,
+  html[data-theme='dark'] .method-card:hover .method-card-ext,
   html[data-theme='dark'] .summary-bridge-btn:hover {
     background-color: var(--dark-accent);
     border-color: var(--dark-accent);
-    color: #0B0C0F;
+    color: var(--ink-on-light);
   }
 }
 
-html[data-theme='dark'] .home-resume-pill {
-  background-color: #161920;
-  border-color: rgba(255, 255, 255, 0.13);
-  box-shadow: 0 4px 16px -6px rgba(0, 0, 0, 0.55);
+/* --- Boutons d'action principaux & cartes d'outils (Méthodes, Flashcards, Quiz) --- */
+html[data-theme='dark'] .doc-action--primary {
+  background-color: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: var(--ink-on-light);
 }
 
-html[data-theme='dark'] .home-resume-pill[data-resume-level='6eme'] {
-  --resume-accent: #93C5FD;
-  --resume-soft: rgba(96, 165, 250, 0.14);
-  --resume-border: rgba(96, 165, 250, 0.42);
-}
-
-html[data-theme='dark'] .home-resume-pill[data-resume-level='5eme'] {
-  --resume-accent: #58BC8E;
-  --resume-soft: rgba(51, 138, 98, 0.16);
-  --resume-border: rgba(82, 183, 136, 0.45);
-}
-
-html[data-theme='dark'] .home-resume-pill[data-resume-level='4eme'] {
-  --resume-accent: #FDA4AF;
-  --resume-soft: rgba(244, 114, 138, 0.14);
-  --resume-border: rgba(244, 114, 138, 0.42);
-}
-
-/* --- Cartes d'outils (Méthodes, Flashcards, Quiz) : vrai contraste interne --- */
 html[data-theme='dark'] .chapter-methods-band,
 html[data-theme='dark'] .chapter-fc-band,
 html[data-theme='dark'] .chapter-quiz-band {
-  background-color: #1D212A;
-  border-color: rgba(255, 255, 255, 0.12);
+  background-color: var(--bg-surface-band);
+  border-color: var(--border-panel);
 }
 
 html[data-theme='dark'] .methods-launch-btn,
 html[data-theme='dark'] .fc-launch-btn {
-  background-color: #252A36;
+  background-color: var(--bg-surface-btn);
   border-color: rgba(255, 255, 255, 0.16);
-  color: #F3F5F8;
+  color: var(--ink-primary);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -321,45 +177,27 @@ html[data-theme='dark'] .fc-launch-btn {
     border-color: var(--dark-accent-border);
     color: var(--dark-accent-text);
   }
-}
 
-html[data-theme='dark'] .quiz-launch-btn,
-html[data-theme='dark'] .quiz-primary-btn,
-html[data-theme='dark'] .calc-key--equals {
-  background: #F3F5F8;
-  border-color: transparent;
-  color: #0B0C0F;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  html[data-theme='dark'] .quiz-launch-btn:hover,
-  html[data-theme='dark'] .quiz-primary-btn:hover,
-  html[data-theme='dark'] .calc-key--equals:hover {
+  html[data-theme='dark'] .quiz-launch-btn:hover {
     background: #FFFFFF;
     color: #090A0C;
     filter: none;
   }
 }
 
-/* --- Carte détail de chapitre : fond sombre + liseré supérieur coloré fin --- */
-html[data-theme='dark'] .chapter-card {
-  background-color: #161920;
-  border-color: rgba(255, 255, 255, 0.14);
+html[data-theme='dark'] .quiz-launch-btn {
+  background: var(--ink-primary);
+  border-color: transparent;
+  color: var(--ink-on-light);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
 }
 
+/* --- En-tête de chapitre & progression --- */
 html[data-theme='dark'] .chapter-header {
-  background: linear-gradient(180deg, #1E222B 0%, #191D26 100%);
+  background: linear-gradient(180deg, var(--bg-row-hover) 0%, #191D26 100%);
   border-top: 2.5px solid var(--dark-accent);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid var(--border-nav);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-}
-
-@media (max-width: 767px) {
-  /* En mobile sombre, la barre de progression blanche remplace proprement le liseré supérieur sans le doubler */
-  html[data-theme='dark'] .chapter-header.has-progress {
-    border-top: none;
-  }
 }
 
 html[data-theme='dark'] .chapter-num {
@@ -369,7 +207,7 @@ html[data-theme='dark'] .chapter-num {
 }
 
 html[data-theme='dark'] .chapter-progress-hairline {
-  background-color: rgba(255, 255, 255, 0.14);
+  background-color: var(--border-modal);
 }
 
 html[data-theme='dark'] .chapter-progress-hairline-fill {
@@ -384,14 +222,14 @@ html[data-theme='dark'] .split-item.is-active .chapter-progress-hairline-fill.is
 html[data-theme='dark'] .chapter-done-dot {
   background-color: rgba(52, 211, 153, 0.15);
   border-color: rgba(52, 211, 153, 0.42);
-  color: #6EE7B7;
+  color: var(--dark-success-ink);
 }
 
 /* --- Colonne de gauche (desktop) : cadre actif souligné par la couleur du niveau --- */
 @media (min-width: 768px) {
   html[data-theme='dark'] .split-item {
-    background-color: #161920;
-    border-color: rgba(255, 255, 255, 0.12);
+    background-color: var(--bg-surface);
+    border-color: var(--border-panel);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
   }
 
@@ -403,19 +241,15 @@ html[data-theme='dark'] .chapter-done-dot {
       0 8px 22px -8px rgba(0, 0, 0, 0.65);
   }
 
-  html[data-theme='dark'] .split-item.is-active .split-item-num {
-    background-color: var(--dark-accent-soft);
-    border-color: var(--dark-accent-border);
-    color: var(--dark-accent-text);
-  }
-
+  html[data-theme='dark'] .split-item.is-active .split-item-num,
   html[data-theme='dark'] .split-item.is-active .split-item-badge {
     background-color: var(--dark-accent-soft);
     border-color: var(--dark-accent-border);
     color: var(--dark-accent-text);
   }
 
-  html[data-theme='dark'] .split-item.is-active .split-item-arrow {
+  html[data-theme='dark'] .split-item.is-active .split-item-arrow,
+  html[data-theme='dark'] .split-item:hover:not(.is-active) .split-item-arrow {
     color: var(--dark-accent-text);
   }
 
@@ -425,32 +259,32 @@ html[data-theme='dark'] .chapter-done-dot {
     box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.5);
   }
 
-  html[data-theme='dark'] .split-item:hover:not(.is-active) .split-item-arrow {
-    color: var(--dark-accent-text);
-  }
-
   html[data-theme='dark'] .split-item.is-empty:not(.is-active) {
-    background-color: #101217;
-    border: 1px dashed rgba(255, 255, 255, 0.14);
+    background-color: var(--bg-surface-empty);
+    border: 1px dashed var(--border-modal);
     box-shadow: none;
     opacity: 0.72;
   }
 
   html[data-theme='dark'] .split-item.is-empty:not(.is-active) .split-item-num {
     background-color: rgba(255, 255, 255, 0.05);
-    border-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--border-nav);
     color: var(--ink-muted);
   }
 
   html[data-theme='dark'] .split-item.is-empty:hover:not(.is-active) {
-    background-color: #161920;
-    border-color: rgba(255, 255, 255, 0.24);
+    background-color: var(--bg-surface);
+    border-color: var(--border-strong);
     opacity: 0.94;
   }
 }
 
 /* --- Pile de chapitres mobile --- */
 @media (max-width: 767px) {
+  html[data-theme='dark'] .chapter-header.has-progress {
+    border-top: none;
+  }
+
   html[data-theme='dark'] .chapter-card {
     box-shadow: 0 3px 14px -2px rgba(0, 0, 0, 0.55);
   }
@@ -471,7 +305,7 @@ html[data-theme='dark'] .chapter-done-dot {
   }
 
   html[data-theme='dark'] .chapter-card.is-empty:not(.is-expanded) .chapter-header {
-    background: #101217;
+    background: var(--bg-surface-empty);
     border-top: none;
     border-bottom: none;
     color: var(--ink-secondary);
@@ -489,8 +323,25 @@ html[data-theme='dark'] .chapter-done-dot {
   }
 }
 
-/* --- Petites pilules de type de document (touches de couleur fines pour scanner en 1 coup d'œil) --- */
-html[data-theme='dark'] .doc-icon[data-type='cours'],
+/* --- Recherche globale (⌘K) & pilules de type de document --- */
+html[data-theme='dark'] .cmd-item-icon[data-level='6eme'] {
+  background-color: var(--dark-6eme-soft);
+  border-color: rgba(96, 165, 250, 0.36);
+  color: var(--dark-6eme-text);
+}
+
+html[data-theme='dark'] .cmd-item-icon[data-level='5eme'] {
+  background-color: var(--dark-5eme-soft);
+  border-color: var(--dark-5eme-border);
+  color: var(--dark-5eme-text);
+}
+
+html[data-theme='dark'] .cmd-item-icon[data-level='4eme'] {
+  background-color: var(--dark-4eme-soft);
+  border-color: rgba(244, 114, 138, 0.36);
+  color: var(--dark-4eme-text);
+}
+
 html[data-theme='dark'] .doc-type-label[data-type='cours'] {
   background-color: var(--dark-accent-soft);
   border-color: var(--dark-accent-border);
@@ -500,9 +351,9 @@ html[data-theme='dark'] .doc-type-label[data-type='cours'] {
 html[data-theme='dark'] .doc-icon[data-type='activite'],
 html[data-theme='dark'] .doc-type-label[data-type='activite'],
 html[data-theme='dark'] .cmd-item-icon[data-type='activite'] {
-  background-color: rgba(251, 191, 36, 0.12);
-  border-color: rgba(251, 191, 36, 0.34);
-  color: #FCD34D;
+  background-color: var(--dark-warning-bg);
+  border-color: var(--dark-warning-border);
+  color: var(--dark-warning-ink);
 }
 
 html[data-theme='dark'] .doc-icon[data-type='exercice'],
@@ -516,9 +367,9 @@ html[data-theme='dark'] .cmd-item-icon[data-type='exercice'] {
 html[data-theme='dark'] .doc-icon[data-type='corrige'],
 html[data-theme='dark'] .doc-type-label[data-type='corrige'],
 html[data-theme='dark'] .cmd-item-icon[data-type='corrige'] {
-  background-color: rgba(52, 211, 153, 0.12);
-  border-color: rgba(52, 211, 153, 0.34);
-  color: #6EE7B7;
+  background-color: var(--dark-success-bg);
+  border-color: var(--dark-success-border);
+  color: var(--dark-success-ink);
 }
 
 html[data-theme='dark'] .doc-icon[data-type='evaluation'],
@@ -526,42 +377,11 @@ html[data-theme='dark'] .doc-type-label[data-type='evaluation'],
 html[data-theme='dark'] .cmd-item-icon[data-type='evaluation'] {
   background-color: rgba(251, 113, 133, 0.13);
   border-color: rgba(251, 113, 133, 0.36);
-  color: #FDA4AF;
-}
-
-/* --- Recherche globale (⌘K) : micro-accents par niveau --- */
-html[data-theme='dark'] .cmd-item-icon[data-level='6eme'][data-kind='chapter'],
-html[data-theme='dark'] .cmd-item-icon[data-level='6eme'][data-kind='quiz'],
-html[data-theme='dark'] .cmd-item-icon[data-level='6eme'][data-kind='flashcards'],
-html[data-theme='dark'] .cmd-item-icon[data-level='6eme'][data-kind='methods'],
-html[data-theme='dark'] .cmd-item-icon[data-level='6eme'][data-type='cours'] {
-  background-color: rgba(96, 165, 250, 0.13);
-  border-color: rgba(96, 165, 250, 0.36);
-  color: #93C5FD;
-}
-
-html[data-theme='dark'] .cmd-item-icon[data-level='5eme'][data-kind='chapter'],
-html[data-theme='dark'] .cmd-item-icon[data-level='5eme'][data-kind='quiz'],
-html[data-theme='dark'] .cmd-item-icon[data-level='5eme'][data-kind='flashcards'],
-html[data-theme='dark'] .cmd-item-icon[data-level='5eme'][data-kind='methods'],
-html[data-theme='dark'] .cmd-item-icon[data-level='5eme'][data-type='cours'] {
-  background-color: rgba(51, 138, 98, 0.16);
-  border-color: rgba(82, 183, 136, 0.45);
-  color: #58BC8E;
-}
-
-html[data-theme='dark'] .cmd-item-icon[data-level='4eme'][data-kind='chapter'],
-html[data-theme='dark'] .cmd-item-icon[data-level='4eme'][data-kind='quiz'],
-html[data-theme='dark'] .cmd-item-icon[data-level='4eme'][data-kind='flashcards'],
-html[data-theme='dark'] .cmd-item-icon[data-level='4eme'][data-kind='methods'],
-html[data-theme='dark'] .cmd-item-icon[data-level='4eme'][data-type='cours'] {
-  background-color: rgba(244, 114, 138, 0.13);
-  border-color: rgba(244, 114, 138, 0.36);
-  color: #FDA4AF;
+  color: var(--dark-4eme-text);
 }
 
 html[data-theme='dark'] .cmd-footer {
-  background-color: #111319;
+  background-color: var(--bg-surface-recessed);
 }
 
 /* --- Modales (en-tête sombre + fin liseré supérieur coloré) --- */
@@ -571,7 +391,7 @@ html[data-theme='dark'] .fc-overlay::before,
 html[data-theme='dark'] .methods-overlay::before,
 html[data-theme='dark'] .legal-overlay::before,
 html[data-theme='dark'] .drawer-backdrop {
-  background-color: rgba(0, 0, 0, 0.72);
+  background-color: var(--dark-backdrop);
 }
 
 html[data-theme='dark'] .quiz-dialog,
@@ -579,16 +399,16 @@ html[data-theme='dark'] .fc-dialog,
 html[data-theme='dark'] .methods-dialog,
 html[data-theme='dark'] .cmd-dialog,
 html[data-theme='dark'] .legal-dialog {
-  border-color: rgba(255, 255, 255, 0.14);
-  box-shadow: 0 28px 68px -18px rgba(0, 0, 0, 0.82);
+  border-color: var(--border-modal);
+  box-shadow: var(--dark-modal-shadow);
 }
 
 html[data-theme='dark'] .quiz-header,
 html[data-theme='dark'] .fc-header,
 html[data-theme='dark'] .methods-header {
-  background: #1B1F28;
+  background: var(--bg-surface-header);
   border-top: 2.5px solid var(--dark-accent);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid var(--border-nav);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
@@ -600,8 +420,8 @@ html[data-theme='dark'] .quiz-header .drawer-close:hover,
 html[data-theme='dark'] .fc-header .drawer-close:hover,
 html[data-theme='dark'] .methods-header .drawer-close:hover,
 html[data-theme='dark'] .quiz-back-btn:hover {
-  background-color: #F3F5F8;
-  color: #0B0C0F;
+  background-color: var(--ink-primary);
+  color: var(--ink-on-light);
 }
 
 html[data-theme='dark'] .quiz-option.is-selected {
@@ -611,13 +431,13 @@ html[data-theme='dark'] .quiz-option.is-selected {
 html[data-theme='dark'] .quiz-option.is-selected .quiz-option-key {
   background-color: var(--dark-accent);
   border-color: var(--dark-accent);
-  color: #0B0C0F;
+  color: var(--ink-on-light);
 }
 
 /* --- Schémas SVG géométriques : papier mat doux neutre --- */
 html[data-theme='dark'] .geo-figure {
-  background-color: #111319;
-  border-color: rgba(255, 255, 255, 0.12);
+  background-color: var(--bg-surface-recessed);
+  border-color: var(--border-panel);
 }
 
 html[data-theme='dark'] .geo-figure-canvas {
@@ -634,8 +454,8 @@ html[data-theme='dark'] .perfect-banner,
 html[data-theme='dark'] .quiz-subtheme-index.is-done,
 html[data-theme='dark'] .chapter-fc-badge.is-done,
 html[data-theme='dark'] .fc-summary-badge {
-  background-color: rgba(52, 211, 153, 0.12);
-  border-color: rgba(52, 211, 153, 0.34);
+  background-color: var(--dark-success-bg);
+  border-color: var(--dark-success-border);
   color: #D1FAE5;
 }
 
@@ -645,20 +465,19 @@ html[data-theme='dark'] .quiz-option.is-correct .quiz-option-key {
   color: #FFFFFF;
 }
 
-html[data-theme='dark'] .quiz-feedback--correct .quiz-feedback-title,
 html[data-theme='dark'] .perfect-banner,
 html[data-theme='dark'] .quiz-subtheme-index.is-done,
 html[data-theme='dark'] .chapter-fc-badge.is-done,
 html[data-theme='dark'] .fc-summary-badge,
 html[data-theme='dark'] .fc-stat-value--green {
-  color: #6EE7B7;
+  color: var(--dark-success-ink);
 }
 
 html[data-theme='dark'] .quiz-option.is-wrong,
 html[data-theme='dark'] .quiz-number-input.is-wrong,
 html[data-theme='dark'] .quiz-feedback--wrong {
-  background-color: rgba(248, 113, 113, 0.13);
-  border-color: rgba(248, 113, 113, 0.36);
+  background-color: var(--dark-danger-bg);
+  border-color: var(--dark-danger-border);
   color: #FEE2E2;
 }
 
@@ -668,20 +487,27 @@ html[data-theme='dark'] .quiz-option.is-wrong .quiz-option-key {
   color: #FFFFFF;
 }
 
-html[data-theme='dark'] .quiz-feedback--wrong .quiz-feedback-title,
-html[data-theme='dark'] .calc-display.is-error {
-  color: #FCA5A5;
-}
-
 html[data-theme='dark'] .summary-gauge-fill.is-perfect,
 html[data-theme='dark'] .comp-bar-fill.is-perfect,
 html[data-theme='dark'] .quiz-subtheme-bar-fill.is-done,
 html[data-theme='dark'] .chapter-fc-progress-fill.is-done {
-  background: #34D399;
+  background: var(--dark-success-solid);
 }
 
-/* --- Calculatrice collège sombre (Casio menthe sombre & TI marine sombre) --- */
+/* --- Calculatrice collège sombre (socle commun Casio / TI + variables par modèle) --- */
 html[data-theme='dark'] .quiz-calc-panel[data-calc-model='casio'] {
+  --calc-handle: rgba(180, 226, 207, 0.28);
+  --calc-title: #A7D4C1;
+  --calc-switch-bg: rgba(255, 255, 255, 0.08);
+  --calc-btn-ink: #9FC9B8;
+  --calc-switch-active-bg: #253D34;
+  --calc-switch-active-ink: #ECFDF5;
+  --calc-switch-active-shadow: none;
+  --calc-chrome-ink: #CBE7DB;
+  --calc-sec-ink: #60B4F8;
+  --calc-sec-active-ink: #93C5FD;
+  --calc-res-ink: var(--dark-success-ink);
+
   background-color: #14201C;
   border-color: #2B493E;
   box-shadow:
@@ -689,38 +515,19 @@ html[data-theme='dark'] .quiz-calc-panel[data-calc-model='casio'] {
     0 4px 14px rgba(0, 0, 0, 0.45);
 }
 
-html[data-theme='dark'] .quiz-calc-panel[data-calc-model='casio'] .calc-handle {
-  background-color: rgba(180, 226, 207, 0.28);
-}
-
-html[data-theme='dark'] .quiz-calc-panel[data-calc-model='casio'] .calc-grip,
-html[data-theme='dark'] .quiz-calc-panel[data-calc-model='casio'] .calc-title {
-  color: #A7D4C1;
-}
-
-html[data-theme='dark'] .quiz-calc-panel[data-calc-model='casio'] .calc-model-switch {
-  background-color: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.12);
-}
-
-html[data-theme='dark'] .quiz-calc-panel[data-calc-model='casio'] .calc-model-btn {
-  color: #9FC9B8;
-}
-
-html[data-theme='dark'] .quiz-calc-panel[data-calc-model='casio'] .calc-model-btn.is-active {
-  background-color: #253D34;
-  color: #ECFDF5;
-}
-
-html[data-theme='dark'] .quiz-calc-panel[data-calc-model='casio'] .calc-collapse-btn,
-html[data-theme='dark'] .quiz-calc-panel[data-calc-model='casio'] .calc-close-btn {
-  background-color: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.14);
-  color: #CBE7DB;
-}
-
-/* --- Calculatrice TI : vrai mode sombre calibré (écran noir ardoise, touches sombres contrastées) --- */
 html[data-theme='dark'] .quiz-calc-panel[data-calc-model='ti'] {
+  --calc-handle: rgba(148, 185, 224, 0.28);
+  --calc-title: #9EC0E2;
+  --calc-switch-bg: rgba(255, 255, 255, 0.07);
+  --calc-btn-ink: #8FB2D6;
+  --calc-switch-active-bg: #1F3452;
+  --calc-switch-active-ink: #F1F5F9;
+  --calc-switch-active-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --calc-chrome-ink: #C2D7EC;
+  --calc-sec-ink: #7DD3FC;
+  --calc-sec-active-ink: #E0F2FE;
+  --calc-res-ink: #67E8F9;
+
   background: linear-gradient(180deg, #101927 0%, #0B121D 100%);
   border-color: #243650;
   box-shadow:
@@ -728,56 +535,93 @@ html[data-theme='dark'] .quiz-calc-panel[data-calc-model='ti'] {
     0 4px 14px rgba(0, 0, 0, 0.52);
 }
 
-html[data-theme='dark'] .quiz-calc-panel[data-calc-model='ti'] .calc-handle {
-  background-color: rgba(148, 185, 224, 0.28);
+html[data-theme='dark'] .quiz-calc-panel[data-calc-model] .calc-handle {
+  background-color: var(--calc-handle);
 }
 
-html[data-theme='dark'] .quiz-calc-panel[data-calc-model='ti'] .calc-grip,
-html[data-theme='dark'] .quiz-calc-panel[data-calc-model='ti'] .calc-title {
-  color: #9EC0E2;
+html[data-theme='dark'] .quiz-calc-panel[data-calc-model] .calc-grip,
+html[data-theme='dark'] .quiz-calc-panel[data-calc-model] .calc-title {
+  color: var(--calc-title);
 }
 
-html[data-theme='dark'] .quiz-calc-panel[data-calc-model='ti'] .calc-model-switch {
-  background-color: rgba(255, 255, 255, 0.07);
-  border-color: rgba(255, 255, 255, 0.12);
+html[data-theme='dark'] .quiz-calc-panel[data-calc-model] .calc-model-switch {
+  background-color: var(--calc-switch-bg);
+  border-color: var(--border-panel);
 }
 
-html[data-theme='dark'] .quiz-calc-panel[data-calc-model='ti'] .calc-model-btn {
-  color: #8FB2D6;
+html[data-theme='dark'] .quiz-calc-panel[data-calc-model] .calc-model-btn {
+  color: var(--calc-btn-ink);
 }
 
-html[data-theme='dark'] .quiz-calc-panel[data-calc-model='ti'] .calc-model-btn.is-active {
-  background-color: #1F3452;
-  color: #F1F5F9;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+html[data-theme='dark'] .quiz-calc-panel[data-calc-model] .calc-model-btn.is-active {
+  background-color: var(--calc-switch-active-bg);
+  color: var(--calc-switch-active-ink);
+  box-shadow: var(--calc-switch-active-shadow);
 }
 
-html[data-theme='dark'] .quiz-calc-panel[data-calc-model='ti'] .calc-collapse-btn,
-html[data-theme='dark'] .quiz-calc-panel[data-calc-model='ti'] .calc-close-btn {
-  background-color: rgba(255, 255, 255, 0.07);
-  border-color: rgba(255, 255, 255, 0.14);
-  color: #C2D7EC;
+html[data-theme='dark'] .quiz-calc-panel[data-calc-model] .calc-collapse-btn,
+html[data-theme='dark'] .quiz-calc-panel[data-calc-model] .calc-close-btn {
+  background-color: var(--calc-switch-bg);
+  border-color: var(--border-modal);
+  color: var(--calc-chrome-ink);
 }
 
-html[data-theme='dark'] .quiz-calc-panel[data-calc-model='ti'] .calc-screen,
-html[data-theme='dark'] .quiz-calc-panel[data-calc-model='casio'] .calc-screen {
+html[data-theme='dark'] .quiz-calc-panel[data-calc-model] .calc-screen {
   background-color: #090D14;
-  border-color: rgba(255, 255, 255, 0.12);
+  border-color: var(--border-panel);
   box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5);
 }
 
+html[data-theme='dark'] .quiz-calc-panel[data-calc-model] .calc-sec-label {
+  color: var(--calc-sec-ink);
+}
+
+html[data-theme='dark'] .quiz-calc-panel[data-calc-model] .calc-cell.is-shifted .calc-sec-label {
+  color: var(--calc-sec-active-ink);
+}
+
+html[data-theme='dark'] .quiz-calc-panel[data-calc-model] .calc-input-line.is-result .calc-input-text {
+  color: var(--calc-res-ink);
+}
+
+html[data-theme='dark'] .calc-status-bar {
+  border-bottom-color: var(--border-subtle);
+}
+
+html[data-theme='dark'] .calc-clear-hist-btn,
+html[data-theme='dark'] .calc-history-expr {
+  color: #94A3B8;
+}
+
+html[data-theme='dark'] .calc-clear-hist-btn:not(:disabled):hover {
+  background-color: var(--border-subtle);
+  border-color: var(--border-modal);
+  color: #F8FAFC;
+}
+
+html[data-theme='dark'] .calc-history-row:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+html[data-theme='dark'] .calc-history-res,
+html[data-theme='dark'] .calc-input-line {
+  color: #F1F5F9;
+}
+
+html[data-theme='dark'] .calc-input-line {
+  border-top-color: var(--border-nav);
+}
+
+html[data-theme='dark'] .calc-history-row.is-error .calc-history-res,
+html[data-theme='dark'] .calc-input-line.is-error {
+  color: var(--dark-danger-ink);
+}
+
+/* Touches TI sombre */
 html[data-theme='dark'] .quiz-calc-panel[data-calc-model='ti'] .calc-badge--shift {
   background-color: #0284C7;
   border-color: #38BDF8;
   color: #FFFFFF;
-}
-
-html[data-theme='dark'] .quiz-calc-panel[data-calc-model='ti'] .calc-sec-label {
-  color: #7DD3FC;
-}
-
-html[data-theme='dark'] .quiz-calc-panel[data-calc-model='ti'] .calc-cell.is-shifted .calc-sec-label {
-  color: #E0F2FE;
 }
 
 html[data-theme='dark'] .quiz-calc-panel[data-calc-model='ti'] .calc-key--ti-sci {
@@ -834,65 +678,7 @@ html[data-theme='dark'] .quiz-calc-panel[data-calc-model='ti'] .calc-key--ti-ent
   }
 }
 
-html[data-theme='dark'] .calc-status-bar {
-  border-bottom-color: rgba(255, 255, 255, 0.08);
-}
-
-html[data-theme='dark'] .calc-badge--deg {
-  background-color: #1A212C;
-  border-color: rgba(255, 255, 255, 0.14);
-  color: #CBD5E1;
-}
-
-html[data-theme='dark'] .calc-clear-hist-btn {
-  color: #94A3B8;
-}
-
-html[data-theme='dark'] .calc-clear-hist-btn:not(:disabled):hover {
-  background-color: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.14);
-  color: #F8FAFC;
-}
-
-html[data-theme='dark'] .calc-history-row:hover {
-  background-color: rgba(255, 255, 255, 0.06);
-}
-
-html[data-theme='dark'] .calc-history-expr {
-  color: #94A3B8;
-}
-
-html[data-theme='dark'] .calc-history-res,
-html[data-theme='dark'] .calc-input-line {
-  color: #F1F5F9;
-}
-
-html[data-theme='dark'] .calc-input-line {
-  border-top-color: rgba(255, 255, 255, 0.1);
-}
-
-html[data-theme='dark'] .quiz-calc-panel[data-calc-model='casio'] .calc-input-line.is-result .calc-input-text {
-  color: #6EE7B7;
-}
-
-html[data-theme='dark'] .quiz-calc-panel[data-calc-model='ti'] .calc-input-line.is-result .calc-input-text {
-  color: #67E8F9;
-}
-
-html[data-theme='dark'] .calc-history-row.is-error .calc-history-res,
-html[data-theme='dark'] .calc-input-line.is-error {
-  color: #FCA5A5;
-}
-
-/* Casio sombre : touches & libellés bleus */
-html[data-theme='dark'] .quiz-calc-panel[data-calc-model='casio'] .calc-sec-label {
-  color: #60B4F8;
-}
-
-html[data-theme='dark'] .quiz-calc-panel[data-calc-model='casio'] .calc-cell.is-shifted .calc-sec-label {
-  color: #93C5FD;
-}
-
+/* Touches Casio sombre */
 html[data-theme='dark'] .quiz-calc-panel[data-calc-model='casio'] .calc-key {
   background-color: #1F2E28;
   border-color: #324C42;
@@ -911,13 +697,13 @@ html[data-theme='dark'] .quiz-calc-panel[data-calc-model='casio'] .calc-key--uti
 }
 
 html[data-theme='dark'] .quiz-calc-panel[data-calc-model='casio'] .calc-key--ac {
-  color: #FCA5A5;
+  color: var(--dark-danger-ink);
 }
 
 html[data-theme='dark'] .quiz-calc-panel[data-calc-model='casio'] .calc-key--sd {
   background-color: rgba(52, 211, 153, 0.16);
   border-color: rgba(52, 211, 153, 0.36);
-  color: #6EE7B7;
+  color: var(--dark-success-ink);
 }
 
 html[data-theme='dark'] .quiz-calc-panel[data-calc-model='casio'] .calc-key--casio-shift {
@@ -928,28 +714,28 @@ html[data-theme='dark'] .quiz-calc-panel[data-calc-model='casio'] .calc-key--cas
 
 html[data-theme='dark'] .quiz-calc-panel[data-calc-model='casio'] .calc-key--equals {
   background: linear-gradient(180deg, #216E55 0%, #17523F 100%);
-  border-color: #34D399;
+  border-color: var(--dark-success-solid);
   color: #FFFFFF;
 }
 
 /* --- Flashcards : pastilles & boutons de tri --- */
 html[data-theme='dark'] .fc-mastered-pill {
-  background-color: #1D212A;
+  background-color: var(--bg-surface-band);
   border-color: var(--border-card);
   color: var(--ink-secondary);
 }
 
 html[data-theme='dark'] .fc-requeue-tag,
 html[data-theme='dark'] .fc-cat-pill[data-cat='piege'] {
-  background-color: rgba(251, 191, 36, 0.12);
+  background-color: var(--dark-warning-bg);
   border-color: rgba(251, 191, 36, 0.32);
   color: #FDE68A;
 }
 
 html[data-theme='dark'] .fc-grade-btn--again {
-  background-color: #1D212A;
+  background-color: var(--bg-surface-band);
   border-color: rgba(248, 113, 113, 0.34);
-  color: #FCA5A5;
+  color: var(--dark-danger-ink);
 }
 
 html[data-theme='dark'] .fc-grade-btn--again:hover {
@@ -960,24 +746,24 @@ html[data-theme='dark'] .fc-grade-btn--again:hover {
 html[data-theme='dark'] .fc-grade-btn--again .fc-kbd {
   background-color: rgba(248, 113, 113, 0.14);
   border-color: rgba(248, 113, 113, 0.3);
-  color: #FCA5A5;
+  color: var(--dark-danger-ink);
 }
 
 html[data-theme='dark'] .fc-grade-btn--mastered {
-  background: #F3F5F8;
-  color: #0B0C0F;
+  background: var(--ink-primary);
+  color: var(--ink-on-light);
 }
 
 html[data-theme='dark'] .fc-grade-btn--mastered .fc-kbd {
   background-color: rgba(11, 12, 15, 0.1);
   border-color: rgba(11, 12, 15, 0.18);
-  color: #0B0C0F;
+  color: var(--ink-on-light);
 }
 
 /* --- Toast sombre --- */
 html[data-theme='dark'] .toast-pill {
   background-color: #232732;
   border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #F3F5F8;
+  color: var(--ink-primary);
   box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.72);
 }

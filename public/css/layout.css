@@ -547,14 +547,14 @@ html.reading-comfort body {
   word-spacing: 0.05em;
 }
 
-html.reading-comfort .quiz-question-text,
+html.reading-comfort .quiz-prompt,
 html.reading-comfort .quiz-option-text,
 html.reading-comfort .quiz-feedback-text,
 html.reading-comfort .fc-question,
 html.reading-comfort .fc-answer,
 html.reading-comfort .fc-callout-text,
 html.reading-comfort .doc-title,
-html.reading-comfort .method-item-title,
+html.reading-comfort .method-card-title,
 html.reading-comfort .legal-section p {
   line-height: 1.76;
   letter-spacing: 0.018em;
