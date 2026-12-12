@@ -284,19 +284,22 @@ Une calculatrice scientifique complète de niveau collège (6e à 3e), codée en
 - **Historique persistant et réinitialisation** : l'historique (jusqu'aux 20 derniers calculs) reste conservé pendant toute la question en cours (et peut être vidé manuellement via le bouton `Vider`, double-clic sur `AC` ou `2nde + AC`). Il est entièrement réinitialisé lorsqu'on ferme la modale Quiz, qu'on revient au hub des sous-thèmes ou qu'on atteint l'écran Bilan.
 
 ### 9.2. Écran multi-lignes & réutilisation des résultats
-- **Barre d'état** : indicateurs **`DEG`** (degrés actifs par défaut) et **`2nde`** (allumé lorsqu'une fonction secondaire est armée pour le prochain appui), plus un bouton discret `Vider`.
+- **Barre d'état** : témoin **`SECONDE`** / **`2nde`** (allumé lorsqu'une fonction secondaire est armée pour le prochain appui), plus un bouton discret `Vider`. Les fonctions trigonométriques travaillent toujours en degrés (programme du collège).
 - **Zone d'historique défilable** (3 à 4 lignes visibles d'un coup, scroll sur les 20 derniers calculs) : chaque ligne affiche l'expression calculée à gauche et le résultat aligné à droite (pratique pour la réciproque de Pythagore : `7,5² = 56,25` puis `4,5² + 6² = 56,25` restent lisibles ensemble).
 - **Réutilisation rapide** : touche **`Rép`** (insère le dernier résultat calculé) et **clic sur une ligne d'historique** (injecte directement le résultat dans la saisie active, ou recharge l'expression si c'était une erreur).
 - **Ligne de saisie active** : police monospace contrastée avec curseur visible et fermeture automatique des parenthèses ouvrantes en fin de ligne.
 
-### 9.3. Clavier collège complet avec touche `2nde`
-- **Bloc scientifique (6 colonnes × 2 lignes)** :
-  - `2nde` (bascule temporaire pour un appui), `cos` (`arccos`), `sin` (`arcsin`), `tan` (`arctan`), `π` (`×10ˣ`), `S⇔D`.
-  - `x²` (`xʸ`), `√` (insère `√(`), `a/b` (barre de fraction `/`), `⊢` (division euclidienne), `(`, `)`.
-- **Pavé principal (5 colonnes × 4 lignes)** : chiffres `0`–`9`, virgule `,`, signe négatif `(-)`, `Rép`, `+`, `−`, `×`, `÷` (`2nde` : `⊢`), `⌫` (efface proprement un caractère ou un nom de fonction), `AC` (`2nde` ou double-clic : vide l'historique), `=`.
+### 9.3. Double disposition fidèle `Casio` / `TI` (mémorisée en local)
+- **Sélecteur segmenté `Casio` | `TI`** dans la barre de titre (sans conflit avec le glisser-déposer), mémorisé dans `localStorage` sous la clé **`prisme_calc_model`** (`"casio"` par défaut, `"ti"` sinon). Le changement de modèle conserve l'historique et la ligne active.
+- **Libellés secondaires au-dessus des touches** : comme sur les calculatrices physiques, chaque fonction secondaire (`SECONDE` / `2nde`) est affichée juste au-dessus de sa touche dans la couleur de la touche secondaire, et s'arme pour un seul appui avant de se désactiver automatiquement.
+- **Style Casio** (inspiré fx-92+ Collège — boîtier vert menthe doux, touches pilules claires, touche **`SECONDE`** bleue) :
+  - 2 lignes scientifiques (6 colonnes) : `SECONDE`, `□/□`, `√`, `xʸ`, `x²`, `Rép` / `(-)`, `sin` (`sin⁻¹`), `cos` (`cos⁻¹`), `tan` (`tan⁻¹`), `(`, `)`.
+  - 4 lignes pavé principal (5 colonnes) : `7` (`π`), `8`, `9`, `⌫`, `AC` (`Hist.`) / `4`, `5`, `6`, `×` (`Rép`), `÷` (`⊢`) / `1`, `2`, `3`, `+`, `−` (`(-)`) / `0`, `,`, `×10ˣ`, **`FORMAT`** (bascule immédiate en 1 clic fraction ⇔ décimal), **`EXE`**.
+- **Style TI** (inspiré TI-Collège Plus Solaire — façade bleu marine, touches scientifiques turquoise, `2nde` et pavé `0–9 , (-)` blancs en mode clair / ardoise sombre en mode sombre, colonne d'opérateurs droite bleu marine) :
+  - Grille uniforme 5 colonnes × 7 lignes : `2nde`, `n/d`, `×10ⁿ`, `suppr`, `annul` (`hist.`) / `π`, `sin` (`arcsin`), `cos` (`arccos`), `tan` (`arctan`), `÷` (`⊢`) / `xⁿ`, `%`, `(`, `)`, `×` / `x²` (`√` uniquement via `2nde + x²`), `7`, `8`, `9`, `−` / `x³`, `4`, `5`, `6`, `+` / `rép`, `1`, `2`, `3`, **`◄  ►`** (flèches espacées, bascule immédiate fraction ⇔ décimal) / `C` (vider historique), `0`, `,`, `(-)` (`rép`), **`entrer =`**.
 
 ### 9.4. Moteur mathématique rigoureux (descente récursive + rationnels exacts `BigInt`)
-- **Priorités opératoires strictes** : parenthèses, puissances associatives à droite (`2^3^2 = 512`), signes unaires (`-3² = -9` vs `(-3)² = 9`), multiplications/divisions, additions/soustractions.
+- **Priorités opératoires strictes** : parenthèses, puissances associatives à droite (`2^3^2 = 512`), pourcentage postfixe `%` (`25% = 0,25`, `80 × 25% = 20`), signes unaires (`-3² = -9` vs `(-3)² = 9`), multiplications/divisions, additions/soustractions.
 - **Multiplication implicite** : `2π`, `3(4+5)`, `(2+3)(4+1)`, `2√(9)`, `2Rép`, `3cos(60)`.
 - **Arithmétique exacte sans erreur IEEE 754** : les nombres décimaux et fractions sont calculés en rationnels irréductibles `BigInt` (`0,1 + 0,2 = 0,3`, `5,2² = 27,04 ⇔ 676/25`, `2/3 + 1/6 = 5/6 ⇔ 0,8333333333`).
 - **Trigonométrie en degrés avec valeurs remarquables exactes** : `cos(60) = 0,5`, `cos(90) = 0`, `arccos(0,5) = 60`, `tan(90)` → `Domaine invalide`.

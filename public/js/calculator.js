@@ -1,4 +1,4 @@
-/* Calculatrice scientifique collège complète (6e–3e) — 100 % JS natif, zéro eval(), zéro dépendance */
+/* Calculatrice scientifique collège (6e–3e) — double disposition Casio / TI, 100 % JS natif, zéro eval() */
 
 import { hapticTap } from './haptics.js?v=20261206-1';
 
@@ -7,6 +7,7 @@ const MAX_HISTORY = 20;
 const EPSILON_ZERO = 1e-12;
 const MAX_RATIONAL_DEN = 1_000_000n;
 const MAX_RATIONAL_NUM = 1_000_000_000_000n;
+const MODEL_STORAGE_KEY = 'prisme_calc_model';
 
 function isIosSafariBrowser() {
   try {
@@ -20,6 +21,23 @@ function isIosSafariBrowser() {
     return /Safari/i.test(ua) && !isOtherBrowser && !isStandalone;
   } catch {
     return false;
+  }
+}
+
+function readStoredModel() {
+  try {
+    const raw = window.localStorage.getItem(MODEL_STORAGE_KEY);
+    return raw === 'ti' ? 'ti' : 'casio';
+  } catch {
+    return 'casio';
+  }
+}
+
+function writeStoredModel(model) {
+  try {
+    window.localStorage.setItem(MODEL_STORAGE_KEY, model);
+  } catch {
+    // Stockage local indisponible
   }
 }
 
@@ -204,7 +222,6 @@ export function formatResult(value, exactRat = null) {
     return '0';
   }
 
-  // Arrondi propre à 10 chiffres significatifs (comme une calculatrice collège)
   const snapped = Number(value.toPrecision(10));
   if (!Number.isFinite(snapped)) {
     return null;
@@ -218,7 +235,6 @@ export function formatResult(value, exactRat = null) {
   if (absVal >= 1e10 || absVal < 1e-6) {
     raw = snapped.toPrecision(10).replace(/\.?0+(?=e)/, '').replace('e+', '×10^').replace('e', '×10^');
   } else {
-    // 10 chiffres significatifs sans notation scientifique ni zéros finaux
     const intDigits = absVal >= 1 ? Math.floor(Math.log10(absVal)) + 1 : 0;
     const decPlaces = Math.max(0, 10 - intDigits);
     raw = snapped.toFixed(decPlaces).replace(/(\.\d*?[1-9])0+$/, '$1').replace(/\.0+$/, '');
@@ -397,6 +413,12 @@ function tokenize(rawInput) {
         rawTokens.push({ type: 'const', name: 'pi' });
         continue;
       }
+      // Accepte aussi sin⁻¹, cos⁻¹, tan⁻¹ suivis de ⁻¹
+      if ((word === 'sin' || word === 'cos' || word === 'tan') && src.slice(i, i + 2) === '⁻¹') {
+        rawTokens.push({ type: 'func', name: `arc${word}` });
+        i += 2;
+        continue;
+      }
       if (FUNC_MAP[word]) {
         rawTokens.push({ type: 'func', name: FUNC_MAP[word] });
         continue;
@@ -407,6 +429,13 @@ function tokenize(rawInput) {
     // Division euclidienne ⊢
     if (ch === '⊢') {
       rawTokens.push({ type: 'euclid' });
+      i += 1;
+      continue;
+    }
+
+    // Pourcentage % (postfixe : divise par 100)
+    if (ch === '%') {
+      rawTokens.push({ type: 'pct' });
       i += 1;
       continue;
     }
@@ -437,6 +466,12 @@ function tokenize(rawInput) {
       continue;
     }
 
+    if (ch === '³') {
+      rawTokens.push({ type: 'cube' });
+      i += 1;
+      continue;
+    }
+
     if (ch === '√') {
       rawTokens.push({ type: 'sqrt' });
       i += 1;
@@ -459,7 +494,7 @@ function tokenize(rawInput) {
   }
 
   // Insertion automatique des multiplications implicites sûres :
-  // 2π, 3(4+5), (2+3)(4+1), 2√(9), 2Rép, 3cos(60), π(2+1), (2+1)3, 3²(2)
+  // 2π, 3(4+5), (2+3)(4+1), 2√(9), 2Rép, 3cos(60), 25%(80)
   const tokens = [];
   for (let idx = 0; idx < rawTokens.length; idx += 1) {
     const cur = rawTokens[idx];
@@ -470,7 +505,9 @@ function tokenize(rawInput) {
         prev.type === 'const' ||
         prev.type === 'ans' ||
         prev.type === 'rparen' ||
-        prev.type === 'sq';
+        prev.type === 'sq' ||
+        prev.type === 'cube' ||
+        prev.type === 'pct';
       const curStartsFactor =
         cur.type === 'lparen' ||
         cur.type === 'sqrt' ||
@@ -478,7 +515,12 @@ function tokenize(rawInput) {
         cur.type === 'const' ||
         cur.type === 'ans';
       const implicitBeforeNum =
-        (prev.type === 'rparen' || prev.type === 'sq' || prev.type === 'const' || prev.type === 'ans') &&
+        (prev.type === 'rparen' ||
+          prev.type === 'sq' ||
+          prev.type === 'cube' ||
+          prev.type === 'pct' ||
+          prev.type === 'const' ||
+          prev.type === 'ans') &&
         cur.type === 'num';
 
       if ((prevEndsAtom && curStartsFactor) || implicitBeforeNum) {
@@ -491,31 +533,16 @@ function tokenize(rawInput) {
   return { ok: true, tokens, hasFractionSlash };
 }
 
-/**
- * Ferme automatiquement les parenthèses ouvrantes non refermées en fin de saisie
- * (comme sur une calculatrice collège : « √(25 » -> « √(25) », « cos(60 » -> « cos(60) »).
- */
 function autoCloseParens(exprStr) {
   let depth = 0;
   for (let i = 0; i < exprStr.length; i += 1) {
     if (exprStr[i] === '(') depth += 1;
     else if (exprStr[i] === ')') depth -= 1;
-    if (depth < 0) return exprStr; // parenthèse fermante en trop -> erreur de syntaxe
+    if (depth < 0) return exprStr;
   }
   return depth > 0 ? exprStr + ')'.repeat(depth) : exprStr;
 }
 
-/**
- * Évalue une expression collège complète (sans eval ni new Function).
- *
- * Options :
- *   - lastAnswer : { value: number, exact: { n: BigInt, d: BigInt } | null } | null
- *
- * Retourne :
- *   - ok: true, kind: 'number', value, exact, decimalFormatted, fractionFormatted, defaultMode ('decimal'|'fraction'), formatted, normalizedExpr
- *   - ok: true, kind: 'euclid', quotient, remainder, value, exact, formatted, normalizedExpr
- *   - ok: false, error: 'Division par 0' | 'Erreur de syntaxe' | 'Domaine invalide' | 'Résultat hors limite'
- */
 export function evaluateExpression(rawInput, { lastAnswer = null } = {}) {
   const trimmed = String(rawInput ?? '').trim();
   if (!trimmed) {
@@ -598,7 +625,7 @@ export function evaluateExpression(rawInput, { lastAnswer = null } = {}) {
     let base = parsePostfix();
     if (peek() && peek().type === 'op' && peek().value === '^') {
       consume();
-      const exp = parseUnary(); // associatif à droite & autorise 10^-2
+      const exp = parseUnary();
       const expIsInt =
         (exp.exact && exp.exact.d === 1n) || Math.abs(exp.value - Math.round(exp.value)) < 1e-12;
       const expInt = Math.round(exp.value);
@@ -626,19 +653,38 @@ export function evaluateExpression(rawInput, { lastAnswer = null } = {}) {
     return base;
   }
 
+  const RAT_100 = makeRat(100n, 1n);
+
   function parsePostfix() {
     let base = parsePrefix();
-    while (peek() && peek().type === 'sq') {
-      consume();
-      const ex = ratMul(base.exact, base.exact);
-      if (ex) {
-        base = makeVal(ratToNumber(ex), ex);
-      } else {
-        const sq = base.value * base.value;
-        if (!Number.isFinite(sq)) {
-          throw new Error('Résultat hors limite');
+    while (peek() && (peek().type === 'sq' || peek().type === 'cube' || peek().type === 'pct')) {
+      const t = consume().type;
+      if (t === 'sq') {
+        const ex = ratMul(base.exact, base.exact);
+        if (ex) {
+          base = makeVal(ratToNumber(ex), ex);
+        } else {
+          const sq = base.value * base.value;
+          if (!Number.isFinite(sq)) {
+            throw new Error('Résultat hors limite');
+          }
+          base = makeVal(sq, null);
         }
-        base = makeVal(sq, null);
+      } else if (t === 'cube') {
+        const ex = ratPowInt(base.exact, 3);
+        if (ex) {
+          base = makeVal(ratToNumber(ex), ex);
+        } else {
+          const cu = base.value * base.value * base.value;
+          if (!Number.isFinite(cu)) {
+            throw new Error('Résultat hors limite');
+          }
+          base = makeVal(cu, null);
+        }
+      } else {
+        // Pourcentage % : divise exactement par 100
+        const ex = ratDiv(base.exact, RAT_100);
+        base = ex ? makeVal(ratToNumber(ex), ex) : makeVal(base.value / 100, null);
       }
     }
     return base;
@@ -787,9 +833,6 @@ export function evaluateExpression(rawInput, { lastAnswer = null } = {}) {
     const isProperFraction = Boolean(first.exact && first.exact.d > 1n);
     const fractionFormatted = isProperFraction ? formatFraction(first.exact) : null;
 
-    // Affichage intelligent :
-    // - Entier ou décimal exact court sans slash '/' -> décimal par défaut (ex. 5,2² -> 27,04, S⇔D -> 676/25)
-    // - Fraction explicite '/' non entière ou rationnel non décimal (ex. 2/3 + 1/6 -> 5/6) -> fraction par défaut
     const preferFraction =
       isProperFraction &&
       (hasFractionSlash || (exactDec === null && first.exact.d <= 10_000n));
@@ -823,7 +866,7 @@ export function evaluateExpression(rawInput, { lastAnswer = null } = {}) {
 }
 
 /* ============================================================================
- * 4. INTERFACE TACTILE, CLAVIER, HISTORIQUE MULTI-LIGNES & FENÊTRE DÉPLAÇABLE
+ * 4. DISPOSITIONS FIDÈLES CASIO (fx-92+ Collège) & TI (TI-Collège Plus)
  * ============================================================================ */
 
 const CLOSE_ICON = `
@@ -845,7 +888,7 @@ const GRIP_ICON = `
 `;
 
 const BACKSPACE_ICON = `
-  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
     <line x1="18" y1="9" x2="12" y2="15"></line>
     <line x1="12" y1="9" x2="18" y2="15"></line>
@@ -868,48 +911,104 @@ const CHEVRON_ICON = `
   </svg>
 `;
 
-// Bloc scientifique supérieur (6 colonnes × 2 lignes)
-const SCI_KEYS = [
-  { id: '2nde', label: '2nde', aria: 'Activer les fonctions secondaires', cls: 'calc-key--shift' },
-  { id: 'cos', label: 'cos', shiftId: 'arccos', shiftLabel: 'arccos', aria: 'Cosinus (2nde : arccos)', cls: 'calc-key--sci' },
-  { id: 'sin', label: 'sin', shiftId: 'arcsin', shiftLabel: 'arcsin', aria: 'Sinus (2nde : arcsin)', cls: 'calc-key--sci' },
-  { id: 'tan', label: 'tan', shiftId: 'arctan', shiftLabel: 'arctan', aria: 'Tangente (2nde : arctan)', cls: 'calc-key--sci' },
-  { id: 'pi', label: 'π', shiftId: 'pow10', shiftLabel: '×10ˣ', aria: 'Pi (2nde : ×10 puissance)', cls: 'calc-key--sci' },
-  { id: 'sd', label: 'S⇔D', aria: 'Basculer fraction exacte et décimal', cls: 'calc-key--sd' },
+const FRAC_CASIO_HTML = `<span class="calc-frac-glyph" aria-hidden="true"><span>□</span><span>□</span></span>`;
+const FRAC_TI_HTML = `<span class="calc-frac-glyph calc-frac-glyph--ti" aria-hidden="true"><span>n</span><span>d</span></span>`;
+const TI_ARROWS_HTML = `
+  <svg class="calc-ti-arrows" viewBox="0 0 30 12" width="24" height="10" fill="currentColor" aria-hidden="true">
+    <polygon points="10,1.5 2,6 10,10.5"></polygon>
+    <polygon points="20,1.5 28,6 20,10.5"></polygon>
+  </svg>
+`;
 
-  { id: 'sq', label: 'x²', shiftId: 'pow', shiftLabel: 'xʸ', aria: 'Carré (2nde : puissance)', cls: 'calc-key--sci' },
+// --- Style Casio (inspiré fx-92+ Collège) : 2 lignes × 6 cols + 4 lignes × 5 cols ---
+const CASIO_SCI_KEYS = [
+  // Ligne 1 (6 colonnes)
+  { id: '2nde', label: 'SECONDE', aria: 'Activer les fonctions secondaires', cls: 'calc-key--shift calc-key--casio-shift' },
+  { id: 'frac', label: FRAC_CASIO_HTML, html: true, aria: 'Fraction', cls: 'calc-key--sci' },
   { id: 'sqrt', label: '√', aria: 'Racine carrée', cls: 'calc-key--sci' },
-  { id: 'frac', label: 'a/b', aria: 'Barre de fraction', cls: 'calc-key--sci' },
-  { id: 'euclid', label: '⊢', aria: 'Division euclidienne (quotient et reste)', cls: 'calc-key--sci' },
+  { id: 'pow', label: 'xʸ', aria: 'Puissance', cls: 'calc-key--sci' },
+  { id: 'sq', label: 'x²', aria: 'Élever au carré', cls: 'calc-key--sci' },
+  { id: 'ans', label: 'Rép', aria: 'Dernier résultat', cls: 'calc-key--sci' },
+  // Ligne 2 (6 colonnes)
+  { id: 'neg', label: '(-)', aria: 'Signe négatif', cls: 'calc-key--sci' },
+  { id: 'sin', label: 'sin', shiftId: 'arcsin', shiftLabel: 'sin⁻¹', aria: 'Sinus (SECONDE : arcsin)', cls: 'calc-key--sci' },
+  { id: 'cos', label: 'cos', shiftId: 'arccos', shiftLabel: 'cos⁻¹', aria: 'Cosinus (SECONDE : arccos)', cls: 'calc-key--sci' },
+  { id: 'tan', label: 'tan', shiftId: 'arctan', shiftLabel: 'tan⁻¹', aria: 'Tangente (SECONDE : arctan)', cls: 'calc-key--sci' },
   { id: '(', label: '(', aria: 'Parenthèse ouvrante', cls: 'calc-key--sci' },
   { id: ')', label: ')', aria: 'Parenthèse fermante', cls: 'calc-key--sci' },
 ];
 
-// Pavé principal (5 colonnes × 4 lignes)
-const MAIN_KEYS = [
-  { id: '7', label: '7', aria: '7' },
-  { id: '8', label: '8', aria: '8' },
-  { id: '9', label: '9', aria: '9' },
+const CASIO_MAIN_KEYS = [
+  // Ligne 3 (5 colonnes)
+  { id: '7', label: '7', shiftId: 'pi', shiftLabel: 'π', aria: '7 (SECONDE : π)', cls: 'calc-key--num' },
+  { id: '8', label: '8', aria: '8', cls: 'calc-key--num' },
+  { id: '9', label: '9', aria: '9', cls: 'calc-key--num' },
   { id: 'bs', label: BACKSPACE_ICON, html: true, aria: 'Effacer le dernier caractère', cls: 'calc-key--util' },
-  { id: 'ac', label: 'AC', shiftId: 'clear-hist', shiftLabel: 'Hist.', aria: 'Effacer la ligne (double-clic ou 2nde : vider l’historique)', cls: 'calc-key--util calc-key--ac' },
-
-  { id: '4', label: '4', aria: '4' },
-  { id: '5', label: '5', aria: '5' },
-  { id: '6', label: '6', aria: '6' },
-  { id: '×', label: '×', aria: 'Multiplier', cls: 'calc-key--op' },
-  { id: '÷', label: '÷', shiftId: 'euclid', shiftLabel: '⊢', aria: 'Diviser (2nde : division euclidienne)', cls: 'calc-key--op' },
-
-  { id: '1', label: '1', aria: '1' },
-  { id: '2', label: '2', aria: '2' },
-  { id: '3', label: '3', aria: '3' },
+  { id: 'ac', label: 'AC', shiftId: 'clear-hist', shiftLabel: 'Hist.', aria: 'Effacer la ligne (SECONDE ou double-clic : vider l’historique)', cls: 'calc-key--util calc-key--ac' },
+  // Ligne 4
+  { id: '4', label: '4', aria: '4', cls: 'calc-key--num' },
+  { id: '5', label: '5', aria: '5', cls: 'calc-key--num' },
+  { id: '6', label: '6', aria: '6', cls: 'calc-key--num' },
+  { id: '×', label: '×', shiftId: 'ans', shiftLabel: 'Rép', aria: 'Multiplier (SECONDE : Rép)', cls: 'calc-key--op' },
+  { id: '÷', label: '÷', shiftId: 'euclid', shiftLabel: '⊢', aria: 'Diviser (SECONDE : division euclidienne)', cls: 'calc-key--op' },
+  // Ligne 5
+  { id: '1', label: '1', aria: '1', cls: 'calc-key--num' },
+  { id: '2', label: '2', aria: '2', cls: 'calc-key--num' },
+  { id: '3', label: '3', aria: '3', cls: 'calc-key--num' },
   { id: '+', label: '+', aria: 'Additionner', cls: 'calc-key--op' },
-  { id: '−', label: '−', aria: 'Soustraire', cls: 'calc-key--op' },
+  { id: '−', label: '−', shiftId: 'neg', shiftLabel: '(-)', aria: 'Soustraire (SECONDE : signe négatif)', cls: 'calc-key--op' },
+  // Ligne 6
+  { id: '0', label: '0', aria: '0', cls: 'calc-key--num' },
+  { id: ',', label: ',', aria: 'Virgule décimale', cls: 'calc-key--num' },
+  { id: 'pow10', label: '×10ˣ', aria: 'Puissance de 10', cls: 'calc-key--fn' },
+  { id: 'sd', label: 'FORMAT', aria: 'Basculer fraction exacte et décimal', cls: 'calc-key--sd' },
+  { id: '=', label: 'EXE', aria: 'Valider le calcul', cls: 'calc-key--equals' },
+];
 
-  { id: '0', label: '0', aria: '0' },
-  { id: ',', label: ',', aria: 'Virgule décimale' },
-  { id: 'neg', label: '(-)', aria: 'Signe négatif', cls: 'calc-key--fn' },
-  { id: 'ans', label: 'Rép', aria: 'Insérer le dernier résultat', cls: 'calc-key--fn' },
-  { id: '=', label: '=', aria: 'Calculer le résultat', cls: 'calc-key--equals' },
+// --- Style TI (inspiré TI-Collège Plus Solaire) : grille uniforme 5 colonnes × 7 lignes ---
+const TI_KEYS = [
+  // Ligne 1
+  { id: '2nde', label: '2nde', aria: 'Activer les fonctions secondaires', cls: 'calc-key--shift calc-key--ti-shift' },
+  { id: 'frac', label: FRAC_TI_HTML, html: true, aria: 'Fraction n/d', cls: 'calc-key--ti-sci' },
+  { id: 'pow10', label: '×10ⁿ', aria: 'Puissance de 10', cls: 'calc-key--ti-sci' },
+  { id: 'bs', label: 'suppr', aria: 'Effacer le dernier caractère', cls: 'calc-key--ti-sci calc-key--ti-sm' },
+  { id: 'ac', label: 'annul', shiftId: 'clear-hist', shiftLabel: 'hist.', aria: 'Effacer la ligne (2nde ou double-clic : vider l’historique)', cls: 'calc-key--ti-sci calc-key--ti-sm' },
+  // Ligne 2
+  { id: 'pi', label: 'π', aria: 'Pi', cls: 'calc-key--ti-sci' },
+  { id: 'sin', label: 'sin', shiftId: 'arcsin', shiftLabel: 'arcsin', aria: 'Sinus (2nde : arcsin)', cls: 'calc-key--ti-sci' },
+  { id: 'cos', label: 'cos', shiftId: 'arccos', shiftLabel: 'arccos', aria: 'Cosinus (2nde : arccos)', cls: 'calc-key--ti-sci' },
+  { id: 'tan', label: 'tan', shiftId: 'arctan', shiftLabel: 'arctan', aria: 'Tangente (2nde : arctan)', cls: 'calc-key--ti-sci' },
+  { id: '÷', label: '÷', shiftId: 'euclid', shiftLabel: '⊢', aria: 'Diviser (2nde : division euclidienne)', cls: 'calc-key--ti-op' },
+  // Ligne 3
+  { id: 'pow', label: 'xⁿ', aria: 'Puissance', cls: 'calc-key--ti-sci' },
+  { id: 'pct', label: '%', aria: 'Pourcentage', cls: 'calc-key--ti-sci' },
+  { id: '(', label: '(', aria: 'Parenthèse ouvrante', cls: 'calc-key--ti-sci' },
+  { id: ')', label: ')', aria: 'Parenthèse fermante', cls: 'calc-key--ti-sci' },
+  { id: '×', label: '×', aria: 'Multiplier', cls: 'calc-key--ti-op' },
+  // Ligne 4
+  { id: 'sq', label: 'x²', shiftId: 'sqrt', shiftLabel: '√', aria: 'Carré (2nde : racine carrée)', cls: 'calc-key--ti-sci' },
+  { id: '7', label: '7', aria: '7', cls: 'calc-key--ti-num' },
+  { id: '8', label: '8', aria: '8', cls: 'calc-key--ti-num' },
+  { id: '9', label: '9', aria: '9', cls: 'calc-key--ti-num' },
+  { id: '−', label: '−', aria: 'Soustraire', cls: 'calc-key--ti-op' },
+  // Ligne 5
+  { id: 'cube', label: 'x³', aria: 'Élever au cube', cls: 'calc-key--ti-sci' },
+  { id: '4', label: '4', aria: '4', cls: 'calc-key--ti-num' },
+  { id: '5', label: '5', aria: '5', cls: 'calc-key--ti-num' },
+  { id: '6', label: '6', aria: '6', cls: 'calc-key--ti-num' },
+  { id: '+', label: '+', aria: 'Additionner', cls: 'calc-key--ti-op' },
+  // Ligne 6
+  { id: 'ans', label: 'rép', aria: 'Dernier résultat', cls: 'calc-key--ti-sci' },
+  { id: '1', label: '1', aria: '1', cls: 'calc-key--ti-num' },
+  { id: '2', label: '2', aria: '2', cls: 'calc-key--ti-num' },
+  { id: '3', label: '3', aria: '3', cls: 'calc-key--ti-num' },
+  { id: 'sd', label: TI_ARROWS_HTML, html: true, aria: 'Basculer fraction exacte et décimal', cls: 'calc-key--ti-op calc-key--ti-sd' },
+  // Ligne 7
+  { id: 'clear-hist', label: 'C', aria: 'Vider l’historique', cls: 'calc-key--ti-sci' },
+  { id: '0', label: '0', aria: '0', cls: 'calc-key--ti-num' },
+  { id: ',', label: ',', aria: 'Virgule décimale', cls: 'calc-key--ti-num' },
+  { id: 'neg', label: '(-)', shiftId: 'ans', shiftLabel: 'rép', aria: 'Signe négatif (2nde : rép)', cls: 'calc-key--ti-num' },
+  { id: '=', label: 'entrer =', aria: 'Valider le calcul', cls: 'calc-key--ti-op calc-key--ti-enter' },
 ];
 
 const BINARY_OPS = new Set(['+', '−', '×', '÷']);
@@ -933,22 +1032,19 @@ export function createQuizCalculator({ mountEl, onToggle } = {}) {
 
   let openState = false;
   let collapsedMobile = false;
+  let calcModel = readStoredModel(); // 'casio' | 'ti'
   let shiftActive = false;
   let expr = '';
   let justEvaluated = false;
   let errorMessage = '';
   let lastAcTapTime = 0;
 
-  /**
-   * Historique des calculs validés (max 20) :
-   * { id, expr, kind, value, exact, decimalFormatted, fractionFormatted, mode, formatted, isError }
-   */
   let historyItems = [];
-  let lastResult = null; // dernier résultat valide (pour Rép et S⇔D)
+  let lastResult = null;
   let nextHistoryId = 1;
 
   // Position de la fenêtre flottante sur ordinateur (>= 640px)
-  let dragPos = null; // { left, top }
+  let dragPos = null;
   let activePointerId = null;
   let dragOffsetX = 0;
   let dragOffsetY = 0;
@@ -958,6 +1054,7 @@ export function createQuizCalculator({ mountEl, onToggle } = {}) {
   const panel = document.createElement('section');
   panel.className = 'quiz-calc-panel';
   panel.id = 'quiz-calc-panel';
+  panel.dataset.calcModel = calcModel;
   panel.setAttribute('role', 'region');
   panel.setAttribute('aria-label', 'Calculatrice scientifique collège');
   panel.setAttribute('aria-hidden', 'true');
@@ -970,7 +1067,11 @@ export function createQuizCalculator({ mountEl, onToggle } = {}) {
         <span class="calc-grip" aria-hidden="true">${GRIP_ICON}</span>
         <span class="calc-title">Calculatrice</span>
       </div>
-      <div class="calc-head-actions">
+      <div class="calc-head-right">
+        <div class="calc-model-switch" role="group" aria-label="Style de calculatrice">
+          <button type="button" class="calc-model-btn" data-model="casio">Casio</button>
+          <button type="button" class="calc-model-btn" data-model="ti">TI</button>
+        </div>
         <button type="button" class="calc-collapse-btn" aria-label="Replier ou déplier la calculatrice" title="Replier / Déplier">
           ${CHEVRON_ICON}
         </button>
@@ -983,8 +1084,7 @@ export function createQuizCalculator({ mountEl, onToggle } = {}) {
       <div class="calc-screen" aria-live="polite">
         <div class="calc-status-bar">
           <div class="calc-indicators">
-            <span class="calc-badge calc-badge--deg">DEG</span>
-            <span class="calc-badge calc-badge--shift" id="calc-shift-badge" aria-hidden="true">2nde</span>
+            <span class="calc-badge calc-badge--shift" id="calc-shift-badge" aria-hidden="true">SECONDE</span>
           </div>
           <button type="button" class="calc-clear-hist-btn" id="calc-clear-hist" title="Vider l’historique" aria-label="Vider l’historique">
             ${TRASH_ICON}
@@ -996,13 +1096,13 @@ export function createQuizCalculator({ mountEl, onToggle } = {}) {
           <span class="calc-input-text" id="calc-input-text">0</span><span class="calc-cursor" aria-hidden="true"></span>
         </div>
       </div>
-      <div class="calc-keypad-sci" id="calc-keypad-sci"></div>
-      <div class="calc-keypad-main" id="calc-keypad-main"></div>
+      <div class="calc-keypads-slot" id="calc-keypads-slot"></div>
     </div>
   `;
 
   const handleBarEl = panel.querySelector('.calc-handle-bar');
   const headEl = panel.querySelector('#calc-drag-handle');
+  const modelBtns = Array.from(panel.querySelectorAll('.calc-model-btn'));
   const collapseBtn = panel.querySelector('.calc-collapse-btn');
   const closeBtn = panel.querySelector('.calc-close-btn');
   const shiftBadgeEl = panel.querySelector('#calc-shift-badge');
@@ -1010,34 +1110,37 @@ export function createQuizCalculator({ mountEl, onToggle } = {}) {
   const historyListEl = panel.querySelector('#calc-history-list');
   const displayWrapEl = panel.querySelector('#calc-display');
   const inputTextEl = panel.querySelector('#calc-input-text');
-  const sciPadEl = panel.querySelector('#calc-keypad-sci');
-  const mainPadEl = panel.querySelector('#calc-keypad-main');
+  const keypadsSlotEl = panel.querySelector('#calc-keypads-slot');
 
-  const keyButtons = [];
+  let activeKeyEntries = [];
 
-  function buildKeyButton(def) {
+  function buildKeyCell(def) {
+    const cell = document.createElement('div');
+    cell.className = `calc-cell${def.shiftLabel ? ' has-shift' : ''}`;
+
+    const above = document.createElement('span');
+    above.className = 'calc-sec-label';
+    above.setAttribute('aria-hidden', 'true');
+    above.textContent = def.shiftLabel || '';
+
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `calc-key ${def.cls || ''}`.trim();
     btn.dataset.key = def.id;
+    if (def.shiftId) {
+      btn.dataset.shiftKey = def.shiftId;
+    }
     btn.setAttribute('aria-label', def.aria);
 
     if (def.html) {
-      btn.innerHTML = `<span class="calc-key-main">${def.label}</span>`;
-    } else if (def.shiftLabel) {
-      btn.classList.add('has-shift');
-      btn.innerHTML = `
-        <span class="calc-key-sec" aria-hidden="true">${def.shiftLabel}</span>
-        <span class="calc-key-main">${def.label}</span>
-      `;
+      btn.innerHTML = def.label;
     } else {
-      btn.innerHTML = `<span class="calc-key-main">${def.label}</span>`;
+      btn.textContent = def.label;
     }
 
     btn.addEventListener('click', () => {
       hapticTap();
       pressKey(def.id, def.shiftId || null);
-      // Garde le focus sur la calculatrice (jamais bloqué sur un bouton pour Entrée)
       if (desktopMq.matches) {
         panel.focus({ preventScroll: true });
       } else {
@@ -1045,12 +1148,72 @@ export function createQuizCalculator({ mountEl, onToggle } = {}) {
       }
     });
 
-    keyButtons.push({ def, btn });
-    return btn;
+    cell.append(above, btn);
+    activeKeyEntries.push({ def, cell, btn });
+    return cell;
   }
 
-  SCI_KEYS.forEach((def) => sciPadEl.appendChild(buildKeyButton(def)));
-  MAIN_KEYS.forEach((def) => mainPadEl.appendChild(buildKeyButton(def)));
+  function renderKeypad() {
+    activeKeyEntries = [];
+    const frag = document.createDocumentFragment();
+
+    if (calcModel === 'ti') {
+      const tiGrid = document.createElement('div');
+      tiGrid.className = 'calc-keypad-ti';
+      TI_KEYS.forEach((def) => tiGrid.appendChild(buildKeyCell(def)));
+      frag.appendChild(tiGrid);
+    } else {
+      const sciGrid = document.createElement('div');
+      sciGrid.className = 'calc-keypad-sci';
+      CASIO_SCI_KEYS.forEach((def) => sciGrid.appendChild(buildKeyCell(def)));
+
+      const mainGrid = document.createElement('div');
+      mainGrid.className = 'calc-keypad-main';
+      CASIO_MAIN_KEYS.forEach((def) => mainGrid.appendChild(buildKeyCell(def)));
+
+      frag.append(sciGrid, mainGrid);
+    }
+
+    keypadsSlotEl.replaceChildren(frag);
+    syncModelUI();
+    syncShiftUI();
+  }
+
+  function syncModelUI() {
+    panel.dataset.calcModel = calcModel;
+    shiftBadgeEl.textContent = calcModel === 'ti' ? '2nde' : 'SECONDE';
+    modelBtns.forEach((btn) => {
+      const active = btn.dataset.model === calcModel;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+  }
+
+  function setModel(nextModel) {
+    const normalized = nextModel === 'ti' ? 'ti' : 'casio';
+    if (normalized === calcModel) return;
+    calcModel = normalized;
+    shiftActive = false;
+    writeStoredModel(calcModel);
+    renderKeypad();
+    if (openState) {
+      if (desktopMq.matches && dragPos) {
+        window.requestAnimationFrame(() => applyDragPosition(dragPos.left, dragPos.top));
+      } else if (!desktopMq.matches && typeof onToggle === 'function') {
+        onToggle(true);
+      }
+    }
+  }
+
+  modelBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      hapticTap();
+      setModel(btn.dataset.model);
+      if (desktopMq.matches) {
+        panel.focus({ preventScroll: true });
+      }
+    });
+  });
 
   if (mountEl) {
     mountEl.appendChild(panel);
@@ -1063,18 +1226,13 @@ export function createQuizCalculator({ mountEl, onToggle } = {}) {
     shiftBadgeEl.classList.toggle('is-active', shiftActive);
     shiftBadgeEl.setAttribute('aria-hidden', String(!shiftActive));
 
-    keyButtons.forEach(({ def, btn }) => {
+    activeKeyEntries.forEach(({ def, cell, btn }) => {
       if (def.id === '2nde') {
         btn.classList.toggle('is-active', shiftActive);
         btn.setAttribute('aria-pressed', String(shiftActive));
       }
       if (def.shiftLabel) {
-        const mainSpan = btn.querySelector('.calc-key-main');
-        const secSpan = btn.querySelector('.calc-key-sec');
-        if (mainSpan && secSpan) {
-          mainSpan.textContent = shiftActive ? def.shiftLabel : def.label;
-          secSpan.textContent = shiftActive ? def.label : def.shiftLabel;
-        }
+        cell.classList.toggle('is-shifted', shiftActive);
       }
     });
   }
@@ -1139,7 +1297,6 @@ export function createQuizCalculator({ mountEl, onToggle } = {}) {
       return;
     }
 
-    // Valeur réinjectable proprement (pour euclidienne, le quotient entier)
     const tokenText =
       item.kind === 'euclid'
         ? String(item.quotient)
@@ -1207,7 +1364,6 @@ export function createQuizCalculator({ mountEl, onToggle } = {}) {
     lastResult.mode = nextMode;
     lastResult.formatted = nextFormatted;
 
-    // Met à jour la dernière ligne d'historique correspondante
     for (let i = historyItems.length - 1; i >= 0; i -= 1) {
       if (historyItems[i].id === lastResult.id) {
         historyItems[i].mode = nextMode;
@@ -1240,13 +1396,13 @@ export function createQuizCalculator({ mountEl, onToggle } = {}) {
       syncShiftUI();
     }
 
-    // Vider tout l'historique (2nde + AC)
+    // Vider tout l'historique (SECONDE/2nde + AC/annul ou touche C sur TI)
     if (keyId === 'clear-hist') {
       resetAll();
       return;
     }
 
-    // AC : 1er clic efface la ligne ; double-clic rapide vide aussi l'historique
+    // AC / annul : 1er clic efface la ligne ; double-clic rapide vide aussi l'historique
     if (keyId === 'ac') {
       const now = Date.now();
       if (now - lastAcTapTime < 420 && (!expr || justEvaluated || errorMessage)) {
@@ -1259,13 +1415,13 @@ export function createQuizCalculator({ mountEl, onToggle } = {}) {
       return;
     }
 
-    // Bascule S⇔D
+    // Bascule directe fraction ⇔ décimal (FORMAT sur Casio, ◄► sur TI)
     if (keyId === 'sd') {
       toggleStandardDecimal();
       return;
     }
 
-    // Effacer ⌫ (supprime proprement un nom de fonction ou un opérateur espacé)
+    // Effacer ⌫ / suppr
     if (keyId === 'bs') {
       if (errorMessage) {
         errorMessage = '';
@@ -1295,7 +1451,7 @@ export function createQuizCalculator({ mountEl, onToggle } = {}) {
       return;
     }
 
-    // Validation =
+    // Validation = / EXE / entrer =
     if (keyId === '=') {
       if (errorMessage || !expr.trim()) return;
       const evalRes = evaluateExpression(expr, { lastAnswer: lastResult });
@@ -1380,12 +1536,30 @@ export function createQuizCalculator({ mountEl, onToggle } = {}) {
       if (seg.includes(',')) return;
       const last = lastNonSpaceChar();
       if (!seg) {
-        if (last === ')' || last === '²' || last === 'π' || expr.endsWith('Rép')) return;
+        if (last === ')' || last === '²' || last === '³' || last === '%' || last === 'π' || expr.endsWith('Rép')) return;
         expr += '0,';
       } else {
         expr += ',';
       }
       updateDisplay();
+      return;
+    }
+
+    // Pourcentage %
+    if (keyId === 'pct') {
+      if (justEvaluated) {
+        const baseStr = lastResult && lastResult.kind === 'euclid' ? String(lastResult.quotient) : expr;
+        justEvaluated = false;
+        expr = `${baseStr}%`;
+        updateDisplay();
+        return;
+      }
+      if (expr.length >= MAX_EXPR_LENGTH) return;
+      const last = lastNonSpaceChar();
+      if (isDigit(last) || last === ')' || last === '²' || last === '³' || last === 'π' || expr.endsWith('Rép')) {
+        expr = `${expr.trimEnd()}%`;
+        updateDisplay();
+      }
       return;
     }
 
@@ -1418,7 +1592,7 @@ export function createQuizCalculator({ mountEl, onToggle } = {}) {
       return;
     }
 
-    // Fonctions avec parenthèse ouvrante automatique : √(, cos(, sin(, tan(, arccos(, arcsin(, arctan(
+    // Fonctions avec parenthèse ouvrante automatique
     const FN_PREFIXES = {
       sqrt: '√(',
       cos: 'cos(',
@@ -1497,9 +1671,9 @@ export function createQuizCalculator({ mountEl, onToggle } = {}) {
       return;
     }
 
-    // Carré x² et puissance xʸ
-    if (keyId === 'sq' || keyId === 'pow') {
-      const suffix = keyId === 'sq' ? '²' : '^';
+    // Carré x², cube x³ et puissance xʸ / xⁿ
+    if (keyId === 'sq' || keyId === 'cube' || keyId === 'pow') {
+      const suffix = keyId === 'sq' ? '²' : keyId === 'cube' ? '³' : '^';
       if (justEvaluated) {
         const baseStr = lastResult && lastResult.kind === 'euclid' ? String(lastResult.quotient) : expr;
         justEvaluated = false;
@@ -1513,7 +1687,15 @@ export function createQuizCalculator({ mountEl, onToggle } = {}) {
       }
       if (expr.length >= MAX_EXPR_LENGTH) return;
       const last = lastNonSpaceChar();
-      if (isDigit(last) || last === ')' || last === '²' || last === 'π' || expr.endsWith('Rép')) {
+      if (
+        isDigit(last) ||
+        last === ')' ||
+        last === '²' ||
+        last === '³' ||
+        last === '%' ||
+        last === 'π' ||
+        expr.endsWith('Rép')
+      ) {
         expr = `${expr.trimEnd()}${suffix}`;
         updateDisplay();
       }
@@ -1590,7 +1772,6 @@ export function createQuizCalculator({ mountEl, onToggle } = {}) {
     const active = document.activeElement;
     const isTypingInQuizInput = isEditableElement(active);
 
-    // Échap ferme la calculatrice (sauf si un champ texte du quiz est actif : on laisse flouter ou fermer)
     if (event.key === 'Escape') {
       event.preventDefault();
       event.stopPropagation();
@@ -1599,7 +1780,7 @@ export function createQuizCalculator({ mountEl, onToggle } = {}) {
       return;
     }
 
-    // CRITIQUE : si l'élève est dans un champ <input> du quiz, ne JAMAIS intercepter !
+    // CRITIQUE : si l'élève saisit dans un champ du quiz, ne JAMAIS intercepter !
     if (isTypingInQuizInput) {
       return;
     }
@@ -1617,6 +1798,8 @@ export function createQuizCalculator({ mountEl, onToggle } = {}) {
       mapped = '×';
     } else if (event.key === '/') {
       mapped = 'frac';
+    } else if (event.key === '%') {
+      mapped = 'pct';
     } else if (event.key === '(' || event.key === ')') {
       mapped = event.key;
     } else if (event.key === '²') {
@@ -1648,8 +1831,8 @@ export function createQuizCalculator({ mountEl, onToggle } = {}) {
   function applyDragPosition(left, top) {
     const margin = 8;
     const rect = panel.getBoundingClientRect();
-    const w = rect.width || 336;
-    const h = rect.height || 450;
+    const w = rect.width || 348;
+    const h = rect.height || 480;
     const maxLeft = Math.max(margin, window.innerWidth - w - margin);
     const maxTop = Math.max(margin, window.innerHeight - h - margin);
     const clampedLeft = Math.min(Math.max(margin, left), maxLeft);
@@ -1691,7 +1874,6 @@ export function createQuizCalculator({ mountEl, onToggle } = {}) {
     dragOffsetX = event.clientX - rect.left;
     dragOffsetY = event.clientY - rect.top;
 
-    // Verrouille la position courante en left/top dès le début du drag
     applyDragPosition(rect.left, rect.top);
     panel.classList.add('is-dragging');
     try {
@@ -1780,7 +1962,6 @@ export function createQuizCalculator({ mountEl, onToggle } = {}) {
       onToggle(true);
     }
 
-    // Sur ordinateur, place le focus sur la calculatrice sauf si un champ réponse est déjà actif
     if (desktopMq.matches && !isEditableElement(document.activeElement)) {
       panel.focus({ preventScroll: true });
     }
@@ -1807,6 +1988,7 @@ export function createQuizCalculator({ mountEl, onToggle } = {}) {
     }
   }
 
+  renderKeypad();
   renderHistory();
   updateDisplay();
 
@@ -1817,11 +1999,13 @@ export function createQuizCalculator({ mountEl, onToggle } = {}) {
     reset: resetAll,
     clearLine: clearCurrentLine,
     clearHistory,
+    setModel,
+    getModel: () => calcModel,
     isOpen: () => openState,
     getOccupiedBottomHeight: () => {
       if (desktopMq.matches) return 0;
       const rect = panel.getBoundingClientRect();
-      if (!rect || rect.height <= 0) return 360;
+      if (!rect || rect.height <= 0) return 440;
       const fromBottom = window.innerHeight - rect.top;
       return Math.max(rect.height, fromBottom > 0 ? fromBottom : rect.height);
     },

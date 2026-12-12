@@ -3,7 +3,7 @@
 import { hapticError, hapticSuccess, hapticTap } from './haptics.js?v=20261206-1';
 import { showToast } from './toast.js?v=20261206-1';
 import { renderMathText } from './math.js?v=20261206-1';
-import { createQuizCalculator } from './calculator.js?v=20261211-1';
+import { createQuizCalculator } from './calculator.js?v=20261212-1';
 import { getValidMethods } from './methods.js?v=20261210-2';
 
 const OPTION_KEYS = ['A', 'B', 'C', 'D'];
@@ -394,7 +394,7 @@ function drawMixedWithoutReplacement(quizData) {
       nextCycleExtras = shuffle(pickBalancedFromPool(refillPool, needed, existingCounts));
     }
 
-    orderedSelected = [...remainingFirst, ...nextCycleExtras];
+    orderedSelected = shuffle([...remainingFirst, ...nextCycleExtras]);
   }
 
   const questions = orderedSelected.map((q) =>
@@ -405,9 +405,9 @@ function drawMixedWithoutReplacement(quizData) {
 }
 
 /**
- * Pioche les questions d'un sous-thème donné.
+ * Pioche et mélange systématiquement les questions d'un sous-thème donné.
  */
-function drawSubthemeQuestions(quizData, subtheme) {
+function drawSubthemeQuestions(quizData, subtheme, lastFirstQuestionId = null) {
   const pool = getSubthemeQuestions(quizData, subtheme.id);
   if (pool.length === 0) return { questions: [], cycleReset: false };
 
@@ -435,8 +435,14 @@ function drawSubthemeQuestions(quizData, subtheme) {
       const remainingIds = new Set(remainingFirst.map((q) => q.id));
       const needed = targetCount - remainingFirst.length;
       const extras = shuffle(pool.filter((q) => !remainingIds.has(q.id))).slice(0, needed);
-      orderedSelected = [...remainingFirst, ...extras];
+      orderedSelected = shuffle([...remainingFirst, ...extras]);
     }
+  }
+
+  // Évite de retomber immédiatement sur la même première question lorsqu'on relance le sous-thème
+  if (lastFirstQuestionId && orderedSelected.length > 1 && orderedSelected[0].id === lastFirstQuestionId) {
+    const swapIdx = 1 + Math.floor(Math.random() * (orderedSelected.length - 1));
+    [orderedSelected[0], orderedSelected[swapIdx]] = [orderedSelected[swapIdx], orderedSelected[0]];
   }
 
   const questions = orderedSelected.map((q) =>
@@ -614,10 +620,18 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
     });
   }
 
+  const lastSubthemeFirstQuestion = new Map();
+
   function startSubthemeSeries(subtheme, { notify = false } = {}) {
     if (!currentQuiz || !subtheme) return;
-    const { questions, cycleReset } = drawSubthemeQuestions(currentQuiz, subtheme);
+    const subKey = `${currentQuiz.id}:${subtheme.id}`;
+    const { questions, cycleReset } = drawSubthemeQuestions(
+      currentQuiz,
+      subtheme,
+      lastSubthemeFirstQuestion.get(subKey) || null
+    );
     if (questions.length === 0) return;
+    lastSubthemeFirstQuestion.set(subKey, questions[0].id);
 
     const subthemeMap = new Map(currentQuiz.subthemes.map((st) => [st.id, st]));
 
