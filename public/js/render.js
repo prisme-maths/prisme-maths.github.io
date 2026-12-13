@@ -719,7 +719,7 @@ function buildQuizBand({ niveau, chapitre, getQuizMeta, onStartQuiz }) {
     <span class="chapter-quiz-icon" aria-hidden="true">${ICONS.quiz}</span>
     <div class="chapter-quiz-copy">
       <div class="chapter-quiz-heading">
-        <span class="chapter-quiz-title">Entraînement interactif</span>
+        <span class="chapter-quiz-title">Quiz</span>
         <span class="chapter-quiz-badge${isDone ? ' is-done' : ''}">${badgeText}</span>
       </div>
       <span class="chapter-quiz-sub">Par savoir-faire ou bilan mélangé · Corrigé immédiat</span>
