@@ -2926,7 +2926,333 @@
   }
 }
 
+/* --- Atelier de géométrie interactive : Équerre & Règle (SVG + Pointer Events) --- */
+.geo-tool-exercise {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  touch-action: manipulation;
+}
+
+.geo-step-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+}
+
+.geo-step-pill {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent);
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.geo-step-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-tint-text);
+  line-height: 1.3;
+}
+
+.geo-tool-stage {
+  position: relative;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-card);
+  background-color: var(--bg-surface);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: border-color var(--duration-fast) ease;
+}
+
+.geo-tool-stage.is-dragging {
+  border-color: var(--accent);
+}
+
+.geo-tool-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+}
+
+.geo-tool-grid circle {
+  fill: rgba(15, 23, 42, 0.11);
+}
+
+.geo-given-line {
+  stroke: #162F50;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+}
+
+.geo-given-label {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 13.5px;
+  font-weight: 600;
+  fill: #162F50;
+}
+
+.geo-point-halo {
+  fill: rgba(122, 20, 38, 0.1);
+}
+
+.geo-point-cross {
+  stroke: #9E1B32;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+}
+
+.geo-point-label {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  fill: #9E1B32;
+}
+
+/* Équerre semi-transparente */
+.geo-setsquare-shape {
+  cursor: grab;
+}
+
+.geo-tool-stage.is-dragging .geo-setsquare-shape {
+  cursor: grabbing;
+}
+
+.geo-tool-stage.is-locked .geo-setsquare-shape {
+  cursor: default;
+}
+
+.geo-setsquare-body {
+  fill: rgba(59, 130, 246, 0.14);
+  stroke: #1D4ED8;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.geo-setsquare-right-edges {
+  stroke: #1E40AF;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.geo-setsquare-corner {
+  stroke: #1D4ED8;
+  stroke-width: 1.25;
+}
+
+.geo-setsquare-vertex {
+  fill: #1D4ED8;
+}
+
+.geo-setsquare-tick {
+  stroke: rgba(29, 78, 216, 0.55);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+.geo-setsquare-tick.is-major {
+  stroke: rgba(29, 78, 216, 0.85);
+  stroke-width: 1.25;
+}
+
+/* Poignée de rotation circulaire bleue déportée */
+.geo-rotate-handle {
+  cursor: grab;
+}
+
+.geo-tool-stage.is-dragging .geo-rotate-handle {
+  cursor: grabbing;
+}
+
+.geo-rotate-stem {
+  stroke: rgba(37, 99, 235, 0.55);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 2.5;
+}
+
+.geo-rotate-hit {
+  fill: transparent;
+}
+
+.geo-rotate-knob {
+  fill: #2563EB;
+  stroke: #FFFFFF;
+  stroke-width: 2;
+  filter: drop-shadow(0 1.5px 3px rgba(15, 23, 42, 0.25));
+}
+
+.geo-rotate-icon {
+  stroke: #FFFFFF;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Règle graduée semi-transparente (mode parallèle, étape 2) */
+.geo-ruler-body {
+  fill: rgba(245, 158, 11, 0.14);
+  stroke: #B45309;
+  stroke-width: 1.3;
+}
+
+.geo-ruler-edge {
+  stroke: #B45309;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.geo-ruler-tick {
+  stroke: rgba(180, 83, 9, 0.55);
+  stroke-width: 1;
+}
+
+.geo-ruler-tick.is-major {
+  stroke: rgba(180, 83, 9, 0.85);
+  stroke-width: 1.25;
+}
+
+/* Tracés validés & attendus */
+@keyframes geoDrawLine {
+  from {
+    stroke-dashoffset: var(--line-len, 420);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.geo-drawn-line {
+  stroke: #1B4332;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: var(--line-len, 420);
+  stroke-dashoffset: 0;
+  animation: geoDrawLine 520ms var(--ease-out-expo) both;
+}
+
+.geo-expected-line {
+  stroke: #15803D;
+  stroke-width: 2.3;
+  stroke-dasharray: 6 4.5;
+  stroke-linecap: round;
+}
+
+.geo-right-angle {
+  stroke: #DC2626;
+  stroke-width: 2;
+  stroke-linejoin: miter;
+}
+
+.geo-right-angle.is-expected {
+  stroke: #15803D;
+}
+
+/* Barre d'aide & barre d'outils compacte */
+.geo-tool-status {
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  line-height: 1.35;
+  padding-inline: 2px;
+}
+
+.geo-tool-status.is-warn {
+  color: #9A5B13;
+  font-weight: 600;
+}
+
+.geo-tool-status.is-correct {
+  color: #1B4332;
+  font-weight: 600;
+}
+
+.geo-tool-status.is-wrong {
+  color: #9E1B32;
+  font-weight: 600;
+}
+
+.geo-tool-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.geo-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding-inline: 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-card);
+  background-color: var(--bg-surface);
+  font-family: var(--font-sans);
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    transform 110ms var(--ease-out-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .geo-tool-btn:hover:not(:disabled) {
+    border-color: var(--accent-border);
+    background-color: var(--accent-soft);
+    color: var(--accent-tint-text);
+  }
+}
+
+.geo-tool-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.geo-tool-btn:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.geo-tool-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .geo-tool-btn {
+    flex: 1 1 auto;
+    height: 38px;
+    padding-inline: 10px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .geo-drawn-line {
+    animation: none;
+    stroke-dasharray: none;
+  }
   .quiz-stage,
   .quiz-stage--slide,
   .quiz-feedback,

@@ -21,6 +21,11 @@
       "conseil": "Sur quadrillage, repère les lignes horizontales/verticales et les diagonales de carreaux (les deux diagonales d'un carré sont perpendiculaires). Sur une figure complexe, repère les angles droits codés."
     },
     {
+      "id": "constructions-instruments",
+      "titre": "Construire avec l'équerre et la règle",
+      "conseil": "Pour une perpendiculaire, pose un côté de l'angle droit de l'équerre exactement contre la droite $(d)$, puis fais-la glisser jusqu'à ce que l'autre côté passe par le point. Pour une parallèle, pose d'abord l'équerre sur $(d)$, bloque la règle contre l'autre côté de l'angle droit, puis fais glisser l'équerre le long de la règle jusqu'au point."
+    },
+    {
       "id": "propriete-deux-perpendiculaires",
       "titre": "Appliquer la propriété des deux perpendiculaires",
       "conseil": "Pour appliquer la propriété fondamentale, vérifie qu'il y a bien deux angles droits codés sur une même droite : « Si deux droites sont perpendiculaires à une même droite, alors elles sont parallèles entre elles. »"
@@ -682,6 +687,134 @@
       ],
       "reponse": "On sait que $(m) \\perp (p)$ et $(n) \\perp (p)$. Or si deux droites sont perpendiculaires à une même droite, alors elles sont parallèles. Donc $(m) // (n)$.",
       "explication": "Une démonstration rigoureuse suit toujours les trois étapes : « On sait que… » (les données codées), « Propriété… » (la règle du cours), « Donc… » (la conclusion).",
+      "calculatrice": false
+    },
+    {
+      "id": "par-45",
+      "subthemeId": "constructions-instruments",
+      "type": "geometrie-outils",
+      "mode": "perpendiculaire",
+      "enonce": "Positionne l'équerre pour tracer la droite perpendiculaire à $(d)$ passant par $A$.",
+      "scene": {
+        "width": 360,
+        "height": 260,
+        "droite": { "x1": 30, "y1": 210, "x2": 330, "y2": 210, "label": "(d)" },
+        "point": { "x": 185, "y": 95, "label": "A" }
+      },
+      "reponse": "Perpendiculaire à $(d)$ passant par $A$",
+      "explication": "Comme le point $A$ est assez éloigné de $(d)$, il faut poser le petit côté de l'angle droit sur la droite horizontale $(d)$ pour que le grand côté atteigne exactement le point $A$.",
+      "calculatrice": false
+    },
+    {
+      "id": "par-46",
+      "subthemeId": "constructions-instruments",
+      "type": "geometrie-outils",
+      "mode": "perpendiculaire",
+      "enonce": "Positionne l'équerre pour tracer la droite perpendiculaire à $(d)$ passant par $B$.",
+      "scene": {
+        "width": 360,
+        "height": 260,
+        "droite": { "x1": 120, "y1": 25, "x2": 120, "y2": 235, "label": "(d)" },
+        "point": { "x": 205, "y": 125, "label": "B" }
+      },
+      "reponse": "Perpendiculaire à $(d)$ passant par $B$",
+      "explication": "Comme $(d)$ est verticale, on plaque un côté de l'angle droit verticalement contre $(d)$ et l'autre côté horizontal passe par le point $B$.",
+      "calculatrice": false
+    },
+    {
+      "id": "par-47",
+      "subthemeId": "constructions-instruments",
+      "type": "geometrie-outils",
+      "mode": "perpendiculaire",
+      "enonce": "Positionne l'équerre pour tracer la droite perpendiculaire à $(d)$ passant par $M$.",
+      "scene": {
+        "width": 360,
+        "height": 260,
+        "droite": { "x1": 25, "y1": 224, "x2": 335, "y2": 162, "label": "(d)" },
+        "point": { "x": 165, "y": 78, "label": "M" }
+      },
+      "reponse": "Perpendiculaire à $(d)$ passant par $M$",
+      "explication": "Même lorsque $(d)$ est oblique, on aligne le petit côté de l'angle droit exactement sur $(d)$ (sans se fier aux bords de la feuille) afin que le grand côté atteigne le point $M$.",
+      "calculatrice": false
+    },
+    {
+      "id": "par-48",
+      "subthemeId": "constructions-instruments",
+      "type": "geometrie-outils",
+      "mode": "perpendiculaire",
+      "enonce": "Le point $P$ appartient à $(d)$. Positionne l'équerre pour tracer la droite perpendiculaire à $(d)$ passant par $P$.",
+      "scene": {
+        "width": 360,
+        "height": 260,
+        "droite": { "x1": 40, "y1": 190, "x2": 320, "y2": 106, "label": "(d)" },
+        "point": { "x": 180, "y": 148, "label": "P" }
+      },
+      "reponse": "Perpendiculaire à $(d)$ passant par $P$",
+      "explication": "Lorsque le point $P$ est déjà sur la droite $(d)$, il suffit de placer le sommet de l'angle droit de l'équerre directement sur $P$ avec un côté posé le long de $(d)$.",
+      "calculatrice": false
+    },
+    {
+      "id": "par-49",
+      "subthemeId": "constructions-instruments",
+      "type": "geometrie-outils",
+      "mode": "parallele",
+      "enonce": "Utilise l'équerre puis la règle pour tracer la droite parallèle à $(d)$ passant par $A$.",
+      "scene": {
+        "width": 360,
+        "height": 260,
+        "droite": { "x1": 30, "y1": 192, "x2": 330, "y2": 192, "label": "(d)" },
+        "point": { "x": 195, "y": 92, "label": "A" }
+      },
+      "reponse": "Parallèle à $(d)$ passant par $A$",
+      "explication": "On pose d'abord l'équerre contre $(d)$, on bloque la règle contre l'autre côté de l'angle droit, puis on fait glisser l'équerre le long de la règle jusqu'au point $A$ : on obtient ainsi deux droites perpendiculaires à la règle, donc parallèles entre elles.",
+      "calculatrice": false
+    },
+    {
+      "id": "par-50",
+      "subthemeId": "constructions-instruments",
+      "type": "geometrie-outils",
+      "mode": "parallele",
+      "enonce": "Utilise l'équerre puis la règle pour tracer la droite parallèle à $(d)$ passant par $E$.",
+      "scene": {
+        "width": 360,
+        "height": 260,
+        "droite": { "x1": 112, "y1": 24, "x2": 112, "y2": 236, "label": "(d)" },
+        "point": { "x": 222, "y": 128, "label": "E" }
+      },
+      "reponse": "Parallèle à $(d)$ passant par $E$",
+      "explication": "La droite $(d)$ étant verticale, on aligne l'équerre sur $(d)$, on pose la règle horizontalement, puis on fait coulisser l'équerre jusqu'à ce que son bord vertical rencontre $E$.",
+      "calculatrice": false
+    },
+    {
+      "id": "par-51",
+      "subthemeId": "constructions-instruments",
+      "type": "geometrie-outils",
+      "mode": "parallele",
+      "enonce": "Utilise l'équerre puis la règle pour tracer la droite parallèle à $(d)$ passant par $K$.",
+      "scene": {
+        "width": 360,
+        "height": 260,
+        "droite": { "x1": 30, "y1": 210, "x2": 330, "y2": 120, "label": "(d)" },
+        "point": { "x": 155, "y": 82, "label": "K" }
+      },
+      "reponse": "Parallèle à $(d)$ passant par $K$",
+      "explication": "On commence par bien aligner un côté de l'angle droit sur la droite oblique montante $(d)$, puis on verrouille la règle pour faire glisser l'équerre sans changer son inclinaison jusqu'au point $K$.",
+      "calculatrice": false
+    },
+    {
+      "id": "par-52",
+      "subthemeId": "constructions-instruments",
+      "type": "geometrie-outils",
+      "mode": "parallele",
+      "enonce": "Utilise l'équerre puis la règle pour tracer la droite parallèle à $(d)$ passant par $N$.",
+      "scene": {
+        "width": 360,
+        "height": 260,
+        "droite": { "x1": 30, "y1": 125, "x2": 330, "y2": 215, "label": "(d)" },
+        "point": { "x": 210, "y": 88, "label": "N" }
+      },
+      "reponse": "Parallèle à $(d)$ passant par $N$",
+      "explication": "En faisant glisser l'équerre le long de la règle immobile depuis la droite oblique descendante $(d)$ jusqu'au point $N$, le bord utile conserve exactement la même direction que $(d)$.",
       "calculatrice": false
     }
   ]

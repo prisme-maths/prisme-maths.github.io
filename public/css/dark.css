@@ -547,6 +547,124 @@ html[data-theme='dark'] .nl-step-btn {
   color: var(--ink-secondary);
 }
 
+/* --- Atelier de géométrie interactive (Équerre & Règle) en mode sombre --- */
+html[data-theme='dark'] .geo-step-pill {
+  background-color: var(--dark-accent);
+  color: var(--ink-on-light);
+}
+
+html[data-theme='dark'] .geo-tool-stage {
+  background-color: var(--bg-surface-recessed);
+  border-color: var(--border-panel);
+}
+
+html[data-theme='dark'] .geo-tool-stage.is-dragging {
+  border-color: var(--dark-accent);
+}
+
+html[data-theme='dark'] .geo-tool-grid circle {
+  fill: rgba(255, 255, 255, 0.1);
+}
+
+html[data-theme='dark'] .geo-given-line {
+  stroke: #E2E8F0;
+}
+
+html[data-theme='dark'] .geo-given-label {
+  fill: #E2E8F0;
+}
+
+html[data-theme='dark'] .geo-point-halo {
+  fill: rgba(251, 113, 133, 0.16);
+}
+
+html[data-theme='dark'] .geo-point-cross {
+  stroke: #FDA4AF;
+}
+
+html[data-theme='dark'] .geo-point-label {
+  fill: #FDA4AF;
+}
+
+html[data-theme='dark'] .geo-setsquare-body {
+  fill: rgba(96, 165, 250, 0.16);
+  stroke: #60A5FA;
+}
+
+html[data-theme='dark'] .geo-setsquare-right-edges {
+  stroke: #93C5FD;
+}
+
+html[data-theme='dark'] .geo-setsquare-corner {
+  stroke: #60A5FA;
+}
+
+html[data-theme='dark'] .geo-setsquare-vertex {
+  fill: #93C5FD;
+}
+
+html[data-theme='dark'] .geo-setsquare-tick {
+  stroke: rgba(147, 197, 253, 0.5);
+}
+
+html[data-theme='dark'] .geo-setsquare-tick.is-major {
+  stroke: rgba(147, 197, 253, 0.85);
+}
+
+html[data-theme='dark'] .geo-rotate-stem {
+  stroke: rgba(96, 165, 250, 0.65);
+}
+
+html[data-theme='dark'] .geo-rotate-knob {
+  fill: #3B82F6;
+  stroke: var(--bg-surface-recessed);
+}
+
+html[data-theme='dark'] .geo-ruler-body {
+  fill: rgba(251, 191, 36, 0.16);
+  stroke: #FBBF24;
+}
+
+html[data-theme='dark'] .geo-ruler-edge {
+  stroke: #FCD34D;
+}
+
+html[data-theme='dark'] .geo-ruler-tick {
+  stroke: rgba(252, 211, 77, 0.5);
+}
+
+html[data-theme='dark'] .geo-ruler-tick.is-major {
+  stroke: rgba(252, 211, 77, 0.85);
+}
+
+html[data-theme='dark'] .geo-drawn-line,
+html[data-theme='dark'] .geo-expected-line,
+html[data-theme='dark'] .geo-right-angle.is-expected {
+  stroke: var(--dark-success-solid);
+}
+
+html[data-theme='dark'] .geo-right-angle {
+  stroke: #F87171;
+}
+
+html[data-theme='dark'] .geo-tool-status.is-warn {
+  color: var(--dark-warning-ink);
+}
+
+html[data-theme='dark'] .geo-tool-status.is-correct {
+  color: var(--dark-success-ink);
+}
+
+html[data-theme='dark'] .geo-tool-status.is-wrong {
+  color: var(--dark-danger-ink);
+}
+
+html[data-theme='dark'] .geo-tool-btn {
+  background-color: var(--bg-surface-band);
+  border-color: var(--border-panel);
+  color: var(--ink-secondary);
+}
+
 /* --- Retours sémantiques (juste / faux / maîtrisé) --- */
 html[data-theme='dark'] .quiz-option.is-correct,
 html[data-theme='dark'] .quiz-number-input.is-correct,

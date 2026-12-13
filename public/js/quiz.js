@@ -6,6 +6,7 @@ import { renderMathText } from './math.js?v=20261206-1';
 import { createQuizCalculator } from './calculator.js?v=20261213-1';
 import { getValidMethods } from './methods.js?v=20261210-2';
 import { createNumberLineExercise, formatFrenchNumber } from './interactive.js?v=20261213-3';
+import { createGeoToolsExercise } from './geo-tools.js?v=20261213-9';
 
 const OPTION_KEYS = ['A', 'B', 'C', 'D'];
 const SEEN_STORAGE_PREFIX = 'prisme_quiz_seen_';
@@ -1063,6 +1064,19 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
         parsed: rawValue,
       };
     }
+    if (question.type === 'geometrie-outils') {
+      if (!rawValue || typeof rawValue !== 'object' || typeof rawValue.isCorrect !== 'boolean') {
+        return { valid: false, isCorrect: false, parsed: null };
+      }
+      return {
+        valid: true,
+        isCorrect: rawValue.isCorrect,
+        parsed: rawValue.summaryGiven || (rawValue.isCorrect ? question.reponse : 'Positionnement imprécis'),
+        detailMessage: rawValue.detailMessage || '',
+        tipMessage: rawValue.tipMessage || '',
+        rawEvaluation: rawValue,
+      };
+    }
     return {
       valid: rawValue !== null && rawValue !== undefined,
       isCorrect: rawValue === question.reponse,
@@ -1145,7 +1159,9 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
     // Zone de réponse selon le type
     let validateBtn = null;
     let numericInput = null;
+    let syncGeoActionBtn = null;
     session.interactiveWidget = null;
+    session.geoToolWidget = null;
 
     if (q.type === 'qcm') {
       const opts = document.createElement('div');
@@ -1296,6 +1312,16 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
       });
       session.interactiveWidget = widget;
       card.appendChild(widget.element);
+    } else if (q.type === 'geometrie-outils' && q.scene) {
+      const geoWidget = createGeoToolsExercise({
+        mode: q.mode,
+        scene: q.scene,
+        onStateChange: () => {
+          if (typeof syncGeoActionBtn === 'function') syncGeoActionBtn();
+        },
+      });
+      session.geoToolWidget = geoWidget;
+      card.appendChild(geoWidget.element);
     }
 
     const feedbackSlot = document.createElement('div');
@@ -1328,9 +1354,32 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
     validateBtn.id = 'quiz-validate-btn';
     validateBtn.textContent = 'Valider';
     validateBtn.disabled = true;
-    validateBtn.addEventListener('click', () => {
-      validateCurrentAnswer(card, feedbackSlot, actionsRow);
-    });
+
+    if (q.type === 'geometrie-outils' && session.geoToolWidget) {
+      syncGeoActionBtn = () => {
+        if (session.validated || !validateBtn || !session.geoToolWidget) return;
+        const st = session.geoToolWidget.getActionState();
+        validateBtn.textContent = st.label;
+        validateBtn.disabled = st.disabled;
+      };
+      syncGeoActionBtn();
+      validateBtn.addEventListener('click', () => {
+        if (session.validated || !session.geoToolWidget) return;
+        const res = session.geoToolWidget.handlePrimaryAction();
+        if (res.consumed) {
+          syncGeoActionBtn();
+          return;
+        }
+        if (res.evaluation) {
+          session.selectedValue = res.evaluation;
+          validateCurrentAnswer(card, feedbackSlot, actionsRow);
+        }
+      });
+    } else {
+      validateBtn.addEventListener('click', () => {
+        validateCurrentAnswer(card, feedbackSlot, actionsRow);
+      });
+    }
 
     actionsRow.appendChild(validateBtn);
     card.appendChild(actionsRow);
@@ -1347,7 +1396,8 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
   function validateCurrentAnswer(card, feedbackSlot, actionsRow) {
     if (session.validated) return;
     const q = getCurrentQuestion();
-    const { valid, isCorrect, parsed } = checkAnswer(q, session.selectedValue);
+    const checkRes = checkAnswer(q, session.selectedValue);
+    const { valid, isCorrect, parsed } = checkRes;
     if (!valid) return;
 
     session.validated = true;
@@ -1420,6 +1470,8 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
         expected: q.reponse,
         isCorrect,
       });
+    } else if (q.type === 'geometrie-outils') {
+      session.geoToolWidget?.lock(checkRes.rawEvaluation);
     }
 
     // Affichage immédiat du corrigé
@@ -1428,6 +1480,14 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
     fb.setAttribute('role', 'status');
 
     const expectedDisplay = formatMathHtml(formatAnswerDisplay(q, q.reponse));
+    const diagnosticHtml =
+      !isCorrect && checkRes.detailMessage
+        ? `<p class="quiz-feedback-answer"><strong>Diagnostic :</strong> ${escapeHtml(checkRes.detailMessage)}</p>`
+        : '';
+    const tipHtml =
+      isCorrect && checkRes.tipMessage
+        ? `<p class="quiz-feedback-answer"><strong>Astuce pratique :</strong> ${formatMathHtml(checkRes.tipMessage)}</p>`
+        : '';
     fb.innerHTML = `
       <div class="quiz-feedback-head">
         ${isCorrect ? ICONS.check : ICONS.cross}
@@ -1435,8 +1495,8 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
       </div>
       ${
         isCorrect
-          ? ''
-          : `<p class="quiz-feedback-answer"><strong>Bonne réponse :</strong> ${expectedDisplay}</p>`
+          ? tipHtml
+          : `${diagnosticHtml}<p class="quiz-feedback-answer"><strong>Bonne réponse :</strong> ${expectedDisplay}</p>`
       }
       <p class="quiz-feedback-text">${formatMathHtml(q.explication)}</p>
     `;

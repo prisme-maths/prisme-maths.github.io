@@ -1,6 +1,6 @@
 /* Service Worker léger — PRISME (accès hors-ligne aux flashcards, quiz et interface) */
 
-const CACHE_NAME = 'prisme-offline-v20261213-3';
+const CACHE_NAME = 'prisme-offline-v20261213-9';
 
 const CORE_ASSETS = [
   './',
@@ -50,6 +50,7 @@ const CORE_ASSETS = [
   './js/render.js',
   './js/quiz.js',
   './js/interactive.js',
+  './js/geo-tools.js',
   './js/flashcards.js',
   './js/methods.js',
   './js/search.js',
