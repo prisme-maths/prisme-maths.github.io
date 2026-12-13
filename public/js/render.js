@@ -810,6 +810,10 @@ function buildChapterCard({
   const fcBand = buildFlashcardsBand({ niveau, chapitre, getFlashcardsMeta, onStartFlashcards });
   const quizBand = buildQuizBand({ niveau, chapitre, getQuizMeta, onStartQuiz });
   const hasTools = Boolean(methodsBand || fcBand || quizBand);
+  const detachDocsSurface = !interactiveAccordion && hasDocs && hasTools;
+
+  let docsZone = null;
+  let toolsZone = null;
 
   if (!hasDocs && !hasTools) {
     const emptyNote = document.createElement('p');
@@ -817,29 +821,9 @@ function buildChapterCard({
     emptyNote.textContent = 'Les fiches de ce chapitre seront bientôt disponibles.';
     body.appendChild(emptyNote);
   } else {
-    // Zone 1 : Cours & exercices (liste compacte PDF uniquement)
-    if (hasDocs) {
-      const docsZone = document.createElement('section');
-      docsZone.className = 'chapter-zone chapter-zone--docs';
-      docsZone.setAttribute('aria-label', 'Cours et exercices');
-
-      const docsTitle = document.createElement('h4');
-      docsTitle.className = 'chapter-zone-title';
-      docsTitle.textContent = 'Cours & exercices';
-
-      const list = document.createElement('ul');
-      list.className = 'doc-list';
-      chapitre.documents.forEach((doc) => {
-        list.appendChild(buildDocumentRow({ niveau, chapitre, doc, onPreview }));
-      });
-
-      docsZone.append(docsTitle, list);
-      body.appendChild(docsZone);
-    }
-
-    // Zone 2 : S'entraîner & réviser (cartes interactives)
+    // Zone 1 : S'entraîner & réviser (mise en avant en premier)
     if (hasTools) {
-      const toolsZone = document.createElement('section');
+      toolsZone = document.createElement('section');
       toolsZone.className = 'chapter-zone chapter-zone--tools';
       toolsZone.setAttribute('aria-label', "S'entraîner et réviser");
 
@@ -870,11 +854,48 @@ function buildChapterCard({
       toolsZone.append(toolsTitle, grid);
       body.appendChild(toolsZone);
     }
+
+    // Zone 2 : Cours & exercices (liste compacte PDF en second bloc)
+    if (hasDocs) {
+      docsZone = document.createElement('section');
+      docsZone.className = 'chapter-zone chapter-zone--docs';
+      docsZone.setAttribute('aria-label', 'Cours et exercices');
+
+      const docsTitle = document.createElement('h4');
+      docsTitle.className = 'chapter-zone-title';
+      docsTitle.textContent = 'Cours & exercices';
+
+      const list = document.createElement('ul');
+      list.className = 'doc-list';
+      chapitre.documents.forEach((doc) => {
+        list.appendChild(buildDocumentRow({ niveau, chapitre, doc, onPreview }));
+      });
+
+      docsZone.append(docsTitle, list);
+      if (!detachDocsSurface) {
+        body.appendChild(docsZone);
+      }
+    }
   }
 
   bodyInner.appendChild(body);
   bodyCollapse.appendChild(bodyInner);
-  card.append(header, bodyCollapse);
+
+  if (detachDocsSurface && docsZone) {
+    card.classList.add('is-split-detached');
+
+    const mainSurface = document.createElement('div');
+    mainSurface.className = 'chapter-surface chapter-surface--main';
+    mainSurface.append(header, bodyCollapse);
+
+    const docsSurface = document.createElement('div');
+    docsSurface.className = 'chapter-surface chapter-surface--docs';
+    docsSurface.appendChild(docsZone);
+
+    card.append(mainSurface, docsSurface);
+  } else {
+    card.append(header, bodyCollapse);
+  }
   return card;
 }
 

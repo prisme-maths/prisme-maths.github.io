@@ -13,12 +13,12 @@ import {
   updateLevelTabsState,
   updateSplitDesktopDetail,
   updateTypeFiltersState,
-} from './render.js?v=20261213-10';
-import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261213-10';
+} from './render.js?v=20261213-15';
+import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261213-15';
 import { createMethodsModule, getValidMethods } from './methods.js?v=20261210-2';
 import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261213-12';
 import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261213-11';
-import { createCommandPalette } from './search.js?v=20261213-10';
+import { createCommandPalette } from './search.js?v=20261213-15';
 import { hapticTap } from './haptics.js?v=20261206-1';
 import { showToast } from './toast.js?v=20261206-1';
 

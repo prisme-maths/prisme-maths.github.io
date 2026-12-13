@@ -1069,3 +1069,32 @@ html[data-theme='dark'] .figure-zoom-canvas {
   border-radius: 14px;
   padding: 14px;
 }
+
+/* --- Séparation visuelle S'entraîner & réviser / Cours & exercices (mode sombre) --- */
+html[data-theme='dark'] .chapter-zone--tools + .chapter-zone--docs {
+  background-color: var(--bg-surface-recessed);
+  border-color: var(--border-panel);
+}
+
+html[data-theme='dark'] .chapter-zone--tools .chapter-zone-title {
+  color: var(--dark-accent);
+}
+
+html[data-theme='dark'] .chapter-zone--tools .chapter-zone-title::before {
+  background-color: var(--dark-accent);
+}
+
+@media (min-width: 768px) {
+  html[data-theme='dark'] .split-detail .chapter-card.is-split-detached,
+  html[data-theme='dark'] .split-detail .chapter-card.is-split-detached:hover {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+
+  html[data-theme='dark'] .split-detail .chapter-surface {
+    background-color: var(--bg-surface);
+    border-color: var(--border-card);
+    box-shadow: 0 4px 20px -6px rgba(0, 0, 0, 0.55);
+  }
+}
