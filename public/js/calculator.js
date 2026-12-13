@@ -347,8 +347,11 @@ const FUNC_MAP = {
   tan: 'tan',
 };
 
+const SCI10_SENTINEL = '\uE000';
+
 function tokenize(rawInput) {
   const src = String(rawInput ?? '')
+    .replace(/(\S)×10\^/g, `$1${SCI10_SENTINEL}`)
     .replace(/\s+/g, '')
     .replace(/,/g, '.')
     .replace(/[×·]/g, '*')
@@ -424,6 +427,13 @@ function tokenize(rawInput) {
         continue;
       }
       return { ok: false, error: 'Erreur de syntaxe' };
+    }
+
+    // Notation scientifique serrée ×10^ (priorité plus forte que × et ÷)
+    if (ch === SCI10_SENTINEL) {
+      rawTokens.push({ type: 'sci10' });
+      i += 1;
+      continue;
     }
 
     // Division euclidienne ⊢
@@ -584,15 +594,17 @@ export function evaluateExpression(rawInput, { lastAnswer = null } = {}) {
     return left;
   }
 
+  const RAT_10 = makeRat(10n, 1n);
+
   function parseTerm() {
-    let left = parseUnary();
+    let left = parseSci();
     while (
       peek() &&
       peek().type === 'op' &&
       (peek().value === '*' || peek().value === '/' || peek().value === '÷')
     ) {
       const op = consume().value;
-      const right = parseUnary();
+      const right = parseSci();
       if (op === '*') {
         const ex = ratMul(left.exact, right.exact);
         left = ex ? makeVal(ratToNumber(ex), ex) : makeVal(left.value * right.value, null);
@@ -603,6 +615,45 @@ export function evaluateExpression(rawInput, { lastAnswer = null } = {}) {
         }
         const ex = ratDiv(left.exact, right.exact);
         left = ex ? makeVal(ratToNumber(ex), ex) : makeVal(left.value / right.value, null);
+      }
+    }
+    return left;
+  }
+
+  // Notation scientifique ×10^ (liée plus fortement que × et ÷ : 1×10^6 ÷ 2×10^3 = 500)
+  function parseSci() {
+    let left = parseUnary();
+    while (peek() && peek().type === 'sci10') {
+      consume();
+      const exp = parseUnary();
+      const expIsInt =
+        (exp.exact && exp.exact.d === 1n) || Math.abs(exp.value - Math.round(exp.value)) < 1e-12;
+      const expInt = Math.round(exp.value);
+
+      let powVal = null;
+      if (expIsInt) {
+        const exPow = ratPowInt(RAT_10, expInt);
+        if (exPow) {
+          powVal = makeVal(ratToNumber(exPow), exPow);
+        }
+      }
+      if (!powVal) {
+        const res = Math.pow(10, exp.value);
+        if (!Number.isFinite(res)) {
+          throw new Error('Résultat hors limite');
+        }
+        powVal = makeVal(res, null);
+      }
+
+      const ex = ratMul(left.exact, powVal.exact);
+      if (ex) {
+        left = makeVal(ratToNumber(ex), ex);
+      } else {
+        const prod = left.value * powVal.value;
+        if (!Number.isFinite(prod)) {
+          throw new Error('Résultat hors limite');
+        }
+        left = makeVal(prod, null);
       }
     }
     return left;

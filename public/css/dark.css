@@ -21,7 +21,7 @@ html[data-theme='dark'] .type-filters {
 }
 
 html[data-theme='dark'] .level-pill {
-  background-color: #232834;
+  background: #232834;
   border: 1px solid var(--dark-accent-border);
 }
 
@@ -453,6 +453,7 @@ html[data-theme='dark'] .quiz-feedback--correct,
 html[data-theme='dark'] .perfect-banner,
 html[data-theme='dark'] .quiz-subtheme-index.is-done,
 html[data-theme='dark'] .chapter-fc-badge.is-done,
+html[data-theme='dark'] .chapter-quiz-badge.is-done,
 html[data-theme='dark'] .fc-summary-badge {
   background-color: var(--dark-success-bg);
   border-color: var(--dark-success-border);
@@ -468,6 +469,7 @@ html[data-theme='dark'] .quiz-option.is-correct .quiz-option-key {
 html[data-theme='dark'] .perfect-banner,
 html[data-theme='dark'] .quiz-subtheme-index.is-done,
 html[data-theme='dark'] .chapter-fc-badge.is-done,
+html[data-theme='dark'] .chapter-quiz-badge.is-done,
 html[data-theme='dark'] .fc-summary-badge,
 html[data-theme='dark'] .fc-stat-value--green {
   color: var(--dark-success-ink);
@@ -475,10 +477,15 @@ html[data-theme='dark'] .fc-stat-value--green {
 
 html[data-theme='dark'] .quiz-option.is-wrong,
 html[data-theme='dark'] .quiz-number-input.is-wrong,
-html[data-theme='dark'] .quiz-feedback--wrong {
+html[data-theme='dark'] .quiz-feedback--wrong,
+html[data-theme='dark'] .quiz-hub-reset-btn.is-confirming {
   background-color: var(--dark-danger-bg);
   border-color: var(--dark-danger-border);
   color: #FEE2E2;
+}
+
+html[data-theme='dark'] .quiz-hub-reset-btn.is-confirming {
+  color: var(--dark-danger-ink);
 }
 
 html[data-theme='dark'] .quiz-option.is-wrong .quiz-option-key {
@@ -490,7 +497,8 @@ html[data-theme='dark'] .quiz-option.is-wrong .quiz-option-key {
 html[data-theme='dark'] .summary-gauge-fill.is-perfect,
 html[data-theme='dark'] .comp-bar-fill.is-perfect,
 html[data-theme='dark'] .quiz-subtheme-bar-fill.is-done,
-html[data-theme='dark'] .chapter-fc-progress-fill.is-done {
+html[data-theme='dark'] .chapter-fc-progress-fill.is-done,
+html[data-theme='dark'] .chapter-quiz-progress-fill.is-done {
   background: var(--dark-success-solid);
 }
 

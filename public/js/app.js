@@ -16,7 +16,7 @@ import {
 } from './render.js?v=20261212-3';
 import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261212-3';
 import { createMethodsModule, getValidMethods } from './methods.js?v=20261210-2';
-import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261212-3';
+import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261213-1';
 import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261210-2';
 import { createCommandPalette } from './search.js?v=20261212-3';
 import { hapticTap } from './haptics.js?v=20261206-1';
@@ -34,10 +34,10 @@ const THEME_COLORS = {
     '4eme': '#F9EBEF',
   },
   dark: {
-    home: '#111214',
-    '6eme': '#111214',
-    '5eme': '#111214',
-    '4eme': '#111214',
+    home: '#0B0C0F',
+    '6eme': '#0B0C0F',
+    '5eme': '#0B0C0F',
+    '4eme': '#0B0C0F',
   },
 };
 

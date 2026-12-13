@@ -3,7 +3,7 @@
 import { hapticError, hapticSuccess, hapticTap } from './haptics.js?v=20261206-1';
 import { showToast } from './toast.js?v=20261206-1';
 import { renderMathText } from './math.js?v=20261206-1';
-import { createQuizCalculator } from './calculator.js?v=20261212-3';
+import { createQuizCalculator } from './calculator.js?v=20261213-1';
 import { getValidMethods } from './methods.js?v=20261210-2';
 
 const OPTION_KEYS = ['A', 'B', 'C', 'D'];
@@ -517,6 +517,27 @@ function getTestedCount(quizData) {
   return getTestedIdSet(quizData).size;
 }
 
+function resetQuizProgress(quizData) {
+  if (!quizData?.id) return;
+  try {
+    window.localStorage.removeItem(`${MASTERED_STORAGE_PREFIX}${quizData.id}`);
+    window.localStorage.removeItem(`${TESTED_STORAGE_PREFIX}${quizData.id}`);
+    window.localStorage.removeItem(`${SEEN_STORAGE_PREFIX}${quizData.id}`);
+    window.localStorage.removeItem(`${SUBSCORES_STORAGE_PREFIX}${quizData.id}`);
+    const subPrefix = `${SUBSEEN_STORAGE_PREFIX}${quizData.id}_`;
+    const keysToRemove = [];
+    for (let i = 0; i < window.localStorage.length; i += 1) {
+      const key = window.localStorage.key(i);
+      if (key && key.startsWith(subPrefix)) {
+        keysToRemove.push(key);
+      }
+    }
+    keysToRemove.forEach((key) => window.localStorage.removeItem(key));
+  } catch {
+    // Stockage local indisponible
+  }
+}
+
 function formatAnswerDisplay(question, value) {
   if (question.type === 'vrai-faux') {
     return value === true ? 'Vrai' : 'Faux';
@@ -567,11 +588,18 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
   let view = 'hub'; // 'hub' | 'question' | 'summary'
   let session = null;
   let activeCalcTrigger = null;
+  let resetConfirmTimer = null;
 
   function isCalculatorAllowed(question) {
     if (typeof question?.calculatrice === 'boolean') return question.calculatrice;
     if (typeof currentQuiz?.calculatrice === 'boolean') return currentQuiz.calculatrice;
     return true;
+  }
+
+  function isNegativeAllowed(question) {
+    if (typeof question?.autoriserNegatif === 'boolean') return question.autoriserNegatif;
+    if (typeof currentQuiz?.autoriserNegatif === 'boolean') return currentQuiz.autoriserNegatif;
+    return false;
   }
 
   function syncCalculatorUI() {
@@ -739,6 +767,8 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
   function renderHub() {
     if (!currentQuiz || !currentContext) return;
 
+    window.clearTimeout(resetConfirmTimer);
+    resetConfirmTimer = null;
     calculator.close();
     calculator.reset();
     activeCalcTrigger = null;
@@ -757,7 +787,10 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
     const totalQuestions = currentQuiz.questions.length;
     const masteredIds = getMasteredIdSet(currentQuiz);
     const masteredCount = masteredIds.size;
+    const testedCount = getTestedCount(currentQuiz);
     const subScores = readSubthemeScores(currentQuiz.id);
+    const hasProgress =
+      masteredCount > 0 || testedCount > 0 || Object.keys(subScores).length > 0;
 
     setBackVisible(false);
     kickerEl.textContent = `${niveau.label} · CH. ${chapitre.numero} · Quiz`;
@@ -779,6 +812,45 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
       const sectionHead = document.createElement('div');
       sectionHead.className = 'quiz-hub-section-head';
       sectionHead.innerHTML = `<h4 class="quiz-hub-kicker">S'entraîner par savoir-faire</h4>`;
+
+      if (hasProgress) {
+        const resetBtn = document.createElement('button');
+        resetBtn.type = 'button';
+        resetBtn.className = 'quiz-hub-reset-btn';
+        resetBtn.id = 'quiz-hub-reset';
+        resetBtn.setAttribute('aria-label', 'Réinitialiser la progression de ce quiz');
+        resetBtn.innerHTML = `${ICONS.refresh}<span>Réinitialiser</span>`;
+
+        let confirming = false;
+        resetBtn.addEventListener('click', () => {
+          hapticTap();
+          if (!confirming) {
+            confirming = true;
+            resetBtn.classList.add('is-confirming');
+            resetBtn.innerHTML = `${ICONS.refresh}<span>Confirmer ?</span>`;
+            window.clearTimeout(resetConfirmTimer);
+            resetConfirmTimer = window.setTimeout(() => {
+              confirming = false;
+              if (resetBtn.isConnected) {
+                resetBtn.classList.remove('is-confirming');
+                resetBtn.innerHTML = `${ICONS.refresh}<span>Réinitialiser</span>`;
+              }
+            }, 4000);
+            return;
+          }
+          window.clearTimeout(resetConfirmTimer);
+          resetConfirmTimer = null;
+          resetQuizProgress(currentQuiz);
+          if (typeof onProgressChange === 'function') {
+            onProgressChange();
+          }
+          renderHub();
+          showToast('Progression du quiz réinitialisée');
+        });
+
+        sectionHead.appendChild(resetBtn);
+      }
+
       section.appendChild(sectionHead);
 
       const list = document.createElement('div');
@@ -943,6 +1015,8 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
     if (!isOpen) return;
     isOpen = false;
     openRequestId += 1;
+    window.clearTimeout(resetConfirmTimer);
+    resetConfirmTimer = null;
     calculator.close();
     calculator.reset();
     activeCalcTrigger = null;
@@ -1136,14 +1210,13 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
       numericInput.id = 'quiz-numeric-input';
       numericInput.className = 'quiz-number-input';
       numericInput.type = 'text';
-      numericInput.inputMode = Number(q.reponse) < 0 ? 'text' : 'numeric';
+      numericInput.inputMode = 'numeric';
       numericInput.pattern = '-?[0-9]*';
       numericInput.autocomplete = 'off';
       numericInput.placeholder = 'Ta réponse…';
 
-      numericInput.addEventListener('input', () => {
-        if (session.validated) return;
-        const raw = numericInput.value.replace(/−/g, '-');
+      const syncNumericValue = (nextRaw) => {
+        const raw = String(nextRaw ?? '').replace(/−/g, '-');
         const isNeg = raw.startsWith('-');
         const digits = raw.replace(/[^\d]/g, '');
         const cleaned = isNeg ? `-${digits}` : digits;
@@ -1152,6 +1225,11 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
         }
         session.selectedValue = cleaned;
         if (validateBtn) validateBtn.disabled = !/^-?\d+$/.test(cleaned);
+      };
+
+      numericInput.addEventListener('input', () => {
+        if (session.validated) return;
+        syncNumericValue(numericInput.value);
       });
 
       numericInput.addEventListener('keydown', (event) => {
@@ -1161,7 +1239,30 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
         }
       });
 
-      field.append(label, numericInput);
+      if (isNegativeAllowed(q)) {
+        const inputRow = document.createElement('div');
+        inputRow.className = 'quiz-number-input-row';
+
+        const signBtn = document.createElement('button');
+        signBtn.type = 'button';
+        signBtn.id = 'quiz-sign-toggle';
+        signBtn.className = 'quiz-sign-btn';
+        signBtn.textContent = '+/−';
+        signBtn.setAttribute('aria-label', 'Changer le signe du nombre');
+        signBtn.title = 'Changer le signe (+ / −)';
+        signBtn.addEventListener('click', () => {
+          if (session.validated) return;
+          hapticTap();
+          const cur = numericInput.value;
+          syncNumericValue(cur.startsWith('-') ? cur.slice(1) : `-${cur}`);
+          numericInput.focus({ preventScroll: true });
+        });
+
+        inputRow.append(numericInput, signBtn);
+        field.append(label, inputRow);
+      } else {
+        field.append(label, numericInput);
+      }
       card.appendChild(field);
     }
 
@@ -1276,6 +1377,10 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
       if (input) {
         input.disabled = true;
         input.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+      }
+      const signBtn = card.querySelector('#quiz-sign-toggle');
+      if (signBtn) {
+        signBtn.disabled = true;
       }
     }
 

@@ -89,6 +89,12 @@
   color: var(--accent-tint-text);
 }
 
+.chapter-quiz-badge.is-done {
+  background-color: #EEF6F2;
+  border-color: #CDE3D8;
+  color: #1B4332;
+}
+
 .chapter-quiz-sub {
   font-size: 0.77rem;
   color: var(--ink-secondary);
@@ -176,6 +182,10 @@
   transform-origin: left center;
   transform: scaleX(var(--quiz-ratio, 0));
   transition: transform 440ms var(--ease-out-expo);
+}
+
+.chapter-quiz-progress-fill.is-done {
+  background: #1B4332;
 }
 
 /* --- Fractions empilées en CSS (style LaTeX) --- */
@@ -694,6 +704,57 @@
   font-size: 0.84rem;
   font-weight: 500;
   color: var(--ink-secondary);
+}
+
+.quiz-number-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quiz-sign-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  min-width: 52px;
+  padding-inline: 12px;
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    transform 120ms var(--ease-out-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .quiz-sign-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background-color: var(--accent-soft);
+    color: var(--accent-tint-text);
+  }
+}
+
+.quiz-sign-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.quiz-sign-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.quiz-sign-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 .quiz-number-input {
@@ -2267,6 +2328,61 @@
   justify-content: space-between;
   gap: 10px;
   padding-inline: 2px;
+}
+
+.quiz-hub-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding-inline: 10px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    border-color var(--duration-fast) var(--ease-out-expo),
+    color var(--duration-fast) var(--ease-out-expo),
+    background-color var(--duration-fast) var(--ease-out-expo),
+    transform 120ms var(--ease-out-expo);
+}
+
+.quiz-hub-reset-btn svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .quiz-hub-reset-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--ink-primary);
+    background-color: var(--bg-row-hover);
+  }
+}
+
+.quiz-hub-reset-btn:active {
+  transform: scale(0.97);
+}
+
+.quiz-hub-reset-btn:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.quiz-hub-reset-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.quiz-hub-reset-btn.is-confirming {
+  background-color: #FDF2F4;
+  border-color: #E8A8B4;
+  color: #7A1426;
 }
 
 .quiz-hub-kicker {

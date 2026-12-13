@@ -4,6 +4,7 @@
   "chapitreNumero": "02",
   "chapitreTitre": "Opérations sur les nombres relatifs",
   "nombreQuestionsSerie": 12,
+  "autoriserNegatif": true,
   "subthemes": [
     {
       "id": "comparaison-droite",
