@@ -27,7 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
 
-VALID_QUIZ_TYPES = {"qcm", "vrai-faux", "numerique", "droite-graduee", "geometrie-outils"}
+VALID_QUIZ_TYPES = {"qcm", "vrai-faux", "numerique", "fraction", "droite-graduee", "geometrie-outils"}
 VALID_GEO_MODES = {"perpendiculaire", "parallele"}
 VERSION_RE = re.compile(r"^(\d{8})-(\d+)$")
 
@@ -212,6 +212,24 @@ def check_quizzes(referenced_quizzes: set[Path], errors: list[str], warnings: li
                 rep = q.get("reponse")
                 if isinstance(rep, bool) or not isinstance(rep, (int, float)):
                     errors.append(f"[{q_tag}] Réponse numérique invalide : {rep!r}")
+            elif q_type == "fraction":
+                rep = q.get("reponse")
+                ok_frac = False
+                if isinstance(rep, str) and re.match(r"^-?\d+\s*/\s*-?[1-9]\d*$", rep.strip()):
+                    ok_frac = True
+                elif (
+                    isinstance(rep, dict)
+                    and isinstance(rep.get("num"), int)
+                    and not isinstance(rep.get("num"), bool)
+                    and isinstance(rep.get("den"), int)
+                    and not isinstance(rep.get("den"), bool)
+                    and rep.get("den") != 0
+                ):
+                    ok_frac = True
+                if not ok_frac:
+                    errors.append(f"[{q_tag}] Réponse fraction invalide : {rep!r}")
+                if "irreductible" in q and not isinstance(q["irreductible"], bool):
+                    errors.append(f"[{q_tag}] Champ 'irreductible' non booléen : {q['irreductible']!r}")
             elif q_type == "droite-graduee":
                 rep = q.get("reponse")
                 droite = q.get("droite")

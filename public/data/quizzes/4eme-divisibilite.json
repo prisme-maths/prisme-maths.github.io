@@ -377,15 +377,10 @@
     {
       "id": "q29",
       "subthemeId": "fractions-irreductibles",
-      "type": "qcm",
-      "enonce": "Quelle est la forme irréductible de la fraction $\\dfrac{84}{126}$ ?",
-      "choix": [
-        "$\\dfrac{2}{3}$",
-        "$\\dfrac{4}{6}$",
-        "$\\dfrac{6}{9}$",
-        "$\\dfrac{3}{4}$"
-      ],
-      "reponse": "$\\dfrac{2}{3}$",
+      "type": "fraction",
+      "enonce": "Écris la fraction $\\dfrac{84}{126}$ sous forme irréductible.",
+      "reponse": "2/3",
+      "irreductible": true,
       "explication": "$84 = 2 \\times 2 \\times 3 \\times 7$ et $126 = 2 \\times 3 \\times 3 \\times 7$. En simplifiant par $2$, $3$ et $7$, il reste $\\dfrac{2}{3}$.",
       "calculatrice": false
     },
@@ -611,15 +606,10 @@
     {
       "id": "q49",
       "subthemeId": "fractions-irreductibles",
-      "type": "qcm",
-      "enonce": "Quelle est la forme irréductible de la fraction $\\dfrac{75}{105}$ ?",
-      "choix": [
-        "$\\dfrac{5}{7}$",
-        "$\\dfrac{15}{21}$",
-        "$\\dfrac{25}{35}$",
-        "$\\dfrac{5}{9}$"
-      ],
-      "reponse": "$\\dfrac{5}{7}$",
+      "type": "fraction",
+      "enonce": "Écris la fraction $\\dfrac{75}{105}$ sous forme irréductible.",
+      "reponse": "5/7",
+      "irreductible": true,
       "explication": "$75 = 3 \\times 5 \\times 5$ et $105 = 3 \\times 5 \\times 7$. En simplifiant par $3$ et par $5$, il reste $\\dfrac{5}{7}$.",
       "calculatrice": false
     },

@@ -59,10 +59,10 @@
   <link rel="stylesheet" href="./css/tokens.css?v=20261212-4">
   <link rel="stylesheet" href="./css/layout.css?v=20261212-4">
   <link rel="stylesheet" href="./css/components.css?v=20261210-3">
-  <link rel="stylesheet" href="./css/quiz.css?v=20261213-4">
+  <link rel="stylesheet" href="./css/quiz.css?v=20261213-12">
   <link rel="stylesheet" href="./css/methods.css?v=20261210-3">
   <link rel="stylesheet" href="./css/flashcards.css?v=20261210-3">
-  <link rel="stylesheet" href="./css/dark.css?v=20261213-4">
+  <link rel="stylesheet" href="./css/dark.css?v=20261213-11">
   <script defer src="./assets/vendor/katex/katex.min.js?v=20261206-1"></script>
 </head>
 <body>
@@ -374,6 +374,21 @@
 
         <div class="quiz-header-right">
           <span class="quiz-counter" id="quiz-counter" aria-live="polite"></span>
+          <button
+            type="button"
+            class="quiz-share-btn"
+            id="quiz-share-btn"
+            aria-label="Copier le lien direct vers ce quiz"
+            title="Copier le lien direct vers ce quiz"
+          >
+            <svg class="quiz-share-icon-link" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+            <svg class="quiz-share-icon-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </button>
           <button type="button" class="drawer-close" id="quiz-close" aria-label="Fermer le test (Échap)" title="Fermer (Échap)">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M18 6 6 18"></path>
@@ -574,9 +589,35 @@
     </div>
   </div>
 
+  <!-- Aperçu agrandi d'une figure SVG (Quiz & Flashcards) -->
+  <div class="figure-zoom-overlay" id="figure-zoom-overlay" aria-hidden="true">
+    <div
+      class="figure-zoom-dialog"
+      id="figure-zoom-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Aperçu agrandi de la figure"
+    >
+      <button
+        type="button"
+        class="figure-zoom-close"
+        id="figure-zoom-close"
+        aria-label="Fermer l'aperçu agrandi (Échap)"
+        title="Fermer (Échap)"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+      <div class="figure-zoom-canvas" id="figure-zoom-canvas"></div>
+      <p class="figure-zoom-caption" id="figure-zoom-caption" hidden></p>
+    </div>
+  </div>
+
   <!-- Conteneur de notification Toast -->
   <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="./js/app.js?v=20261213-10"></script>
+  <script type="module" src="./js/app.js?v=20261213-12"></script></script>
 </body>
 </html>

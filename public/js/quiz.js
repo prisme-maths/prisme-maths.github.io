@@ -74,6 +74,12 @@ const ICONS = {
       <polyline points="6 9 12 15 18 9"></polyline>
     </svg>
   `,
+  link: `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+    </svg>
+  `,
   calculator: `
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <rect x="4" y="2" width="16" height="20" rx="2.5"></rect>
@@ -540,12 +546,61 @@ function resetQuizProgress(quizData) {
   }
 }
 
+function gcdBigInt(a, b) {
+  let x = a < 0n ? -a : a;
+  let y = b < 0n ? -b : b;
+  while (y !== 0n) {
+    const t = x % y;
+    x = y;
+    y = t;
+  }
+  return x || 1n;
+}
+
+function parseFractionSpec(raw) {
+  if (raw && typeof raw === 'object' && raw.num !== undefined && raw.den !== undefined) {
+    const num = Number.parseInt(String(raw.num).trim(), 10);
+    const den = Number.parseInt(String(raw.den).trim(), 10);
+    if (!Number.isSafeInteger(num) || !Number.isSafeInteger(den) || den === 0) return null;
+    return den < 0 ? { num: -num, den: -den } : { num, den };
+  }
+  const str = String(raw ?? '')
+    .trim()
+    .replace(/−/g, '-')
+    .replace(/\s+/g, '');
+  const m = str.match(/^(-?\d+)\s*\/\s*(-?\d+)$/);
+  if (m) {
+    const num = Number.parseInt(m[1], 10);
+    const den = Number.parseInt(m[2], 10);
+    if (!Number.isSafeInteger(num) || !Number.isSafeInteger(den) || den === 0) return null;
+    return den < 0 ? { num: -num, den: -den } : { num, den };
+  }
+  if (/^-?\d+$/.test(str)) {
+    const num = Number.parseInt(str, 10);
+    if (!Number.isSafeInteger(num)) return null;
+    return { num, den: 1 };
+  }
+  return null;
+}
+
+function formatFractionLatex(frac) {
+  if (!frac) return '';
+  const { num, den } = frac;
+  if (den === 1) return `$${num}$`;
+  if (num < 0) return `$-\\dfrac{${Math.abs(num)}}{${den}}$`;
+  return `$\\dfrac{${num}}{${den}}$`;
+}
+
 function formatAnswerDisplay(question, value) {
   if (question.type === 'vrai-faux') {
     return value === true ? 'Vrai' : 'Faux';
   }
   if (question.type === 'droite-graduee' || question.type === 'numerique') {
     return formatFrenchNumber(value);
+  }
+  if (question.type === 'fraction') {
+    const parsed = parseFractionSpec(value);
+    return parsed ? formatFractionLatex(parsed) : String(value);
   }
   return String(value);
 }
@@ -579,6 +634,7 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
   const kickerEl = document.getElementById('quiz-kicker');
   const titleEl = document.getElementById('quiz-title');
   const counterEl = document.getElementById('quiz-counter');
+  const shareBtn = document.getElementById('quiz-share-btn');
   const progressFillEl = document.getElementById('quiz-progress-fill');
   const closeBtn = document.getElementById('quiz-close');
   const bodyEl = document.getElementById('quiz-body');
@@ -594,6 +650,69 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
   let session = null;
   let activeCalcTrigger = null;
   let resetConfirmTimer = null;
+  let shareResetTimer = null;
+
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const helper = document.createElement('textarea');
+      helper.value = text;
+      helper.setAttribute('readonly', '');
+      helper.style.position = 'fixed';
+      helper.style.opacity = '0';
+      document.body.appendChild(helper);
+      helper.select();
+      document.execCommand('copy');
+      helper.remove();
+    }
+  }
+
+  function buildQuizShareUrl(subthemeId = null) {
+    if (!currentContext?.niveau || !currentContext?.chapitre) return '';
+    const base = window.location.href.split('#')[0];
+    const niv = currentContext.niveau.id;
+    const chNum = String(currentContext.chapitre.numero).padStart(2, '0');
+    const suffix = subthemeId ? `/${encodeURIComponent(subthemeId)}` : '';
+    return `${base}#${niv}/ch${chNum}/quiz${suffix}`;
+  }
+
+  function getHeaderShareDescriptor() {
+    if (view !== 'hub' && session) {
+      const isSub =
+        (session.mode === 'subtheme' || (session.mode === 'retry' && session.originMode === 'subtheme')) &&
+        session.subtheme;
+      if (isSub) {
+        return {
+          subthemeId: session.subtheme.id,
+          label: `Copier le lien direct vers « ${session.subtheme.titre} »`,
+          toast: 'Lien du savoir-faire copié',
+        };
+      }
+      return {
+        subthemeId: 'bilan',
+        label: 'Copier le lien direct vers le bilan mélangé',
+        toast: 'Lien du bilan mélangé copié',
+      };
+    }
+    return {
+      subthemeId: null,
+      label: 'Copier le lien direct vers ce quiz',
+      toast: 'Lien du quiz copié',
+    };
+  }
+
+  function syncQuizShareButton() {
+    if (dialog) {
+      dialog.dataset.quizView = view;
+    }
+    if (!shareBtn) return;
+    const desc = getHeaderShareDescriptor();
+    if (!shareBtn.classList.contains('is-copied')) {
+      shareBtn.title = desc.label;
+      shareBtn.setAttribute('aria-label', desc.label);
+    }
+  }
 
   function isCalculatorAllowed(question) {
     if (typeof question?.calculatrice === 'boolean') return question.calculatrice;
@@ -798,6 +917,7 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
       masteredCount > 0 || testedCount > 0 || Object.keys(subScores).length > 0;
 
     setBackVisible(false);
+    syncQuizShareButton();
     kickerEl.textContent = `${niveau.label} · CH. ${chapitre.numero} · Quiz`;
     titleEl.textContent = chapitre.titre;
     counterEl.textContent =
@@ -891,6 +1011,9 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
             `
             : '';
 
+        const row = document.createElement('div');
+        row.className = 'quiz-subtheme-row';
+
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = `quiz-subtheme-card${isComplete ? ' is-done' : ''}`;
@@ -910,7 +1033,33 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
           startSubthemeSeries(st);
         });
 
-        list.appendChild(btn);
+        const copySubBtn = document.createElement('button');
+        copySubBtn.type = 'button';
+        copySubBtn.className = 'quiz-subtheme-copy-btn';
+        const copyLabel = `Copier le lien direct vers « ${st.titre} »`;
+        copySubBtn.setAttribute('aria-label', copyLabel);
+        copySubBtn.title = copyLabel;
+        copySubBtn.innerHTML = ICONS.link;
+        let subCopyTimer = null;
+        copySubBtn.addEventListener('click', async () => {
+          hapticTap();
+          const url = buildQuizShareUrl(st.id);
+          if (!url) return;
+          await copyText(url);
+          copySubBtn.classList.add('is-copied');
+          copySubBtn.innerHTML = ICONS.check;
+          showToast('Lien du savoir-faire copié');
+          window.clearTimeout(subCopyTimer);
+          subCopyTimer = window.setTimeout(() => {
+            if (copySubBtn.isConnected) {
+              copySubBtn.classList.remove('is-copied');
+              copySubBtn.innerHTML = ICONS.link;
+            }
+          }, 1600);
+        });
+
+        row.append(btn, copySubBtn);
+        list.appendChild(row);
       });
 
       section.appendChild(list);
@@ -958,7 +1107,7 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
     bodyEl.scrollTop = 0;
   }
 
-  async function open({ niveau, chapitre, triggerEl }) {
+  async function open({ niveau, chapitre, triggerEl, initialSubthemeId = null }) {
     const reqId = ++openRequestId;
     lastTriggerEl = triggerEl || null;
     currentContext = { niveau, chapitre };
@@ -968,6 +1117,7 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
     titleEl.textContent = chapitre.titre;
     counterEl.textContent = '';
     setProgressRatio(0);
+    syncQuizShareButton();
 
     isOpen = true;
     document.body.classList.add('drawer-open');
@@ -998,7 +1148,20 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
       currentQuiz = await loadQuizData(chapitre.quiz);
       if (slowTimer) window.clearTimeout(slowTimer);
       if (!isOpen || reqId !== openRequestId) return;
-      renderHub();
+
+      const targetSub = typeof initialSubthemeId === 'string' ? initialSubthemeId.trim() : '';
+      if (targetSub === 'bilan' || targetSub === 'mixed') {
+        startMixedSeries();
+      } else if (targetSub) {
+        const matchedSt = getVisibleSubthemes(currentQuiz).find((st) => st.id === targetSub);
+        if (matchedSt) {
+          startSubthemeSeries(matchedSt);
+        } else {
+          renderHub();
+        }
+      } else {
+        renderHub();
+      }
       revealOverlay();
     } catch (error) {
       if (slowTimer) window.clearTimeout(slowTimer);
@@ -1022,6 +1185,9 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
     openRequestId += 1;
     window.clearTimeout(resetConfirmTimer);
     resetConfirmTimer = null;
+    window.clearTimeout(shareResetTimer);
+    shareResetTimer = null;
+    if (shareBtn) shareBtn.classList.remove('is-copied');
     calculator.close();
     calculator.reset();
     activeCalcTrigger = null;
@@ -1082,6 +1248,44 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
         parsed,
       };
     }
+    if (question.type === 'fraction') {
+      if (!rawValue || typeof rawValue !== 'object') {
+        return { valid: false, isCorrect: false, parsed: null };
+      }
+      const numStr = String(rawValue.num ?? '').replace(/\s+/g, '').replace(/−/g, '-');
+      const denStr = String(rawValue.den ?? '').replace(/\s+/g, '').replace(/−/g, '-');
+      if (!/^-?\d+$/.test(numStr) || !/^-?\d+$/.test(denStr)) {
+        return { valid: false, isCorrect: false, parsed: null };
+      }
+      let gNum = Number.parseInt(numStr, 10);
+      let gDen = Number.parseInt(denStr, 10);
+      if (!Number.isSafeInteger(gNum) || !Number.isSafeInteger(gDen) || gDen === 0) {
+        return { valid: false, isCorrect: false, parsed: null };
+      }
+      if (gDen < 0) {
+        gNum = -gNum;
+        gDen = -gDen;
+      }
+      const expected = parseFractionSpec(question.reponse);
+      if (!expected) {
+        return { valid: false, isCorrect: false, parsed: null };
+      }
+      const isEqual = BigInt(gNum) * BigInt(expected.den) === BigInt(expected.num) * BigInt(gDen);
+      const parsed = { num: gNum, den: gDen };
+      if (isEqual && question.irreductible === true) {
+        const g = gcdBigInt(BigInt(gNum), BigInt(gDen));
+        if (g > 1n) {
+          return {
+            valid: true,
+            isCorrect: false,
+            parsed,
+            detailMessage:
+              "Ta fraction est bien égale à la bonne réponse, mais elle n'est pas encore irréductible : tu peux encore simplifier le numérateur et le dénominateur.",
+          };
+        }
+      }
+      return { valid: true, isCorrect: isEqual, parsed };
+    }
     if (question.type === 'droite-graduee') {
       if (typeof rawValue !== 'number' || !Number.isFinite(rawValue)) {
         return { valid: false, isCorrect: false, parsed: null };
@@ -1134,6 +1338,7 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
 
     const hasHub = getVisibleSubthemes(currentQuiz).length > 0;
     setBackVisible(hasHub);
+    syncQuizShareButton();
 
     if (currentContext) {
       const { niveau, chapitre } = currentContext;
@@ -1173,10 +1378,14 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
     prompt.innerHTML = formatMathHtml(q.enonce);
     card.appendChild(prompt);
 
-    // Figure géométrique SVG optionnelle
+    // Figure géométrique SVG optionnelle (cliquable pour agrandir)
     if (q.svg) {
       const fig = document.createElement('figure');
       fig.className = 'geo-figure geo-figure--quiz';
+      fig.tabIndex = 0;
+      fig.setAttribute('role', 'button');
+      fig.setAttribute('aria-label', 'Agrandir la figure');
+      fig.title = 'Toucher ou cliquer pour agrandir';
       const caption =
         q.svgLegende === '' || q.svgLegende === false
           ? ''
@@ -1188,6 +1397,7 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
     // Zone de réponse selon le type
     let validateBtn = null;
     let numericInput = null;
+    let fractionNumInput = null;
     let syncGeoActionBtn = null;
     session.interactiveWidget = null;
     session.geoToolWidget = null;
@@ -1321,6 +1531,142 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
         field.append(label, numericInput);
       }
       card.appendChild(field);
+    } else if (q.type === 'fraction') {
+      const field = document.createElement('div');
+      field.className = 'quiz-fraction-field';
+
+      const label = document.createElement('p');
+      label.className = 'quiz-number-label';
+      label.textContent = q.irreductible
+        ? 'Saisis la fraction irréductible :'
+        : 'Saisis la fraction :';
+
+      const row = document.createElement('div');
+      row.className = 'quiz-fraction-row';
+
+      const stack = document.createElement('div');
+      stack.className = 'quiz-fraction-stack';
+
+      const numInput = document.createElement('input');
+      numInput.id = 'quiz-frac-num';
+      numInput.className = 'quiz-fraction-input';
+      numInput.type = 'text';
+      numInput.inputMode = 'numeric';
+      numInput.autocomplete = 'off';
+      numInput.placeholder = 'Num.';
+      numInput.setAttribute('aria-label', 'Numérateur');
+      fractionNumInput = numInput;
+
+      const bar = document.createElement('span');
+      bar.className = 'quiz-fraction-bar';
+      bar.setAttribute('aria-hidden', 'true');
+
+      const denInput = document.createElement('input');
+      denInput.id = 'quiz-frac-den';
+      denInput.className = 'quiz-fraction-input';
+      denInput.type = 'text';
+      denInput.inputMode = 'numeric';
+      denInput.autocomplete = 'off';
+      denInput.placeholder = 'Dén.';
+      denInput.setAttribute('aria-label', 'Dénominateur');
+
+      const hintEl = document.createElement('p');
+      hintEl.className = 'quiz-fraction-hint';
+      hintEl.hidden = true;
+      hintEl.textContent = 'Le dénominateur ne peut pas être égal à 0.';
+
+      const cleanInt = (val, allowMinus) => {
+        const s = String(val ?? '').replace(/−/g, '-');
+        const neg = allowMinus && s.startsWith('-');
+        const digits = s.replace(/[^\d]/g, '');
+        return neg ? `-${digits}` : digits;
+      };
+
+      const isFractionReady = () => {
+        const n = numInput.value.trim();
+        const d = denInput.value.trim();
+        if (!/^-?\d+$/.test(n) || !/^\d+$/.test(d)) return false;
+        return Number.parseInt(d, 10) !== 0;
+      };
+
+      const syncFractionValue = () => {
+        const cleanedNum = cleanInt(numInput.value, true);
+        if (numInput.value !== cleanedNum) numInput.value = cleanedNum;
+        const cleanedDen = cleanInt(denInput.value, false);
+        if (denInput.value !== cleanedDen) denInput.value = cleanedDen;
+
+        const isZeroDen = /^\d+$/.test(cleanedDen) && Number.parseInt(cleanedDen, 10) === 0;
+        hintEl.hidden = !isZeroDen;
+        denInput.classList.toggle('is-invalid-zero', isZeroDen);
+
+        session.selectedValue = { num: cleanedNum, den: cleanedDen };
+        if (validateBtn) validateBtn.disabled = !isFractionReady();
+      };
+
+      numInput.addEventListener('input', () => {
+        if (session.validated) return;
+        syncFractionValue();
+      });
+      denInput.addEventListener('input', () => {
+        if (session.validated) return;
+        syncFractionValue();
+      });
+
+      numInput.addEventListener('keydown', (event) => {
+        if (session.validated) return;
+        if (event.key === '/' || event.key === 'ArrowDown') {
+          event.preventDefault();
+          denInput.focus({ preventScroll: true });
+          return;
+        }
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          if (!denInput.value.trim()) {
+            denInput.focus({ preventScroll: true });
+          } else if (isFractionReady()) {
+            validateCurrentAnswer(card, feedbackSlot, actionsRow);
+          }
+        }
+      });
+
+      denInput.addEventListener('keydown', (event) => {
+        if (session.validated) return;
+        if (event.key === 'ArrowUp' || (event.key === 'Backspace' && denInput.value === '')) {
+          event.preventDefault();
+          numInput.focus({ preventScroll: true });
+          return;
+        }
+        if (event.key === 'Enter' && isFractionReady()) {
+          event.preventDefault();
+          validateCurrentAnswer(card, feedbackSlot, actionsRow);
+        }
+      });
+
+      stack.append(numInput, bar, denInput);
+
+      if (isNegativeAllowed(q)) {
+        const signBtn = document.createElement('button');
+        signBtn.type = 'button';
+        signBtn.id = 'quiz-sign-toggle';
+        signBtn.className = 'quiz-sign-btn';
+        signBtn.textContent = '+/−';
+        signBtn.setAttribute('aria-label', 'Changer le signe de la fraction');
+        signBtn.title = 'Changer le signe (+ / −)';
+        signBtn.addEventListener('click', () => {
+          if (session.validated) return;
+          hapticTap();
+          const cur = numInput.value;
+          numInput.value = cur.startsWith('-') ? cur.slice(1) : `-${cur}`;
+          syncFractionValue();
+          numInput.focus({ preventScroll: true });
+        });
+        row.append(signBtn, stack);
+      } else {
+        row.append(stack);
+      }
+
+      field.append(label, row, hintEl);
+      card.appendChild(field);
     } else if (q.type === 'droite-graduee' && q.droite) {
       const widget = createNumberLineExercise({
         droite: q.droite,
@@ -1413,8 +1759,9 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
     bodyEl.scrollTop = 0;
     syncCalculatorUI();
 
-    if (numericInput && !calculator.isOpen()) {
-      window.requestAnimationFrame(() => numericInput.focus());
+    const firstTextInput = numericInput || fractionNumInput;
+    if (firstTextInput && !calculator.isOpen()) {
+      window.requestAnimationFrame(() => firstTextInput.focus());
     }
   }
 
@@ -1485,6 +1832,19 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
         input.disabled = true;
         input.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
       }
+      const signBtn = card.querySelector('#quiz-sign-toggle');
+      if (signBtn) {
+        signBtn.disabled = true;
+      }
+    } else if (q.type === 'fraction') {
+      const nInput = card.querySelector('#quiz-frac-num');
+      const dInput = card.querySelector('#quiz-frac-den');
+      [nInput, dInput].forEach((inp) => {
+        if (inp) {
+          inp.disabled = true;
+          inp.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+        }
+      });
       const signBtn = card.querySelector('#quiz-sign-toggle');
       if (signBtn) {
         signBtn.disabled = true;
@@ -1585,6 +1945,7 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
 
     const hasHub = getVisibleSubthemes(currentQuiz).length > 0;
     setBackVisible(hasHub);
+    syncQuizShareButton();
     counterEl.textContent = 'Bilan';
     setProgressRatio(1);
 
@@ -1878,6 +2239,25 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
       if (!isOpen || view === 'hub') return;
       hapticTap();
       renderHub();
+    });
+  }
+
+  if (shareBtn) {
+    shareBtn.addEventListener('click', async () => {
+      if (!isOpen || !currentContext) return;
+      hapticTap();
+      const desc = getHeaderShareDescriptor();
+      const url = buildQuizShareUrl(desc.subthemeId);
+      if (!url) return;
+      await copyText(url);
+      shareBtn.classList.add('is-copied');
+      shareBtn.title = 'Lien copié';
+      showToast(desc.toast);
+      window.clearTimeout(shareResetTimer);
+      shareResetTimer = window.setTimeout(() => {
+        shareBtn.classList.remove('is-copied');
+        syncQuizShareButton();
+      }, 1800);
     });
   }
 

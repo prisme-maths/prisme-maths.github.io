@@ -16,8 +16,8 @@ import {
 } from './render.js?v=20261213-10';
 import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261213-10';
 import { createMethodsModule, getValidMethods } from './methods.js?v=20261210-2';
-import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261213-10';
-import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261210-2';
+import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261213-12';
+import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261213-11';
 import { createCommandPalette } from './search.js?v=20261213-10';
 import { hapticTap } from './haptics.js?v=20261206-1';
 import { showToast } from './toast.js?v=20261206-1';
@@ -78,6 +78,11 @@ const dom = {
   legalOverlay: document.getElementById('legal-overlay'),
   legalClose: document.getElementById('legal-close'),
   legalHostingText: document.getElementById('legal-hosting-text'),
+  figureZoomOverlay: document.getElementById('figure-zoom-overlay'),
+  figureZoomDialog: document.getElementById('figure-zoom-dialog'),
+  figureZoomClose: document.getElementById('figure-zoom-close'),
+  figureZoomCanvas: document.getElementById('figure-zoom-canvas'),
+  figureZoomCaption: document.getElementById('figure-zoom-caption'),
 };
 
 const preview = createPdfPreview();
@@ -447,21 +452,35 @@ const commandPalette = createCommandPalette({
 });
 
 function parseLocationHash(validIds) {
-  const raw = window.location.hash.replace(/^#/, '').trim().toLowerCase();
-  if (!raw || raw === 'accueil') return null;
+  const raw = window.location.hash.replace(/^#/, '').trim();
+  if (!raw || raw.toLowerCase() === 'accueil') return null;
 
-  const [levelPart, chapterPart] = raw.split('/');
+  const parts = raw.split('/').filter(Boolean);
+  const levelPart = (parts[0] || '').toLowerCase();
   if (!validIds.has(levelPart)) return null;
 
   let chapterNum = null;
-  if (chapterPart) {
-    const match = chapterPart.match(/^(?:ch)?(\d{1,2})$/i);
+  if (parts[1]) {
+    const match = parts[1].match(/^(?:ch)?(\d{1,2})$/i);
     if (match) {
       chapterNum = match[1].padStart(2, '0');
     }
   }
 
-  return { levelId: levelPart, chapterNum };
+  let quizAction = null;
+  if (chapterNum && parts[2] && parts[2].toLowerCase() === 'quiz') {
+    let subthemeId = null;
+    if (parts[3]) {
+      try {
+        subthemeId = decodeURIComponent(parts[3]).trim() || null;
+      } catch {
+        subthemeId = parts[3].trim() || null;
+      }
+    }
+    quizAction = { subthemeId };
+  }
+
+  return { levelId: levelPart, chapterNum, quizAction };
 }
 
 function resolveChapterKeyForNum(niveau, chapterNum) {
@@ -1237,8 +1256,169 @@ function createLegalModal() {
 
 const legalModal = createLegalModal();
 
+function createFigureZoomModal() {
+  const overlay = dom.figureZoomOverlay;
+  const closeBtn = dom.figureZoomClose;
+  const canvas = dom.figureZoomCanvas;
+  const captionEl = dom.figureZoomCaption;
+
+  let isOpen = false;
+  let lastTriggerEl = null;
+
+  function open({ svgEl, captionText = '', triggerEl = null }) {
+    if (!overlay || !canvas || !svgEl || isOpen) return;
+    isOpen = true;
+    lastTriggerEl = triggerEl || document.activeElement;
+
+    hapticTap();
+    const cloned = svgEl.cloneNode(true);
+    cloned.removeAttribute('width');
+    cloned.removeAttribute('height');
+    canvas.replaceChildren(cloned);
+
+    if (captionEl) {
+      const cleanCaption = String(captionText || '').trim();
+      captionEl.textContent = cleanCaption;
+      captionEl.hidden = !cleanCaption;
+    }
+
+    overlay.classList.add('is-open');
+    overlay.setAttribute('aria-hidden', 'false');
+
+    if (closeBtn) {
+      window.requestAnimationFrame(() => {
+        closeBtn.focus({ preventScroll: true });
+      });
+    }
+  }
+
+  function close({ restoreFocus = true } = {}) {
+    if (!overlay || !isOpen) return;
+    isOpen = false;
+    overlay.classList.remove('is-open');
+    overlay.setAttribute('aria-hidden', 'true');
+    if (canvas) canvas.replaceChildren();
+
+    if (restoreFocus && lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+      lastTriggerEl.focus({ preventScroll: true });
+    }
+    lastTriggerEl = null;
+  }
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => {
+      hapticTap();
+      close();
+    });
+  }
+
+  if (overlay) {
+    overlay.addEventListener('click', (event) => {
+      if (event.target === overlay || event.target === canvas || event.target.closest('.figure-zoom-canvas')) {
+        hapticTap();
+        close();
+      }
+    });
+  }
+
+  const handleFigureActivation = (event) => {
+    if (event.defaultPrevented) return;
+    const fig = event.target.closest('.geo-figure');
+    if (!fig) return;
+    const svgEl = fig.querySelector('.geo-figure-canvas svg');
+    if (!svgEl) return;
+    const captionText = fig.querySelector('.geo-figure-caption')?.textContent || '';
+    event.preventDefault();
+    event.stopPropagation();
+    open({ svgEl, captionText, triggerEl: fig });
+  };
+
+  const quizBody = document.getElementById('quiz-body');
+  const fcBody = document.getElementById('fc-body');
+  [quizBody, fcBody].forEach((container) => {
+    if (!container) return;
+    container.addEventListener('click', handleFigureActivation);
+    container.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      const fig = event.target.closest('.geo-figure[tabindex="0"]');
+      if (!fig) return;
+      handleFigureActivation(event);
+    });
+  });
+
+  return {
+    open,
+    close,
+    isOpen: () => isOpen,
+  };
+}
+
+const figureZoom = createFigureZoomModal();
+
+const FOCUSABLE_SELECTOR = [
+  'a[href]',
+  'button:not([disabled])',
+  'input:not([disabled]):not([type="hidden"])',
+  'select:not([disabled])',
+  'textarea:not([disabled])',
+  'summary',
+  '[tabindex]:not([tabindex="-1"])',
+].join(', ');
+
+function getTopOpenModalContainer() {
+  if (figureZoom.isOpen()) return dom.figureZoomDialog || dom.figureZoomOverlay;
+  if (legalModal.isOpen()) return document.getElementById('legal-dialog');
+  if (commandPalette.isOpen()) return document.getElementById('cmd-dialog');
+  if (methodsModal.isOpen()) return document.getElementById('methods-dialog');
+  if (flashcards.isOpen()) return document.getElementById('fc-dialog');
+  if (quiz.isOpen()) return document.getElementById('quiz-overlay');
+  if (preview.isOpen()) return document.getElementById('pdf-drawer');
+  return null;
+}
+
+function getVisibleFocusables(container) {
+  if (!container) return [];
+  return Array.from(container.querySelectorAll(FOCUSABLE_SELECTOR)).filter((el) => {
+    if (el.closest('[hidden], [aria-hidden="true"]')) return false;
+    const style = window.getComputedStyle(el);
+    if (style.display === 'none' || style.visibility === 'hidden') return false;
+    return el.offsetParent !== null || el.getClientRects().length > 0;
+  });
+}
+
+function trapFocusInTopModal(event) {
+  const container = getTopOpenModalContainer();
+  if (!container) return;
+  const focusables = getVisibleFocusables(container);
+  if (focusables.length === 0) {
+    event.preventDefault();
+    return;
+  }
+
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  const active = document.activeElement;
+
+  if (!container.contains(active)) {
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus({ preventScroll: true });
+    return;
+  }
+
+  if (event.shiftKey) {
+    if (active === first) {
+      event.preventDefault();
+      last.focus({ preventScroll: true });
+    }
+  } else if (active === last) {
+    event.preventDefault();
+    first.focus({ preventScroll: true });
+  }
+}
+
 function getOpenModalCount() {
   let count = 0;
+  if (figureZoom.isOpen()) count += 1;
   if (legalModal.isOpen()) count += 1;
   if (commandPalette.isOpen()) count += 1;
   if (methodsModal.isOpen()) count += 1;
@@ -1253,6 +1433,10 @@ function anyModalOpen() {
 }
 
 function closeTopOpenModal() {
+  if (figureZoom.isOpen()) {
+    figureZoom.close();
+    return true;
+  }
   if (legalModal.isOpen()) {
     legalModal.close();
     return true;
@@ -1281,6 +1465,7 @@ function closeTopOpenModal() {
 }
 
 function closeAllOpenModals() {
+  if (figureZoom.isOpen()) figureZoom.close({ restoreFocus: false });
   if (legalModal.isOpen()) legalModal.close({ restoreFocus: false });
   if (commandPalette.isOpen()) commandPalette.close({ restoreFocus: false });
   if (methodsModal.isOpen()) methodsModal.close({ restoreFocus: false });
@@ -1295,6 +1480,7 @@ function closeAllOpenModals() {
  */
 function setupModalHistoryGuard() {
   const modalIds = [
+    'figure-zoom-overlay',
     'cmd-overlay',
     'quiz-overlay',
     'fc-overlay',
@@ -1349,6 +1535,7 @@ function setupBrandHomeLink() {
     }
     event.preventDefault();
     hapticTap();
+    if (figureZoom.isOpen()) figureZoom.close({ restoreFocus: false });
     if (legalModal.isOpen()) legalModal.close({ restoreFocus: false });
     if (commandPalette.isOpen()) commandPalette.close({ restoreFocus: false });
     if (methodsModal.isOpen()) methodsModal.close({ restoreFocus: false });
@@ -1368,7 +1555,18 @@ function setupSearchShortcutLabel() {
 
 function setupKeyboardShortcuts() {
   document.addEventListener('keydown', (event) => {
+    if (event.key === 'Tab' && anyModalOpen()) {
+      trapFocusInTopModal(event);
+      return;
+    }
+
     if (event.key === 'Escape') {
+      if (figureZoom.isOpen()) {
+        event.preventDefault();
+        figureZoom.close();
+        return;
+      }
+
       if (legalModal.isOpen()) {
         event.preventDefault();
         legalModal.close();
@@ -1762,6 +1960,26 @@ async function init() {
     updateShareButtonTooltip();
   };
 
+  const openQuizFromDeepLink = (niveau, chapterKey, quizAction) => {
+    if (!niveau || !chapterKey || !quizAction) return;
+    const chapter = niveau.chapitres.find((ch) => `${niveau.id}-${ch.numero}` === chapterKey);
+    if (!chapter?.quiz) return;
+    // Normalise l'ancre sur le chapitre avant d'ouvrir le quiz afin que la fermeture/Précédent retombe proprement sur le chapitre
+    const baseHash = buildRouteHash(niveau.id, chapterKey);
+    if (window.location.hash !== baseHash) {
+      history.replaceState(
+        { view: 'level', levelId: niveau.id, chapterNum: extractChapterNumFromKey(chapterKey) },
+        '',
+        baseHash
+      );
+    }
+    quiz.open({
+      niveau,
+      chapitre: chapter,
+      initialSubthemeId: quizAction.subthemeId || null,
+    });
+  };
+
   const syncFromLocation = () => {
     const route = parseLocationHash(validIds);
     if (route) {
@@ -1770,11 +1988,14 @@ async function init() {
       if (state.view !== 'level' || state.activeLevelId !== route.levelId) {
         navigateToLevel(route.levelId, {
           pushHistory: false,
-          animateExit: true,
+          animateExit: !route.quizAction,
           expandChapterKey: requestedKey,
         });
       } else if (requestedKey && state.activeChapterKey !== requestedKey) {
         applyChapterInCurrentLevel(targetNiveau, requestedKey);
+      }
+      if (route.quizAction && requestedKey) {
+        openQuizFromDeepLink(targetNiveau, requestedKey, route.quizAction);
       }
     } else if (state.view !== 'home') {
       navigateToHome({ pushHistory: false, animateExit: true });
@@ -1846,6 +2067,9 @@ async function init() {
           }
         });
       }
+    }
+    if (initialRoute?.quizAction && initialKey) {
+      openQuizFromDeepLink(activeNiveau, initialKey, initialRoute.quizAction);
     }
   } else {
     state.view = 'home';

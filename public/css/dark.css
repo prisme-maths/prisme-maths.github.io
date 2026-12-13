@@ -994,3 +994,78 @@ html[data-theme='dark'] .toast-pill {
   color: var(--ink-primary);
   box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.72);
 }
+
+/* --- Liens directs sous-thèmes, saisie fraction & zoom figures (mode sombre) --- */
+html[data-theme='dark'] .quiz-subtheme-copy-btn {
+  background-color: var(--bg-surface-band);
+  border-color: var(--border-card);
+  color: var(--ink-muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme='dark'] .quiz-subtheme-copy-btn:hover {
+    color: var(--dark-accent);
+    border-color: var(--dark-accent-border);
+    background-color: var(--bg-surface-hover);
+  }
+}
+
+html[data-theme='dark'] .quiz-subtheme-copy-btn.is-copied {
+  color: var(--dark-success-ink);
+  border-color: var(--dark-success-border);
+  background-color: var(--dark-success-bg);
+}
+
+html[data-theme='dark'] .quiz-fraction-stack {
+  background-color: var(--bg-surface-recessed);
+  border-color: var(--border-panel);
+}
+
+html[data-theme='dark'] .quiz-fraction-input {
+  background-color: var(--bg-surface);
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+}
+
+html[data-theme='dark'] .quiz-fraction-input:focus {
+  border-color: var(--dark-accent);
+  box-shadow: 0 0 0 3px var(--dark-accent-soft);
+}
+
+html[data-theme='dark'] .quiz-fraction-input.is-invalid-zero,
+html[data-theme='dark'] .quiz-fraction-input.is-wrong {
+  border-color: rgba(248, 113, 113, 0.6);
+  background-color: var(--dark-danger-bg);
+  color: var(--dark-danger-ink);
+}
+
+html[data-theme='dark'] .quiz-fraction-input.is-correct {
+  border-color: var(--dark-success-border);
+  background-color: var(--dark-success-bg);
+  color: var(--dark-success-ink);
+}
+
+html[data-theme='dark'] .quiz-fraction-bar {
+  background-color: var(--ink-primary);
+}
+
+html[data-theme='dark'] .quiz-fraction-hint {
+  color: var(--dark-danger-ink);
+}
+
+html[data-theme='dark'] .figure-zoom-dialog {
+  background-color: var(--bg-surface);
+  border-color: var(--border-modal);
+}
+
+html[data-theme='dark'] .figure-zoom-close {
+  background-color: var(--bg-surface-band);
+  border-color: var(--border-card);
+  color: var(--ink-secondary);
+}
+
+html[data-theme='dark'] .figure-zoom-canvas {
+  background-color: #E6E8EC;
+  border-radius: 14px;
+  padding: 14px;
+}

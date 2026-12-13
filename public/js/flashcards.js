@@ -410,7 +410,7 @@ export function createFlashcardsModule({ onProgressChange, onOpenQuiz } = {}) {
         customCaption === '' || customCaption === false
           ? ''
           : `<figcaption class="geo-figure-caption">${escapeHtml(customCaption || "Figure non à l'échelle")}</figcaption>`;
-      return `<figure class="geo-figure geo-figure--fc"><div class="geo-figure-canvas">${svgMarkup}</div>${caption}</figure>`;
+      return `<figure class="geo-figure geo-figure--fc" title="Toucher ou cliquer pour agrandir"><div class="geo-figure-canvas">${svgMarkup}</div>${caption}</figure>`;
     };
 
     const frontSvgHtml = buildSvgBlock(card.svgRecto || card.svg, card.svgRectoLegende ?? card.svgLegende);
@@ -515,6 +515,9 @@ export function createFlashcardsModule({ onProgressChange, onOpenQuiz } = {}) {
       if (justSwiped) {
         event.preventDefault();
         justSwiped = false;
+        return;
+      }
+      if (event.target.closest('.geo-figure')) {
         return;
       }
       toggleFlip();
