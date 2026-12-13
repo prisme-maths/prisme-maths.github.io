@@ -16,7 +16,7 @@ import {
 } from './render.js?v=20261212-3';
 import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261212-3';
 import { createMethodsModule, getValidMethods } from './methods.js?v=20261210-2';
-import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261213-1';
+import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261213-3';
 import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261210-2';
 import { createCommandPalette } from './search.js?v=20261212-3';
 import { hapticTap } from './haptics.js?v=20261206-1';

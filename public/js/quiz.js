@@ -5,6 +5,7 @@ import { showToast } from './toast.js?v=20261206-1';
 import { renderMathText } from './math.js?v=20261206-1';
 import { createQuizCalculator } from './calculator.js?v=20261213-1';
 import { getValidMethods } from './methods.js?v=20261210-2';
+import { createNumberLineExercise, formatFrenchNumber } from './interactive.js?v=20261213-3';
 
 const OPTION_KEYS = ['A', 'B', 'C', 'D'];
 const SEEN_STORAGE_PREFIX = 'prisme_quiz_seen_';
@@ -542,6 +543,9 @@ function formatAnswerDisplay(question, value) {
   if (question.type === 'vrai-faux') {
     return value === true ? 'Vrai' : 'Faux';
   }
+  if (question.type === 'droite-graduee') {
+    return formatFrenchNumber(value);
+  }
   return String(value);
 }
 
@@ -1048,6 +1052,17 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
       const parsed = Number.parseInt(cleaned, 10);
       return { valid: true, isCorrect: parsed === question.reponse, parsed };
     }
+    if (question.type === 'droite-graduee') {
+      if (typeof rawValue !== 'number' || !Number.isFinite(rawValue)) {
+        return { valid: false, isCorrect: false, parsed: null };
+      }
+      const expected = Number(question.reponse);
+      return {
+        valid: true,
+        isCorrect: Math.abs(rawValue - expected) < 1e-9,
+        parsed: rawValue,
+      };
+    }
     return {
       valid: rawValue !== null && rawValue !== undefined,
       isCorrect: rawValue === question.reponse,
@@ -1130,6 +1145,7 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
     // Zone de réponse selon le type
     let validateBtn = null;
     let numericInput = null;
+    session.interactiveWidget = null;
 
     if (q.type === 'qcm') {
       const opts = document.createElement('div');
@@ -1264,6 +1280,22 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
         field.append(label, numericInput);
       }
       card.appendChild(field);
+    } else if (q.type === 'droite-graduee' && q.droite) {
+      const widget = createNumberLineExercise({
+        droite: q.droite,
+        onChange: (val) => {
+          if (session.validated) return;
+          session.selectedValue = val;
+          if (validateBtn) validateBtn.disabled = false;
+        },
+        onSubmit: () => {
+          if (!session.validated && session.selectedValue !== null) {
+            validateCurrentAnswer(card, feedbackSlot, actionsRow);
+          }
+        },
+      });
+      session.interactiveWidget = widget;
+      card.appendChild(widget.element);
     }
 
     const feedbackSlot = document.createElement('div');
@@ -1382,6 +1414,12 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
       if (signBtn) {
         signBtn.disabled = true;
       }
+    } else if (q.type === 'droite-graduee') {
+      session.interactiveWidget?.lock({
+        given: parsed,
+        expected: q.reponse,
+        isCorrect,
+      });
     }
 
     // Affichage immédiat du corrigé

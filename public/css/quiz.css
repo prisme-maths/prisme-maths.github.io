@@ -728,6 +728,10 @@
   color: var(--ink-secondary);
   cursor: pointer;
   flex-shrink: 0;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
   transition:
     border-color var(--duration-fast) ease,
     background-color var(--duration-fast) ease,
@@ -1942,7 +1946,9 @@
   font-weight: 700;
   color: #162420;
   cursor: pointer;
+  touch-action: manipulation;
   user-select: none;
+  -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
   transition:
     background-color 110ms ease,
@@ -2659,6 +2665,264 @@
 
   .quiz-mixed-btn {
     width: 100%;
+  }
+}
+
+/* --- Exercice interactif : Droite graduée (SVG + Pointer Events) --- */
+.nl-exercise {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  touch-action: manipulation;
+}
+
+.nl-stage {
+  position: relative;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-card);
+  background-color: var(--bg-surface);
+  padding: 8px 6px 6px;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+}
+
+.nl-stage:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.nl-stage.is-dragging {
+  cursor: grabbing;
+  border-color: var(--accent);
+}
+
+.nl-stage.is-locked {
+  cursor: default;
+}
+
+.nl-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  touch-action: none;
+}
+
+.nl-axis,
+.nl-arrow {
+  stroke: #1E293B;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nl-tick {
+  stroke-linecap: round;
+}
+
+.nl-tick--minor {
+  stroke: #94A3B8;
+  stroke-width: 1.4;
+}
+
+.nl-tick--major {
+  stroke: #334155;
+  stroke-width: 1.9;
+}
+
+.nl-tick--zero {
+  stroke: #0F172A;
+  stroke-width: 2.5;
+}
+
+.nl-label {
+  font-family: var(--font-mono);
+  font-size: 10.8px;
+  font-weight: 500;
+  fill: var(--ink-secondary);
+}
+
+.nl-label--zero {
+  font-weight: 700;
+  fill: var(--ink-primary);
+}
+
+/* Marqueur interactif de l'élève */
+.nl-marker-halo {
+  fill: var(--accent);
+  fill-opacity: 0.14;
+}
+
+.nl-marker-stem {
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-dasharray: 2.5 2;
+  stroke-linecap: round;
+}
+
+.nl-marker-dot {
+  fill: var(--accent);
+  stroke: #FFFFFF;
+  stroke-width: 2;
+}
+
+.nl-marker-label {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  fill: var(--accent);
+}
+
+.nl-badge-bg {
+  fill: var(--accent-soft);
+  stroke: var(--accent-border);
+  stroke-width: 1;
+}
+
+.nl-badge-text {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  fill: var(--accent-tint-text);
+}
+
+/* États après validation (juste / faux / attendu) */
+.nl-marker--student.is-correct .nl-marker-halo,
+.nl-marker--expected .nl-marker-halo {
+  fill: #1B4332;
+  fill-opacity: 0.15;
+}
+
+.nl-marker--student.is-correct .nl-marker-stem,
+.nl-marker--expected .nl-marker-stem {
+  stroke: #1B4332;
+}
+
+.nl-marker--student.is-correct .nl-marker-dot,
+.nl-marker--expected .nl-marker-dot {
+  fill: #1B4332;
+}
+
+.nl-marker--student.is-correct .nl-badge-bg,
+.nl-marker--expected .nl-badge-bg {
+  fill: #EEF6F2;
+  stroke: #86C5A7;
+}
+
+.nl-marker--student.is-correct .nl-badge-text,
+.nl-marker--expected .nl-badge-text {
+  fill: #133124;
+}
+
+.nl-marker--student.is-wrong .nl-marker-halo {
+  fill: #9E1B32;
+  fill-opacity: 0.14;
+}
+
+.nl-marker--student.is-wrong .nl-marker-stem {
+  stroke: #9E1B32;
+}
+
+.nl-marker--student.is-wrong .nl-marker-dot {
+  fill: #9E1B32;
+}
+
+.nl-marker--student.is-wrong .nl-badge-bg {
+  fill: #FDF2F4;
+  stroke: #E8A8B4;
+}
+
+.nl-marker--student.is-wrong .nl-badge-text {
+  fill: #7A1426;
+}
+
+/* Barre de précision sous le SVG */
+.nl-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.nl-step-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding-inline: 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-card);
+  background-color: var(--bg-surface);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    transform 120ms var(--ease-out-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nl-step-btn:hover:not(:disabled) {
+    border-color: var(--accent-border);
+    background-color: var(--accent-soft);
+    color: var(--accent-tint-text);
+  }
+}
+
+.nl-step-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.nl-step-btn:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.nl-step-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.nl-hint {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  text-align: center;
+  line-height: 1.3;
+}
+
+@media (max-width: 480px) {
+  .nl-controls {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  .nl-hint {
+    order: -1;
+    width: 100%;
+  }
+
+  .nl-step-btn {
+    flex: 1;
+    height: 38px;
   }
 }
 

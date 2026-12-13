@@ -597,6 +597,108 @@
       "reponse": "$-3$",
       "explication": "On compte tous les signes $-$ : $3$ au numérateur et $2$ au dénominateur, soit $5$ signes $-$ au total ($5$ est impair $\\Rightarrow -$). Pour les distances à zéro : $\\dfrac{9 \\times 4 \\times 5 \\times 2}{6 \\times 10 \\times 2} = \\dfrac{360}{120} = 3$. Résultat : $-3$.",
       "calculatrice": false
+    },
+    {
+      "id": "rel-41",
+      "subthemeId": "comparaison-droite",
+      "type": "droite-graduee",
+      "enonce": "Place le point $A$ d'abscisse $-3{,}5$ sur la droite graduée.",
+      "droite": {
+        "min": -6,
+        "max": 2,
+        "pasPrincipal": 1,
+        "pasSecondaire": 0.5,
+        "etiquettes": [-6, -5, -4, -3, -2, -1, 0, 1, 2],
+        "pointLabel": "A"
+      },
+      "reponse": -3.5,
+      "explication": "Chaque unité est partagée en $2$ intervalles égaux, donc un cran vaut $0{,}5$. Le nombre $-3{,}5$ se situe à mi-chemin entre $-4$ et $-3$ (un cran à gauche de $-3$).",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-42",
+      "subthemeId": "comparaison-droite",
+      "type": "droite-graduee",
+      "enonce": "Place le point $B$ d'abscisse $-0{,}5$ sur la droite graduée.",
+      "droite": {
+        "min": -3,
+        "max": 3,
+        "pasPrincipal": 1,
+        "pasSecondaire": 0.5,
+        "etiquettes": [-3, -2, -1, 0, 1, 2, 3],
+        "pointLabel": "B"
+      },
+      "reponse": -0.5,
+      "explication": "Attention au piège autour de $0$ : les nombres négatifs sont toujours à gauche de $0$. Chaque cran vaut $0{,}5$, donc $-0{,}5$ se trouve un cran à gauche de $0$ (entre $-1$ et $0$).",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-43",
+      "subthemeId": "comparaison-droite",
+      "type": "droite-graduee",
+      "enonce": "Place le point $C$ d'abscisse $-1{,}4$ sur la droite graduée.",
+      "droite": {
+        "min": -2,
+        "max": 0,
+        "pasPrincipal": 0.5,
+        "pasSecondaire": 0.1,
+        "etiquettes": [-2, -1.5, -1, -0.5, 0],
+        "pointLabel": "C"
+      },
+      "reponse": -1.4,
+      "explication": "Entre $-1{,}5$ et $-1$, l'écart de $0{,}5$ est partagé en $5$ intervalles : chaque cran vaut $0{,}1$. Ainsi $-1{,}4$ se situe $1$ cran à droite de $-1{,}5$ (ou $4$ crans à gauche de $-1$).",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-44",
+      "subthemeId": "comparaison-droite",
+      "type": "droite-graduee",
+      "enonce": "Place le point $D$ d'abscisse $-0{,}7$ sur la droite graduée.",
+      "droite": {
+        "min": -2,
+        "max": 0,
+        "pasPrincipal": 0.5,
+        "pasSecondaire": 0.1,
+        "etiquettes": [-2, -1.5, -1, -0.5, 0],
+        "pointLabel": "D"
+      },
+      "reponse": -0.7,
+      "explication": "Chaque cran vaut $0{,}1$. Le nombre $-0{,}7$ est compris entre $-1$ et $-0{,}5$ : on compte $2$ crans vers la gauche à partir de $-0{,}5$ ($-0{,}6$ puis $-0{,}7$).",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-45",
+      "subthemeId": "comparaison-droite",
+      "type": "droite-graduee",
+      "enonce": "Place le point $E$ d'abscisse $-48$ sur la droite graduée.",
+      "droite": {
+        "min": -64,
+        "max": -32,
+        "pasPrincipal": 20,
+        "pasSecondaire": 4,
+        "etiquettes": [-60, -40],
+        "pointLabel": "E"
+      },
+      "reponse": -48,
+      "explication": "Entre $-60$ et $-40$, il y a un écart de $20$ réparti sur $5$ intervalles égaux : chaque cran vaut $20 \\div 5 = 4$. En partant de $-40$ vers la gauche, on lit $-44$ puis $-48$ ($2$ crans à gauche de $-40$, soit $3$ crans à droite de $-60$).",
+      "calculatrice": false
+    },
+    {
+      "id": "rel-46",
+      "subthemeId": "comparaison-droite",
+      "type": "droite-graduee",
+      "enonce": "Place le point $F$ d'abscisse $-2{,}25$ sur la droite graduée.",
+      "droite": {
+        "min": -3,
+        "max": -1,
+        "pasPrincipal": 1,
+        "pasSecondaire": 0.25,
+        "etiquettes": [-3, -2, -1],
+        "pointLabel": "F"
+      },
+      "reponse": -2.25,
+      "explication": "Entre $-3$ et $-2$, l'unité est découpée en $4$ intervalles égaux : chaque cran vaut $1 \\div 4 = 0{,}25$. Attention au sens sur les négatifs : $-2{,}25$ est plus petit que $-2$, il se place donc $1$ cran à gauche de $-2$ (à droite de $-2$, c'est $-1{,}75$).",
+      "calculatrice": false
     }
   ]
 }

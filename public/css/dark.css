@@ -446,6 +446,107 @@ html[data-theme='dark'] .geo-figure-canvas {
   padding: 6px;
 }
 
+/* --- Droite graduée interactive en mode sombre --- */
+html[data-theme='dark'] .nl-stage {
+  background-color: var(--bg-surface-recessed);
+  border-color: var(--border-panel);
+}
+
+html[data-theme='dark'] .nl-stage:focus-visible,
+html[data-theme='dark'] .nl-stage.is-dragging {
+  border-color: var(--dark-accent);
+}
+
+html[data-theme='dark'] .nl-axis,
+html[data-theme='dark'] .nl-arrow {
+  stroke: #CBD5E1;
+}
+
+html[data-theme='dark'] .nl-tick--minor {
+  stroke: #64748B;
+}
+
+html[data-theme='dark'] .nl-tick--major {
+  stroke: #94A3B8;
+}
+
+html[data-theme='dark'] .nl-tick--zero {
+  stroke: var(--ink-primary);
+}
+
+html[data-theme='dark'] .nl-marker-halo {
+  fill: var(--dark-accent);
+  fill-opacity: 0.2;
+}
+
+html[data-theme='dark'] .nl-marker-stem {
+  stroke: var(--dark-accent);
+}
+
+html[data-theme='dark'] .nl-marker-dot {
+  fill: var(--dark-accent);
+  stroke: var(--bg-surface-recessed);
+}
+
+html[data-theme='dark'] .nl-marker-label {
+  fill: var(--dark-accent-text);
+}
+
+html[data-theme='dark'] .nl-marker--student.is-correct .nl-marker-halo,
+html[data-theme='dark'] .nl-marker--expected .nl-marker-halo {
+  fill: var(--dark-success-solid);
+  fill-opacity: 0.22;
+}
+
+html[data-theme='dark'] .nl-marker--student.is-correct .nl-marker-stem,
+html[data-theme='dark'] .nl-marker--expected .nl-marker-stem {
+  stroke: var(--dark-success-solid);
+}
+
+html[data-theme='dark'] .nl-marker--student.is-correct .nl-marker-dot,
+html[data-theme='dark'] .nl-marker--expected .nl-marker-dot {
+  fill: var(--dark-success-solid);
+}
+
+html[data-theme='dark'] .nl-marker--student.is-correct .nl-badge-bg,
+html[data-theme='dark'] .nl-marker--expected .nl-badge-bg {
+  fill: #122B23;
+  stroke: var(--dark-success-border);
+}
+
+html[data-theme='dark'] .nl-marker--student.is-correct .nl-badge-text,
+html[data-theme='dark'] .nl-marker--expected .nl-badge-text {
+  fill: var(--dark-success-ink);
+}
+
+html[data-theme='dark'] .nl-marker--student.is-wrong .nl-marker-halo {
+  fill: #F87171;
+  fill-opacity: 0.22;
+}
+
+html[data-theme='dark'] .nl-marker--student.is-wrong .nl-marker-stem {
+  stroke: #F87171;
+}
+
+html[data-theme='dark'] .nl-marker--student.is-wrong .nl-marker-dot {
+  fill: #F87171;
+}
+
+html[data-theme='dark'] .nl-marker--student.is-wrong .nl-badge-bg {
+  fill: #30171C;
+  stroke: var(--dark-danger-border);
+}
+
+html[data-theme='dark'] .nl-marker--student.is-wrong .nl-badge-text {
+  fill: var(--dark-danger-ink);
+}
+
+html[data-theme='dark'] .nl-step-btn {
+  background-color: var(--bg-surface-band);
+  border-color: var(--border-panel);
+  color: var(--ink-secondary);
+}
+
 /* --- Retours sémantiques (juste / faux / maîtrisé) --- */
 html[data-theme='dark'] .quiz-option.is-correct,
 html[data-theme='dark'] .quiz-number-input.is-correct,
