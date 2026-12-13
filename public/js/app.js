@@ -13,12 +13,12 @@ import {
   updateLevelTabsState,
   updateSplitDesktopDetail,
   updateTypeFiltersState,
-} from './render.js?v=20261212-3';
-import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261212-3';
+} from './render.js?v=20261213-10';
+import { createPdfPreview, isDesktopPreview } from './preview.js?v=20261213-10';
 import { createMethodsModule, getValidMethods } from './methods.js?v=20261210-2';
-import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261213-9';
+import { createQuizModule, getStoredQuizProgress } from './quiz.js?v=20261213-10';
 import { createFlashcardsModule, getStoredFlashcardsProgress } from './flashcards.js?v=20261210-2';
-import { createCommandPalette } from './search.js?v=20261212-3';
+import { createCommandPalette } from './search.js?v=20261213-10';
 import { hapticTap } from './haptics.js?v=20261206-1';
 import { showToast } from './toast.js?v=20261206-1';
 
@@ -296,6 +296,7 @@ function handleToggleChapter(chapterKey, cardEl) {
   } else if (state.expandedChapterKey === null) {
     syncChapterUrl(state.activeLevelId, null);
   }
+  updateShareButtonTooltip();
 
   animateChapterTransitions(changes, () => {
     if (!wasExpanded) {
@@ -360,85 +361,87 @@ function highlightChapterCard(levelId, chapterNum) {
   });
 }
 
+function syncBackgroundChapterForSelection(niveau, chapitre, { highlight = false } = {}) {
+  if (!niveau || !chapitre) return;
+  const targetKey = `${niveau.id}-${chapitre.numero}`;
+  const switching = state.view !== 'level' || state.activeLevelId !== niveau.id;
+  const needsResetType =
+    state.activeType !== 'tous' &&
+    (hasThemeFilters(niveau)
+      ? chapitre.theme !== state.activeType
+      : !chapitre.documents.some((doc) => doc.type === state.activeType));
+
+  if (needsResetType) {
+    state.activeType = 'tous';
+  }
+
+  state.expandedChapterKey = targetKey;
+  state.activeChapterKey = targetKey;
+
+  if (switching) {
+    navigateToLevel(niveau.id, {
+      pushHistory: true,
+      animateExit: false,
+      expandChapterKey: targetKey,
+    });
+  } else if (needsResetType) {
+    renderLevelContent({ instantPill: true, instantFilterPill: true, animateEnter: false });
+  } else if (!isMobileWalletViewport()) {
+    const filtered = filterChapitres(niveau, state.activeType);
+    const matched = filtered.find((ch) => `${niveau.id}-${ch.numero}` === targetKey) || chapitre;
+    updateSplitDesktopDetail(dom.chaptersContainer, {
+      niveau,
+      chapitre: matched,
+      getFlashcardsMeta: getStoredFlashcardsProgress,
+      getQuizMeta: getStoredQuizProgress,
+      onPreview: handleDocumentPreview,
+      onStartMethods: (payload) => {
+        hapticTap();
+        methodsModal.open(payload);
+      },
+      onStartFlashcards: (payload) => {
+        hapticTap();
+        flashcards.open(payload);
+      },
+      onStartQuiz: (payload) => {
+        quiz.open(payload);
+      },
+      scrollMasterItem: true,
+    });
+  } else {
+    expandChapterCardInPlace(targetKey);
+  }
+
+  if (!switching) {
+    saveLastVisitedChapter(niveau.id, targetKey);
+    syncChapterUrl(niveau.id, targetKey);
+    updateShareButtonTooltip();
+  }
+
+  if (highlight) {
+    highlightChapterCard(niveau.id, chapitre.numero);
+  }
+}
+
 const commandPalette = createCommandPalette({
   getNiveaux: () => state.niveaux,
   getActiveLevelId: () => (state.view === 'level' ? state.activeLevelId : null),
   onSelectChapter: ({ niveau, chapitre }) => {
-    const targetKey = `${niveau.id}-${chapitre.numero}`;
-    const switching = state.view !== 'level' || state.activeLevelId !== niveau.id;
-    const needsResetType =
-      state.activeType !== 'tous' &&
-      (hasThemeFilters(niveau)
-        ? chapitre.theme !== state.activeType
-        : !chapitre.documents.some((doc) => doc.type === state.activeType));
-
-    if (needsResetType) {
-      state.activeType = 'tous';
-    }
-
-    state.expandedChapterKey = targetKey;
-    state.activeChapterKey = targetKey;
-
-    if (switching) {
-      navigateToLevel(niveau.id, {
-        pushHistory: true,
-        animateExit: false,
-        expandChapterKey: targetKey,
-      });
-    } else if (needsResetType) {
-      renderLevelContent({ instantPill: true, instantFilterPill: true, animateEnter: false });
-    } else if (!isMobileWalletViewport()) {
-      const filtered = filterChapitres(niveau, state.activeType);
-      const matched = filtered.find((ch) => `${niveau.id}-${ch.numero}` === targetKey) || chapitre;
-      updateSplitDesktopDetail(dom.chaptersContainer, {
-        niveau,
-        chapitre: matched,
-        getFlashcardsMeta: getStoredFlashcardsProgress,
-        getQuizMeta: getStoredQuizProgress,
-        onPreview: handleDocumentPreview,
-        onStartMethods: (payload) => {
-          hapticTap();
-          methodsModal.open(payload);
-        },
-        onStartFlashcards: (payload) => {
-          hapticTap();
-          flashcards.open(payload);
-        },
-        onStartQuiz: (payload) => {
-          quiz.open(payload);
-        },
-        scrollMasterItem: true,
-      });
-    } else {
-      expandChapterCardInPlace(targetKey);
-    }
-
-    if (!switching) {
-      saveLastVisitedChapter(niveau.id, targetKey);
-      syncChapterUrl(niveau.id, targetKey);
-    }
-
-    highlightChapterCard(niveau.id, chapitre.numero);
+    syncBackgroundChapterForSelection(niveau, chapitre, { highlight: true });
   },
   onSelectDoc: ({ niveau, chapitre, doc, triggerEl }) => {
     preview.open({ niveau, chapitre, doc, triggerEl });
   },
   onSelectMethods: ({ niveau, chapitre, triggerEl }) => {
-    if (state.view !== 'level' || state.activeLevelId !== niveau.id) {
-      navigateToLevel(niveau.id, { pushHistory: true, animateExit: false });
-    }
+    syncBackgroundChapterForSelection(niveau, chapitre);
     methodsModal.open({ niveau, chapitre, triggerEl });
   },
   onSelectFlashcards: ({ niveau, chapitre, triggerEl }) => {
-    if (state.view !== 'level' || state.activeLevelId !== niveau.id) {
-      navigateToLevel(niveau.id, { pushHistory: true, animateExit: false });
-    }
+    syncBackgroundChapterForSelection(niveau, chapitre);
     flashcards.open({ niveau, chapitre, triggerEl });
   },
   onSelectQuiz: ({ niveau, chapitre, triggerEl }) => {
-    if (state.view !== 'level' || state.activeLevelId !== niveau.id) {
-      navigateToLevel(niveau.id, { pushHistory: true, animateExit: false });
-    }
+    syncBackgroundChapterForSelection(niveau, chapitre);
     quiz.open({ niveau, chapitre, triggerEl });
   },
 });
@@ -918,6 +921,7 @@ function handleSelectSplitChapter(chapterKey, chapitre) {
 
   saveLastVisitedChapter(niveau.id, chapterKey);
   syncChapterUrl(niveau.id, chapterKey);
+  updateShareButtonTooltip();
 }
 
 let renderedFilterModeKey = null;
@@ -1055,6 +1059,8 @@ function renderLevelContent({ instantPill = false, instantFilterPill = false, an
       navigateToLevel(levelId, { pushHistory: true, animateExit: true });
     },
   });
+
+  updateShareButtonTooltip();
 }
 
 function handleDocumentPreview(event, payload) {
@@ -1551,6 +1557,29 @@ function setupReadingComfort() {
   });
 }
 
+function getShareButtonLabel() {
+  if (state.view !== 'level' || !state.activeLevelId) {
+    return 'Copier le lien direct vers ce chapitre';
+  }
+  const niveau = getActiveNiveau();
+  const activeKey = isMobileWalletViewport() ? state.expandedChapterKey : state.activeChapterKey;
+  const chapterNum = extractChapterNumFromKey(activeKey);
+  const chapter = chapterNum
+    ? niveau?.chapitres?.find((ch) => String(ch.numero).padStart(2, '0') === chapterNum)
+    : null;
+  if (chapter) {
+    return `Copier le lien direct vers le CH. ${chapter.numero} — ${chapter.titre}`;
+  }
+  return `Copier le lien direct vers la classe de ${niveau?.nomComplet || niveau?.label || state.activeLevelId}`;
+}
+
+function updateShareButtonTooltip() {
+  if (!dom.shareBtn || dom.shareBtn.classList.contains('is-copied')) return;
+  const label = getShareButtonLabel();
+  dom.shareBtn.title = label;
+  dom.shareBtn.setAttribute('aria-label', label);
+}
+
 function setupShareButton() {
   let resetTimer = null;
 
@@ -1592,7 +1621,7 @@ function setupShareButton() {
     window.clearTimeout(resetTimer);
     resetTimer = window.setTimeout(() => {
       dom.shareBtn.classList.remove('is-copied');
-      dom.shareBtn.title = 'Copier le lien direct vers ce niveau';
+      updateShareButtonTooltip();
       dom.shareBtnLabel.textContent = 'Copier le lien';
     }, 1800);
   });
@@ -1730,6 +1759,7 @@ async function init() {
       expandChapterCardInPlace(targetKey);
       highlightChapterCard(niveau.id, chapter.numero);
     }
+    updateShareButtonTooltip();
   };
 
   const syncFromLocation = () => {

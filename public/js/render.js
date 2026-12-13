@@ -906,6 +906,8 @@ function renderSplitDesktopChapters(
   master.className = 'split-master';
   master.setAttribute('aria-label', `Chapitres de ${niveau.nomComplet}`);
 
+  const itemButtons = [];
+
   chapitres.forEach((chapitre, index) => {
     const key = `${niveau.id}-${chapitre.numero}`;
     const isActive = key === resolvedKey;
@@ -950,12 +952,45 @@ function renderSplitDesktopChapters(
     applyChapterItemProgress(btn, btn.querySelector('.split-item-meta'), itemProgress);
 
     btn.addEventListener('click', () => {
+      btn.focus({ preventScroll: true });
       if (typeof onSelectSplitChapter === 'function') {
         onSelectSplitChapter(key, chapitre);
       }
     });
 
+    itemButtons.push({ btn, key, chapitre });
     master.appendChild(btn);
+  });
+
+  master.addEventListener('keydown', (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || itemButtons.length === 0) return;
+    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+
+    let currentIdx = itemButtons.findIndex((entry) => entry.btn === document.activeElement);
+    if (currentIdx === -1) {
+      currentIdx = itemButtons.findIndex((entry) => entry.btn.classList.contains('is-active'));
+    }
+    if (currentIdx === -1) currentIdx = 0;
+
+    let nextIdx = currentIdx;
+    if (event.key === 'ArrowDown') {
+      nextIdx = Math.min(itemButtons.length - 1, currentIdx + 1);
+    } else if (event.key === 'ArrowUp') {
+      nextIdx = Math.max(0, currentIdx - 1);
+    } else if (event.key === 'Home') {
+      nextIdx = 0;
+    } else if (event.key === 'End') {
+      nextIdx = itemButtons.length - 1;
+    }
+
+    event.preventDefault();
+    const target = itemButtons[nextIdx];
+    if (!target) return;
+    target.btn.focus({ preventScroll: true });
+    target.btn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (nextIdx !== currentIdx && typeof onSelectSplitChapter === 'function') {
+      onSelectSplitChapter(target.key, target.chapitre);
+    }
   });
 
   const detail = document.createElement('div');

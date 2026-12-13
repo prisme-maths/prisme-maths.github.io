@@ -544,7 +544,7 @@ function formatAnswerDisplay(question, value) {
   if (question.type === 'vrai-faux') {
     return value === true ? 'Vrai' : 'Faux';
   }
-  if (question.type === 'droite-graduee') {
+  if (question.type === 'droite-graduee' || question.type === 'numerique') {
     return formatFrenchNumber(value);
   }
   return String(value);
@@ -1046,12 +1046,41 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
     return session?.questions[session.index] || null;
   }
 
+  const DECIMAL_VALUE_RE = /^-?\d+(?:[.,]\d+)?$/;
+
+  function sanitizeDecimalInput(nextRaw) {
+    const raw = String(nextRaw ?? '').replace(/−/g, '-').replace(/\s+/g, '');
+    const isNeg = raw.startsWith('-');
+    let sepSeen = false;
+    let body = '';
+    for (const ch of raw) {
+      if (ch >= '0' && ch <= '9') {
+        body += ch;
+      } else if ((ch === ',' || ch === '.') && !sepSeen) {
+        sepSeen = true;
+        body += ch;
+      }
+    }
+    return isNeg ? `-${body}` : body;
+  }
+
+  function parseDecimalAnswer(rawValue) {
+    const cleaned = String(rawValue ?? '').replace(/\s+/g, '').replace(/−/g, '-');
+    if (!DECIMAL_VALUE_RE.test(cleaned)) return null;
+    const parsed = Number(cleaned.replace(',', '.'));
+    return Number.isFinite(parsed) ? parsed : null;
+  }
+
   function checkAnswer(question, rawValue) {
     if (question.type === 'numerique') {
-      const cleaned = String(rawValue ?? '').replace(/\s+/g, '');
-      if (!/^-?\d+$/.test(cleaned)) return { valid: false, isCorrect: false, parsed: null };
-      const parsed = Number.parseInt(cleaned, 10);
-      return { valid: true, isCorrect: parsed === question.reponse, parsed };
+      const parsed = parseDecimalAnswer(rawValue);
+      if (parsed === null) return { valid: false, isCorrect: false, parsed: null };
+      const expected = Number(question.reponse);
+      return {
+        valid: true,
+        isCorrect: Math.abs(parsed - expected) < 1e-9,
+        parsed,
+      };
     }
     if (question.type === 'droite-graduee') {
       if (typeof rawValue !== 'number' || !Number.isFinite(rawValue)) {
@@ -1236,27 +1265,23 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
       const label = document.createElement('label');
       label.className = 'quiz-number-label';
       label.htmlFor = 'quiz-numeric-input';
-      label.textContent = 'Saisis un nombre entier :';
+      label.textContent = 'Saisis un nombre :';
 
       numericInput = document.createElement('input');
       numericInput.id = 'quiz-numeric-input';
       numericInput.className = 'quiz-number-input';
       numericInput.type = 'text';
-      numericInput.inputMode = 'numeric';
-      numericInput.pattern = '-?[0-9]*';
+      numericInput.inputMode = 'decimal';
       numericInput.autocomplete = 'off';
       numericInput.placeholder = 'Ta réponse…';
 
       const syncNumericValue = (nextRaw) => {
-        const raw = String(nextRaw ?? '').replace(/−/g, '-');
-        const isNeg = raw.startsWith('-');
-        const digits = raw.replace(/[^\d]/g, '');
-        const cleaned = isNeg ? `-${digits}` : digits;
+        const cleaned = sanitizeDecimalInput(nextRaw);
         if (numericInput.value !== cleaned) {
           numericInput.value = cleaned;
         }
         session.selectedValue = cleaned;
-        if (validateBtn) validateBtn.disabled = !/^-?\d+$/.test(cleaned);
+        if (validateBtn) validateBtn.disabled = !DECIMAL_VALUE_RE.test(cleaned);
       };
 
       numericInput.addEventListener('input', () => {
@@ -1265,7 +1290,7 @@ export function createQuizModule({ onProgressChange, onOpenMethods, onOpenFlashc
       });
 
       numericInput.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' && !session.validated && /^-?\d+$/.test(numericInput.value.trim())) {
+        if (event.key === 'Enter' && !session.validated && DECIMAL_VALUE_RE.test(numericInput.value.trim())) {
           event.preventDefault();
           validateCurrentAnswer(card, feedbackSlot, actionsRow);
         }
