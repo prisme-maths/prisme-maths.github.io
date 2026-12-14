@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
   <style>
-    .p-stroke { stroke: #0F172A; }
+    .p-stroke { stroke: #1E293B; }
     @media (prefers-color-scheme: dark) {
-      .p-stroke { stroke: #FFFFFF; }
+      .p-stroke { stroke: #F3F5F8; }
     }
   </style>
   <polygon class="p-stroke" points="16,3.5 28.4,26.2 3.6,26.2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
